@@ -297,6 +297,15 @@ footer p{max-width:80ch;margin:0 0 6px}
 .bylv span{display:inline-flex;gap:6px;align-items:center}
 .bylv span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
 .bylv .lv1{--c:var(--lv1)}.bylv .lv2{--c:var(--lv2)}.bylv .lv3{--c:var(--lv3)}.bylv .lv4{--c:var(--lv4)}
+/* підсумкові роботи */
+.finbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+.finbar .ql{font-size:13px;color:var(--fg-2);font-weight:600;margin-right:4px}
+.sec-h h3 .dot{vertical-align:-1px;margin-right:6px}
+.result .fmeta{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;margin-top:6px;font-size:15px}
+.result .fmeta p{margin:8px 0 0}
+.result .fmeta .bylv{margin-top:0;font-size:14px}
+.finhead{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}
+.finhead span{flex:1 1 260px}
 .opt span{white-space:pre-wrap}
 
 </style>
@@ -838,7 +847,7 @@ window.DATA[7] = {
     {
      "type": "single",
      "lv": 1,
-     "q": "Який оператор означає «не дорівнює»?",
+     "q": "Який оператор у формулах електронної таблиці означає «не дорівнює»?",
      "options": [
       "=",
       "<>",
@@ -4337,7 +4346,7 @@ window.DATA[7] = {
     {
      "type": "single",
      "lv": 2,
-     "q": "Який оператор означає «не дорівнює»?",
+     "q": "Який оператор у Python означає «не дорівнює»?",
      "options": [
       "!=",
       "=!",
@@ -55943,7 +55952,7 @@ GRADES.forEach(function (g) {
 
 /* ---------- Сховище результатів ---------- */
 var KEY = 'infosite.v1';
-function defState() { return { profile: { name: '', cls: '' }, w: { test: 40, prac: 60 }, res: {} }; }
+function defState() { return { profile: { name: '', cls: '' }, w: { test: 40, prac: 60 }, res: {}, fin: {}, fl: [] }; }
 var S = defState();
 try {
   var raw = window.localStorage.getItem(KEY);
@@ -55952,6 +55961,8 @@ try {
     S.profile = Object.assign(S.profile, o.profile || {});
     S.w = Object.assign(S.w, o.w || {});
     S.res = o.res || {};
+    S.fin = o.fin || {};
+    S.fl = o.fl || [];
   }
 } catch (e) { /* працюємо в пам’яті */ }
 function save() { try { window.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
@@ -56060,6 +56071,12 @@ function parseRoute() {
     return o;
   }
   if (r === 'kontrol' && SECTION[p[1]]) return { v: 'kontrol', sid: p[1] };
+  if (r === 'pidsumkovi') {
+    var fg = GRADES.indexOf(+p[1]) >= 0 && D[+p[1]] ? +p[1] : 0;
+    return { v: 'pidsumkovi', g: fg, prog: fg && p[2] && D[fg].programs && D[fg].programs[p[2]] ? p[2] : null };
+  }
+  if (r === 'pidsumkova' && D[+p[1]] && D[+p[1]].programs && D[+p[1]].programs[p[2]] && finPlan(+p[1], p[2]).kinds.indexOf(p[3]) >= 0)
+    return { v: 'pidsumkova', g: +p[1], prog: p[2], kind: p[3] };
   if (r === 'ocinuvannya') return { v: 'ocinuvannya' };
   if (r === 'zhurnal') return { v: 'zhurnal' };
   if (r === 'prezentacii') return { v: 'prezentacii', g: GRADES.indexOf(+p[1]) >= 0 ? +p[1] : 0 };
@@ -56069,6 +56086,8 @@ function href(o) {
   if (o.v === 'klas') return '#klas-' + o.g + (o.prog ? '-' + o.prog : '') + (o.f ? '-' + o.f : '');
   if (o.v === 'tema') return '#tema-' + o.id + (o.prog ? '-' + o.prog : '') + (o.tab && o.tab !== 'teoriia' ? '-' + o.tab : '');
   if (o.v === 'kontrol') return '#kontrol-' + o.sid;
+  if (o.v === 'pidsumkovi') return '#pidsumkovi' + (o.g ? '-' + o.g + (o.prog ? '-' + o.prog : '') : '');
+  if (o.v === 'pidsumkova') return '#pidsumkova-' + o.g + '-' + o.prog + '-' + o.kind;
   return '#' + (o.v === 'home' ? 'home' : o.v);
 }
 
@@ -56076,16 +56095,17 @@ function href(o) {
 function topbar(r) {
   var cur = function (v) { return r.v === v ? ' aria-current="page"' : ''; };
   var g = r.g || (r.id && TOPIC[r.id].grade) || (r.sid && SECTION[r.sid].grade) || 0;
+  var finV = r.v === 'pidsumkovi' || r.v === 'pidsumkova';
   var h = '<header class="topbar"><div class="wrap">' +
     '<a class="brand" href="#home" aria-label="Інформатика 5–11, на головну">' +
     '<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="var(--brand)"/>' +
     '<g fill="var(--brand-fg)"><rect x="8" y="8" width="6" height="6" rx="1"/><rect x="20" y="8" width="6" height="6" rx="1"/><rect x="8" y="20" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1" opacity=".55"/><rect x="20" y="20" width="6" height="6" rx="1"/></g></svg>' +
     '<span><b>Інформатика 5–11</b><span>Ривкінд · Морзе · Бондаренко</span></span></a>' +
-    '<nav class="nav" aria-label="Основна навігація"><a href="#home"' + cur('home') + '>Класи</a><a href="#prezentacii"' + cur('prezentacii') + '>Презентації</a><a href="#ocinuvannya"' + cur('ocinuvannya') + '>Оцінювання</a><a href="#zhurnal"' + cur('zhurnal') + '>Журнал</a></nav>' +
+    '<nav class="nav" aria-label="Основна навігація"><a href="#home"' + cur('home') + '>Класи</a><a href="#pidsumkovi"' + (finV ? ' aria-current="page"' : '') + '>Підсумкові</a><a href="#prezentacii"' + cur('prezentacii') + '>Презентації</a><a href="#ocinuvannya"' + cur('ocinuvannya') + '>Оцінювання</a><a href="#zhurnal"' + cur('zhurnal') + '>Журнал</a></nav>' +
     '</div></header>';
   h += '<div class="gradebar"><div class="wrap"><span class="lab">Клас</span><nav class="pills" aria-label="Вибір класу">';
   GRADES.forEach(function (x) {
-    h += '<a href="#klas-' + x + '"' + (g === x ? ' aria-current="page"' : '') + (D[x] ? '' : ' class="off"') + '>' + x + '</a>';
+    h += '<a href="' + (finV ? '#pidsumkovi-' : '#klas-') + x + '"' + (g === x ? ' aria-current="page"' : '') + (D[x] ? '' : ' class="off"') + '>' + x + '</a>';
   });
   return h + '</nav></div></div>';
 }
@@ -56122,7 +56142,7 @@ function viewHome() {
   GRADES.forEach(function (g) { var s = gradeStats(g); if (s) { tot.n += s.n; tot.q += s.tests; tot.p += s.pr; } });
   var h = '<div class="hero"><h1>Інформатика, 5–11 класи</h1>' +
     '<p class="lead">Конспекти, тести та практичні роботи з прикладами виконання за програмами й підручниками Бондаренка, Морзе та Ривкінда. Роботи оцінюються за 12-бальною шкалою.</p>' +
-    '<div class="cta"><a class="btn" href="#klas-' + firstGrade() + '">Обрати клас</a><a class="btn ghost" href="#ocinuvannya">Як оцінюємо</a></div>' + searchBox() + '</div>';
+    '<div class="cta"><a class="btn" href="#klas-' + firstGrade() + '">Обрати клас</a><a class="btn ghost" href="#pidsumkovi">Підсумкові роботи</a><a class="btn ghost" href="#ocinuvannya">Як оцінюємо</a></div>' + searchBox() + '</div>';
   h += '<div class="sect-h"><h2>Оберіть клас</h2><p class="num">' + tot.n + ' ' + plural(tot.n, 'тема', 'теми', 'тем') + ' · ' + tot.q + ' ' + plural(tot.q, 'питання', 'питання', 'питань') + ' · ' + tot.p + ' ' + plural(tot.p, 'практична робота', 'практичні роботи', 'практичних робіт') + '</p></div><div class="grades">';
   GRADES.forEach(function (g) {
     var s = gradeStats(g);
@@ -56192,6 +56212,7 @@ function viewKlas(r) {
     var P = d.programs[r.prog];
     h += '<div class="pinfo p-' + r.prog + '"><b>' + esc(P.textbook) + '</b><br>Основа структури: ' + esc(P.basis) + ' ' +
       '<span class="badge ' + (P.verified === 'toc' ? 'toc' : P.verified === 'partial' ? 'partial' : '') + '">' + (P.verified === 'toc' ? 'звірено зі змістом підручника' : P.verified === 'program' ? 'за навчальною програмою' : P.verified === 'partial' ? 'частково звірено зі змістом' : 'узагальнена структура') + '</span></div>';
+    h += finBar(g, r.prog);
     h += quickNav(g, r.prog, P.sections.map(function (sec) { return { f: sec.id, name: sec.title, n: sec.topics.length }; }), r.f, 'Розділи');
     P.sections.forEach(function (sec, i) {
       if (r.f && r.f !== sec.id) return;
@@ -56283,8 +56304,7 @@ function drawPerLevel(all, per) {
   [1, 2, 3, 4].forEach(function (l) { out = out.concat(shuffle(all.filter(function (q) { return (q.lv || 1) === l; })).slice(0, per)); });
   return out;
 }
-function buildRun(key, title, questions, back) {
-  var drawn = drawPerLevel(questions, 3).map(instantiate);
+function makeRun(key, title, drawn, back) {
   run = {
     key: key, title: title, back: back, done: false, ans: {}, ev: null, score: null,
     qs: drawn.map(function (q) {
@@ -56292,29 +56312,40 @@ function buildRun(key, title, questions, back) {
       return { q: q, order: idx };
     })
   };
+  return run;
+}
+function buildRun(key, title, questions, back) { return makeRun(key, title, drawPerLevel(questions, 3).map(instantiate), back); }
+function ansCount(ans) {
+  var n = 0;
+  run.qs.forEach(function (x, i) {
+    var a = ans[i], t = x.q.type;
+    if (t === 'multi' ? a && a.length : t === 'input' ? a && String(a).trim() : a != null) n++;
+  });
+  return n;
 }
 function lvHead(l) {
   return '<li class="lvh lv' + l + '"><b>' + LV[l] + ' рівень</b><span>' + LVR[l] + ' бали</span></li>';
 }
 function testFormHtml() {
-  var h = '<form id="qform" novalidate><ol class="qs">', lastLv = 0;
+  var A = run.ans || {}, h = '<form id="qform" novalidate><ol class="qs">', lastLv = 0;
   run.qs.forEach(function (x, i) {
-    var q = x.q, n = 'q' + i;
+    var q = x.q, n = 'q' + i, a = A[i];
     if ((q.lv || 1) !== lastLv) { lastLv = q.lv || 1; h += lvHead(lastLv); }
     h += '<li class="q">' + qTextHtml(q.q);
     if (q.type === 'multi') h += '<div class="qhint">Оберіть усі правильні відповіді</div>';
     if (q.type === 'single' || q.type === 'multi') {
       h += '<div class="opts">' + x.order.map(function (oi) {
-        return '<label class="opt"><input type="' + (q.type === 'single' ? 'radio' : 'checkbox') + '" name="' + n + '" value="' + oi + '"><span>' + fmt(q.options[oi]) + '</span></label>';
+        var on = q.type === 'single' ? a != null && String(a) === String(oi) : (a || []).map(String).indexOf(String(oi)) >= 0;
+        return '<label class="opt"><input type="' + (q.type === 'single' ? 'radio' : 'checkbox') + '" name="' + n + '" value="' + oi + '"' + (on ? ' checked' : '') + '><span>' + fmt(q.options[oi]) + '</span></label>';
       }).join('') + '</div>';
     } else if (q.type === 'tf') {
-      h += '<div class="opts"><label class="opt"><input type="radio" name="' + n + '" value="true"><span>Вірно</span></label><label class="opt"><input type="radio" name="' + n + '" value="false"><span>Невірно</span></label></div>';
+      h += '<div class="opts"><label class="opt"><input type="radio" name="' + n + '" value="true"' + (a === 'true' ? ' checked' : '') + '><span>Вірно</span></label><label class="opt"><input type="radio" name="' + n + '" value="false"' + (a === 'false' ? ' checked' : '') + '><span>Невірно</span></label></div>';
     } else {
-      h += '<div class="qin"><input type="text" name="' + n + '" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ваша відповідь"' + '>' + (q.unit ? '<span class="muted">' + esc(q.unit) + '</span>' : '') + '</div>';
+      h += '<div class="qin"><input type="text" name="' + n + '" value="' + esc(a || '') + '" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ваша відповідь">' + (q.unit ? '<span class="muted">' + esc(q.unit) + '</span>' : '') + '</div>';
     }
     h += '</li>';
   });
-  h += '</ol><div class="testbar"><span class="muted" id="answered">Відповіді: 0 з ' + run.qs.length + '</span><button type="submit" class="btn">Перевірити відповіді</button></div></form>';
+  h += '</ol><div class="testbar"><span class="muted" id="answered">Відповіді: ' + ansCount(A) + ' з ' + run.qs.length + '</span><button type="submit" class="btn">' + (run.fin ? 'Завершити роботу' : 'Перевірити відповіді') + '</button></div></form>';
   return h;
 }
 function norm(s) { return String(s).trim().toLowerCase().replace(/,/g, '.').replace(/\s+/g, ' '); }
@@ -56340,17 +56371,14 @@ function finishRun() {
   var c = run.ev.filter(Boolean).length, t = run.qs.length;
   var sl = scoreByLevels(run.qs.map(function (x, i) { return { lv: x.q.lv, ok: run.ev[i] }; })), p = sl.p;
   run.score = { c: c, t: t, p: p, g: sl.g };
+  if (run.fin) { finSave(); run.done = true; return; }
   var r = S.res[run.key] || (S.res[run.key] = {});
   var old = r.test || { n: 0, best: 0 };
   r.test = { best: Math.max(old.best || 0, p), last: p, n: (old.n || 0) + 1, c: c, t: t, date: today() };
   save(); run.done = true;
 }
-function reviewHtml() {
-  var sc = run.score, L = lvl(sc.p), nextHtml = run.back || '';
-  var h = '<div class="result"><div class="score num">' + sc.p + '<small>/12</small></div><div><div class="lvl">' + L.name + ' рівень</div><div class="muted num">Правильних відповідей: ' + sc.c + ' з ' + sc.t + '</div></div><div>' + meter(sc.p, true) + '</div>' +
-    '<div class="acts"><button type="button" class="btn" data-a="retry">Спробувати ще раз</button>' + nextHtml + '</div></div>';
-  h += '<ol class="qs">';
-  var lastLv = 0;
+function reviewListHtml() {
+  var h = '<ol class="qs">', lastLv = 0;
   run.qs.forEach(function (x, i) {
     var q = x.q, ok = run.ev[i], a = run.ans[i];
     if ((q.lv || 1) !== lastLv) { lastLv = q.lv || 1; h += lvHead(lastLv); }
@@ -56374,6 +56402,11 @@ function reviewHtml() {
     h += '</div><div class="why"><b>Пояснення.</b> ' + fmt(q.why) + '</div></li>';
   });
   return h + '</ol>';
+}
+function reviewHtml() {
+  var sc = run.score, L = lvl(sc.p), nextHtml = run.back || '';
+  return '<div class="result"><div class="score num">' + sc.p + '<small>/12</small></div><div><div class="lvl">' + L.name + ' рівень</div><div class="muted num">Правильних відповідей: ' + sc.c + ' з ' + sc.t + '</div></div><div>' + meter(sc.p, true) + '</div>' +
+    '<div class="acts"><button type="button" class="btn" data-a="retry">Спробувати ще раз</button>' + nextHtml + '</div></div>' + reviewListHtml();
 }
 function testPanel() { return run.done ? reviewHtml() : testFormHtml(); }
 
@@ -56426,6 +56459,190 @@ function pickKontrol(s) {
   return out;
 }
 
+/* ---------- Підсумкові роботи ---------- */
+// Перший розділ II семестру в кожній програмі: розділи перед ним належать до I семестру.
+// Ривкінд, 6 клас, — за планами-конспектами вчителя (уроки 1–24 і 25–52); інші — орієнтовно, за порядком розділів підручника.
+// null — модуль вивчають за один семестр, тоді є одна підсумкова робота за модуль.
+var FIN_SEM2 = {
+  5: { rivkind: 'r5s4', morze: 'm5s3', bondarenko: 'b5s4' },
+  6: { rivkind: 'r6s9', morze: 'm6s4', bondarenko: 'b6s4' },
+  7: { rivkind: 'r7s3', morze: 'm7s4', bondarenko: 'b7s4' },
+  8: { rivkind: 'r8s5', morze: 'm8s4', bondarenko: 'b8s4' },
+  9: { rivkind: 'r9s4', morze: 'm9s4', bondarenko: 'b9s4' },
+  10: { rivkind: 'r10s3', morze: 'm10s3', bondarenko: 'b10s3' },
+  11: { creative: 'c11s3', docflow: null, infosec: 's11s3' }
+};
+// per — питань на кожному з чотирьох рівнів
+var FIN = {
+  s1: { name: 'I семестр', title: 'Підсумкова робота за I семестр', per: 3, min: '25–30' },
+  s2: { name: 'II семестр', title: 'Підсумкова робота за II семестр', per: 3, min: '25–30' },
+  rik: { name: 'Рік', title: 'Річна підсумкова робота', per: 6, min: '40–45' },
+  mod: { name: 'Модуль', title: 'Підсумкова робота за модуль', per: 3, min: '25–30' }
+};
+function finKey(g, pk, k) { return 'f:' + g + ':' + pk + ':' + k; }
+function finProgs(g) { return PK.filter(function (pk) { return D[g] && D[g].programs && D[g].programs[pk]; }); }
+// тема належить до семестру, у якому вона з'являється вперше (практикуми повторюють уже вивчене)
+function finPlan(g, pk) {
+  var P = D[g].programs[pk], cut = FIN_SEM2[g] ? FIN_SEM2[g][pk] : undefined, seen = {}, i;
+  if (cut === null) i = -1;
+  else {
+    i = cut ? P.sections.map(function (s) { return s.id; }).indexOf(cut) : -1;
+    if (i < 1) i = Math.ceil(P.sections.length / 2); // розділ не знайдено — ділимо навпіл
+  }
+  function part(secs) {
+    var t = [];
+    secs.forEach(function (s) { s.topics.forEach(function (id) { if (TOPIC[id] && !seen[id]) { seen[id] = 1; t.push(id); } }); });
+    return { secs: secs, topics: t };
+  }
+  if (i < 1) return { kinds: ['mod'], mod: part(P.sections) };
+  var a = part(P.sections.slice(0, i)), b = part(P.sections.slice(i));
+  return { kinds: ['s1', 's2', 'rik'], s1: a, s2: b, rik: { secs: P.sections, topics: a.topics.concat(b.topics) } };
+}
+// на кожному рівні беремо питання по черзі з різних тем, щоб варіант охоплював увесь семестр
+function drawSpread(topics, per, used) {
+  var queue = shuffle(topics), qi = 0, out = [];
+  used = used || {};
+  [1, 2, 3, 4].forEach(function (l) {
+    var got = 0, tries = 0;
+    while (got < per && tries < queue.length * (per + 1)) {
+      var tid = queue[qi % queue.length], cand = [];
+      qi++; tries++;
+      TOPIC[tid].t.test.forEach(function (q, k) { if ((q.lv || 1) === l && !used[tid + ':' + k] && !used['q:' + q.q]) cand.push(k); });
+      if (!cand.length) continue;
+      var k = cand[Math.floor(Math.random() * cand.length)];
+      used[tid + ':' + k] = 1; used['q:' + TOPIC[tid].t.test[k].q] = 1; out.push(TOPIC[tid].t.test[k]); got++;
+    }
+  });
+  return out;
+}
+function drawFinal(pl, kind) {
+  var per = FIN[kind].per, used = {}, out = [];
+  var list = kind === 'rik' ? drawSpread(pl.s1.topics, per / 2, used).concat(drawSpread(pl.s2.topics, per / 2, used)) : drawSpread(pl[kind].topics, per, used);
+  [1, 2, 3, 4].forEach(function (l) { out = out.concat(shuffle(list.filter(function (q) { return (q.lv || 1) === l; }))); });
+  return out;
+}
+function finCount(kind) { var n = FIN[kind].per * 4; return n + ' ' + plural(n, 'питання', 'питання', 'питань'); }
+function finBack(r) { return '<a class="btn" href="' + href({ v: 'pidsumkovi', g: r.g, prog: r.prog }) + '">До підсумкових робіт</a>'; }
+function finBar(g, pk) {
+  return '<div class="finbar"><span class="ql">Підсумкові роботи:</span>' + finPlan(g, pk).kinds.map(function (k) {
+    return '<a class="btn small ghost" href="' + href({ v: 'pidsumkova', g: g, prog: pk, kind: k }) + '">' + FIN[k].name + '</a>';
+  }).join('') + '</div>';
+}
+function finHowHtml() {
+  return '<div class="sect-h"><h2>Як проходить підсумкова робота</h2></div><div class="two">' +
+    '<div class="card"><h3>Свій варіант у кожного</h3><ul><li>Питання випадково добираються з тестів тем семестру, по черзі з різних тем, тож робота охоплює весь матеріал.</li><li>Порядок питань і варіантів відповіді щоразу інший, а в задачах з обчисленнями змінюються числа. Навіть однакове питання в сусідів має інакше розташовані відповіді.</li><li>Питання згруповано за чотирма рівнями досягнень: по 3 на рівні в семестровій роботі, по 6 у річній.</li></ul></div>' +
+    '<div class="card"><h3>Оцінка одразу</h3><ul><li>Після здачі учень одразу бачить оцінку за 12-бальною шкалою, результат на кожному рівні, дату, час і тривалість роботи.</li><li>Спроби рахуються окремо для кожного учня за прізвищем і класом. Зараховується перша спроба, повторне проходження її не змінює.</li><li>Результати всіх, хто писав роботу на цьому комп’ютері, зібрано в журналі. Таблицю можна скопіювати в Excel.</li><li>Поки робота триває, відповіді зберігаються в браузері: якщо сторінку випадково закрити, робота продовжиться з того самого місця.</li></ul></div></div>' +
+    '<p class="muted" style="margin-top:12px;font-size:14px">Поділ розділів на семестри: для 6 класу за Ривкіндом — за календарно-тематичним плануванням (уроки 1–24 і 25–52), для інших підручників — за порядком розділів. Перед роботою звірте його зі своїм календарним планом.</p>';
+}
+function finDone(key) { return S.fl.filter(function (x) { return x.k === key; }).length; }
+function viewPidsumkovi(r) {
+  var h = '<div class="crumbs"><a href="#home">Класи</a><i>/</i>' + (r.g ? '<a href="#pidsumkovi">Підсумкові роботи</a><i>/</i><span>' + r.g + ' клас</span>' : '<span>Підсумкові роботи</span>') + '</div>';
+  h += '<div class="thead"><h1>Підсумкові роботи' + (r.g ? ', ' + r.g + ' клас' : '') + '</h1><p class="intro">За I і II семестр — по 12 питань, річна — 24 питання. Питання беруться з тем розділів семестру за програмою вашого підручника. Кожен учень отримує власний варіант, а оцінка за 12-бальною шкалою з’являється одразу після здачі.</p></div>';
+  if (!r.g) {
+    h += '<div class="grades">';
+    GRADES.forEach(function (g) {
+      if (!D[g]) return;
+      var progs = finProgs(g), n = 0;
+      progs.forEach(function (pk) { n += finPlan(g, pk).kinds.length; });
+      h += '<a class="gcard" href="' + href({ v: 'pidsumkovi', g: g }) + '"><div class="top"><span class="big">' + g + '</span><span class="bin" aria-hidden="true">' + bin(g) + '</span></div>' +
+        '<div class="stage">' + progs.map(function (pk) { return esc(PROG[pk].name); }).join(' · ') + '</div><div class="stats"><span><b>' + n + '</b> ' + plural(n, 'робота', 'роботи', 'робіт') + '</span></div></a>';
+    });
+    return h + '</div>' + finHowHtml();
+  }
+  var progs = finProgs(r.g);
+  h += '<nav class="seg" aria-label="Програма"><a href="' + href({ v: 'pidsumkovi', g: r.g }) + '"' + (!r.prog ? ' aria-current="page"' : '') + '>Усі програми</a>';
+  progs.forEach(function (pk) { h += '<a class="p-' + pk + '" href="' + href({ v: 'pidsumkovi', g: r.g, prog: pk }) + '"' + (r.prog === pk ? ' aria-current="page"' : '') + '><i class="dot"></i>' + esc(PROG[pk].name) + '</a>'; });
+  h += '</nav>';
+  progs.forEach(function (pk) {
+    if (r.prog && r.prog !== pk) return;
+    var P = D[r.g].programs[pk], pl = finPlan(r.g, pk);
+    h += '<section class="sec p-' + pk + '"><div class="sec-h"><div><h3><i class="dot"></i>' + esc(PROG[pk].name) + '</h3><p>' + esc(P.textbook) + '</p></div></div>';
+    pl.kinds.forEach(function (k) {
+      var part = pl[k], n = finDone(finKey(r.g, pk, k));
+      var desc = k === 'rik' ? 'Половина питань — з тем I семестру, половина — з тем II семестру.' : part.secs.map(function (s) { return s.title; }).join('; ');
+      h += '<a class="trow" href="' + href({ v: 'pidsumkova', g: r.g, prog: pk, kind: k }) + '"><div><div class="tt">' + FIN[k].title + '</div><div class="ti">' + esc(desc) + '</div>' +
+        '<div class="tags"><span class="chip">' + finCount(k) + '</span><span class="chip">' + part.topics.length + ' ' + plural(part.topics.length, 'тема', 'теми', 'тем') + '</span><span class="chip">' + FIN[k].min + ' хв</span></div></div>' +
+        '<div class="st">' + (n ? '<span class="badge num">' + n + ' ' + plural(n, 'результат', 'результати', 'результатів') + '</span>' : '') + '</div></a>';
+    });
+    h += '</section>';
+  });
+  return h + finHowHtml();
+}
+function viewPidsumkova(r) {
+  var P = D[r.g].programs[r.prog], F = FIN[r.kind];
+  var h = '<div class="crumbs"><a href="#pidsumkovi">Підсумкові роботи</a><i>/</i><a href="' + href({ v: 'pidsumkovi', g: r.g }) + '">' + r.g + ' клас</a><i>/</i><a href="' + href({ v: 'pidsumkovi', g: r.g, prog: r.prog }) + '">' + esc(PROG[r.prog].name) + '</a><i>/</i><span>' + F.name + '</span></div>';
+  h += '<div class="thead"><div class="tags" style="margin:0">' + progChip(r.prog) + '<span class="chip">' + r.g + ' клас</span></div><h1>' + F.title + '</h1>' +
+    '<p class="intro">' + esc(P.textbook) + '. ' + finCount(r.kind) + ', по ' + F.per + ' на кожному рівні досягнень. Орієнтовний час — ' + F.min + ' хв.</p></div>';
+  return h + '<div id="panel">' + finalPanel(r) + '</div>';
+}
+function finalPanel(r) {
+  var key = finKey(r.g, r.prog, r.kind), st = S.fin[key];
+  if (run && run.key === key) return run.done ? finalResultHtml() : finalFormHtml();
+  if (st && st.qs) {
+    run = { key: key, title: FIN[r.kind].title, back: finBack(r), done: false, ans: st.ans || {}, ev: null, score: null, qs: st.qs, fin: { g: r.g, prog: r.prog, kind: r.kind, nm: st.nm || '', cl: st.cl || '' } };
+    return finalFormHtml();
+  }
+  return finalStartHtml(r);
+}
+function finStart(r, nm, cl) {
+  var key = finKey(r.g, r.prog, r.kind);
+  makeRun(key, FIN[r.kind].title, drawFinal(finPlan(r.g, r.prog), r.kind).map(instantiate), finBack(r));
+  run.fin = { g: r.g, prog: r.prog, kind: r.kind, nm: nm, cl: cl };
+  S.fin[key] = { qs: run.qs, ans: {}, start: Date.now(), nm: nm, cl: cl };
+  save();
+}
+function finalStartHtml(r) {
+  var pl = finPlan(r.g, r.prog), part = pl[r.kind];
+  var secList = function (p) { return p.secs.map(function (s) { return esc(s.title); }).join('; '); };
+  var h = '<div class="two"><div class="card"><h3>Що перевіряє робота</h3>';
+  if (r.kind === 'rik') h += '<p>Теми всього навчального року: половина питань — з I семестру, половина — з II семестру.</p><p><b>I семестр:</b> ' + secList(pl.s1) + '.</p><p style="margin:0"><b>II семестр:</b> ' + secList(pl.s2) + '.</p>';
+  else h += '<ul>' + part.secs.map(function (s) { return '<li>' + esc(s.title) + '</li>'; }).join('') + '</ul>';
+  h += '</div><div class="card"><h3>Перед початком</h3><p>Впишіть своє прізвище, ім’я та клас. Вони з’являться поруч з оцінкою і в журналі.</p>' +
+    '<div class="form" style="margin-top:0"><label for="f-name">Прізвище та ім’я<input id="f-name" type="text" autocomplete="off" placeholder="Наприклад, Петренко Оля"></label>' +
+    '<label for="f-cls">Клас<input id="f-cls" type="text" autocomplete="off" placeholder="Наприклад, ' + r.g + '-А"></label></div>' +
+    '<div class="testbar"><span class="muted">' + finCount(r.kind) + ' · ' + FIN[r.kind].min + ' хв</span><button type="button" class="btn" data-a="finstart">Почати роботу</button></div></div></div>';
+  return h;
+}
+function finalFormHtml() {
+  var F = run.fin;
+  return '<div class="pinfo finhead"><b>' + esc(F.nm) + (F.cl ? ', ' + esc(F.cl) : '') + '</b><span>Відповіді зберігаються автоматично: якщо сторінку випадково закрити, робота продовжиться з того самого місця.</span>' +
+    '<button type="button" class="btn small ghost" data-a="fincancel">Скасувати роботу</button></div>' + testFormHtml();
+}
+// той самий учень: прізвище й клас без регістру, пробілів, дефісів і апострофів
+function finWho(nm, cl) { return (nm + '|' + cl).toLowerCase().replace(/[\s'’ʼ`.\-–—]+/g, ''); }
+function finSave() {
+  var st = S.fin[run.key] || {}, F = run.fin, sc = run.score, now = new Date(), who = finWho(F.nm, F.cl);
+  var prev = S.fl.filter(function (x) { return x.k === run.key && finWho(x.nm, x.cl) === who; });
+  var rec = { k: run.key, g: F.g, prog: F.prog, kind: F.kind, nm: F.nm, cl: F.cl, p: sc.p, c: sc.c, t: sc.t, n: prev.length + 1,
+    d: today(), tm: now.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' }), dur: Math.max(1, Math.round((now.getTime() - (st.start || now.getTime())) / 60000)) };
+  S.fl.push(rec); delete S.fin[run.key]; save();
+  run.rec = rec; run.first = prev[0] || null;
+}
+function finalResultHtml() {
+  var sc = run.score, L = lvl(sc.p), rec = run.rec, first = run.first;
+  var h = '<div class="result"><div class="score num">' + sc.p + '<small>/12</small></div><div><div class="lvl">' + L.name + ' рівень</div><div class="muted num">Правильних відповідей: ' + sc.c + ' з ' + sc.t + '</div></div><div>' + meter(sc.p, true) + '</div>';
+  h += '<div class="fmeta"><div class="bylv">' + [1, 2, 3, 4].map(function (l) { var x = sc.g[l]; return x ? '<span class="lv' + l + '">' + LV[l] + ' рівень: ' + x.c + ' з ' + x.t + '</span>' : ''; }).join('') + '</div>' +
+    '<p><b>' + esc(rec.nm) + (rec.cl ? ', ' + esc(rec.cl) : '') + '</b> · ' + esc(rec.d) + ', ' + esc(rec.tm) + ' · тривалість ' + rec.dur + ' хв</p>' +
+    '<p>' + (first ? 'Спроба № ' + rec.n + '. Зараховується оцінка першої спроби: <b>' + first.p + '/12</b> (' + esc(first.d) + ', ' + esc(first.tm) + ').' : 'Перша спроба — оцінку записано в журнал.') + '</p></div>';
+  h += '<div class="acts">' + run.back + '<button type="button" class="btn ghost" data-a="finretry">Пройти ще раз</button></div></div>';
+  return h + '<details class="ex"><summary>Відповіді та пояснення</summary><div class="exb">' + reviewListHtml() + '</div></details>';
+}
+function finTitle(x) { return FIN[x.kind].title + ', ' + x.g + ' клас (' + PROG[x.prog].name + ')'; }
+function finJournalHtml(withReset) {
+  if (!S.fl.length) return '';
+  var h = '<div class="sect-h"><h2>Підсумкові роботи на цьому комп’ютері</h2><p class="num">Записів: ' + S.fl.length + '. Зараховується перша спроба кожного учня</p></div>';
+  h += '<div class="tbl"><table><thead><tr><th>Учень</th><th>Клас</th><th>Робота</th><th class="n">Оцінка</th><th class="n">Спроба</th><th>Дата і час</th><th class="n">Хв</th></tr></thead><tbody>';
+  S.fl.slice().reverse().forEach(function (x) {
+    h += '<tr><td>' + esc(x.nm) + '</td><td>' + esc(x.cl) + '</td><td>' + esc(finTitle(x)) + '</td><td class="n">' + (x.n > 1 ? x.p : '<b>' + x.p + '</b>') + '</td><td class="n">' + (x.n > 1 ? x.n + ' <small>повторна</small>' : '1') + '</td><td>' + esc(x.d + ', ' + x.tm) + '</td><td class="n">' + x.dur + '</td></tr>';
+  });
+  return h + '</tbody></table></div><div class="testbar"><button type="button" class="btn" data-a="copyfin">Скопіювати для Excel</button>' + (withReset ? resetCtlHtml() : '') + '</div>';
+}
+function finTSV() {
+  var out = [['Учень', 'Клас', 'Робота', 'Оцінка', 'Правильних', 'Спроба', 'Дата', 'Час', 'Тривалість, хв'].join('\t')];
+  S.fl.forEach(function (x) { out.push([x.nm, x.cl, finTitle(x), x.p, x.c + ' з ' + x.t, x.n, x.d, x.tm, x.dur].join('\t')); });
+  return out.join('\n');
+}
+
 /* ---------- Оцінювання ---------- */
 function viewOcinuvannya() {
   var h = '<div class="crumbs"><a href="#home">Класи</a><i>/</i><span>Оцінювання</span></div><h1>Оцінювання</h1>' +
@@ -56440,7 +56657,8 @@ function viewOcinuvannya() {
     '<div class="card"><h3>Тест</h3><p>Питання поділено на чотири рівні досягнень: початковий, середній, достатній, високий. Кожен рівень дає чверть від 12 балів (3 бали), пропорційно частці правильних відповідей на ньому. Якщо повністю виконано лише початковий і середній рівні, результат — 6 балів. Щоразу тест складається випадково: по 3 питання на кожному рівні з великого банку теми, порядок питань і варіантів відповіді змінюється, а в числових завданнях значення різні, тож сусіди за партою мають різні варіанти.</p><p style="margin:0">Для питань із кількома відповідями потрібно обрати всі правильні. У журнал іде найкраща спроба; мінімальна оцінка — 1.</p></div>' +
     '<div class="card"><h3>Практична робота</h3><p>Кожна робота має 3–5 критеріїв, сума максимальних балів дорівнює 12. Бал за роботу — сума балів за критеріями. Оцінює вчитель або учень під час самооцінювання.</p><p style="margin:0">Приклад: правильність (4) + повнота (3) + самостійність (3) + оформлення (2).</p></div>' +
     '<div class="card"><h3>Оцінка за тему</h3><p>Зважене середнє тесту й практичної роботи. Вагу можна змінити нижче. Поки немає одного з компонентів, оцінка позначена як попередня.</p><p style="margin:0">Для теми без практичної роботи оцінка дорівнює балам за тест.</p></div>' +
-    '<div class="card"><h3>Тематична контрольна</h3><p>Для кожного розділу програми автора є контрольна з 12 питань (по 3 на кожному рівні), яку щоразу випадково збирають з банків питань усіх тем розділу.</p><p style="margin:0">Її бали записуються окремим рядком у журнал.</p></div></div>';
+    '<div class="card"><h3>Тематична контрольна</h3><p>Для кожного розділу програми автора є контрольна з 12 питань (по 3 на кожному рівні), яку щоразу випадково збирають з банків питань усіх тем розділу.</p><p style="margin:0">Її бали записуються окремим рядком у журнал.</p></div>' +
+    '<div class="card"><h3>Підсумкова робота</h3><p>За I і II семестр — 12 питань (по 3 на кожному рівні), річна — 24 питання (по 6 на рівні, порівну з тем обох семестрів). Питання добираються по черзі з різних тем семестру за програмою обраного підручника, тож кожен учень отримує власний варіант: інші питання, інший порядок питань і варіантів відповіді, інші числа в задачах.</p><p style="margin:0">Оцінка з’являється одразу після здачі. Зараховується перша спроба учня, повторне проходження її не змінює. Результати всіх, хто писав роботу на цьому комп’ютері, видно в журналі.</p></div></div>';
   h += '<div class="sect-h"><h2>Ваги компонентів</h2><p>Збережуться в цьому браузері</p></div><div class="calc"><label for="w-test">Тест, %<input id="w-test" type="number" min="0" max="100" value="' + S.w.test + '" data-a="weights"></label>' +
     '<label for="w-prac">Практична, %<input id="w-prac" type="number" min="0" max="100" value="' + S.w.prac + '" data-a="weights"></label><p class="muted" style="grid-column:1/-1;margin:0" id="wnote">Сума ваг не обов’язково дорівнює 100, співвідношення важливе.</p></div>';
   h += '<div class="sect-h"><h2>Калькулятор оцінки за тему</h2><p>Правильні відповіді на кожному рівні тесту</p></div><div class="calc">' +
@@ -56506,10 +56724,10 @@ var confirmReset = false;
 function viewZhurnal() {
   var rows = journalRows();
   var h = '<div class="crumbs"><a href="#home">Класи</a><i>/</i><span>Журнал</span></div><h1>Журнал результатів</h1>' +
-    '<p class="muted" style="max-width:70ch;margin-top:10px">Тут зібрано бали за тести, практичні роботи та контрольні. Дані зберігаються лише в цьому браузері. Щоб передати вчителеві, скопіюйте таблицю й вставте в Excel чи Google Таблиці.</p>';
+    '<p class="muted" style="max-width:70ch;margin-top:10px">Тут зібрано бали за тести, практичні роботи, контрольні та підсумкові роботи. Дані зберігаються лише в цьому браузері. Щоб передати вчителеві, скопіюйте таблицю й вставте в Excel чи Google Таблиці.</p>';
   h += '<div class="form"><label for="p-name">Прізвище та ім’я<input id="p-name" type="text" value="' + esc(S.profile.name) + '" data-a="profile" autocomplete="name"></label>' +
     '<label for="p-cls">Клас<input id="p-cls" type="text" value="' + esc(S.profile.cls) + '" data-a="profile" placeholder="Наприклад, 8-А"></label></div>';
-  if (!rows.length) return h + '<div class="empty-state" style="margin-top:20px">Результатів ще немає. Пройдіть тест або оцініть практичну роботу, і вони з’являться тут.</div>';
+  if (!rows.length) return h + (S.fl.length ? '' : '<div class="empty-state" style="margin-top:20px">Результатів ще немає. Пройдіть тест або оцініть практичну роботу, і вони з’являться тут.</div>') + finJournalHtml(true);
   var sum = 0, n = 0; rows.forEach(function (x) { if (x.f != null) { sum += x.f; n++; } });
   var avg = n ? Math.round(10 * sum / n) / 10 : null;
   h += '<div class="sect-h"><h2>Результати</h2><p class="num">Записів: ' + rows.length + (avg != null ? ' · середній бал ' + String(avg).replace('.', ',') : '') + '</p></div>';
@@ -56518,8 +56736,11 @@ function viewZhurnal() {
     h += '<tr><td class="n">' + x.g + '</td><td>' + (x.k ? esc(x.title) : '<a href="#tema-' + x.id + '">' + esc(x.title) + '</a>') + '</td><td class="n">' + (x.t != null ? x.t : '—') + '</td><td class="n">' + (x.hasP ? (x.p != null ? x.p : '—') : 'немає') + '</td><td class="n">' + (x.f != null ? '<b>' + x.f + '</b>' + (x.partial ? ' <small>попер.</small>' : '') : '—') + '</td></tr>';
   });
   h += '</tbody></table></div><div class="testbar"><button type="button" class="btn" data-a="copytable">Скопіювати для Excel</button>' +
-    (confirmReset ? '<span class="confirm"><b>Видалити всі результати?</b><button type="button" class="btn small" data-a="resetyes">Так, видалити</button><button type="button" class="btn small ghost" data-a="resetno">Скасувати</button></span>' : '<button type="button" class="btn ghost" data-a="resetask">Очистити журнал</button>') + '</div>';
-  return h;
+    resetCtlHtml() + '</div>';
+  return h + finJournalHtml(false);
+}
+function resetCtlHtml() {
+  return confirmReset ? '<span class="confirm"><b>Видалити всі результати?</b><button type="button" class="btn small" data-a="resetyes">Так, видалити</button><button type="button" class="btn small ghost" data-a="resetno">Скасувати</button></span>' : '<button type="button" class="btn ghost" data-a="resetask">Очистити журнал</button>';
 }
 function tableTSV() {
   var rows = journalRows(), out = ['Учень\t' + S.profile.name, 'Клас\t' + S.profile.cls, '', ['Клас', 'Тема', 'Тест', 'Практична', 'Оцінка', 'Дата'].join('\t')];
@@ -56537,6 +56758,8 @@ function render() {
   else if (r.v === 'ocinuvannya') body = viewOcinuvannya();
   else if (r.v === 'zhurnal') body = viewZhurnal();
   else if (r.v === 'prezentacii') body = viewPrez(r);
+  else if (r.v === 'pidsumkovi') body = viewPidsumkovi(r);
+  else if (r.v === 'pidsumkova') body = viewPidsumkova(r);
   else body = viewHome();
   app.innerHTML = topbar(r) + '<main><div class="wrap">' + body + '</div></main>' + footer();
   var title = 'Інформатика 5–11';
@@ -56545,8 +56768,10 @@ function render() {
   else if (r.v === 'ocinuvannya') title = 'Оцінювання · ' + title;
   else if (r.v === 'zhurnal') title = 'Журнал · ' + title;
   else if (r.v === 'prezentacii') title = 'Презентації · ' + title;
+  else if (r.v === 'pidsumkovi') title = 'Підсумкові роботи · ' + title;
+  else if (r.v === 'pidsumkova') title = FIN[r.kind].title + ', ' + r.g + ' клас · ' + title;
   document.title = title;
-  var id = r.v === 'tema' ? r.id : r.v + (r.g || r.sid || '') + (r.prog || '');
+  var id = r.v === 'tema' ? r.id : r.v + (r.g || r.sid || '') + (r.prog || '') + (r.kind || '');
   if (id !== lastId) window.scrollTo(0, 0);
   else if (r.v === 'klas') { var qn = $('#qnav'); if (qn && qn.getBoundingClientRect().top < 70) window.scrollTo(0, Math.max(0, qn.getBoundingClientRect().top + window.pageYOffset - 80)); }
   else { var tb = $('#tabs'); if (tb) tb.scrollIntoView({ block: 'start' }); }
@@ -56556,6 +56781,7 @@ function rerenderPanel() {
   var r = parseRoute(), p = $('#panel'); if (!p) return render();
   if (r.v === 'tema' && r.tab === 'test') p.innerHTML = testPanel();
   else if (r.v === 'kontrol') p.innerHTML = testPanel();
+  else if (r.v === 'pidsumkova') p.innerHTML = finalPanel(r);
   var tb = $('#tabs'), top = (tb || p).getBoundingClientRect().top + window.pageYOffset - 70;
   window.scrollTo(0, Math.max(0, top));
 }
@@ -56577,14 +56803,34 @@ function onClick(e) {
     if (rt.v === 'kontrol') { var X = SECTION[rt.sid]; buildRun('k:' + rt.sid, X.s.title, pickKontrol(X.s), run.back); }
     else { var T = TOPIC[rt.id].t; buildRun(rt.id, T.title, T.test, run.back); }
     rerenderPanel();
-  } else if (act === 'copytable') copyText(tableTSV(), 'Таблицю скопійовано');
+  } else if (act === 'finstart') {
+    var rf = parseRoute(); if (rf.v !== 'pidsumkova') return;
+    var nm = $('#f-name'), cl = $('#f-cls'), name = nm.value.trim().replace(/\s+/g, ' '), cls = cl.value.trim().replace(/\s+/g, ' ');
+    if (!name || !cls) { toast(name ? 'Впишіть клас' : 'Впишіть прізвище та ім’я'); (name ? cl : nm).focus(); return; }
+    finStart(rf, name, cls); rerenderPanel();
+  } else if (act === 'finretry') { run = null; rerenderPanel(); }
+  else if (act === 'fincancel') {
+    if (!a.getAttribute('data-sure')) { a.setAttribute('data-sure', '1'); a.textContent = 'Відповіді буде втрачено. Натисніть ще раз'; return; }
+    if (run && run.fin) delete S.fin[run.key];
+    save(); run = null; rerenderPanel(); toast('Роботу скасовано');
+  } else if (act === 'copyfin') copyText(finTSV(), 'Таблицю підсумкових скопійовано');
+  else if (act === 'copytable') copyText(tableTSV(), 'Таблицю скопійовано');
   else if (act === 'resetask') { confirmReset = true; render(); }
   else if (act === 'resetno') { confirmReset = false; render(); }
-  else if (act === 'resetyes') { S.res = {}; save(); confirmReset = false; pr = { id: null, vals: [] }; run = null; render(); toast('Журнал очищено'); }
+  else if (act === 'resetyes') { S.res = {}; S.fin = {}; S.fl = []; save(); confirmReset = false; pr = { id: null, vals: [] }; run = null; render(); toast('Журнал очищено'); }
 }
 function onSubmit(e) {
   if (e.target.id !== 'qform') return;
-  e.preventDefault(); finishRun(); rerenderPanel();
+  e.preventDefault();
+  if (run.fin && !run.warned) {
+    var left = run.qs.length - ansCount(readAnswers());
+    if (left > 0) {
+      run.warned = true;
+      var w = $('#answered'); if (w) w.innerHTML = '<b>Без відповіді: ' + left + ' ' + plural(left, 'питання', 'питання', 'питань') + '.</b> Натисніть «Завершити роботу» ще раз, щоб здати.';
+      return;
+    }
+  }
+  finishRun(); rerenderPanel();
   var r = parseRoute(); if (r.v === 'tema') { var tabs = $('#tabs'); if (tabs) { var a = tabs.querySelector('a:nth-child(2)'); if (a) a.innerHTML = 'Тест ' + mark(resOf(r.id).test.best); } }
 }
 function onInput(e) {
@@ -56597,6 +56843,8 @@ function onInput(e) {
       else if (f.querySelector('input[name="' + nm + '"]:checked')) n++;
     });
     var el = $('#answered'); if (el) el.textContent = 'Відповіді: ' + n + ' з ' + run.qs.length;
+    run.warned = false;
+    if (run.fin) { run.ans = readAnswers(); if (S.fin[run.key]) { S.fin[run.key].ans = run.ans; save(); } }
     return;
   }
   if (act === 'search') doSearch(t.value);
