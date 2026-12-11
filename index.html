@@ -227,6 +227,7 @@ dl.terms dd{margin:0}
 .opt.right{border-color:var(--ok);background:var(--ok-bg);cursor:default}
 .opt.wrong{border-color:var(--bad);background:var(--bad-bg);cursor:default}
 .opt.plain{cursor:default}
+.opt.missed{border-color:var(--ok);border-style:dashed;cursor:default}.opt.missed .mk{color:var(--ok)}
 .opt .mk{flex:none;width:20px;font-weight:800;text-align:center}
 .opt.right .mk{color:var(--ok)}.opt.wrong .mk{color:var(--bad)}
 .qin{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -56419,10 +56420,11 @@ function reviewListHtml() {
       x.order.forEach(function (oi) {
         var right = q.type === 'single' ? q.answer === oi : q.answer.indexOf(oi) >= 0;
         var chosen = q.type === 'single' ? (a != null && +a === oi) : (a || []).map(Number).indexOf(oi) >= 0;
-        var cls = right ? 'right' : (chosen ? 'wrong' : 'plain');
-        h += '<div class="opt ' + cls + '"><span class="mk" aria-hidden="true">' + (right ? '✓' : chosen ? '✗' : '') + '</span><span>' + fmt(q.options[oi]) +
-          (right ? ' <small>(правильно' + (chosen ? ', ви обрали' : '') + ')</small>' : chosen ? ' <small>(ваш вибір)</small>' : '') + '</span></div>';
+        var cls = right ? (chosen ? 'right' : 'missed') : (chosen ? 'wrong' : 'plain');
+        h += '<div class="opt ' + cls + '"><span class="mk" aria-hidden="true">' + (right ? (chosen ? '✓' : '○') : chosen ? '✗' : '') + '</span><span>' + fmt(q.options[oi]) +
+          (right ? ' <small>(' + (chosen ? 'правильно, ви обрали' : 'правильна відповідь, але ви її не обрали') + ')</small>' : chosen ? ' <small>(ваш вибір, неправильно)</small>' : '') + '</span></div>';
       });
+      if (q.type === 'multi' && !ok) h += '<div class="qhint" style="margin-top:8px">Відповідь зараховується, лише якщо обрано всі правильні варіанти й жодного зайвого.</div>';
     } else if (q.type === 'tf') {
       [true, false].forEach(function (b) {
         var right = q.answer === b, chosen = a != null && (a === 'true') === b;
