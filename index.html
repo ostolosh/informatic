@@ -235,6 +235,7 @@ dl.terms dd{margin:0}
 .why{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--surface-2);font-size:15px}
 .why b{color:var(--fg)}
 .testbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
+.finnext{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}.finnext ul{margin:6px 0 10px;padding-left:20px}.finnext li{margin:4px 0}
 .result{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:18px}
 .result .score{font:700 clamp(44px,9vw,64px)/1 var(--f-display);color:var(--pen);letter-spacing:-.04em;grid-row:span 2}
 .result .score small{font-size:.38em;color:var(--pen);opacity:.7}
@@ -56560,9 +56561,25 @@ function drawSpread(topics, per, used) {
   });
   return out;
 }
-function drawFinal(pl, kind) {
-  var per = FIN[kind].per, used = {}, out = [];
-  var list = kind === 'rik' ? drawSpread(pl.s1.topics, per / 2, used).concat(drawSpread(pl.s2.topics, per / 2, used)) : drawSpread(pl[kind].topics, per, used);
+// питання з тем, без тих, які учень уже бачив (seen: тексти питань); якщо банк вичерпано — доберемо з бачених
+function drawPart(topics, per, seen, cur) {
+  var used = {}, k;
+  for (k in seen) used['q:' + k] = 1;
+  for (k in cur) used[k] = 1;
+  var got = drawSpread(topics, per, used);
+  [1, 2, 3, 4].forEach(function (l) {
+    var need = per - got.filter(function (q) { return (q.lv || 1) === l; }).length;
+    if (need <= 0) return;
+    var u2 = {}; for (var c in cur) u2[c] = 1; got.forEach(function (q) { u2['q:' + q.q] = 1; });
+    got = got.concat(drawSpread(topics, per, u2).filter(function (q) { return (q.lv || 1) === l; }).slice(0, need));
+  });
+  got.forEach(function (q) { cur['q:' + q.q] = 1; });
+  return got;
+}
+function drawFinal(pl, kind, seen) {
+  var per = FIN[kind].per, cur = {}, out = [];
+  seen = seen || {};
+  var list = kind === 'rik' ? drawPart(pl.s1.topics, per / 2, seen, cur).concat(drawPart(pl.s2.topics, per / 2, seen, cur)) : drawPart(pl[kind].topics, per, seen, cur);
   [1, 2, 3, 4].forEach(function (l) { out = out.concat(shuffle(list.filter(function (q) { return (q.lv || 1) === l; }))); });
   return out;
 }
@@ -56630,10 +56647,13 @@ function finalPanel(r) {
   return finalStartHtml(r);
 }
 function finStart(r, nm, cl) {
-  var key = finKey(r.g, r.prog, r.kind);
-  makeRun(key, FIN[r.kind].title, drawFinal(finPlan(r.g, r.prog), r.kind).map(instantiate), finBack(r));
+  var key = finKey(r.g, r.prog, r.kind), who = finWho(nm, cl), seen = {};
+  // на перездачі — питання, яких учень ще не бачив на цьому комп'ютері
+  S.fl.forEach(function (x) { if (x.k === key && finWho(x.nm, x.cl) === who) (x.tq || []).forEach(function (t) { seen[t] = 1; }); });
+  var drawn = drawFinal(finPlan(r.g, r.prog), r.kind, seen), tq = drawn.map(function (q) { return q.q; });
+  makeRun(key, FIN[r.kind].title, drawn.map(instantiate), finBack(r));
   run.fin = { g: r.g, prog: r.prog, kind: r.kind, nm: nm, cl: cl };
-  S.fin[key] = { qs: run.qs, ans: {}, start: Date.now(), nm: nm, cl: cl };
+  S.fin[key] = { qs: run.qs, ans: {}, start: Date.now(), nm: nm, cl: cl, tq: tq };
   save();
 }
 function finalStartHtml(r) {
@@ -56685,6 +56705,7 @@ function finSave() {
   var rec = { k: run.key, g: F.g, prog: F.prog, kind: F.kind, nm: F.nm, cl: F.cl, raw: sc.p, pen: finPenalty(n), p: finGrade(sc.p, n), c: sc.c, t: sc.t, n: n,
     d: today(), tm: now.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' }), dur: Math.max(1, Math.round((now.getTime() - (st.start || now.getTime())) / 60000)) };
   rec.id = now.getTime().toString(36) + Math.random().toString(36).slice(2, 7);
+  rec.tq = st.tq || [];
   S.fl.push(rec); delete S.fin[run.key];
   S.q.push({ token: RESULTS.token, id: rec.id, iso: now.toISOString(), nm: rec.nm, cl: rec.cl, g: rec.g, prog: PROG[rec.prog].name,
     work: FIN[rec.kind].title + ', ' + rec.g + ' клас', raw: rec.raw, p: rec.p, c: rec.c, t: rec.t, dur: rec.dur });
@@ -56698,9 +56719,29 @@ function finalResultHtml() {
     '<p><b>' + esc(rec.nm) + (rec.cl ? ', ' + esc(rec.cl) : '') + '</b> · ' + esc(rec.d) + ', ' + esc(rec.tm) + ' · тривалість ' + rec.dur + ' хв</p>' +
     '<p>' + (rec.n > 1 ? 'Перездача № ' + (rec.n - 1) + ': оцінку знижено на ' + rec.pen + ' (' + rec.raw + ' − ' + rec.pen + (rec.raw - rec.pen < rec.p ? ', але не нижче 1' : '') + ' = ' + rec.p + '). ' +
       'Зараховується найкраща оцінка: <b>' + best.p + '/12</b> (' + (best === rec ? 'ця спроба' : 'спроба № ' + best.n + ', ' + esc(best.d) + ', ' + esc(best.tm)) + ').' : 'Перша спроба — оцінку записано в журнал.') +
-    ' <span class="muted">Наступна перездача знизить оцінку на ' + finPenalty(rec.n + 1) + '.</span></p></div>';
-  h += '<div class="acts">' + run.back + '<button type="button" class="btn ghost" data-a="finretry">Пройти ще раз</button></div></div>';
-  return h + '<details class="ex"><summary>Відповіді та пояснення</summary><div class="exb">' + reviewListHtml() + '</div></details>';
+    '</p></div>';
+  var np = finPenalty(rec.n + 1);
+  h += '<div class="finnext"><p><b>Що далі?</b> Можна завершити роботу або перездати її.</p><ul>' +
+    '<li><b>Завершити</b> — оцінка ' + best.p + '/12 залишається, екран очиститься для наступного учня.</li>' +
+    '<li><b>Перездати</b> — новий варіант з питаннями, яких ще не було (поки вистачає банку питань). Оцінку буде знижено на ' + np + ': максимум ' + Math.max(1, 12 - np) + ' з 12. Зараховується найкраща з ваших оцінок, тож гірший результат не зіпсує вже отриманий.</li></ul>' +
+    '<div class="acts"><button type="button" class="btn" data-a="finend">Завершити роботу</button><button type="button" class="btn ghost" data-a="finredo">Перездати (максимум ' + Math.max(1, 12 - np) + ')</button></div></div></div>';
+  return h + finWrongHtml();
+}
+// після підсумкової — лише які питання неправильні й що обрав учень, без правильних відповідей
+function finWrongHtml() {
+  var bad = [];
+  run.qs.forEach(function (x, i) { if (!run.ev[i]) bad.push(i); });
+  if (!bad.length) return '<div class="card" style="margin-top:16px"><h3>Усі відповіді правильні</h3></div>';
+  var h = '<div class="card" style="margin-top:16px"><h3>Неправильні відповіді: ' + bad.length + ' з ' + run.qs.length + '</h3><p class="muted">Правильні відповіді не показуються, щоб робота лишалася чесною для інших. Повторіть ці теми перед перездачею.</p><ol class="qs">';
+  bad.forEach(function (i) {
+    var x = run.qs[i], q = x.q, a = run.ans[i], your;
+    if (q.type === 'single') your = a != null ? fmt(q.options[+a]) : '';
+    else if (q.type === 'multi') your = (a || []).map(function (v) { return fmt(q.options[+v]); }).join('; ');
+    else if (q.type === 'tf') your = a != null ? (a === 'true' ? 'Вірно' : 'Невірно') : '';
+    else your = esc(String(a || '').trim());
+    h += '<li class="q bad" value="' + (i + 1) + '">' + qTextHtml(q.q) + '<div class="opts"><div class="opt wrong"><span class="mk" aria-hidden="true">✗</span><span>Ваша відповідь: ' + (your || '<i>без відповіді</i>') + '</span></div></div></li>';
+  });
+  return h + '</ol></div>';
 }
 function finTitle(x) { return FIN[x.kind].title + ', ' + x.g + ' клас (' + PROG[x.prog].name + ')'; }
 function finJournalHtml(withReset) {
@@ -56887,7 +56928,11 @@ function onClick(e) {
     var nm = $('#f-name'), cl = $('#f-cls'), name = nm.value.trim().replace(/\s+/g, ' '), cls = cl.value.trim().replace(/\s+/g, ' ');
     if (!name || !cls) { toast(name ? 'Впишіть клас' : 'Впишіть прізвище та ім’я'); (name ? cl : nm).focus(); return; }
     finStart(rf, name, cls); rerenderPanel();
-  } else if (act === 'finretry') { run = null; rerenderPanel(); }
+  } else if (act === 'finretry' || act === 'finend') { run = null; rerenderPanel(); if (act === 'finend') toast('Роботу завершено, оцінку збережено. Наступний учень може починати'); }
+  else if (act === 'finredo') {
+    var rr = parseRoute(); if (rr.v !== 'pidsumkova' || !run || !run.fin) return;
+    finStart(rr, run.fin.nm, run.fin.cl); rerenderPanel();
+  }
   else if (act === 'fincancel') {
     if (!a.getAttribute('data-sure')) { a.setAttribute('data-sure', '1'); a.textContent = 'Відповіді буде втрачено. Натисніть ще раз'; return; }
     if (run && run.fin) delete S.fin[run.key];
