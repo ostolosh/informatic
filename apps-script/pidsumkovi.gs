@@ -9,7 +9,10 @@ var SHEET = 'Результати';
 // таблиця «Підсумкові роботи — результати учнів» (працює, навіть якщо скрипт створено не з таблиці)
 var SPREADSHEET_ID = '1XHa5DTVxuqfn9ZaI-NRXyhAvvCmhdaQ44qqQJAIPUwo';
 var HEAD = ['Дата', 'Час', 'Навчальний рік', 'Учень', 'Клас', 'Клас за програмою', 'Підручник', 'Робота',
-  'Оцінка', 'Правильних', 'Усього питань', 'Спроба', 'Тривалість, хв', 'ID'];
+  'Оцінка', 'Бали за відповіді', 'Зниження за перездачу', 'Правильних', 'Усього питань', 'Спроба', 'Тривалість, хв', 'ID'];
+var ID_COL = 15;                    // номер колонки ID, рахуючи з 0
+// перездача: перша — мінус FIRST бал(и), кожна наступна — ще мінус STEP (як RETAKE на сайті)
+var FIRST = 1, STEP = 2;
 
 function doPost(e) {
   var d;
@@ -26,14 +29,18 @@ function doPost(e) {
     var who = norm(d.nm) + '|' + norm(d.cl);
     var n = 1;
     for (var i = 0; i < rows.length; i++) {
-      if (String(rows[i][13]) === String(d.id)) return out('duplicate');          // уже записано
+      if (String(rows[i][ID_COL]) === String(d.id)) return out('duplicate');          // уже записано
       if (rows[i][2] === year && rows[i][7] === d.work && norm(rows[i][3]) + '|' + norm(rows[i][4]) === who) n++;
     }
+    // спроби рахуються по всій таблиці, з усіх комп'ютерів, у межах навчального року
+    var raw = Number(d.raw != null ? d.raw : d.p) || 0;
+    var pen = n <= 1 ? 0 : FIRST + STEP * (n - 2);
+    var grade = Math.max(Math.min(raw, 1), raw - pen);
     sh.appendRow([
       Utilities.formatDate(when, 'Europe/Kyiv', 'dd.MM.yyyy'),
       Utilities.formatDate(when, 'Europe/Kyiv', 'HH:mm'),
       year, clean(d.nm), clean(d.cl), Number(d.g) || '', clean(d.prog), clean(d.work),
-      Number(d.p) || 0, Number(d.c) || 0, Number(d.t) || 0,
+      grade, raw, raw - grade, Number(d.c) || 0, Number(d.t) || 0,
       n === 1 ? 1 : n + ' (повторна)', Number(d.dur) || '', clean(d.id)
     ]);
     return out('ok');
