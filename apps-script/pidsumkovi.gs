@@ -6,6 +6,8 @@
  */
 var TOKEN = 'XTE_DTKdFIRq';   // той самий код, що й RESULTS.token у index.html
 var SHEET = 'Результати';
+// таблиця «Підсумкові роботи — результати учнів» (працює, навіть якщо скрипт створено не з таблиці)
+var SPREADSHEET_ID = '1XHa5DTVxuqfn9ZaI-NRXyhAvvCmhdaQ44qqQJAIPUwo';
 var HEAD = ['Дата', 'Час', 'Навчальний рік', 'Учень', 'Клас', 'Клас за програмою', 'Підручник', 'Робота',
   'Оцінка', 'Правильних', 'Усього питань', 'Спроба', 'Тривалість, хв', 'ID'];
 
@@ -38,7 +40,10 @@ function doPost(e) {
   } finally { lock.releaseLock(); }
 }
 
-function doGet() { return out('Сервіс підсумкових робіт працює'); }
+function doGet() {
+  try { return out('Сервіс підсумкових робіт працює. Таблиця: ' + sheet().getParent().getName()); }
+  catch (err) { return out('Помилка: ' + err); }
+}
 
 // навчальний рік: з 1 вересня до 31 серпня
 function schoolYear(dt) {
@@ -47,7 +52,7 @@ function schoolYear(dt) {
   return m >= 9 ? y + '/' + (y + 1) : (y - 1) + '/' + y;
 }
 function sheet() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   var sh = ss.getSheetByName(SHEET) || ss.insertSheet(SHEET);
   if (sh.getLastRow() === 0) { sh.appendRow(HEAD); sh.setFrozenRows(1); sh.getRange(1, 1, 1, HEAD.length).setFontWeight('bold'); }
   return sh;
