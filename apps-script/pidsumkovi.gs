@@ -11,8 +11,8 @@ var SPREADSHEET_ID = '1XHa5DTVxuqfn9ZaI-NRXyhAvvCmhdaQ44qqQJAIPUwo';
 var HEAD = ['Дата', 'Час', 'Навчальний рік', 'Учень', 'Клас', 'Клас за програмою', 'Підручник', 'Робота',
   'Оцінка', 'Бали за відповіді', 'Зниження за перездачу', 'Правильних', 'Усього питань', 'Спроба', 'Тривалість, хв', 'ID'];
 var ID_COL = 15;                    // номер колонки ID, рахуючи з 0
-// перездача: перша — мінус FIRST бал(и), кожна наступна — ще мінус STEP (як RETAKE на сайті)
-var FIRST = 1, STEP = 2;
+// кожна перездача знижує оцінку ще на STEP; MAX — усього спроб (як RETAKE на сайті)
+var STEP = 1, MAX = 5;
 
 function doPost(e) {
   var d;
@@ -34,14 +34,14 @@ function doPost(e) {
     }
     // спроби рахуються по всій таблиці, з усіх комп'ютерів, у межах навчального року
     var raw = Number(d.raw != null ? d.raw : d.p) || 0;
-    var pen = n <= 1 ? 0 : FIRST + STEP * (n - 2);
+    var pen = n <= 1 ? 0 : STEP * (n - 1);
     var grade = Math.max(Math.min(raw, 1), raw - pen);
     sh.appendRow([
       Utilities.formatDate(when, 'Europe/Kyiv', 'dd.MM.yyyy'),
       Utilities.formatDate(when, 'Europe/Kyiv', 'HH:mm'),
       year, clean(d.nm), clean(d.cl), Number(d.g) || '', clean(d.prog), clean(d.work),
       grade, raw, raw - grade, Number(d.c) || 0, Number(d.t) || 0,
-      n === 1 ? 1 : n + ' (повторна)', Number(d.dur) || '', clean(d.id)
+      n === 1 ? 1 : n > MAX ? n + ' (понад ліміт)' : n + ' (повторна)', Number(d.dur) || '', clean(d.id)
     ]);
     return out('ok');
   } finally { lock.releaseLock(); }

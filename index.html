@@ -235,7 +235,7 @@ dl.terms dd{margin:0}
 .why{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--surface-2);font-size:15px}
 .why b{color:var(--fg)}
 .testbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
-.finnext{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}.finnext ul{margin:6px 0 10px;padding-left:20px}.finnext li{margin:4px 0}
+.finsum{font-size:17px;margin:8px 0 0}.finnext{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}.finnext ul{margin:6px 0 10px;padding-left:20px}.finnext li{margin:4px 0}
 .result{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:18px}
 .result .score{font:700 clamp(44px,9vw,64px)/1 var(--f-display);color:var(--pen);letter-spacing:-.04em;grid-row:span 2}
 .result .score small{font-size:.38em;color:var(--pen);opacity:.7}
@@ -56593,7 +56593,7 @@ function finBar(g, pk) {
 function finHowHtml() {
   return '<div class="sect-h"><h2>Як проходить підсумкова робота</h2></div><div class="two">' +
     '<div class="card"><h3>Свій варіант у кожного</h3><ul><li>Питання випадково добираються з тестів тем семестру, по черзі з різних тем, тож робота охоплює весь матеріал.</li><li>Порядок питань і варіантів відповіді щоразу інший, а в задачах з обчисленнями змінюються числа. Навіть однакове питання в сусідів має інакше розташовані відповіді.</li><li>Питання згруповано за чотирма рівнями досягнень: по 3 на рівні в семестровій роботі, по 6 у річній.</li></ul></div>' +
-    '<div class="card"><h3>Оцінка одразу</h3><ul><li>Після здачі учень одразу бачить оцінку за 12-бальною шкалою, результат на кожному рівні, дату, час і тривалість роботи.</li><li>Спроби рахуються окремо для кожного учня за прізвищем і класом. Перша спроба — до 12 балів, кожна перездача знижує оцінку: перша — на ' + RETAKE.first + ', друга — ще на ' + RETAKE.step + ' (разом на ' + finPenalty(3) + ') і так далі, але не нижче 1 бала. Зараховується найкраща оцінка учня з урахуванням зниження.</li><li>Результати всіх, хто писав роботу на цьому комп’ютері, зібрано в журналі. Таблицю можна скопіювати в Excel.</li><li>Поки робота триває, відповіді зберігаються в браузері: якщо сторінку випадково закрити, робота продовжиться з того самого місця.</li></ul></div></div>' +
+    '<div class="card"><h3>Оцінка одразу</h3><ul><li>Після здачі учень одразу бачить оцінку за 12-бальною шкалою, результат на кожному рівні, дату, час і тривалість роботи.</li><li>Спроби рахуються окремо для кожного учня за прізвищем і класом. Перша спроба — до 12 балів, кожна перездача знижує максимум ще на ' + RETAKE.step + ' бал (11, 10, 9, 8). Усього ' + RETAKE.max + ' спроб: робота й ' + (RETAKE.max - 1) + ' перездачі. Зараховується найкраща оцінка учня з урахуванням зниження.</li><li>Результати всіх, хто писав роботу на цьому комп’ютері, зібрано в журналі. Таблицю можна скопіювати в Excel.</li><li>Поки робота триває, відповіді зберігаються в браузері: якщо сторінку випадково закрити, робота продовжиться з того самого місця.</li></ul></div></div>' +
     '<p class="muted" style="margin-top:12px;font-size:14px">Поділ на семестри для підручників Ривкінда 5–8 класів зроблено за календарно-тематичним плануванням: у 5, 6 і 8 класах — уроки 1–24 і 25–52, у 7 класі — уроки 1–16 і 17–35. Для інших підручників він орієнтовний, за порядком розділів: перед роботою звірте його зі своїм календарним планом.</p>';
 }
 function finDone(key) { return S.fl.filter(function (x) { return x.k === key; }).length; }
@@ -56679,9 +56679,10 @@ function finWho(nm, cl) { return (nm + '|' + cl).toLowerCase().replace(/[\s'’�
 // Порожній url — результати зберігаються лише на цьому комп'ютері.
 var RESULTS = { url: 'https://script.google.com/macros/s/AKfycbxhKNtwxolNvoZ_exHe71gFvDYuPowtSDXfFZv_xoW8HAgYiyoKUXHgTxLtJP0owrHnEw/exec', token: 'XTE_DTKdFIRq' };
 var finSending = false;
-// перездача: перша — мінус RETAKE.first бал(и), кожна наступна — ще мінус RETAKE.step
-var RETAKE = { first: 1, step: 2 };
-function finPenalty(n) { return n <= 1 ? 0 : RETAKE.first + RETAKE.step * (n - 2); }
+// перездача: кожна знижує оцінку ще на RETAKE.step; max — усього спроб (робота й перездачі)
+var RETAKE = { step: 1, max: 5 };
+function finPenalty(n) { return n <= 1 ? 0 : RETAKE.step * (n - 1); }
+function finTries(key, nm, cl) { var w = finWho(nm, cl); return S.fl.filter(function (x) { return x.k === key && finWho(x.nm, x.cl) === w; }); }
 function finGrade(raw, n) { return Math.max(Math.min(raw, 1), raw - finPenalty(n)); }
 // найкраща оцінка учня за роботу з урахуванням зниження
 function finBest(list) { return list.reduce(function (b, x) { return !b || x.p > b.p ? x : b; }, null); }
@@ -56717,14 +56718,15 @@ function finalResultHtml() {
   var h = '<div class="result"><div class="score num">' + rec.p + '<small>/12</small></div><div><div class="lvl">' + L.name + ' рівень</div><div class="muted num">Правильних відповідей: ' + sc.c + ' з ' + sc.t + (rec.pen ? ' · за відповіді ' + rec.raw + ' б., за перездачу −' + (rec.raw - rec.p) : '') + '</div></div><div>' + meter(rec.p, true) + '</div>';
   h += '<div class="fmeta"><div class="bylv">' + [1, 2, 3, 4].map(function (l) { var x = sc.g[l]; return x ? '<span class="lv' + l + '">' + LV[l] + ' рівень: ' + x.c + ' з ' + x.t + '</span>' : ''; }).join('') + '</div>' +
     '<p><b>' + esc(rec.nm) + (rec.cl ? ', ' + esc(rec.cl) : '') + '</b> · ' + esc(rec.d) + ', ' + esc(rec.tm) + ' · тривалість ' + rec.dur + ' хв</p>' +
-    '<p>' + (rec.n > 1 ? 'Перездача № ' + (rec.n - 1) + ': оцінку знижено на ' + rec.pen + ' (' + rec.raw + ' − ' + rec.pen + (rec.raw - rec.pen < rec.p ? ', але не нижче 1' : '') + ' = ' + rec.p + '). ' +
-      'Зараховується найкраща оцінка: <b>' + best.p + '/12</b> (' + (best === rec ? 'ця спроба' : 'спроба № ' + best.n + ', ' + esc(best.d) + ', ' + esc(best.tm)) + ').' : 'Перша спроба — оцінку записано в журнал.') +
-    '</p></div>';
-  var np = finPenalty(rec.n + 1);
-  h += '<div class="finnext"><p><b>Що далі?</b> Можна завершити роботу або перездати її.</p><ul>' +
-    '<li><b>Завершити</b> — оцінка ' + best.p + '/12 залишається, екран очиститься для наступного учня.</li>' +
-    '<li><b>Перездати</b> — новий варіант з питаннями, яких ще не було (поки вистачає банку питань). Оцінку буде знижено на ' + np + ': максимум ' + Math.max(1, 12 - np) + ' з 12. Зараховується найкраща з ваших оцінок, тож гірший результат не зіпсує вже отриманий.</li></ul>' +
-    '<div class="acts"><button type="button" class="btn" data-a="finend">Завершити роботу</button><button type="button" class="btn ghost" data-a="finredo">Перездати (максимум ' + Math.max(1, 12 - np) + ')</button></div></div></div>';
+    (rec.n > 1 ? '<p>Перездача № ' + (rec.n - 1) + ': оцінку знижено на ' + rec.pen + ' (' + rec.raw + ' − ' + rec.pen + (rec.raw - rec.pen < rec.p ? ', але не нижче 1' : '') + ' = ' + rec.p + ').</p>' : '') +
+    '<p class="finsum">Поточний результат: <b>' + rec.p + '/12</b> · Найкращий результат: <b>' + best.p + '/12</b>' + (best === rec ? '' : ' <small>(спроба № ' + best.n + ', ' + esc(best.d) + ', ' + esc(best.tm) + ')</small>') +
+    ' · Спроба ' + rec.n + ' з ' + RETAKE.max + '</p></div>';
+  var np = finPenalty(rec.n + 1), left = RETAKE.max - rec.n;
+  h += '<div class="finnext">' + (left > 0 ? '<p><b>Що далі?</b> Можна завершити роботу або перездати її.</p><ul>' +
+    '<li><b>Завершити</b> — зараховується найкращий результат ' + best.p + '/12, екран очиститься для наступного учня.</li>' +
+    '<li><b>Перездати</b> — новий варіант з питаннями, яких ще не було (поки вистачає банку питань). Максимум ' + Math.max(1, 12 - np) + ' з 12. Зараховується найкраща з ваших оцінок, тож гірший результат не зіпсує вже отриманий. Залишилося перездач: ' + left + '.</li></ul>' +
+    '<div class="acts"><button type="button" class="btn" data-a="finend">Завершити роботу</button><button type="button" class="btn ghost" data-a="finredo">Перездати (максимум ' + Math.max(1, 12 - np) + ')</button></div>'
+    : '<p><b>Це була остання спроба.</b> Зараховується найкращий результат: ' + best.p + '/12.</p><div class="acts"><button type="button" class="btn" data-a="finend">Завершити роботу</button></div>') + '</div></div>';
   return h + finWrongHtml();
 }
 // після підсумкової — лише які питання неправильні й що обрав учень, без правильних відповідей
@@ -56778,7 +56780,7 @@ function viewOcinuvannya() {
     '<div class="card"><h3>Практична робота</h3><p>Кожна робота має 3–5 критеріїв, сума максимальних балів дорівнює 12. Бал за роботу — сума балів за критеріями. Оцінює вчитель або учень під час самооцінювання.</p><p style="margin:0">Приклад: правильність (4) + повнота (3) + самостійність (3) + оформлення (2).</p></div>' +
     '<div class="card"><h3>Оцінка за тему</h3><p>Зважене середнє тесту й практичної роботи. Вагу можна змінити нижче. Поки немає одного з компонентів, оцінка позначена як попередня.</p><p style="margin:0">Для теми без практичної роботи оцінка дорівнює балам за тест.</p></div>' +
     '<div class="card"><h3>Тематична контрольна</h3><p>Для кожного розділу програми автора є контрольна з 12 питань (по 3 на кожному рівні), яку щоразу випадково збирають з банків питань усіх тем розділу.</p><p style="margin:0">Її бали записуються окремим рядком у журнал.</p></div>' +
-    '<div class="card"><h3>Підсумкова робота</h3><p>За I і II семестр — 12 питань (по 3 на кожному рівні), річна — 24 питання (по 6 на рівні, порівну з тем обох семестрів). Питання добираються по черзі з різних тем семестру за програмою обраного підручника, тож кожен учень отримує власний варіант: інші питання, інший порядок питань і варіантів відповіді, інші числа в задачах.</p><p style="margin:0">Оцінка з’являється одразу після здачі. Перша спроба — до 12 балів, кожна перездача знижує оцінку: перша — на ' + RETAKE.first + ', друга — ще на ' + RETAKE.step + ' (разом на ' + finPenalty(3) + ') і так далі, але не нижче 1 бала. Зараховується найкраща оцінка учня з урахуванням зниження. Результати всіх, хто писав роботу на цьому комп’ютері, видно в журналі.</p></div></div>';
+    '<div class="card"><h3>Підсумкова робота</h3><p>За I і II семестр — 12 питань (по 3 на кожному рівні), річна — 24 питання (по 6 на рівні, порівну з тем обох семестрів). Питання добираються по черзі з різних тем семестру за програмою обраного підручника, тож кожен учень отримує власний варіант: інші питання, інший порядок питань і варіантів відповіді, інші числа в задачах.</p><p style="margin:0">Оцінка з’являється одразу після здачі. Перша спроба — до 12 балів, кожна перездача знижує максимум ще на ' + RETAKE.step + ' бал (11, 10, 9, 8). Усього ' + RETAKE.max + ' спроб: робота й ' + (RETAKE.max - 1) + ' перездачі. Зараховується найкраща оцінка учня з урахуванням зниження. Результати всіх, хто писав роботу на цьому комп’ютері, видно в журналі.</p></div></div>';
   h += '<div class="sect-h"><h2>Ваги компонентів</h2><p>Збережуться в цьому браузері</p></div><div class="calc"><label for="w-test">Тест, %<input id="w-test" type="number" min="0" max="100" value="' + S.w.test + '" data-a="weights"></label>' +
     '<label for="w-prac">Практична, %<input id="w-prac" type="number" min="0" max="100" value="' + S.w.prac + '" data-a="weights"></label><p class="muted" style="grid-column:1/-1;margin:0" id="wnote">Сума ваг не обов’язково дорівнює 100, співвідношення важливе.</p></div>';
   h += '<div class="sect-h"><h2>Калькулятор оцінки за тему</h2><p>Правильні відповіді на кожному рівні тесту</p></div><div class="calc">' +
@@ -56927,10 +56929,13 @@ function onClick(e) {
     var rf = parseRoute(); if (rf.v !== 'pidsumkova') return;
     var nm = $('#f-name'), cl = $('#f-cls'), name = nm.value.trim().replace(/\s+/g, ' '), cls = cl.value.trim().replace(/\s+/g, ' ');
     if (!name || !cls) { toast(name ? 'Впишіть клас' : 'Впишіть прізвище та ім’я'); (name ? cl : nm).focus(); return; }
+    var tries = finTries(finKey(rf.g, rf.prog, rf.kind), name, cls);
+    if (tries.length >= RETAKE.max) { toast(name + ': усі ' + RETAKE.max + ' спроб використано. Найкращий результат — ' + finBest(tries).p + '/12'); return; }
     finStart(rf, name, cls); rerenderPanel();
   } else if (act === 'finretry' || act === 'finend') { run = null; rerenderPanel(); if (act === 'finend') toast('Роботу завершено, оцінку збережено. Наступний учень може починати'); }
   else if (act === 'finredo') {
     var rr = parseRoute(); if (rr.v !== 'pidsumkova' || !run || !run.fin) return;
+    if (finTries(run.key, run.fin.nm, run.fin.cl).length >= RETAKE.max) return;
     finStart(rr, run.fin.nm, run.fin.cl); rerenderPanel();
   }
   else if (act === 'fincancel') {
