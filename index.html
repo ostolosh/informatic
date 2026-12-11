@@ -55983,7 +55983,7 @@ GRADES.forEach(function (g) {
 
 /* ---------- Сховище результатів ---------- */
 var KEY = 'infosite.v1';
-function defState() { return { profile: { name: '', cls: '' }, w: { test: 40, prac: 60 }, res: {}, fin: {}, fl: [] }; }
+function defState() { return { profile: { name: '', cls: '' }, w: { test: 40, prac: 60 }, res: {}, fin: {}, fl: [], q: [] }; }
 var S = defState();
 try {
   var raw = window.localStorage.getItem(KEY);
@@ -55994,6 +55994,7 @@ try {
     S.res = o.res || {};
     S.fin = o.fin || {};
     S.fl = o.fl || [];
+    S.q = o.q || [];
   }
 } catch (e) { /* працюємо в пам’яті */ }
 function save() { try { window.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
@@ -56652,12 +56653,33 @@ function finalFormHtml() {
 }
 // той самий учень: прізвище й клас без регістру, пробілів, дефісів і апострофів
 function finWho(nm, cl) { return (nm + '|' + cl).toLowerCase().replace(/[\s'’ʼ`.\-–—]+/g, ''); }
+// Google Таблиця вчителя для підсумкових робіт (вебзастосунок Apps Script, див. apps-script/pidsumkovi.gs).
+// Порожній url — результати зберігаються лише на цьому комп'ютері.
+var RESULTS = { url: '', token: 'XTE_DTKdFIRq' };
+var finSending = false;
+// надсилаємо чергу; якщо зв'язку немає, рядки чекають і йдуть пізніше (при наступному відкритті сайту чи появі мережі)
+function finSend() {
+  if (!RESULTS.url || finSending || !S.q.length || !window.fetch) return;
+  finSending = true;
+  var p = S.q[0];
+  fetch(RESULTS.url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(p) })
+    .then(function () {
+      S.q = S.q.filter(function (x) { return x.id !== p.id; }); save(); finSending = false;
+      if (S.q.length) finSend(); else if (location.hash.indexOf('#zhurnal') === 0) render();
+    }, function () { finSending = false; });
+}
+window.addEventListener('online', finSend);
+setTimeout(finSend, 1500);
 function finSave() {
   var st = S.fin[run.key] || {}, F = run.fin, sc = run.score, now = new Date(), who = finWho(F.nm, F.cl);
   var prev = S.fl.filter(function (x) { return x.k === run.key && finWho(x.nm, x.cl) === who; });
   var rec = { k: run.key, g: F.g, prog: F.prog, kind: F.kind, nm: F.nm, cl: F.cl, p: sc.p, c: sc.c, t: sc.t, n: prev.length + 1,
     d: today(), tm: now.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' }), dur: Math.max(1, Math.round((now.getTime() - (st.start || now.getTime())) / 60000)) };
-  S.fl.push(rec); delete S.fin[run.key]; save();
+  rec.id = now.getTime().toString(36) + Math.random().toString(36).slice(2, 7);
+  S.fl.push(rec); delete S.fin[run.key];
+  S.q.push({ token: RESULTS.token, id: rec.id, iso: now.toISOString(), nm: rec.nm, cl: rec.cl, g: rec.g, prog: PROG[rec.prog].name,
+    work: FIN[rec.kind].title + ', ' + rec.g + ' клас', p: rec.p, c: rec.c, t: rec.t, dur: rec.dur });
+  save(); finSend();
   run.rec = rec; run.first = prev[0] || null;
 }
 function finalResultHtml() {
@@ -56673,6 +56695,7 @@ function finTitle(x) { return FIN[x.kind].title + ', ' + x.g + ' клас (' + P
 function finJournalHtml(withReset) {
   if (!S.fl.length) return '';
   var h = '<div class="sect-h"><h2>Підсумкові роботи на цьому комп’ютері</h2><p class="num">Записів: ' + S.fl.length + '. Зараховується перша спроба кожного учня</p></div>';
+  if (RESULTS.url) h += '<p class="muted">' + (S.q.length ? 'Ще не надіслано в Google Таблицю вчителя: ' + S.q.length + '. Надішлеться, щойно з’явиться інтернет.' : 'Усі результати надіслано в Google Таблицю вчителя.') + '</p>';
   h += '<div class="tbl"><table><thead><tr><th>Учень</th><th>Клас</th><th>Робота</th><th class="n">Оцінка</th><th class="n">Спроба</th><th>Дата і час</th><th class="n">Хв</th></tr></thead><tbody>';
   S.fl.slice().reverse().forEach(function (x) {
     h += '<tr><td>' + esc(x.nm) + '</td><td>' + esc(x.cl) + '</td><td>' + esc(finTitle(x)) + '</td><td class="n">' + (x.n > 1 ? x.p : '<b>' + x.p + '</b>') + '</td><td class="n">' + (x.n > 1 ? x.n + ' <small>повторна</small>' : '1') + '</td><td>' + esc(x.d + ', ' + x.tm) + '</td><td class="n">' + x.dur + '</td></tr>';
