@@ -57413,6 +57413,25 @@ function finSend() {
 }
 window.addEventListener('online', finSend);
 setTimeout(finSend, 1500);
+// питання й відповіді спроби — для друкованого звіту в Google Документі вчителя
+function finAnsText(q, a) {
+  var opt = function (i) { return String(q.options[+i]).replace(/[*`]/g, ''); };
+  if (q.type === 'single') return a != null && a !== '' ? opt(a) : '';
+  if (q.type === 'multi') return (a || []).map(opt).join('; ');
+  if (q.type === 'tf') return a != null ? (String(a) === 'true' ? 'Вірно' : 'Невірно') : '';
+  return String(a == null ? '' : a).trim();
+}
+function finRightText(q) {
+  if (q.type === 'single') return finAnsText(q, q.answer);
+  if (q.type === 'multi') return finAnsText(q, q.answer);
+  if (q.type === 'tf') return q.answer ? 'Вірно' : 'Невірно';
+  return (q.answers || []).join(' або ');
+}
+function finQA() {
+  return run.qs.map(function (x, i) {
+    return { lv: x.q.lv || 1, q: String(x.q.q).replace(/[*`]/g, ''), a: finAnsText(x.q, run.ans[i]), r: finRightText(x.q), ok: !!run.ev[i] };
+  });
+}
 function finSave() {
   var st = S.fin[run.key] || {}, F = run.fin, sc = run.score, now = new Date(), who = finWho(F.nm, F.cl);
   var prev = S.fl.filter(function (x) { return x.k === run.key && finWho(x.nm, x.cl) === who; });
@@ -57423,7 +57442,7 @@ function finSave() {
   rec.tq = st.tq || [];
   S.fl.push(rec); delete S.fin[run.key];
   S.q.push({ token: RESULTS.token, id: rec.id, iso: now.toISOString(), nm: rec.nm, cl: rec.cl, g: rec.g, prog: PROG[rec.prog].name,
-    work: FIN[rec.kind].title + ', ' + rec.g + ' клас', raw: rec.raw, p: rec.p, c: rec.c, t: rec.t, dur: rec.dur });
+    work: FIN[rec.kind].title + ', ' + rec.g + ' клас', raw: rec.raw, p: rec.p, qa: finQA(), c: rec.c, t: rec.t, dur: rec.dur });
   save(); finSend();
   run.rec = rec; run.best = finBest(prev.concat(rec));
 }
