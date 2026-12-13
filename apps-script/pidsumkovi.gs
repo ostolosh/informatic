@@ -4,7 +4,7 @@
  * Кожна спроба — окремий рядок; старі рядки ніколи не змінюються,
  * тож результати минулих навчальних років лишаються в таблиці.
  * Для кожного учня є окрема вкладка «Прізвище І.Б.» з усіма його спробами (питання й
- * відповіді). Службова прихована вкладка «Відповіді» потрібна для документів. Для кожного
+ * відповіді); вкладки — у порядку здачі, остання здана робота — крайня права вкладка. Службова прихована вкладка «Відповіді» потрібна для документів. Для кожного
  * учня й роботи створюється Google Документ формату A4 для друку — у папці
  * «Підсумкові роботи — звіти» / навчальний рік / клас (поруч із таблицею).
  */
@@ -156,10 +156,7 @@ function studentSheet(nm, cl) {
     if (SERVICE.indexOf(t) < 0 && (t === base || t.indexOf(base + ' (') === 0) && norm(all[i].getRange('A1').getValue()) === key) return all[i];
   }
   for (var k = 2; ss.getSheetByName(name); k++) name = base + ' (' + (k === 2 ? String(cl || k).toUpperCase() : k) + ')';
-  // місце за абеткою після службових вкладок
-  var pos = 0;
-  ss.getSheets().forEach(function (x, j) { if (SERVICE.indexOf(x.getName()) >= 0 || x.getName().localeCompare(name, 'uk') < 0) pos = j + 1; });
-  var sh = ss.insertSheet(name, pos);
+  var sh = ss.insertSheet(name, ss.getSheets().length);   // нова вкладка — в кінці
   sh.getRange('A1').setValue(clean(nm)).setFontSize(14).setFontWeight('bold');
   sh.getRange('A2').setValue('Усі спроби підсумкових робіт: екзамен і перездачі (найновіша — внизу)').setFontColor('#666666');
   sh.setColumnWidth(1, 40); sh.setColumnWidth(2, 60); sh.setColumnWidth(3, 420);
@@ -171,6 +168,9 @@ function studentSheet(nm, cl) {
 function writeStudentTab(r, qa) {
   var sh = studentSheet(r[3], r[4]), id = String(r[ID_COL]);
   if (sh.createTextFinder(id).matchEntireCell(true).findNext()) return sh;   // ця спроба вже є
+  // вкладки йдуть у порядку здачі: учень, що щойно здавав (чи перездавав), — остання вкладка
+  var ss = sh.getParent();
+  if (sh.getIndex() < ss.getSheets().length) { ss.setActiveSheet(sh); ss.moveActiveSheet(ss.getSheets().length); }
   var row = sh.getLastRow() + 2;
   var title = r[7] + ' · Спроба ' + r[13] + ' · ' + r[0] + ' ' + r[1] + ' · клас ' + r[4] + ' · ' + r[2];
   sh.getRange(row, 1, 1, 5).merge().setValue(title).setFontWeight('bold').setBackground('#d9e2f3');
