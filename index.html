@@ -63090,26 +63090,30 @@ window.DATA[10] = {
     "tools": "Python, tkinter",
     "goal": "Зробити наявну програму читабельною, не змінюючи того, що вона малює.",
     "task": [
-     "Отримайте від учителя програму «Нічне місто» з короткими іменами й магічними числами.",
+     "Скопіюйте вихідну програму «Нічне місто» (блок нижче), запустіть її й роздивіться малюнок.",
      "Перейменуйте змінні й функції за PEP 8 (snake_case, константи великими літерами).",
      "Винесіть розміри полотна, кольори й кроки в константи на початку файлу.",
      "Повторювані блоки (будинки, вікна) оформіть як функції з параметрами й викличте в циклі.",
      "Додайте docstring до кожної функції та 3–5 коментарів, що пояснюють «навіщо». Перевірте, що малюнок не змінився."
     ],
     "example": {
-     "intro": "Фрагмент «до» і «після».",
+     "intro": "Повний зразок рефакторингу програми «Нічне місто».",
      "steps": [
       {
-       "text": "До рефакторингу.",
-       "code": "c.create_rectangle(20,200,100,400,fill=\"#333\")\nc.create_rectangle(120,150,200,400,fill=\"#333\")\nc.create_rectangle(220,250,300,400,fill=\"#333\")"
+       "text": "Константи на початку файлу: розміри, кольори, кроки й імовірність світла у вікні.",
+       "code": "from tkinter import *\nimport random\n\nWIDTH, HEIGHT = 600, 400\nSKY_COLOR = \"#0B1035\"\nSTAR_COUNT = 60\nSTAR_ZONE = 250            # зорі лише над будинками\nHOUSE_W = 80\nHOUSE_COLOR = \"#333\"\nWINDOW_W, WINDOW_H = 14, 20\nWINDOW_COLOR = \"#FFD31A\"\nWINDOW_STEP_X, WINDOW_STEP_Y = 22, 35\nLIGHT_CHANCE = 0.6         # частка вікон, у яких світиться"
       },
       {
-       "text": "Після рефакторингу.",
-       "code": "HEIGHT = 400\nHOUSE_W = 80\nHOUSE_COLOR = \"#333\"\n\n\ndef draw_house(x, top):\n    \"\"\"Малює будинок від лівого краю x до низу полотна.\"\"\"\n    c.create_rectangle(x, top, x + HOUSE_W, HEIGHT, fill=HOUSE_COLOR)\n\n\n# висоти будинків різні, щоб силует міста був нерівним\nfor x, top in [(20, 200), (120, 150), (220, 250)]:\n    draw_house(x, top)",
-       "note": "Перевірка: результат на полотні має бути таким самим, як до змін."
+       "text": "Функції з docstring замість повторюваних блоків.",
+       "code": "def draw_stars():\n    \"\"\"Розсипає дрібні зорі у верхній частині неба.\"\"\"\n    for _ in range(STAR_COUNT):\n        x = random.randint(0, WIDTH)\n        y = random.randint(0, STAR_ZONE)\n        c.create_oval(x, y, x + 2, y + 2, fill=\"white\", outline=\"white\")\n\n\ndef draw_moon(x, y, size):\n    \"\"\"Малює серп: світле коло, частково закрите колом кольору неба.\"\"\"\n    c.create_oval(x, y, x + size, y + size, fill=\"#FFF3B0\", outline=\"\")\n    c.create_oval(x - 15, y - 5, x - 15 + size, y - 5 + size,\n                  fill=SKY_COLOR, outline=\"\")\n\n\ndef draw_house(x, top, floors):\n    \"\"\"Малює будинок від top до низу полотна; вікна світяться випадково.\"\"\"\n    c.create_rectangle(x, top, x + HOUSE_W, HEIGHT,\n                       fill=HOUSE_COLOR, outline=\"\")\n    for floor in range(floors):\n        for col in range(3):\n            if random.random() > 1 - LIGHT_CHANCE:\n                wx = x + 10 + col * WINDOW_STEP_X\n                wy = top + 15 + floor * WINDOW_STEP_Y\n                c.create_rectangle(wx, wy, wx + WINDOW_W, wy + WINDOW_H,\n                                   fill=WINDOW_COLOR, outline=\"\")"
+      },
+      {
+       "text": "Основна програма: полотно, зорі, місяць і будинки зі списку.",
+       "code": "root = Tk()\nroot.title(\"Нічне місто\")\nc = Canvas(root, width=WIDTH, height=HEIGHT, bg=SKY_COLOR)\nc.pack()\n\nrandom.seed(7)             # однаковий малюнок під час кожного запуску\ndraw_stars()\ndraw_moon(480, 40, 60)\n# (ліва межа, верх, поверхи): висоти різні, щоб силует був нерівним\nHOUSES = [(20, 200, 5), (120, 150, 6), (220, 250, 4), (320, 180, 6)]\nfor x, top, floors in HOUSES:\n    draw_house(x, top, floors)\n# смуга землі внизу\nc.create_rectangle(0, HEIGHT - 10, WIDTH, HEIGHT, fill=\"#111\", outline=\"\")\nroot.mainloop()",
+       "note": "Не змінюйте random.seed(7) і порядок викликів random: інакше зорі й вікна з’являться в інших місцях і малюнок не збігатиметься з вихідним."
       }
      ],
-     "result": "Програма малює те саме, але її легко читати й змінювати: новий будинок — один рядок у списку."
+     "result": "Програма малює те саме нічне місто, проходить перевірку pycodestyle без зауважень, а новий будинок додається одним елементом у списку HOUSES."
     },
     "extra": "Перевірте програму автоматично: встановіть pycodestyle або flake8 і виправте зауваження.",
     "criteria": [
@@ -63133,7 +63137,13 @@ window.DATA[10] = {
       "desc": "Пояснюють навіщо; малюнок не змінився",
       "max": 3
      }
-    ]
+    ],
+    "starter": {
+     "title": "Вихідна програма «Нічне місто»",
+     "text": "Програма працює, але читати її важко: короткі імена, магічні числа, чотири майже однакові блоки для будинків, відступ у 2 пробіли. Скопіюйте її кнопкою «Копіювати» й зробіть рефакторинг.",
+     "code": "from tkinter import *\nimport random\nr=Tk()\nr.title(\"Нічне місто\")\nc=Canvas(r,width=600,height=400,bg=\"#0B1035\")\nc.pack()\nrandom.seed(7)\nfor i in range(60):\n  a=random.randint(0,600)\n  b=random.randint(0,250)\n  c.create_oval(a,b,a+2,b+2,fill=\"white\",outline=\"white\")\nc.create_oval(480,40,540,100,fill=\"#FFF3B0\",outline=\"\")\nc.create_oval(465,35,525,95,fill=\"#0B1035\",outline=\"\")\nc.create_rectangle(20,200,100,400,fill=\"#333\",outline=\"\")\nfor i in range(5):\n  for j in range(3):\n    if random.random()>0.4:\n      c.create_rectangle(30+j*22,215+i*35,44+j*22,235+i*35,fill=\"#FFD31A\",outline=\"\")\nc.create_rectangle(120,150,200,400,fill=\"#333\",outline=\"\")\nfor i in range(6):\n  for j in range(3):\n    if random.random()>0.4:\n      c.create_rectangle(130+j*22,165+i*35,144+j*22,185+i*35,fill=\"#FFD31A\",outline=\"\")\nc.create_rectangle(220,250,300,400,fill=\"#333\",outline=\"\")\nfor i in range(4):\n  for j in range(3):\n    if random.random()>0.4:\n      c.create_rectangle(230+j*22,265+i*35,244+j*22,285+i*35,fill=\"#FFD31A\",outline=\"\")\nc.create_rectangle(320,180,400,400,fill=\"#333\",outline=\"\")\nfor i in range(6):\n  for j in range(3):\n    if random.random()>0.4:\n      c.create_rectangle(330+j*22,195+i*35,344+j*22,215+i*35,fill=\"#FFD31A\",outline=\"\")\nc.create_rectangle(0,390,600,400,fill=\"#111\",outline=\"\")\nr.mainloop()",
+     "lang": "python"
+    }
    }
   },
   "t11_cp_functions": {
@@ -82080,6 +82090,7 @@ function practHtml(id, t) {
   if (!P) return '<div class="empty-state">До цієї теми немає практичної роботи. Оцінка за тему виставляється за тест.</div>';
   var h = '<h2>' + esc(P.title) + '</h2><div class="pmeta"><span><b>' + P.minutes + ' хв</b> орієнтовно</span><span>Інструменти: <b>' + esc(P.tools) + '</b></span></div>';
   h += '<div class="two"><div class="card"><h3>Мета</h3><p>' + fmt(P.goal) + '</p></div><div class="card"><h3>Завдання</h3><ol class="steps">' + P.task.map(function (x) { return '<li><div>' + fmt(x) + '</div></li>'; }).join('') + '</ol></div></div>';
+  if (P.starter) h += '<div class="card" style="margin-top:14px"><h3>' + esc(P.starter.title) + '</h3>' + (P.starter.text ? '<p>' + fmt(P.starter.text) + '</p>' : '') + codeBlock(P.starter.code, P.starter.lang) + '</div>';
   if (P.extra) h += '<div class="card" style="margin-top:14px"><h3>Додаткове завдання</h3><p style="margin:0">' + fmt(P.extra) + '</p></div>';
   var X = P.example;
   h += '<details class="ex"><summary>Приклад виконання</summary><div class="exb"><p><b>Умова прикладу.</b> ' + fmt(X.intro) + '</p><ol class="steps">';
