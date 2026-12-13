@@ -142,11 +142,12 @@ function logError(msg) {
 
 // Меню в таблиці: «Звіти» → «Перебудувати всі звіти» (якщо змінили DETAILS чи щось видалили)
 // Запустіть один раз у редакторі (▶ Виконати), щоб Google попросив дозвіл на Диск і Документи.
+// Без try/catch: якщо дозволу немає, помилку буде видно в журналі виконання.
 function nadatyDozvoly() {
-  DriveApp.getRootFolder().getName();
-  DocumentApp.getActiveDocument;
-  var d = DocumentApp.create('перевірка дозволу'); DriveApp.getFileById(d.getId()).setTrashed(true);
-  Logger.log('Дозволи надано. Тепер можна перебудувати звіти.');
+  if (ScriptApp.requireAllScopes) ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);
+  var d = DocumentApp.create('перевірка дозволу');
+  DriveApp.getFileById(d.getId()).setTrashed(true);
+  Logger.log('Дозволи є: Диск і Документи працюють.');
 }
 
 function onOpen() {
