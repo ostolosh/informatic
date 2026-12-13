@@ -141,6 +141,14 @@ function logError(msg) {
 }
 
 // Меню в таблиці: «Звіти» → «Перебудувати всі звіти» (якщо змінили DETAILS чи щось видалили)
+// Запустіть один раз у редакторі (▶ Виконати), щоб Google попросив дозвіл на Диск і Документи.
+function nadatyDozvoly() {
+  DriveApp.getRootFolder().getName();
+  DocumentApp.getActiveDocument;
+  var d = DocumentApp.create('перевірка дозволу'); DriveApp.getFileById(d.getId()).setTrashed(true);
+  Logger.log('Дозволи надано. Тепер можна перебудувати звіти.');
+}
+
 function onOpen() {
   try { SpreadsheetApp.getUi().createMenu('Звіти').addItem('Перебудувати всі звіти', 'rebuildAllReports').addToUi(); } catch (e) { /* скрипт не прив'язаний до таблиці */ }
 }
