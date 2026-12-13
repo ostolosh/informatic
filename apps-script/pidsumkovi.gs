@@ -3,7 +3,8 @@
  * і дописує їх у вкладку «Результати» цієї Google Таблиці.
  * Кожна спроба — окремий рядок; старі рядки ніколи не змінюються,
  * тож результати минулих навчальних років лишаються в таблиці.
- * Питання й відповіді кожної спроби пишуться у вкладку «Відповіді», а для кожного
+ * Для кожного учня є окрема вкладка «Прізвище І.Б.» з усіма його спробами (питання й
+ * відповіді). Службова прихована вкладка «Відповіді» потрібна для документів. Для кожного
  * учня й роботи створюється Google Документ формату A4 для друку — у папці
  * «Підсумкові роботи — звіти» / навчальний рік / клас (поруч із таблицею).
  */
@@ -51,11 +52,18 @@ function doPost(e) {
       grade, raw, raw - grade, Number(d.c) || 0, Number(d.t) || 0,
       n === 1 ? 1 : n > MAX ? n + ' (понад ліміт)' : n + ' (повторна)', Number(d.dur) || '', clean(d.id)
     ]);
+    var arows = [];
     if (d.qa && d.qa.length) {
       var ash = answersSheet();
-      var arows = d.qa.map(function (x, k) { return [clean(d.id), k + 1, Number(x.lv) || '', clean(x.q, 3000), clean(x.a, 1000), clean(x.r, 1000), x.ok ? 'правильно' : 'неправильно']; });
+      arows = d.qa.map(function (x, k) { return [clean(d.id), k + 1, Number(x.lv) || '', clean(x.q, 3000), clean(x.a, 1000), clean(x.r, 1000), x.ok ? 'правильно' : 'неправильно']; });
       ash.getRange(ash.getLastRow() + 1, 1, arows.length, AHEAD.length).setValues(arows);
     }
+    // вкладка учня з усіма спробами; помилка тут не заважає запису результату
+    try {
+      var tab = writeStudentTab(sh.getRange(sh.getLastRow(), 1, 1, HEAD.length).getDisplayValues()[0], arows);
+      sh.getRange(sh.getLastRow(), 4).setRichTextValue(SpreadsheetApp.newRichTextValue()
+        .setText(clean(d.nm)).setLinkUrl('#gid=' + tab.getSheetId()).build());
+    } catch (err) { logError('Вкладка учня ' + d.nm + ': ' + err); }
   } finally { lock.releaseLock(); }
   // документ для друку будуємо поза блокуванням, щоб інші учні не чекали
   try { buildReport(d.nm, d.cl, year, d.work); }
@@ -128,9 +136,75 @@ function reportFolder(year, cl) {
   return sub(y, String(cl || 'Без класу').toUpperCase().replace(/[\s\-–—]+/g, '') || 'Без класу');
 }
 function sub(parent, name) { var it = parent.getFoldersByName(name); return it.hasNext() ? it.next() : parent.createFolder(name); }
+/* ---------- Вкладка учня: «Прізвище І.Б.», усі спроби підряд ---------- */
+var SERVICE = [SHEET, ANSWERS, 'Помилки'];
+var SHEAD = ['№', 'Рівень', 'Питання', 'Відповідь учня', 'Правильна відповідь', 'Результат'];
+// «Остолош Владислав Васильович» → «Остолош В.В.»
+function shortName(nm) {
+  var w = String(nm || '').replace(/[\[\]*?\/\\:]/g, '').trim().split(/\s+/).filter(String);
+  if (!w.length) return 'Без імені';
+  var s = w[0].charAt(0).toUpperCase() + w[0].slice(1);
+  if (w.length > 1) s += ' ' + w.slice(1, 3).map(function (x) { return x.charAt(0).toUpperCase() + '.'; }).join('');
+  return s.slice(0, 90);
+}
+// шукає вкладку цього учня (повне ім'я записане в A1); якщо ініціали збігаються в різних учнів — додає клас
+function studentSheet(nm, cl) {
+  var ss = SpreadsheetApp.openById(SPREADSHEET_ID), base = shortName(nm), key = norm(nm), name = base;
+  var all = ss.getSheets();
+  for (var i = 0; i < all.length; i++) {
+    var t = all[i].getName();
+    if (SERVICE.indexOf(t) < 0 && (t === base || t.indexOf(base + ' (') === 0) && norm(all[i].getRange('A1').getValue()) === key) return all[i];
+  }
+  for (var k = 2; ss.getSheetByName(name); k++) name = base + ' (' + (k === 2 ? String(cl || k).toUpperCase() : k) + ')';
+  // місце за абеткою після службових вкладок
+  var pos = 0;
+  ss.getSheets().forEach(function (x, j) { if (SERVICE.indexOf(x.getName()) >= 0 || x.getName().localeCompare(name, 'uk') < 0) pos = j + 1; });
+  var sh = ss.insertSheet(name, pos);
+  sh.getRange('A1').setValue(clean(nm)).setFontSize(14).setFontWeight('bold');
+  sh.getRange('A2').setValue('Усі спроби підсумкових робіт: екзамен і перездачі (найновіша — внизу)').setFontColor('#666666');
+  sh.setColumnWidth(1, 40); sh.setColumnWidth(2, 60); sh.setColumnWidth(3, 420);
+  sh.setColumnWidth(4, 220); sh.setColumnWidth(5, 220); sh.setColumnWidth(6, 110);
+  sh.setFrozenRows(2);
+  return sh;
+}
+// r — рядок із «Результати» (як видно в таблиці), qa — рядки з «Відповіді» цієї спроби
+function writeStudentTab(r, qa) {
+  var sh = studentSheet(r[3], r[4]), id = String(r[ID_COL]);
+  if (sh.createTextFinder(id).matchEntireCell(true).findNext()) return sh;   // ця спроба вже є
+  var row = sh.getLastRow() + 2;
+  var title = r[7] + ' · Спроба ' + r[13] + ' · ' + r[0] + ' ' + r[1] + ' · клас ' + r[4] + ' · ' + r[2];
+  sh.getRange(row, 1, 1, 5).merge().setValue(title).setFontWeight('bold').setBackground('#d9e2f3');
+  sh.getRange(row, 6).setValue(id).setFontColor('#999999').setFontSize(8).setBackground('#d9e2f3');
+  sh.getRange(row + 1, 1, 1, 5).merge().setValue('Оцінка: ' + r[8] + ' з 12 · бали за відповіді ' + r[9] +
+    (Number(r[10]) ? ' − ' + r[10] + ' за перездачу' : '') + ' · правильних ' + r[11] + ' з ' + r[12] + (r[14] ? ' · ' + r[14] + ' хв' : ''))
+    .setFontWeight('bold');
+  if (!qa.length) { sh.getRange(row + 2, 1, 1, 5).merge().setValue('Відповіді цієї спроби не надсилалися (стара версія сайту).').setFontColor('#999999'); return sh; }
+  sh.getRange(row + 2, 1, 1, SHEAD.length).setValues([SHEAD]).setFontWeight('bold').setBackground('#eeeeee');
+  var body = qa.map(function (x) { return [x[1], x[2], clean(x[3], 3000), clean(x[4], 1000), clean(x[5], 1000), x[6] === 'правильно' ? '✓ правильно' : '✗ неправильно']; });
+  var rg = sh.getRange(row + 3, 1, body.length, SHEAD.length);
+  rg.setValues(body).setWrap(true).setVerticalAlignment('top');
+  body.forEach(function (x, k) { sh.getRange(row + 3 + k, 6).setFontColor(x[5].charAt(0) === '✓' ? '#1e7b34' : '#b3261e'); });
+  sh.getRange(row + 2, 1, body.length + 1, SHEAD.length).setBorder(true, true, true, true, true, true, '#bbbbbb', SpreadsheetApp.BorderStyle.SOLID);
+  return sh;
+}
+// створює вкладки учнів для вже записаних спроб (запустити один раз у редакторі)
+function rebuildStudentTabs() {
+  var sh = sheet(), last = sh.getLastRow();
+  if (last < 2) return;
+  var ash = answersSheet(), al = ash.getLastRow();
+  var ans = al > 1 ? ash.getRange(2, 1, al - 1, AHEAD.length).getDisplayValues() : [];
+  var rows = sh.getRange(2, 1, last - 1, HEAD.length).getDisplayValues();
+  rows.forEach(function (r, i) {
+    var tab = writeStudentTab(r, ans.filter(function (a) { return a[0] === r[ID_COL]; }));
+    sh.getRange(i + 2, 4).setRichTextValue(SpreadsheetApp.newRichTextValue().setText(r[3]).setLinkUrl('#gid=' + tab.getSheetId()).build());
+  });
+  Logger.log('Готово: вкладки учнів створено.');
+}
+
 function answersSheet() {
   var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   var sh = ss.getSheetByName(ANSWERS) || ss.insertSheet(ANSWERS);
+  if (!sh.isSheetHidden()) sh.hideSheet();   // службова: дані для документів
   if (sh.getLastRow() === 0) { sh.appendRow(AHEAD); sh.setFrozenRows(1); sh.getRange(1, 1, 1, AHEAD.length).setFontWeight('bold'); }
   return sh;
 }
