@@ -83001,12 +83001,15 @@ function lvInfoHtml(lv) {
   return 'Виходів зі сторінки: <b>' + lv.n + '</b>' + (lv.n ? ' (разом ' + fmtSec(lv.ms / 1000) + ')' : '');
 }
 function finAwayWatch() {
-  var sync = function () { setTimeout(finAwaySync, 0); };
-  window.addEventListener('blur', sync);
-  window.addEventListener('focus', sync);
+  // згортання застосунку, перехід в інший застосунок чи вкладку: записуємо одразу,
+  // бо телефон може «заморозити» сторінку відразу після цієї події
+  document.addEventListener('visibilitychange', finAwaySync);
   window.addEventListener('pagehide', finAwaySync);
-  document.addEventListener('visibilitychange', sync);
-  window.addEventListener('hashchange', sync);
+  // втрата фокусу (інший застосунок поруч на екрані, шторка сповіщень): одразу й ще раз, коли браузер оновить фокус
+  var both = function () { finAwaySync(); setTimeout(finAwaySync, 0); };
+  window.addEventListener('blur', both);
+  window.addEventListener('focus', both);
+  window.addEventListener('hashchange', function () { setTimeout(finAwaySync, 0); });
   setTimeout(finAwaySync, 300);
 }
 /* ---------- Заборона копіювання в тестах ---------- */
