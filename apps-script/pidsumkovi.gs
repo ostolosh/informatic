@@ -105,11 +105,12 @@ function buildReport(nm, cl, year, work) {
   if (it.hasNext()) { doc = DocumentApp.openById(it.next().getId()); doc.getBody().clear(); }
   else { doc = DocumentApp.create(title); DriveApp.getFileById(doc.getId()).moveTo(folder); }
   var body = doc.getBody();
-  body.setPageWidth(595.3).setPageHeight(841.9).setMarginTop(50).setMarginBottom(50).setMarginLeft(56).setMarginRight(42);
+  // A4 з невеликими полями (1 см згори й знизу), щоб звіт уміщався на один аркуш
+  body.setPageWidth(595.3).setPageHeight(841.9).setMarginTop(28).setMarginBottom(28).setMarginLeft(40).setMarginRight(34);
 
-  body.appendParagraph(work).setHeading(DocumentApp.ParagraphHeading.HEADING1);
-  body.appendParagraph('Учень: ' + first.nm + '    Клас: ' + first.cl + '    Навчальний рік: ' + year + '    Підручник: ' + first.prog);
-  body.appendParagraph('Зараховано: ' + best.grade + ' з 12 (спроба ' + best.n + ', ' + best.date + ')').editAsText().setBold(true);
+  para(body, work, 14, true, DocumentApp.ParagraphHeading.HEADING1);
+  para(body, 'Учень: ' + first.nm + '    Клас: ' + first.cl + '    Навчальний рік: ' + year + '    Підручник: ' + first.prog, 9.5);
+  para(body, 'Зараховано: ' + best.grade + ' з 12 (спроба ' + best.n + ', ' + best.date + ')', 10.5, true).setSpacingAfter(4);
 
   var t = [['Спроба', 'Дата і час', 'Правильних', 'Бали за відповіді', 'Зниження', 'Оцінка']];
   tries.forEach(function (x) { t.push([String(x.n), x.date + ' ' + x.time, x.c + ' з ' + x.t, String(x.raw), x.pen ? '−' + x.pen : '0', String(x.grade)]); });
@@ -120,28 +121,52 @@ function buildReport(nm, cl, year, work) {
   var answers = answersSheet(), al = answers.getLastRow();
   var all = al > 1 ? answers.getRange(2, 1, al - 1, AHEAD.length).getDisplayValues() : [];
   (DETAILS === 'all' ? tries : [best]).forEach(function (x) {
-    body.appendParagraph('Спроба ' + x.n + ' — ' + x.date + ', ' + x.time + '. Оцінка ' + x.grade + ' з 12, правильних ' + x.c + ' з ' + x.t)
-      .setHeading(DocumentApp.ParagraphHeading.HEADING2);
+    para(body, 'Спроба ' + x.n + ' — ' + x.date + ', ' + x.time + '. Оцінка ' + x.grade + ' з 12, правильних ' + x.c + ' з ' + x.t,
+      11, true, DocumentApp.ParagraphHeading.HEADING2).setSpacingBefore(8).setSpacingAfter(4);
     var rows = all.filter(function (r) { return String(r[0]) === x.id; });
-    if (!rows.length) { body.appendParagraph('Відповіді цієї спроби не збережено.'); return; }
+    if (!rows.length) { para(body, 'Відповіді цієї спроби не збережено.', 9.5); return; }
     var at = [['№', 'Питання', 'Відповідь учня', 'Правильна відповідь', '']];
-    rows.forEach(function (r) { at.push([String(r[1]), String(r[3]) + '\n(рівень ' + r[2] + ')', String(r[4]) || '—', String(r[5]), r[6] === 'правильно' ? '✓' : '✗']); });
+    rows.forEach(function (r) { at.push([String(r[1]), String(r[3]) + ' (рівень ' + r[2] + ')', String(r[4]) || '—', String(r[5]), r[6] === 'правильно' ? '✓' : '✗']); });
     var a = body.appendTable(at);
     styleTable(a);
-    [28, 200, 110, 110, 22].forEach(function (w, k) { a.setColumnWidth(k, w); });
-    rows.forEach(function (r, k) { if (r[6] !== 'правильно') a.getRow(k + 1).getCell(4).editAsText().setForegroundColor('#c62828'); else a.getRow(k + 1).getCell(4).editAsText().setForegroundColor('#2e7d32'); });
+    [22, 265, 110, 102, 22].forEach(function (w, k) { a.setColumnWidth(k, w); });
+    rows.forEach(function (r, k) { a.getRow(k + 1).getCell(4).editAsText().setForegroundColor(r[6] !== 'правильно' ? '#c62828' : '#2e7d32'); });
   });
-  body.appendParagraph('');
-  body.appendParagraph('Учитель: ____________________        Дата: ____________');
+  para(body, 'Учитель: ____________________        Дата: ____________', 10).setSpacingBefore(14);
   // перший порожній абзац, який лишає clear(), прибираємо
   if (body.getNumChildren() > 1 && body.getChild(0).getType() === DocumentApp.ElementType.PARAGRAPH && body.getChild(0).asParagraph().getText() === '') body.getChild(0).removeFromParent();
+  // абзаци, які Документи додають після таблиць, — мінімальні, щоб не було зайвих відступів
+  for (var i = 0; i < body.getNumChildren(); i++) {
+    var el = body.getChild(i);
+    if (el.getType() === DocumentApp.ElementType.PARAGRAPH && el.asParagraph().getText() === '')
+      try { el.asParagraph().setSpacingBefore(0).setSpacingAfter(0).setLineSpacing(1).editAsText().setFontSize(2); } catch (err) { /* не критично */ }
+  }
   doc.saveAndClose();
 }
+// абзац звіту без стандартних великих відступів Google Документів
+function para(body, text, size, bold, heading) {
+  var p = body.appendParagraph(text);
+  if (heading) p.setHeading(heading);
+  p.setSpacingBefore(0).setSpacingAfter(2).setLineSpacing(1.05);
+  p.editAsText().setFontSize(size).setBold(!!bold).setForegroundColor('#000000');
+  return p;
+}
+// компактна таблиця: дрібніший шрифт, малі внутрішні відступи клітинок
 function styleTable(tbl) {
   tbl.setBorderColor('#9e9e9e');
-  tbl.editAsText().setFontSize(9);
-  var h = tbl.getRow(0); h.editAsText().setBold(true);
-  for (var i = 0; i < h.getNumCells(); i++) h.getCell(i).setBackgroundColor('#e8eef7');
+  tbl.editAsText().setFontSize(8.5);
+  for (var r = 0; r < tbl.getNumRows(); r++) {
+    var row = tbl.getRow(r);
+    for (var c = 0; c < row.getNumCells(); c++) {
+      var cell = row.getCell(c).setPaddingTop(1.5).setPaddingBottom(1.5).setPaddingLeft(3).setPaddingRight(3);
+      for (var k = 0; k < cell.getNumChildren(); k++) {
+        if (cell.getChild(k).getType() === DocumentApp.ElementType.PARAGRAPH)
+          cell.getChild(k).asParagraph().setSpacingBefore(0).setSpacingAfter(0).setLineSpacing(1);
+      }
+      if (r === 0) cell.setBackgroundColor('#e8eef7');
+    }
+  }
+  tbl.getRow(0).editAsText().setBold(true);
 }
 function reportFolder(year, cl) {
   var parents = DriveApp.getFileById(SPREADSHEET_ID).getParents();
