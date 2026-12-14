@@ -7,6 +7,8 @@
  * відповіді); вкладки — у порядку здачі, остання здана робота — крайня права вкладка. Службова прихована вкладка «Відповіді» потрібна для документів. Для кожного
  * учня й роботи створюється Google Документ формату A4 для друку — у папці
  * «Підсумкові роботи — звіти» / навчальний рік / клас (поруч із таблицею).
+ * Скасовані учнями роботи записуються на окрему вкладку «Скасовані» (і рядком у вкладку учня):
+ * вони не оцінюються й не рахуються як спроби.
  */
 var TOKEN = 'XTE_DTKdFIRq';   // той самий код, що й RESULTS.token у index.html
 var SHEET = 'Результати';
@@ -22,6 +24,9 @@ var AI_MIN = 3, AI_SHARE = 0.4;
 // кожна перездача знижує оцінку ще на STEP; MAX — усього спроб (як RETAKE на сайті)
 var STEP = 1, MAX = 5;
 var ANSWERS = 'Відповіді';
+var CANCELS = 'Скасовані';
+var CHEAD = ['Дата', 'Час', 'Навчальний рік', 'Учень', 'Клас', 'Клас за програмою', 'Підручник', 'Робота',
+  'Відповідей до скасування', 'Усього питань', 'Тривалість, хв', 'Виходи зі сторінки', 'Поза сторінкою', 'Пастка ШІ', 'ID'];
 var AHEAD = ['ID спроби', '№', 'Рівень', 'Питання', 'Відповідь учня', 'Правильна відповідь', 'Результат'];
 var REPORTS = 'Підсумкові роботи — звіти';
 // які спроби показувати в документі детально: 'best' — лише найкращу, 'all' — усі
@@ -30,6 +35,7 @@ var DETAILS = 'best';
 function doPost(e) {
   var d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return out('bad json'); }
+  if (d && d.cancel && d.ctoken === TOKEN) return cancelled(d);   // скасована робота — окремо, без оцінки
   if (!d || d.token !== TOKEN) return out('bad token');
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -145,7 +151,7 @@ function reportFolder(year, cl) {
 }
 function sub(parent, name) { var it = parent.getFoldersByName(name); return it.hasNext() ? it.next() : parent.createFolder(name); }
 /* ---------- Вкладка учня: «Прізвище І.Б.», усі спроби підряд ---------- */
-var SERVICE = [SHEET, ANSWERS, 'Помилки'];
+var SERVICE = [SHEET, ANSWERS, CANCELS, 'Помилки'];
 var SHEAD = ['№', 'Рівень', 'Питання', 'Відповідь учня', 'Правильна відповідь', 'Результат'];
 // «Остолош Владислав Васильович» → «Остолош В.В.»
 function shortName(nm) {
@@ -209,6 +215,48 @@ function rebuildStudentTabs() {
     sh.getRange(i + 2, 4).setRichTextValue(SpreadsheetApp.newRichTextValue().setText(r[3]).setLinkUrl('#gid=' + tab.getSheetId()).build());
   });
   Logger.log('Готово: вкладки учнів створено.');
+}
+
+/* ---------- Скасовані роботи: окрема вкладка, без оцінки й без зарахування спроби ---------- */
+function cancelled(d) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    var sh = ss.getSheetByName(CANCELS) || ss.insertSheet(CANCELS);
+    if (sh.getLastRow() === 0) { sh.appendRow(CHEAD); sh.setFrozenRows(1); sh.getRange(1, 1, 1, CHEAD.length).setFontWeight('bold'); }
+    var last = sh.getLastRow(), id = clean(d.id);
+    if (last > 1 && sh.getRange(2, CHEAD.length, last - 1, 1).getValues().some(function (r) { return String(r[0]) === id; })) return out('duplicate');
+    var when = new Date(d.iso || Date.now()), year = schoolYear(when);
+    var ans = Number(d.ans) || 0, hit = Number(d.ai) || 0, lv = Number(d.lv) || 0;
+    sh.appendRow([
+      Utilities.formatDate(when, 'Europe/Kyiv', 'dd.MM.yyyy'),
+      Utilities.formatDate(when, 'Europe/Kyiv', 'HH:mm'),
+      year, clean(d.nm), clean(d.cl), Number(d.g) || '', clean(d.prog), clean(d.work),
+      ans, Number(d.t) || 0, Number(d.dur) || '', lv, fmtSec(d.lvs), d.ait ? hit + ' з ' + ans : '', id
+    ]);
+    var lr = sh.getLastRow();
+    if (lv > 0) sh.getRange(lr, 12, 1, 2).setBackground('#fff2cc');
+    if (ans && hit >= AI_MIN && hit >= AI_SHARE * ans) sh.getRange(lr, 14).setBackground('#f4cccc');
+    try {   // ім'я учня — посилання на його вкладку
+      var tab = noteCancelInStudentTab(d, year, ans, hit, lv);
+      sh.getRange(lr, 4).setRichTextValue(SpreadsheetApp.newRichTextValue().setText(clean(d.nm)).setLinkUrl('#gid=' + tab.getSheetId()).build());
+    } catch (err) { logError('Скасування ' + d.nm + ': ' + err); }
+  } finally { lock.releaseLock(); }
+  return out('ok');
+}
+// рядок про скасовану роботу у вкладці учня, щоб уся історія учня була в одному місці
+function noteCancelInStudentTab(d, year, ans, hit, lv) {
+  var sh = studentSheet(d.nm, d.cl), id = clean(d.id);
+  if (sh.createTextFinder(id).matchEntireCell(true).findNext()) return sh;   // уже записано
+  var when = new Date(d.iso || Date.now());
+  var text = clean(d.work) + ' · Скасована робота · ' + Utilities.formatDate(when, 'Europe/Kyiv', 'dd.MM.yyyy HH:mm') +
+    ' · клас ' + clean(d.cl) + ' · ' + year + ' · відповідей ' + ans + ' з ' + (Number(d.t) || 0) +
+    ' · виходів зі сторінки: ' + lv + (lv ? ' (' + fmtSec(d.lvs) + ')' : '') + (d.ait ? ' · пастка ШІ: ' + hit + ' з ' + ans : '') + ' · не оцінюється';
+  var row = sh.getLastRow() + 2;
+  sh.getRange(row, 1, 1, 5).merge().setValue(text).setFontWeight('bold').setBackground('#fce5cd').setWrap(true);
+  sh.getRange(row, 6).setValue(id).setFontColor('#999999').setFontSize(8).setBackground('#fce5cd');
+  return sh;
 }
 
 function answersSheet() {

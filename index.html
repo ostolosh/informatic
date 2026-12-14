@@ -82194,7 +82194,7 @@ GRADES.forEach(function (g) {
 
 /* ---------- Сховище результатів ---------- */
 var KEY = 'infosite.v1';
-function defState() { return { profile: { name: '', cls: '' }, w: { test: 40, prac: 60 }, res: {}, fin: {}, fl: [], q: [] }; }
+function defState() { return { profile: { name: '', cls: '' }, w: { test: 40, prac: 60 }, res: {}, fin: {}, fl: [], fc: [], q: [] }; }
 var S = defState();
 try {
   var raw = window.localStorage.getItem(KEY);
@@ -82205,6 +82205,7 @@ try {
     S.res = o.res || {};
     S.fin = o.fin || {};
     S.fl = o.fl || [];
+    S.fc = o.fc || [];
     S.q = o.q || [];
   }
 } catch (e) { /* працюємо в пам’яті */ }
@@ -83078,6 +83079,23 @@ function finSend() {
 }
 window.addEventListener('online', finSend);
 setTimeout(finSend, 1500);
+// скасована робота: не оцінюється й не рахується як спроба, але вчитель бачить, коли її скасовано,
+// скільки було відповідей і виходів зі сторінки. Поле ctoken замість token: старий скрипт таблиці
+// такий запис просто ігнорує, тож у «Результатах» не з’явиться зайвий рядок з оцінкою.
+function finCancelSave() {
+  var st = S.fin[run.key] || {}, F = run.fin, now = new Date();
+  if ($('#qform')) run.ans = readAnswers();
+  var lv = st.lv || { n: 0, ms: 0 }, th = trapHits(), done = ansCount(run.ans || {});
+  if (st.at) lv = { n: lv.n, ms: lv.ms + Math.max(0, now.getTime() - st.at) };   // скасовано, не повернувшись на сторінку
+  var rec = { k: run.key, g: F.g, prog: F.prog, kind: F.kind, nm: F.nm, cl: F.cl, ans: done, t: run.qs.length,
+    d: today(), tm: now.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' }),
+    dur: Math.max(1, Math.round((now.getTime() - (st.start || now.getTime())) / 60000)), lv: lv.n, lvs: Math.round(lv.ms / 1000) };
+  rec.id = 'x' + now.getTime().toString(36) + Math.random().toString(36).slice(2, 7);
+  S.fc.push(rec);
+  S.q.push({ cancel: true, ctoken: RESULTS.token, id: rec.id, iso: now.toISOString(), nm: rec.nm, cl: rec.cl, g: rec.g, prog: PROG[rec.prog].name,
+    work: FIN[rec.kind].title + ', ' + rec.g + ' клас', ans: rec.ans, t: rec.t, dur: rec.dur, lv: rec.lv, lvs: rec.lvs, ai: th.hit, ait: th.tot });
+  save(); finSend();
+}
 // питання й відповіді спроби — для друкованого звіту в Google Документі вчителя
 function finAnsText(q, a) {
   var opt = function (i) { return String(q.options[+i]).replace(/[*`]/g, ''); };
@@ -83148,21 +83166,33 @@ function finWrongHtml() {
 }
 function finTitle(x) { return FIN[x.kind].title + ', ' + x.g + ' клас (' + PROG[x.prog].name + ')'; }
 function finJournalHtml(withReset) {
-  if (!S.fl.length) return '';
-  var h = '<div class="sect-h"><h2>Підсумкові роботи на цьому комп’ютері</h2><p class="num">Записів: ' + S.fl.length + '. Жирним — оцінка, що зараховується: найкраща в учня з урахуванням зниження за перездачу</p></div>';
+  if (!S.fl.length && !S.fc.length) return '';
+  var h = '<div class="sect-h"><h2>Підсумкові роботи на цьому комп’ютері</h2>' + (S.fl.length ? '<p class="num">Записів: ' + S.fl.length + '. Жирним — оцінка, що зараховується: найкраща в учня з урахуванням зниження за перездачу</p>' : '') + '</div>';
   if (RESULTS.url) h += '<p class="muted">' + (S.q.length ? 'Ще не надіслано в Google Таблицю вчителя: ' + S.q.length + '. Надішлеться, щойно з’явиться інтернет.' : 'Усі результати надіслано в Google Таблицю вчителя.') + '</p>';
-  h += '<div class="tbl"><table><thead><tr><th>Учень</th><th>Клас</th><th>Робота</th><th class="n">Оцінка</th><th class="n">Спроба</th><th>Дата і час</th><th class="n">Хв</th><th class="n">Виходи зі сторінки</th></tr></thead><tbody>';
-  var best = {};
-  S.fl.forEach(function (x) { var w = x.k + '|' + finWho(x.nm, x.cl); if (!best[w] || x.p > best[w].p) best[w] = x; });
-  S.fl.slice().reverse().forEach(function (x) {
-    var top = best[x.k + '|' + finWho(x.nm, x.cl)] === x, pen = x.pen ? ' <small>(' + x.raw + ' − ' + x.pen + ')</small>' : '';
-    h += '<tr><td>' + esc(x.nm) + '</td><td>' + esc(x.cl) + '</td><td>' + esc(finTitle(x)) + '</td><td class="n">' + (top ? '<b>' + x.p + '</b>' : x.p) + pen + '</td><td class="n">' + (x.n > 1 ? x.n + ' <small>повторна</small>' : '1') + '</td><td>' + esc(x.d + ', ' + x.tm) + '</td><td class="n">' + x.dur + '</td><td class="n">' + (x.lv == null ? '—' : x.lv + (x.lv ? ' <small>(' + fmtSec(x.lvs) + ')</small>' : '')) + '</td></tr>';
-  });
-  return h + '</tbody></table></div><div class="testbar"><button type="button" class="btn" data-a="copyfin">Скопіювати для Excel</button>' + (withReset ? resetCtlHtml() : '') + '</div>';
+  if (S.fl.length) {
+    h += '<div class="tbl"><table><thead><tr><th>Учень</th><th>Клас</th><th>Робота</th><th class="n">Оцінка</th><th class="n">Спроба</th><th>Дата і час</th><th class="n">Хв</th><th class="n">Виходи зі сторінки</th></tr></thead><tbody>';
+    var best = {};
+    S.fl.forEach(function (x) { var w = x.k + '|' + finWho(x.nm, x.cl); if (!best[w] || x.p > best[w].p) best[w] = x; });
+    S.fl.slice().reverse().forEach(function (x) {
+      var top = best[x.k + '|' + finWho(x.nm, x.cl)] === x, pen = x.pen ? ' <small>(' + x.raw + ' − ' + x.pen + ')</small>' : '';
+      h += '<tr><td>' + esc(x.nm) + '</td><td>' + esc(x.cl) + '</td><td>' + esc(finTitle(x)) + '</td><td class="n">' + (top ? '<b>' + x.p + '</b>' : x.p) + pen + '</td><td class="n">' + (x.n > 1 ? x.n + ' <small>повторна</small>' : '1') + '</td><td>' + esc(x.d + ', ' + x.tm) + '</td><td class="n">' + x.dur + '</td><td class="n">' + (x.lv == null ? '—' : x.lv + (x.lv ? ' <small>(' + fmtSec(x.lvs) + ')</small>' : '')) + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+  }
+  if (S.fc.length) {
+    h += '<h3 style="margin:22px 0 10px">Скасовані роботи: ' + S.fc.length + '</h3><p class="muted" style="margin:0 0 10px">Скасовані роботи не оцінюються й не рахуються як спроби.</p>' +
+      '<div class="tbl"><table class="fc"><thead><tr><th>Учень</th><th>Клас</th><th>Робота</th><th class="n">Відповідей</th><th>Дата і час</th><th class="n">Хв</th><th class="n">Виходи зі сторінки</th></tr></thead><tbody>';
+    S.fc.slice().reverse().forEach(function (x) {
+      h += '<tr><td>' + esc(x.nm) + '</td><td>' + esc(x.cl) + '</td><td>' + esc(finTitle(x)) + '</td><td class="n">' + x.ans + ' з ' + x.t + '</td><td>' + esc(x.d + ', ' + x.tm) + '</td><td class="n">' + x.dur + '</td><td class="n">' + x.lv + (x.lv ? ' <small>(' + fmtSec(x.lvs) + ')</small>' : '') + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+  }
+  return h + '<div class="testbar"><button type="button" class="btn" data-a="copyfin">Скопіювати для Excel</button>' + (withReset ? resetCtlHtml() : '') + '</div>';
 }
 function finTSV() {
   var out = [['Учень', 'Клас', 'Робота', 'Оцінка', 'Бали за відповіді', 'Зниження за перездачу', 'Правильних', 'Спроба', 'Дата', 'Час', 'Тривалість, хв', 'Виходи зі сторінки', 'Поза сторінкою, с'].join('\t')];
   S.fl.forEach(function (x) { out.push([x.nm, x.cl, finTitle(x), x.p, x.raw != null ? x.raw : x.p, x.pen ? x.raw - x.p : 0, x.c + ' з ' + x.t, x.n, x.d, x.tm, x.dur, x.lv == null ? '' : x.lv, x.lvs == null ? '' : x.lvs].join('\t')); });
+  S.fc.forEach(function (x) { out.push([x.nm, x.cl, finTitle(x), 'скасовано', '', '', 'відповідей ' + x.ans + ' з ' + x.t, '', x.d, x.tm, x.dur, x.lv, x.lvs].join('\t')); });
   return out.join('\n');
 }
 
@@ -83250,7 +83280,7 @@ function viewZhurnal() {
     '<p class="muted" style="max-width:70ch;margin-top:10px">Тут зібрано бали за тести, практичні роботи, контрольні та підсумкові роботи. Дані зберігаються лише в цьому браузері. Щоб передати вчителеві, скопіюйте таблицю й вставте в Excel чи Google Таблиці.</p>';
   h += '<div class="form"><label for="p-name">Прізвище та ім’я<input id="p-name" type="text" value="' + esc(S.profile.name) + '" data-a="profile" autocomplete="name"></label>' +
     '<label for="p-cls">Клас<input id="p-cls" type="text" value="' + esc(S.profile.cls) + '" data-a="profile" placeholder="Наприклад, 8-А"></label></div>';
-  if (!rows.length) return h + (S.fl.length ? '' : '<div class="empty-state" style="margin-top:20px">Результатів ще немає. Пройдіть тест або оцініть практичну роботу, і вони з’являться тут.</div>') + finJournalHtml(true);
+  if (!rows.length) return h + (S.fl.length || S.fc.length ? '' : '<div class="empty-state" style="margin-top:20px">Результатів ще немає. Пройдіть тест або оцініть практичну роботу, і вони з’являться тут.</div>') + finJournalHtml(true);
   var sum = 0, n = 0; rows.forEach(function (x) { if (x.f != null) { sum += x.f; n++; } });
   var avg = n ? Math.round(10 * sum / n) / 10 : null;
   h += '<div class="sect-h"><h2>Результати</h2><p class="num">Записів: ' + rows.length + (avg != null ? ' · середній бал ' + String(avg).replace('.', ',') : '') + '</p></div>';
@@ -83342,15 +83372,15 @@ function onClick(e) {
     finStart(rr, run.fin.nm, run.fin.cl); rerenderPanel();
   }
   else if (act === 'fincancel') {
-    if (!a.getAttribute('data-sure')) { a.setAttribute('data-sure', '1'); a.textContent = 'Відповіді буде втрачено. Натисніть ще раз'; return; }
-    if (run && run.fin) delete S.fin[run.key];
-    save(); run = null; rerenderPanel(); toast('Роботу скасовано');
+    if (!a.getAttribute('data-sure')) { a.setAttribute('data-sure', '1'); a.textContent = 'Відповіді буде втрачено' + (RESULTS.url ? ', а вчитель побачить скасування' : '') + '. Натисніть ще раз'; return; }
+    if (run && run.fin) { finCancelSave(); delete S.fin[run.key]; }
+    save(); run = null; rerenderPanel(); toast('Роботу скасовано' + (RESULTS.url ? '. Запис про скасування отримає вчитель' : ''));
   } else if (act === 'install') doInstall();
   else if (act === 'copyfin') copyText(finTSV(), 'Таблицю підсумкових скопійовано');
   else if (act === 'copytable') copyText(tableTSV(), 'Таблицю скопійовано');
   else if (act === 'resetask') { confirmReset = true; render(); }
   else if (act === 'resetno') { confirmReset = false; render(); }
-  else if (act === 'resetyes') { S.res = {}; S.fin = {}; S.fl = []; save(); confirmReset = false; pr = { id: null, vals: [] }; run = null; render(); toast('Журнал очищено'); }
+  else if (act === 'resetyes') { S.res = {}; S.fin = {}; S.fl = []; S.fc = []; save(); confirmReset = false; pr = { id: null, vals: [] }; run = null; render(); toast('Журнал очищено'); }
 }
 function onSubmit(e) {
   if (e.target.id !== 'qform') return;
