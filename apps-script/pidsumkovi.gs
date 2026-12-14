@@ -13,8 +13,12 @@ var SHEET = 'Результати';
 // таблиця «Підсумкові роботи — результати учнів» (працює, навіть якщо скрипт створено не з таблиці)
 var SPREADSHEET_ID = '1XHa5DTVxuqfn9ZaI-NRXyhAvvCmhdaQ44qqQJAIPUwo';
 var HEAD = ['Дата', 'Час', 'Навчальний рік', 'Учень', 'Клас', 'Клас за програмою', 'Підручник', 'Робота',
-  'Оцінка', 'Бали за відповіді', 'Зниження за перездачу', 'Правильних', 'Усього питань', 'Спроба', 'Тривалість, хв', 'ID'];
+  'Оцінка', 'Бали за відповіді', 'Зниження за перездачу', 'Правильних', 'Усього питань', 'Спроба', 'Тривалість, хв', 'ID',
+  'Виходи зі сторінки', 'Поза сторінкою', 'Пастка ШІ'];
 var ID_COL = 15;                    // номер колонки ID, рахуючи з 0
+var LV_COL = 16, AI_COL = 18;       // виходи зі сторінки й пастка ШІ (колонки Q і S)
+// пастка ШІ: від скількох збігів (і частки від усіх питань) рядок підсвічується
+var AI_MIN = 3, AI_SHARE = 0.4;
 // кожна перездача знижує оцінку ще на STEP; MAX — усього спроб (як RETAKE на сайті)
 var STEP = 1, MAX = 5;
 var ANSWERS = 'Відповіді';
@@ -50,8 +54,12 @@ function doPost(e) {
       Utilities.formatDate(when, 'Europe/Kyiv', 'HH:mm'),
       year, clean(d.nm), clean(d.cl), Number(d.g) || '', clean(d.prog), clean(d.work),
       grade, raw, raw - grade, Number(d.c) || 0, Number(d.t) || 0,
-      n === 1 ? 1 : n > MAX ? n + ' (понад ліміт)' : n + ' (повторна)', Number(d.dur) || '', clean(d.id)
+      n === 1 ? 1 : n > MAX ? n + ' (понад ліміт)' : n + ' (повторна)', Number(d.dur) || '', clean(d.id),
+      d.lv == null ? '' : Number(d.lv) || 0, d.lvs == null ? '' : fmtSec(d.lvs), d.ait ? (Number(d.ai) || 0) + ' з ' + Number(d.ait) : ''
     ]);
+    var lr = sh.getLastRow();
+    if (Number(d.lv) > 0) sh.getRange(lr, LV_COL + 1, 1, 2).setBackground('#fff2cc');
+    if (d.ait && Number(d.ai) >= AI_MIN && Number(d.ai) >= AI_SHARE * Number(d.ait)) sh.getRange(lr, AI_COL + 1).setBackground('#f4cccc');
     var arows = [];
     if (d.qa && d.qa.length) {
       var ash = answersSheet();
@@ -178,6 +186,8 @@ function writeStudentTab(r, qa) {
   sh.getRange(row + 1, 1, 1, 5).merge().setValue('Оцінка: ' + r[8] + ' з 12 · бали за відповіді ' + r[9] +
     (Number(r[10]) ? ' − ' + r[10] + ' за перездачу' : '') + ' · правильних ' + r[11] + ' з ' + r[12] + (r[14] ? ' · ' + r[14] + ' хв' : ''))
     .setFontWeight('bold');
+  if (r[LV_COL] !== '' || r[AI_COL]) sh.getRange(row, 7).setValue('Виходи зі сторінки: ' + (r[LV_COL] || 0) + (Number(r[LV_COL]) ? ' (' + r[LV_COL + 1] + ')' : '') +
+    (r[AI_COL] ? ' · пастка ШІ: ' + r[AI_COL] : '')).setFontColor('#7f6000');
   if (!qa.length) { sh.getRange(row + 2, 1, 1, 5).merge().setValue('Відповіді цієї спроби не надсилалися (стара версія сайту).').setFontColor('#999999'); return sh; }
   sh.getRange(row + 2, 1, 1, SHEAD.length).setValues([SHEAD]).setFontWeight('bold').setBackground('#eeeeee');
   var body = qa.map(function (x) { return [x[1], x[2], clean(x[3], 3000), clean(x[4], 1000), clean(x[5], 1000), x[6] === 'правильно' ? '✓ правильно' : '✗ неправильно']; });
@@ -252,7 +262,15 @@ function sheet() {
   var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   var sh = ss.getSheetByName(SHEET) || ss.insertSheet(SHEET);
   if (sh.getLastRow() === 0) { sh.appendRow(HEAD); sh.setFrozenRows(1); sh.getRange(1, 1, 1, HEAD.length).setFontWeight('bold'); }
+  // таблиця зі старої версії: дописуємо нові заголовки праворуч
+  else if (sh.getRange(1, HEAD.length).getValue() === '') sh.getRange(1, 1, 1, HEAD.length).setValues([HEAD]).setFontWeight('bold');
   return sh;
+}
+// секунди → «1 хв 40 с»
+function fmtSec(sec) {
+  sec = Math.round(Number(sec) || 0);
+  var m = Math.floor(sec / 60), x = sec % 60;
+  return m ? m + ' хв' + (x ? ' ' + x + ' с' : '') : x + ' с';
 }
 function norm(s) { return String(s || '').toLowerCase().replace(/[\s'’ʼ`.\-–—]+/g, ''); }
 // текст, а не формула: захист від рядків, що починаються з = + - @
