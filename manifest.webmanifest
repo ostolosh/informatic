@@ -1,0 +1,31 @@
+{
+  "id": "./",
+  "name": "Інформатика 5–11",
+  "short_name": "Інформатика",
+  "description": "Конспекти, тести й практичні роботи з інформатики для 5–11 класів за програмами Ривкінда, Морзе та Бондаренка, 12-бальне оцінювання. Працює й без інтернету.",
+  "lang": "uk",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0F1115",
+  "theme_color": "#0F1115",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Підсумкові роботи", "url": "./#pidsumkovi", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Презентації", "url": "./#prezentacii", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Журнал", "url": "./#zhurnal", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ],
+  "screenshots": [
+    { "src": "icons/screen-home.jpg", "sizes": "800x1720", "type": "image/jpeg", "form_factor": "narrow", "label": "Головна: вибір класу й пошук теми" },
+    { "src": "icons/screen-topic.jpg", "sizes": "800x1720", "type": "image/jpeg", "form_factor": "narrow", "label": "Конспект теми" },
+    { "src": "icons/screen-test.jpg", "sizes": "800x1720", "type": "image/jpeg", "form_factor": "narrow", "label": "Тест за рівнями досягнень" },
+    { "src": "icons/screen-wide.jpg", "sizes": "1280x800", "type": "image/jpeg", "form_factor": "wide", "label": "Інформатика 5–11 на комп’ютері" }
+  ]
+}
