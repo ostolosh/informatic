@@ -86,6 +86,31 @@ function doPost(e) {
 }
 
 /* ---------- Документи для друку ---------- */
+// логотип сайту (PNG у base64) для першого рядка звіту
+var LOGO = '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';
 function buildReport(nm, cl, year, work) {
   var who = norm(nm) + '|' + norm(cl), sh = sheet(), last = sh.getLastRow();
   if (last < 2) return;
@@ -108,7 +133,9 @@ function buildReport(nm, cl, year, work) {
   // A4 з невеликими полями (1 см згори й знизу), щоб звіт уміщався на один аркуш
   body.setPageWidth(595.3).setPageHeight(841.9).setMarginTop(28).setMarginBottom(28).setMarginLeft(40).setMarginRight(34);
 
-  para(body, work, 14, true, DocumentApp.ParagraphHeading.HEADING1);
+  var head = para(body, '  ' + work, 14, true, DocumentApp.ParagraphHeading.HEADING1);
+  try { head.insertInlineImage(0, Utilities.newBlob(Utilities.base64Decode(LOGO), 'image/png', 'logo.png')).setWidth(26).setHeight(26); }
+  catch (err) { logError('Логотип у звіті: ' + err); } // звіт важливіший за логотип
   para(body, 'Учень: ' + first.nm + '    Клас: ' + first.cl + '    Навчальний рік: ' + year + '    Підручник: ' + first.prog, 9.5);
   para(body, 'Зараховано: ' + best.grade + ' з 12 (спроба ' + best.n + ', ' + best.date + ')', 10.5, true).setSpacingAfter(4);
 
