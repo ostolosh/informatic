@@ -795,6 +795,7 @@ html.nv-lock{overflow:hidden}
 /* спільне */
 [class*=" iv-"].nv .nv-head p{text-wrap:balance}.iv-learn .nv-say,.iv-ciph .nv-say{min-height:1.6em;margin:0}
 .iv-row{display:flex;flex-wrap:wrap;gap:8px}
+.iv-lg,.iv-sm{font-style:normal}.iv-sm{display:none}
 .iv-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .iv-ctl .nvb.go{min-width:126px}
 .iv-rng{display:grid;grid-template-columns:auto minmax(90px,1fr) 46px;align-items:center;gap:12px;font-size:15px}
@@ -867,27 +868,101 @@ html.nv-lock{overflow:hidden}
 .iv-knob{display:grid;gap:12px;padding:16px 18px;background:var(--surface);align-self:stretch;align-content:center;border-left:1px solid var(--line)}
 .iv-knob .iv-rng{grid-template-columns:76px minmax(0,1fr) 46px}
 .iv-chk{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px;cursor:pointer}.iv-chk input{width:20px;height:20px;accent-color:var(--brand);margin:0;flex:none}
-.nv.full .iv-map,.nv.full .iv-field{max-height:calc(100vh - 330px)}.nv.full .iv-draw{height:calc(100vh - 320px)}.nv.full .iv-whl svg{max-height:max(270px,calc(100vh - 292px))}
-@media (min-width:1000px){.nv.full.iv-learn .nv-body{grid-template-columns:clamp(320px,calc(100vh - 400px),720px) minmax(0,1fr);align-content:start}.nv.full:not(.iv-tree):not(.iv-life):not(.iv-mus) .nv-body,.nv.full .iv-grid,.nv.full .iv-code,.nv.full .iv-rules{padding-left:32px;padding-right:32px}.nv.full .iv-grid button{height:clamp(38px,6.2vh,64px)}.nv.full .iv-txt textarea{font-size:24px}.nv.full .iv-out{font-size:40px}}
+/* вишиванка: полотно світле в обох темах */
+.iv-emb .nv-body{display:grid;grid-template-columns:minmax(0,1fr) 384px;align-items:center}
+.iv-cloth{display:block;width:100%;height:clamp(320px,calc(100vh - 360px),600px);padding:14px}
+.iv-sew{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:10px 8px;padding:14px 18px;background:var(--surface);align-self:stretch;align-content:center;border-left:1px solid var(--line)}
+.iv-ed{display:block;width:min(100%,max(212px,calc(100vh - 534px)));margin-left:auto;aspect-ratio:1;touch-action:none;cursor:crosshair}.iv-mir,.iv-set,.iv-sew .iv-rng{grid-column:1/-1}
+.iv-ln0,.iv-ln,.co,.cv,.lin{fill:#FDFCF7}.iv-ln,.co{stroke:#4A473F;stroke-width:1.5;stroke-linejoin:round}
+.iv-st{fill:none;stroke-width:.3;stroke-linecap:round}
+.iv-emb .fo{fill:none;stroke:#CFC9B8;stroke-width:1.3;stroke-linecap:round}.iv-emb .ti{fill:none;stroke:#D7263D;stroke-width:2.2;stroke-linecap:round}.iv-emb .ta{fill:#D7263D}
+.iv-emb .ro{fill:none;stroke:#94714A;stroke-width:7;stroke-linecap:round}.iv-emb .rk{fill:#94714A}.iv-emb .fr{stroke:#C4BDA9;stroke-width:1.2}
+.nv.iv-emb .gr{fill:none;stroke:#DCD7C8}.iv-emb .fm{fill:none;stroke:#D7263D;stroke-width:.4}.iv-emb .dg{stroke:#B9B29F;stroke-width:1px;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+.iv-pic .lin{fill:#FDFCF7;stroke:#CFC9B8;stroke-width:1}.iv-pic .iv-st{stroke-width:.3}
+.iv-thr{display:grid;gap:6px;align-content:space-between}.iv-thr button{min-height:40px;padding:0;border:1px solid var(--line);border-radius:10px;background:#FDFCF7;cursor:pointer;display:grid;place-items:center}.iv-thr i{width:22px;height:22px;border-radius:50%}
+.iv-thr button[aria-pressed="true"]{border-color:var(--brand);box-shadow:inset 0 0 0 2px var(--brand)}
+.iv-mir{display:flex;gap:6px}.iv-mir button{flex:1 1 80px;display:grid;justify-items:center;gap:2px;padding:7px 2px 6px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg-2);font:500 13.5px/1.2 var(--f-body);cursor:pointer}
+.iv-mir button[aria-pressed="true"]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);color:var(--fg)}
+.iv-mir button:hover,.iv-thr button:hover{border-color:var(--fg)}
+.iv-sew .iv-rng{grid-template-columns:auto minmax(0,1fr) 30px}
+.iv-set{gap:6px}.iv-set .nvb{flex:1 1 auto;min-height:40px;padding:0 9px;font-size:15px}.nvb[aria-pressed="true"]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+/* острів */
+.iv-isl .nv-body{padding:14px 18px}
+.iv-word{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}.iv-word label{font-weight:600;background:var(--surface)}
+.iv-word input{flex:1 1 200px;max-width:420px;min-width:0;min-height:46px;padding:0 12px;border:1px solid var(--fg-2);border-radius:10px;background:var(--surface);color:var(--fg);font:700 26px var(--f-hand)}
+.iv-isle{position:relative;width:min(100%,max(400px,calc((100vh - 460px)*1.6)));margin:0 auto;border-radius:12px;overflow:hidden;border:2px solid var(--fg)}
+.iv-isle canvas{display:block;width:100%;height:auto;image-rendering:pixelated}.iv-isle svg{position:absolute;inset:0;width:100%;height:100%}.iv-isle .hunt{touch-action:none;cursor:crosshair}
+.iv-isle text{font:700 9px var(--f-hand);fill:#1B2B4B;stroke:#fff;stroke-width:1.6;stroke-linejoin:round;paint-order:stroke}
+.iv-isle .nu text{font-size:17px;text-anchor:middle;stroke:none}.iv-isle .nu .r{fill:#C2182B;font-size:15px}.iv-isle .nu path,.iv-isle .am{fill:none;stroke:#1B2B4B;stroke-width:.9;stroke-linecap:round;stroke-linejoin:round}
+.iv-isle .am{stroke:#C2182B;stroke-width:.35}.iv-isle .rd{fill:none;stroke:#1B2B4B;stroke-width:.45;stroke-dasharray:1.6 1.3}.iv-isle .rd.nw{stroke:#C2182B;stroke-width:.7}.iv-isle .dt{fill:#1B2B4B}.iv-isle .ds{font:700 5px var(--f-body);text-anchor:middle;stroke-width:1.2}
+.iv-isle .xx,.iv-pic .xx{fill:none;stroke:#C2182B;stroke-width:1.7;stroke-linecap:round}.iv-pic .xx{stroke-width:5}
+/* чат-бот */
+.iv-bot .nv-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 28px;padding:16px 18px;align-items:start}
+.iv-bot.ask .iv-wr,.iv-bot.ask .iv-nx,.iv-bot.ask .iv-src{display:none}
+.iv-wr,.iv-own{grid-column:1/-1}.iv-own{display:grid;gap:10px;background:var(--surface);padding:14px;border:1px solid var(--line);border-radius:12px}.iv-own[hidden]{display:none}.iv-own label{font-weight:600}
+.iv-own textarea,.iv-qs textarea{width:100%;padding:10px 12px;border:1px solid var(--fg-2);border-radius:10px;background:var(--surface);color:var(--fg);font:400 17px/1.5 var(--f-body);resize:vertical}
+.iv-line{margin:0;min-height:2.5em;font:700 34px/1.25 var(--f-hand);color:var(--brand);overflow-wrap:anywhere}.iv-line span{color:var(--fg-2)}.iv-bot mark{background:var(--nv-mark);color:inherit;border-radius:4px;padding:0 3px;margin:0 -3px}
+.iv-old{list-style:none;margin:2px 0 0;padding:0;min-height:52px;font:600 20px/26px var(--f-hand);color:var(--fg-2)}.iv-old li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iv-bot .nv-body h3,.iv-his h3,.iv-pt h3,.iv-spin h3{font:600 16px/1.35 var(--f-body);letter-spacing:0;margin:0 0 8px}
+.iv-nx h3{background:var(--surface);width:fit-content}.iv-src{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.iv-cand{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;align-content:start;min-height:216px}
+.iv-cand button{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;padding:0 12px 5px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font:400 16px var(--f-body);cursor:pointer;overflow:hidden;text-align:left}
+.iv-cand button:hover{border-color:var(--fg)}.iv-cand span{min-width:0;overflow-wrap:anywhere;line-height:1.2}.iv-cand b{font-weight:600}.iv-cand small{font-size:13px;color:var(--fg-2)}.iv-cand em{font-style:normal;font-size:14px;color:var(--fg-2)}
+.iv-cand i{position:absolute;left:0;bottom:0;height:5px;background:var(--brand)}.iv-cand .on{border-color:var(--nv-red);box-shadow:inset 0 0 0 1px var(--nv-red)}.iv-cand .on i{background:var(--nv-red)}.iv-cand p{margin:0;align-self:center;color:var(--fg-2);font-size:15px}
+.iv-src ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.iv-src li{font-size:15.5px;line-height:1.5}.iv-src.all{grid-column:1/-1}.iv-src.all li{font-size:17px}.iv-nx[hidden]{display:none}.iv-src li b{color:var(--nv-red)}.iv-src p{margin:8px 0 0;font-size:15px;color:var(--fg-2)}
+/* QR-код: завжди темний на білому, інакше телефон його не прочитає */
+.iv-qr .nv-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;padding:16px 18px;align-items:start}
+.iv-code2{display:block;width:100%;max-height:clamp(290px,calc(100vh - 410px),520px);touch-action:none;cursor:crosshair}
+.pa{fill:#fff}.q1,.iv-pic .q1{fill:#111}.iv-pic .b1{fill:#C2182B}.iv-code2 .dim{opacity:.2}.iv-code2 .q2{fill:#1550D6}.iv-code2 .q3{fill:#CBD9FA}.b1{fill:#C2182B}.b0{fill:#FBCED4}
+.iv-code2 .tg{fill:#fff;stroke:#1550D6;stroke-width:.35}.iv-code2 .sm{fill:#FFD31A}.iv-code2 .sl{fill:none;stroke:#111;stroke-width:.14;stroke-linecap:round}
+.iv-gau{margin:10px auto 0;max-width:420px;background:var(--surface)}.iv-gau>div{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.iv-gau i{display:block;height:100%;width:0;background:var(--brand);transition:width .15s}.iv-gau.no i{background:var(--nv-red)}.iv-gau p{margin:6px 0 0;font-size:15px;text-align:center}
+.iv-qs{display:grid;gap:14px;background:var(--surface);padding:14px;border:1px solid var(--line);border-radius:12px;min-width:0}.iv-qs label,.iv-lv>span{font-weight:600}.iv-qs>label{margin-bottom:-8px}.iv-qs textarea{resize:none}.iv-qs textarea.bad{border-color:var(--nv-red)}
+.iv-lv{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.iv-qs .iv-len{flex-wrap:wrap}.iv-tag label>span{font-weight:400}
+.iv-let{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}.iv-let button{min-width:36px;height:40px;padding:0 6px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--fg);font:500 17px var(--f-body);cursor:pointer}.iv-let button:hover{border-color:var(--fg)}.iv-let button[aria-pressed="true"]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);background:var(--nv-mark)}
+/* малюнок із кіл */
+.iv-kola .iv-draw{touch-action:none;cursor:crosshair;padding:6px}.nv .iv-draw .gh{stroke:var(--nv-vis);stroke-width:3.5}.nv .iv-draw .gh.fl{fill:var(--nv-vis);stroke:none}.nv .iv-draw .ci,.iv-p-kola .ci{stroke:var(--fg-2);stroke-width:.5;opacity:.7}.nv .iv-draw .ar{stroke:var(--fg);stroke-width:.7}
+.nv.iv-kola .iv-draw .al,.iv-p-kola .al{stroke-width:1.8;stroke:var(--brand)}.nv.iv-kola .iv-draw .nw{stroke-width:2.3}.iv-p-kola .nw{stroke-width:1.1}.iv-draw .pt{fill:var(--nv-red)}.iv-draw .hw{font:700 13px var(--f-hand);fill:var(--fg-2);text-anchor:middle}.nv.iv-kola .iv-draw.ink .al{stroke:var(--fg)}
+.iv-few{gap:6px}.iv-few .nvb{flex:1 1 36px;min-width:0;min-height:42px;padding:0 2px}
+.iv-spin ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}.iv-spin li{display:grid;grid-template-columns:50px minmax(0,1fr);align-items:center;gap:12px;min-height:46px;font-size:15px}.iv-spin i{display:block;aspect-ratio:1;border:2px solid var(--fg-2);border-radius:50%;justify-self:center}.iv-spin .off{opacity:.45}
+/* літачки */
+.nv .iv-map .pn,.iv-pic .pn{fill:var(--brand)}.nv .iv-map .cr,.iv-pic .cr{fill:var(--nv-lk)}.nv .iv-map .ph,.iv-pic .ph{fill:var(--nv-red)}
+.nv .iv-map .tl{stroke:var(--nv-lk);stroke-width:.07;opacity:.7}.nv .iv-map .tb,.iv-pic .tb{stroke:var(--nv-red);stroke-width:.16;stroke-dasharray:.6 .45}.iv-pic .tb{stroke-width:2;stroke-dasharray:6 6}
+.iv-gen .iv-cmp{border:1px solid var(--line);border-radius:12px;padding:14px}.iv-isl .iv-ctl{column-gap:22px}.iv-gen .iv-map{max-height:max(300px,calc(100vh - 392px))}.iv-gen .t1,.iv-pic .t1{fill:none;stroke:var(--nv-red);stroke-width:.35}.iv-pic .t1{stroke-width:4}.iv-gen .t2,.iv-pic .t2{fill:var(--nv-red)}.iv-gen .s1{fill:none;stroke:var(--fg-2);stroke-width:.18;stroke-dasharray:.5 .35}
+.iv-gen .hw{font:700 2.1px var(--f-hand);fill:var(--fg-2);text-anchor:middle}
+.iv-his svg{display:block;width:100%;height:auto;overflow:visible}.iv-his p{margin:8px 0 0;font-size:15px;color:var(--fg-2)}.iv-his .al{fill:var(--brand)}.iv-his .nw{fill:var(--nv-red)}.iv-his .ax{fill:none;stroke:var(--line);stroke-width:1}.iv-his .ct{stroke:var(--nv-red);stroke-width:1.5;stroke-dasharray:4 3}.iv-his text{font:500 12px var(--f-body);fill:var(--fg-2);text-anchor:end}
+/* плитки нових проєктів */
+.iv-tile em{font:700 20px/1 var(--f-hand);color:var(--nv-red);margin-left:8px}
+.iv-pic .hw{font:700 34px var(--f-hand);fill:var(--fg)}.iv-pic .mkd{fill:var(--nv-red)}.iv-pic .ct{font:600 13px var(--f-body);fill:var(--fg)}.iv-pic .ct.in{fill:var(--surface)}
+.nv.full .iv-map,.nv.full .iv-field{max-height:max(232px,calc(100vh - 330px))}.nv.full .iv-draw{height:max(236px,calc(100vh - 320px))}.nv.full .iv-whl svg{max-height:max(270px,calc(100vh - 292px))}.nv.full .iv-cloth{height:max(300px,calc(100vh - 290px))}.nv.full .iv-ed{width:min(100%,max(212px,calc(100vh - 462px)))}.nv.full .iv-isle{width:min(100%,max(370px,calc((100vh - 330px)*1.6)))}.nv.full .iv-code2{max-height:max(280px,calc(100vh - 330px))}
+@media (min-width:1000px){.nv.full.iv-learn .nv-body{grid-template-columns:clamp(320px,calc(100vh - 400px),720px) minmax(0,1fr);align-content:start}.nv.full:not(.iv-tree):not(.iv-life):not(.iv-mus):not(.iv-emb) .nv-body,.nv.full .iv-grid,.nv.full .iv-code,.nv.full .iv-rules{padding-left:32px;padding-right:32px}.nv.full .iv-grid button{height:clamp(38px,6.2vh,64px)}.nv.full .iv-txt textarea{font-size:24px}.nv.full .iv-out{font-size:40px}.nv.full .iv-line{font-size:52px}.nv.full .iv-cand button{min-height:62px;font-size:21px}.nv.full .iv-src li{font-size:20px}.nv.full.iv-emb .nv-body,.nv.full.iv-tree .nv-body{grid-template-columns:minmax(0,1fr) 400px}}
 @media (max-width:1080px){.nav{gap:2px}.nav a{padding:8px 9px}}
 @media (max-width:820px){
   .iv-cat{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
   .iv-info{grid-template-columns:minmax(0,1fr)}
-  .iv-learn .nv-body,.iv-nav .nv-body,.iv-ciph .nv-body,.iv-tree .nv-body{grid-template-columns:minmax(0,1fr);gap:14px}
-  .iv-pad>svg{width:min(100%,46vh);margin:0 auto}
-  .iv-tree .nv-body{gap:0}.iv-draw{height:42vh}.iv-knob{border-left:0;border-top:1px solid var(--line);padding:12px 14px;gap:6px}
-  .iv-map{max-height:52vh}.iv-whl svg{max-height:48vh}.iv-field{max-height:60vh}
+  .iv-learn .nv-body,.iv-nav .nv-body,.iv-ciph .nv-body,.iv-tree .nv-body,.iv-emb .nv-body,.iv-bot .nv-body,.iv-qr .nv-body{grid-template-columns:minmax(0,1fr);gap:14px}
+  .iv-pad>svg{width:min(100%,max(232px,46vh));margin:0 auto}
+  .iv-tree .nv-body{gap:0}.iv-draw,.nv.full .iv-draw{height:max(232px,42vh)}.iv-knob{border-left:0;border-top:1px solid var(--line);padding:12px 14px;gap:6px}
+  .iv-emb .nv-body{gap:0}.iv-cloth,.nv.full .iv-cloth{height:max(220px,36vh);padding:8px}.iv-sew{border-left:0;border-top:1px solid var(--line);padding:10px 12px;grid-template-columns:minmax(0,1fr) 46px 82px;justify-content:center}.iv-ed,.nv.full .iv-ed{width:min(100%,max(220px,38vh))}.iv-mir{grid-column:auto;display:grid;align-content:space-between}.iv-code2,.nv.full .iv-code2{max-height:max(250px,46vh)}.iv-isle,.nv.full .iv-isle{width:min(100%,max(360px,86vh))}.iv-kola .iv-draw,.nv.full.iv-kola .iv-draw{height:auto;aspect-ratio:1.6;max-height:max(232px,52vh)}
+  .iv-map,.nv.full .iv-map{max-height:max(232px,52vh)}.iv-whl svg{max-height:max(250px,48vh)}.iv-field,.nv.full .iv-field{max-height:max(250px,60vh)}
 }
 @media (max-width:560px){
   .nav{gap:2px}.nav a{padding:7px 8px;font-size:14.5px}
   .iv-cat{grid-template-columns:minmax(0,1fr)}.iv-tile{grid-template-columns:132px minmax(0,1fr);column-gap:14px}.iv-tile .iv-pic{grid-row:1/4;margin:0;border-radius:10px;align-self:start}.iv-tile b{font-size:17px}.iv-tile span{font-size:15px}
-  .iv-learn .nv-body,.iv-ciph .nv-body,.iv-nav .nv-body{padding:12px 10px}
+  .iv-learn .nv-body,.iv-ciph .nv-body,.iv-nav .nv-body,.iv-bot .nv-body,.iv-qr .nv-body,.iv-isl .nv-body{padding:12px 10px}
+  .iv-line{font-size:28px}.iv-old{font-size:18px}.iv-cand{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-height:0}.iv-cand button{padding:0 9px 5px;font-size:15px}.iv-word{gap:4px 8px}.iv-word label{flex:1 1 100%;background:none}.iv-word label{max-width:fit-content;margin-right:40%;background:var(--surface)}.iv-word .nvb{padding:0 12px}.iv-word input{flex-basis:150px;font-size:23px}.iv-lg{display:none}.iv-sm{display:inline}.iv-isl .iv-ctl .iv-rng+.iv-rng{flex:1 1 180px}.iv-isl .iv-ctl{column-gap:12px}.iv-mir button{font-size:12.5px;padding:4px 0}.iv-thr,.iv-mir{gap:4px}.iv-qs{padding:12px 10px}.iv-lv .iv-len button{padding:0 10px}
   .iv-cl{grid-template-columns:minmax(0,130px) minmax(0,1fr) 46px}
   .iv-grid{--rl:62px;gap:3px;padding:12px 8px 6px}.iv-grid .rl{font-size:12.5px;letter-spacing:-.02em;white-space:nowrap}.iv-grid button{height:36px;border-radius:6px}.iv-grid output{font-size:12px;letter-spacing:-.04em}
   .iv-code{padding:12px 10px 14px}.iv-rules{grid-template-columns:minmax(0,1fr);padding:12px}
   .iv-ctl{gap:6px}.iv-ctl .nvb{padding:0 10px}.iv-ctl .nvb.go{min-width:95px}.iv-ctl .nvb.ghost{padding:0 8px;min-width:40px}.iv-cmp .iv-row{order:-1}.iv-txt textarea{min-height:76px;font-size:17px}.iv-out{font-size:25px}
 }
+@media (max-width:380px){.iv-ctl .nvb{padding:0 8px}.iv-ctl .nvb.go{min-width:88px}}
 @media (max-width:560px),(max-height:690px){.iv-key b{min-width:42px;font-size:44px}.iv-key .nvb{min-width:40px;min-height:40px}.iv-key p{line-height:1.2}}
+/* телефон боком: висоти обмаль, тож слово й карта стоять поруч */
+@media (max-height:500px){.iv-cand{min-height:0}.iv-line{font-size:28px;min-height:1.35em}.iv-old{display:none}.iv-bot .nv-body{gap:8px 16px;padding-top:8px}.iv-tree .nv-body,.iv-emb .nv-body{align-items:start}.iv-emb .iv-sew{align-content:start}}
+@media (max-height:500px) and (max-width:820px){.iv-lg{display:none}.iv-sm{display:inline}}
+@media (max-height:500px) and (min-width:640px) and (max-width:820px){.iv-emb .nv-body{grid-template-columns:minmax(0,1fr) 390px}.iv-sew{border-top:0;border-left:1px solid var(--line)}.iv-bot .nv-body{grid-template-columns:minmax(0,1fr) 260px}}
+@media (max-height:500px) and (min-width:821px){.iv-sew{grid-template-columns:minmax(0,1fr) 46px 82px}.iv-mir{grid-column:auto;display:grid;align-content:space-between}}
+@media (max-height:500px) and (min-width:640px){.iv-isl .nv-body{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;align-items:start}.iv-isl .iv-word{flex-direction:column;align-items:stretch;margin:0}.iv-isl .iv-word label{margin:0}.iv-isl .iv-word input{flex:none;width:100%}}
 
 </style>
 <div id="app"></div>
@@ -88344,6 +88419,8 @@ const P = {}, PIC = {}, keep = {}; // keep — роботу учня пам'ят
 const rnd = n => Math.floor(Math.random() * n), clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const pl = (n, a, b, c) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c);
 const btn = (id, t, c, i) => '<button type="button" class="nvb ' + (c || '') + '" data-b="' + id + '">' + (i || '') + '<span>' + t + '</span></button>';
+// напис кнопки: повний і короткий для вузького екрана
+const two = (a, b) => '<i class="iv-lg">' + a + '</i><i class="iv-sm">' + b + '</i>';
 const on = (F, map) => F.root.addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b && map[b.dataset.b]) map[b.dataset.b](b); });
 const setBtn = (b, t, i) => { b.innerHTML = (i || '') + '<span>' + t + '</span>'; };
 // повзунок із підписом і значенням
@@ -88366,6 +88443,20 @@ function copy(t, b) {
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, old); else old();
 }
 const wide = host => host.getBoundingClientRect().width > 700;
+// полотно стає файлом PNG
+const NOSAVE = 'Не вдалося зберегти. Зробіть знімок екрана.';
+function file(F, K, name) {
+  K.toBlob(b => { if (!b) { F.say(NOSAVE); return; } const l = el('<a download="' + name + '.png"></a>'); l.href = URL.createObjectURL(b); document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 20000); F.say('Готово: малюнок шукайте серед завантажень.'); }, 'image/png');
+}
+// малюнок SVG стає файлом PNG: 1400 точок за більшою стороною, кольори такі, як на екрані
+function png(F, svg, name) {
+  F.say('Готую малюнок…');
+  const v = svg.getAttribute('viewBox').split(' ').map(Number), k = 1400 / Math.max(v[2], v[3]), W = Math.round(v[2] * k), H = Math.round(v[3] * k), c = svg.cloneNode(true), A = svg.querySelectorAll('*');
+  c.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); c.setAttribute('width', W); c.setAttribute('height', H);
+  c.querySelectorAll('*').forEach((x, i) => { const s = getComputedStyle(A[i]); x.setAttribute('style', ['fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-dasharray', 'opacity', 'display', 'vector-effect'].map(n => n + ':' + s.getPropertyValue(n)).join(';')); });
+  const im = new Image(); im.onload = () => { const K = document.createElement('canvas'), g = K.getContext('2d'); K.width = W; K.height = H; g.fillStyle = getComputedStyle(F.root).backgroundColor; g.fillRect(0, 0, W, H); g.drawImage(im, 0, 0); file(F, K, name); };
+  im.onerror = () => F.say(NOSAVE); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(c));
+}
 /* ===== Навчіть комп'ютер: упізнає малюнок за найсхожішими прикладами ===== */
 const LEARN = (() => {
   const N = 16, SURE = 0.7; // нижче цієї схожості чесно кажемо «такого не бачив»
@@ -88667,32 +88758,523 @@ P.derevo = host => {
   }
   function halt() { if (!growing) return; growing = false; clearTimeout(tm); lev = null; }
   function grow() { growing = true; lev = M.kind === 'tree' ? 1 : 0; const go = () => { draw(); if (lev >= M[M.kind]) { growing = false; lev = null; draw(); return; } tm = setTimeout(() => { lev++; go(); }, 550); }; go(); F.reveal('start'); }
-  function save() { // малюнок стає файлом PNG
-    F.say('Готую малюнок…');
-    const v = svg.getAttribute('viewBox').split(' ').map(Number), k = 1400 / Math.max(v[2], v[3]), W = Math.round(v[2] * k), H = Math.round(v[3] * k), c = svg.cloneNode(true), A = Array.from(svg.children);
-    c.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); c.setAttribute('width', W); c.setAttribute('height', H); Array.from(c.children).forEach((x, i) => { const s = getComputedStyle(A[i]); x.setAttribute('style', 'fill:' + s.fill + ';stroke:' + s.stroke + ';stroke-width:' + s.strokeWidth + ';stroke-linecap:round;stroke-linejoin:round'); });
-    const im = new Image(); im.onload = () => { const K = el('<canvas width="' + W + '" height="' + H + '"></canvas>'), g = K.getContext('2d'); g.fillStyle = getComputedStyle(F.root).backgroundColor; g.fillRect(0, 0, W, H); g.drawImage(im, 0, 0); const l = el('<a download="' + { tree: 'derevo', koch: 'snizhynka', sier: 'trykutnyk' }[M.kind] + '.png"></a>'); K.toBlob(b => { if (!b) { im.onerror(); return; } l.href = URL.createObjectURL(b); document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 20000); F.say('Готово: малюнок шукайте серед завантажень.'); }, 'image/png'); };
-    im.onerror = () => F.say('Не вдалося зберегти. Зробіть знімок екрана.'); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(c));
-  }
-  on(F, { grow: () => { if (growing) { halt(); draw(); } else grow(); }, save: () => { halt(); draw(); save(); } }); F.stop.push(() => { growing = false; clearTimeout(tm); });
+  on(F, { grow: () => { if (growing) { halt(); draw(); } else grow(); }, save: () => { halt(); draw(); png(F, svg, { tree: 'derevo', koch: 'snizhynka', sier: 'trykutnyk' }[M.kind]); } }); F.stop.push(() => { growing = false; clearTimeout(tm); });
   G = U.goals(F, [{ t: 'Виростіть дерево, у якому понад 1000 гілок', ok: s => s.k === 'tree' && s.c > 1000 }, { t: 'Складіть дерево з прямих кутів', ok: s => s.k === 'tree' && s.M.ang === 90 && s.n > 4 }, { t: 'Доведіть сніжинку до 768 відрізків', ok: s => s.k === 'koch' && s.c === 768 }]);
   F.tab(M.kind); panel(); draw(); F.main = () => svg.getBoundingClientRect(); return F;
 };
 PIC.derevo = () => '<g transform="translate(120 147) scale(.375)">' + FRAC.tree({ n: 9, ang: 27, len: 74, wind: 0 }).map((S, i) => '<path class="' + (i === 8 ? 'nw' : 'al') + '" stroke-width="' + Math.max(1.6, 13 * Math.pow(0.68, i)).toFixed(1) + '" d="' + FRAC.segs(S) + '"/>').join('') + '</g>';
+/* ===== Вишиванка з кількох клітинок: шматочок, віддзеркалення, повтор ===== */
+const EMB = (() => {
+  const S = 12; // стільки клітинок пам'ятаємо в рядку, хоч би якого розміру був шматочок
+  // номер клітинки полотна → номер у шматочку: з віддзеркаленням 0 1 2 3 2 1 0 1…, без нього 0 1 2 3 0 1…
+  const per = (n, m) => (m ? Math.max(1, 2 * n - 2) : n);
+  const one = (k, n, m) => { const p = per(n, m), t = (k % p + p) % p; return t < n ? t : p - t; };
+  const spot = (o, i, j) => (o.d && j > i ? i * S + j : j * S + i); // навскіс: (x, y) і (y, x) — та сама клітинка
+  const cell = (o, x, y) => o.a[spot(o, one(x, o.n, o.x), one(y, o.n, o.y))];
+  function each(o, x0, y0, w, h, f) { for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = cell(o, x0 + x, y0 + y); if (c) f(x, y, c); } }
+  const count = (o, x0, y0, w, h) => { let k = 0; each(o, x0, y0, w, h, () => { k++; }); return k; };
+  const mine = o => { const s = new Set(), c = new Set(); for (let j = 0; j < o.n; j++) for (let i = 0; i < o.n; i++) { const p = spot(o, i, j); if (o.a[p]) { s.add(p); c.add(o.a[p]); } } return { n: s.size, c: c.size }; };
+  // готові візерунки: чверть мотиву 8 × 8, числа — кольори ниток
+  const SET = {
+    romby: { t: 'Ромби', x: 1, y: 1, d: 1, r: '1..22..1|..2...1.|.....1..|....1..2|.......2|......2.|........|.......1' },
+    zirka: { t: 'Зірка', x: 1, y: 1, d: 1, r: '2.......|..111...|...111..|....111.|........|........|.......2|.......2' },
+    kvitka: { t: 'Квітка', x: 1, y: 1, d: 1, r: '5511....|55111..4|11.11.44|11111.4.|.111..4.|.....44.|..444...|.44....2' },
+    sertse: { t: 'Сердечка', x: 1, y: 0, d: 0, r: '....11..|...1111.|...11111|2..11111|22..1111|2....111|......11|.......1' }
+  };
+  function load(k) { const p = SET[k], a = new Array(S * S).fill(0); p.r.split('|').forEach((s, j) => Array.from(s).forEach((c, i) => { if (c !== '.') a[p.d && j > i ? i * S + j : j * S + i] = +c; })); return { a: a, n: 8, x: !!p.x, y: !!p.y, d: !!p.d }; }
+  return { S: S, SET: SET, per: per, one: one, spot: spot, cell: cell, each: each, count: count, mine: mine, load: load };
+})();
+P.vyshyvanka = host => {
+  const M = keep.emb || (keep.emb = Object.assign({ view: 'sorochka', set: 'romby', c: 1, seen: {} }, EMB.load('romby'))), CW = 57, CH = 39;
+  const TH = [null, ['#A80F28', '#D7263D', 'Червона'], ['#0C0C0F', '#33333A', 'Чорна'], ['#17408B', '#2B63C4', 'Синя'], ['#1F6B33', '#37934F', 'Зелена'], ['#C98600', '#EFB01E', 'Жовта']];
+  const F = U.frame(host, { title: 'Вишиванка з кількох клітинок', lead: 'Зафарбуйте шматочок, а решту вишиють віддзеркалення й повтор.', cls: 'iv-emb', tabs: [['sorochka', 'Сорочка'], ['rushnyk', 'Рушник'], ['polotno', 'Полотно']], onTab: k => { halt(); M.view = k; stage(); draw(); } });
+  const sign = r => '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g transform="rotate(' + r + ' 12 12)" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2v20" stroke-dasharray="3 3"/><path d="M8.500 7v10L2 17zM15.500 7v10l6.500 0z"/></g></svg>';
+  F.body.innerHTML = '<svg class="iv-cloth" role="img"></svg><div class="iv-sew"><svg class="iv-ed" role="img" aria-label="Шматочок візерунка: зафарбуйте клітинки"></svg><div class="iv-thr" role="group" aria-label="Колір нитки">' + TH.slice(1).map((t, i) => '<button type="button" data-c="' + (i + 1) + '" aria-label="' + t[2] + ' нитка" title="' + t[2] + '"><i style="background:' + t[1] + '"></i></button>').join('') + '</div>' +
+    '<div class="iv-mir" role="group" aria-label="Віддзеркалення"><button type="button" data-m="x">' + sign(0) + '<span>Праворуч</span></button><button type="button" data-m="y">' + sign(90) + '<span>Униз</span></button><button type="button" data-m="d">' + sign(-45) + '<span>Навскіс</span></button></div>' +
+    '<div class="iv-row iv-set" role="group" aria-label="Готові візерунки">' + Object.keys(EMB.SET).map(k => '<button type="button" class="nvb" data-s="' + k + '">' + EMB.SET[k].t + '</button>').join('') + '</div></div>';
+  F.foot.appendChild(el('<div class="iv-ctl"><button type="button" class="nvb go" data-b="sew"></button>' + btn('save', two('Зберегти малюнок', 'Зберегти')) + btn('clear', two('Чистий аркуш', 'Стерти'), 'ghost') + '</div>'));
+  F.q('.iv-sew').insertBefore(rng({ t: 'Розмір', min: 4, max: 12, v: M.n, on: v => { halt(); M.n = v; M.own = true; M.set = ''; draw(); } }), F.q('.iv-set'));
+  const big = F.q('.iv-cloth'), ed = F.q('.iv-ed'); let ST = [], going = 0, t0 = 0, G = null;
+  // смуга вишивки: ціле число мотивів, тож краї завжди рівні
+  const strip = (x, y, W, H, c, tr) => ({ x: x, y: y, W: W, H: H, c: c, tr: tr || '' });
+  const LAY = {
+    sorochka: { box: '22 32 416 358', in: L => {
+      const body = 'M188 44C176 50 150 56 132 68L128 372Q230 386 332 372L328 68C310 56 284 50 272 44Q230 78 188 44Z', sl = 'M150 58C120 66 104 92 92 126L38 236Q58 256 92 262L134 176Z', cuff = 'M38 236Q58 256 92 262L88 276Q54 270 30 250Z', R = s => '<g transform="translate(460 0) scale(-1 1)">' + s + '</g>', S1 = '<path class="iv-ln" d="' + sl + '"/>', C1 = '<path class="iv-ln" d="' + cuff + '"/>';
+      return '<defs><clipPath id="iv-cs"><path d="' + sl + '"/></clipPath><clipPath id="iv-cr"><path transform="translate(460 0) scale(-1 1)" d="' + sl + '"/></clipPath><clipPath id="iv-cb"><path d="' + body + '"/></clipPath></defs>' + S1 + C1 + R(S1 + C1) + '<g clip-path="url(#iv-cs)">' + L[0] + L[1] + '</g><g clip-path="url(#iv-cr)">' + L[2] + L[3] + '</g><path class="iv-ln" d="' + body + '"/><g clip-path="url(#iv-cb)">' + L[4] + L[5] + '</g>' +
+        '<path class="fo" d="M150 62L134 176M' + (460 - 150) + ' 62L' + (460 - 134) + ' 176M230 66V128"/><path class="co" d="M186 42Q230 82 274 42L280 50Q230 94 180 50Z"/><path class="ti" d="M226 72C214 92 216 104 208 120M234 72C246 92 244 104 252 120"/><path class="ta" d="M208 118l-6 20 5-3 3 5 4-4 4 3zM252 118l6 20-5-3-3 5-4-4-4 3z"/>';
+    }, s: [strip(-47, 2, 94, 50, 3.2, 'translate(121 98) rotate(26)'), strip(-40, 98, 80, 28, 1.9, 'translate(121 98) rotate(26)'), strip(-47, 2, 94, 50, 3.2, 'translate(339 98) rotate(-26)'), strip(-40, 98, 80, 28, 1.9, 'translate(339 98) rotate(-26)'), strip(182, 60, 96, 178, 3.3), strip(126, 328, 208, 32, 2.1)] },
+    rushnyk: { box: '30 2 400 382', in: L => '<path class="ro" d="M62 26H398"/><circle class="rk" cx="60" cy="26" r="8"/><circle class="rk" cx="400" cy="26" r="8"/><path class="fr" d="' + Array.from({ length: 53 }, (_, i) => 'M' + (102 + i * 4.923).toFixed(1) + ' 352V' + (372 + (i % 2) * 3)).join('') + '"/><path class="iv-ln" d="M100 20Q100 14 108 14H352Q360 14 360 20V354H100Z"/><path class="fo" d="M100 38H360M172 40V94M288 40V88"/>' + L.join(''),
+      s: [strip(108, 100, 244, 32, 2.2), strip(108, 142, 244, 154, 3.7), strip(108, 306, 244, 32, 2.2)] },
+    polotno: { box: '0 0 ' + CW + ' ' + CH, in: L => '<rect class="iv-ln0" width="' + CW + '" height="' + CH + '"/>' + L[0] + '<path class="gr" d="' + Array.from({ length: CW + 1 }, (_, i) => 'M' + i + ' 0V' + CH).join('') + Array.from({ length: CH + 1 }, (_, i) => 'M0 ' + i + 'H' + CW).join('') + '"/><rect class="fm" x="28" y="19" width="' + M.n + '" height="' + M.n + '"/>', s: null }
+  };
+  const X1 = (x, y) => 'M' + x + '.17 ' + y + '.83l.66-.66', X2 = (x, y) => 'M' + x + '.17 ' + y + '.17l.66.66';
+  function sew(s) { // хрестики смуги: спершу нижні стібки, зверху навскіс світліші
+    const px = EMB.per(M.n, M.x), py = EMB.per(M.n, M.y), D = {}; let w = CW, h = CH, k = 1, x0 = -28, y0 = -19;
+    if (s) { const kx = Math.max(1, Math.round((s.W / s.c - 1) / px)); w = kx * px + (M.x ? 1 : 0); k = s.W / w; h = Math.max(1, Math.round((s.H / k - 1) / py)) * py + (M.y ? 1 : 0); x0 = M.x && kx % 2 ? px / 2 : 0; y0 = 0; if (h * k > s.H * 1.35) { k = s.H * 1.35 / h; w = Math.max(1, Math.floor((s.W / k - 1) / px)) * px + (M.x ? 1 : 0); } }
+    let n = 0; EMB.each(M, x0, y0, w, h, (x, y, c) => { const d = D[c] || (D[c] = ['', '']); d[0] += X1(x, y); d[1] += X2(x, y); n++; });
+    const x = s ? s.x + (s.W - w * k) / 2 : 0, y = s ? s.y + (s.H - h * k) / 2 : 0;
+    return { w: w, h: h, n: n, s: '<g transform="' + (s ? s.tr + ' translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') scale(' + k.toFixed(4) + ')' : '') + '">' + Object.keys(D).map(c => '<path class="iv-st" stroke="' + TH[c][0] + '" d="' + D[c][0] + '"/><path class="iv-st" stroke="' + TH[c][1] + '" d="' + D[c][1] + '"/>').join('') + '<path class="cv"/></g>' };
+  }
+  function stage() { M.seen[M.view] = true; big.setAttribute('viewBox', LAY[M.view].box); big.setAttribute('aria-label', { sorochka: 'Сорочка з вашим візерунком', rushnyk: 'Рушник із вашим візерунком', polotno: 'Полотно з вашим візерунком' }[M.view]); F.root.classList.toggle('flat', M.view === 'polotno'); }
+  const total = () => ST.reduce((a, s) => a + s.n, 0), WHERE = { sorochka: 'на сорочці', rushnyk: 'на рушнику', polotno: 'на полотні' }, x4 = ['хрестик', 'хрестики', 'хрестиків'];
+  function draw() {
+    const L = LAY[M.view], n = M.n, m = EMB.mine(M); ST = (L.s || [null]).map(sew); big.innerHTML = L.in(ST.map(s => s.s)); const tie = big.querySelector('.ti'); if (tie) { const c = TH[M.a.find(v => v) || 1][1]; tie.style.stroke = c; big.querySelector('.ta').style.fill = c; }
+    let g = '', D = ''; for (let i = 0; i <= n; i++) g += 'M' + i + ' 0V' + n + 'M0 ' + i + 'H' + n; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const c = M.a[EMB.spot(M, i, j)]; if (c) D += '<path class="iv-st" stroke="' + TH[c][0] + '" d="' + X1(i, j) + '"/><path class="iv-st" stroke="' + TH[c][1] + '" d="' + X2(i, j) + '"/>'; }
+    ed.setAttribute('viewBox', '-.08 -.08 ' + (n + 0.16) + ' ' + (n + 0.16)); ed.innerHTML = '<rect class="iv-ln0" width="' + n + '" height="' + n + '"/><path class="gr" d="' + g + '"/>' + (M.d ? '<path class="dg" d="M0 0L' + n + ' ' + n + '"/>' : '') + D;
+    F.root.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.c === M.c)); F.root.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', !!M[b.dataset.m])); F.root.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === M.set)); setBtn(F.q('[data-b="sew"]'), going ? 'Стоп' : 'Вишити', going ? ICO.stop : ICO.play);
+    F.say(m.n ? 'Зафарбовано <b>' + pl(m.n, 'клітинку', 'клітинки', 'клітинок') + '</b>, а ' + WHERE[M.view] + ' <b>' + pl(total(), x4[0], x4[1], x4[2]) + '</b>.' + (M.view === 'polotno' ? ' Червона рамка — ваш шматочок.' : '') : 'Аркуш порожній: зафарбуйте кілька клітинок.');
+    if (G) G.check({ own: M.own, n: m.n, c: m.c, all: EMB.count(M, -28, -19, CW, CH), seen: M.seen });
+  }
+  // вишивання рядок за рядком: ще не вишите закриваємо полотном
+  function halt() { if (going) { cancelAnimationFrame(going); going = 0; big.querySelectorAll('.cv').forEach(c => c.setAttribute('d', '')); } }
+  function run(t) {
+    if (!t0) t0 = t; const R = ST.reduce((a, s) => a + s.h, 0), at = (t - t0) / clamp(R * 26, 1800, 4200) * R; let from = 0;
+    big.querySelectorAll('.cv').forEach((c, i) => { const s = ST[i], r = clamp(at - from, 0, s.h), a = Math.floor(r), x = Math.floor((r - a) * s.w); from += s.h; c.setAttribute('d', r >= s.h ? '' : 'M' + x + ' ' + a + 'H' + s.w + 'V' + s.h + 'H0V' + (a + 1) + 'H' + x + 'Z'); });
+    if (at >= R) { halt(); draw(); return; } going = requestAnimationFrame(run);
+  }
+  let mode = 0, last = null; const put = (x, y) => { const i = clamp(Math.floor(x), 0, M.n - 1), j = clamp(Math.floor(y), 0, M.n - 1); M.a[EMB.spot(M, i, j)] = mode; };
+  const move = p => { const q = last || p, k = Math.max(1, Math.ceil(Math.max(Math.abs(p.x - q.x), Math.abs(p.y - q.y)) * 2)); for (let i = 0; i <= k; i++) put(q.x + (p.x - q.x) * i / k, q.y + (p.y - q.y) * i / k); last = p; draw(); };
+  drag(ed, p => { halt(); last = null; const i = clamp(Math.floor(p.x), 0, M.n - 1), j = clamp(Math.floor(p.y), 0, M.n - 1); mode = M.a[EMB.spot(M, i, j)] === M.c ? 0 : M.c; M.own = true; M.set = ''; if (Object.keys(M.seen).length > 1 && !M.mine) { M.mine = true; M.seen = {}; M.seen[M.view] = true; } move(p); }, move);
+  F.body.addEventListener('click', e => { const c = e.target.closest('[data-c]'), m = e.target.closest('[data-m]'), s = e.target.closest('[data-s]'); if (!c && !m && !s) return; halt(); if (c) M.c = +c.dataset.c; if (m) M[m.dataset.m] = !M[m.dataset.m]; if (s) { Object.assign(M, EMB.load(s.dataset.s), { set: s.dataset.s, own: false }); F.q('.iv-rng').set(M.n); } draw(); });
+  on(F, { sew: () => { if (going) { halt(); draw(); return; } if (calm() || !total()) return; t0 = 0; going = requestAnimationFrame(run); setBtn(F.q('[data-b="sew"]'), 'Стоп', ICO.stop); F.say('Рядок за рядком, хрестик за хрестиком: так само працює вишивальна машина.'); F.reveal('start'); }, save: () => { halt(); draw(); png(F, big, 'vyshyvanka'); }, clear: () => { halt(); M.a = M.a.map(() => 0); M.own = true; M.set = ''; draw(); } });
+  F.stop.push(halt); G = U.goals(F, [{ t: 'Зафарбуйте не більш як 10 клітинок так, щоб на полотні стало понад 500 хрестиків', ok: s => s.own && s.n > 0 && s.n <= 10 && s.all > 500 }, { t: 'Складіть візерунок із трьох кольорів', ok: s => s.own && s.c > 2 }, { t: 'Приміряйте власний візерунок на сорочку й на рушник', ok: s => s.own && s.n > 4 && s.seen.sorochka && s.seen.rushnyk }]);
+  F.tab(M.view); stage(); draw(); F.emb = () => ({ n: EMB.mine(M).n, all: EMB.count(M, -28, -19, CW, CH), total: total(), run: !!going, M: M }); F.main = () => { const a = big.getBoundingClientRect(), b = ed.getBoundingClientRect(); return { top: Math.min(a.top, b.top), bottom: Math.max(a.bottom, b.bottom) }; }; return F;
+};
+PIC.vyshyvanka = () => { const o = EMB.load('kvitka'), T = [0, ['#A80F28', '#D7263D'], ['#0C0C0F', '#33333A'], 0, ['#1F6B33', '#37934F'], ['#C98600', '#EFB01E']], D = {}; EMB.each(o, -21, -7, 43, 15, (x, y, c) => { const d = D[c] || (D[c] = ['', '']); d[0] += 'M' + x + '.17 ' + y + '.83l.66-.66'; d[1] += 'M' + x + '.17 ' + y + '.17l.66.66'; }); return '<path class="lin" d="M-2 21H242V129H-2Z"/><g transform="translate(1 34) scale(5.535)">' + Object.keys(D).map(c => '<path class="iv-st" stroke="' + T[c][0] + '" d="' + D[c][0] + '"/><path class="iv-st" stroke="' + T[c][1] + '" d="' + D[c][1] + '"/>').join('') + '</g>'; };
+/* ===== Острів із вашого імені: слово → число → висоти → карта ===== */
+const ISLE = (() => {
+  const W = 128, H = 80;
+  const norm = s => s.normalize('NFC').toLowerCase().replace(/[`'ʼ‘]/g, '’').replace(/\s+/g, ' ').trim();
+  function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } h ^= h >>> 15; h = Math.imul(h, 2246822519); h ^= h >>> 13; return h >>> 0; }
+  // «випадкове» число від 0 до 1, але завжди те саме для тих самих x, y, шару й зерна
+  function dice(seed, x, y, o) { let h = seed ^ Math.imul(x + 101, 374761393) ^ Math.imul(y + 57, 668265263) ^ Math.imul(o + 1, 1274126177); h = Math.imul(h ^ (h >>> 13), 1103515245); h = Math.imul(h ^ (h >>> 16), 2246822519); return ((h ^ (h >>> 14)) >>> 0) / 4294967296; }
+  const soft = t => t * t * (3 - 2 * t);
+  // шар: висоти у вузлах сітки з кроком s, між вузлами — плавний перехід; дрібніші шари повернуто, щоб не було видно сітки
+  function layer(seed, o, s, x, y) { const t = o * 0.7, X = (x * Math.cos(t) - y * Math.sin(t)) / s - 0.5 + (o ? 40 : 0), Y = (x * Math.sin(t) + y * Math.cos(t)) / s - 0.5 + (o ? 40 : 0), i = Math.floor(X), j = Math.floor(Y), u = soft(X - i), v = soft(Y - j), a = dice(seed, i, j, o), b = dice(seed, i + 1, j, o), c = dice(seed, i, j + 1, o), d = dice(seed, i + 1, j + 1, o); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; }
+  // як опустити краї: 0 посередині, понад 1 біля країв аркуша; середина й розмір острова теж залежать від слова
+  function edge(seed, x, y) { const a = x / (W - 1) * 2 - 1, b = y / (H - 1) * 2 - 1, k = i => dice(seed, i, 7, 20) - 0.5, X = (a - k(1) * 0.36) / (0.95 + k(2) * 0.3), Y = (b - k(3) * 0.3) / (0.95 + k(4) * 0.2), m = Math.max(Math.abs(a), Math.abs(b)); return Math.pow(X * X + Y * Y, 0.9) + Math.pow(clamp((m - 0.72) / 0.28, 0, 1), 2) * 0.8; }
+  // k — крок показу: 1 окремі точки, 2 згладжено, 3 з дрібнішими шарами, 4 з опущеними краями
+  const LAY = [[16, 1], [9, 0.55], [4.6, 0.3], [2.4, 0.13]];
+  function make(seed, k) {
+    const h = new Float32Array(W * H), n = k > 2 ? 4 : 1; let sum = 0; for (let i = 0; i < n; i++) sum += LAY[i][1];
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let v = 0; if (k === 1) v = dice(seed, Math.floor(x / 16), Math.floor(y / 16), 0) * sum; else for (let i = 0; i < n; i++) v += layer(seed, i, LAY[i][0], x, y) * LAY[i][1]; h[y * W + x] = v / sum; }
+    if (k > 3) { let lo = 9, hi = -9; h.forEach(v => { if (v < lo) lo = v; if (v > hi) hi = v; }); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; h[i] = (h[i] - lo) / (hi - lo) * 0.85 + 0.36 - edge(seed, x, y) * 0.6; } hi = -9; h.forEach(v => { if (v > hi) hi = v; }); h.forEach((v, i) => { h[i] = clamp(v / hi * 0.97, 0, 1); }); }
+    return h;
+  }
+  // вид місцевості: 0 глибоко, 1 мілко, 2 пісок, 3 трава, 4 ліс, 5 скелі, 6 сніг
+  function kind(v, sea, f, top) { return v < sea - 0.09 ? 0 : v < sea ? 1 : v < sea + 0.028 ? 2 : v > top + 0.12 ? 6 : v > top ? 5 : f > 0.52 ? 4 : 3; }
+  function land(seed, h, sea, top) { const a = new Uint8Array(W * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; a[i] = kind(h[i], sea, layer(seed, 9, 8, x, y) * 0.65 + layer(seed, 10, 3.2, x, y) * 0.35, top || 0.76); } return a; }
+  // острови: суцільні шматки суходолу, від найбільшого
+  function isles(a) { const z = new Uint8Array(a.length), R = []; for (let s = 0; s < a.length; s++) { if (z[s] || a[s] < 2) continue; const Q = [s]; z[s] = 1; for (let q = 0; q < Q.length; q++) { const c = Q[q], x = c % W; if (x && !z[c - 1] && a[c - 1] > 1) { z[c - 1] = 1; Q.push(c - 1); } if (x < W - 1 && !z[c + 1] && a[c + 1] > 1) { z[c + 1] = 1; Q.push(c + 1); } if (c >= W && !z[c - W] && a[c - W] > 1) { z[c - W] = 1; Q.push(c - W); } if (c < W * (H - 1) && !z[c + W] && a[c + W] > 1) { z[c + W] = 1; Q.push(c + W); } } if (Q.length > 5) R.push(Q); } return R.sort((p, q) => q.length - p.length); }
+  return { W: W, H: H, norm: norm, hash: hash, dice: dice, make: make, land: land, isles: isles };
+})();
+P.ostriv = host => {
+  const M = keep.isle || (keep.isle = { w: 'Дракон', sea: 42, hill: 48, own: false, hide: 0, view: 'mapa' }), W = ISLE.W, H = ISLE.H, ANY = ['Кавун', 'Борщ', 'Клавіатура', 'Канікули', 'Веселка', 'Їжак', 'Космос', 'Пиріг', 'Черепаха', 'Мандри', 'Гривня', 'Лелека', 'Соняшник', 'Вітрило', 'Робот', 'Калина', 'Вулкан', 'Равлик', 'Піжама', 'Компас'];
+  const C = [[134, 182, 221], [180, 216, 240], [241, 221, 158], [166, 204, 120], [99, 159, 87], [160, 139, 120], [255, 255, 255]];
+  const F = U.frame(host, { title: 'Острів із вашого імені', lead: 'Напишіть слово, і з нього виросте острів. Те саме слово — завжди той самий острів.', cls: 'iv-isl', tabs: [['mapa', 'Острів'], ['kroky', 'Звідки він узявся'], ['skarb', 'Скарб']], onTab: k => show(k) });
+  F.body.innerHTML = '<div class="iv-word"><label for="iv-w">Слово або ім’я</label><input id="iv-w" type="text" maxlength="30" autocomplete="off" autocapitalize="words" spellcheck="false">' + btn('any', 'Навмання') + '</div><div class="iv-isle"><canvas width="' + W + '" height="' + H + '" role="img"></canvas><svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"></svg></div>';
+  const ctl = el('<div class="iv-ctl"></div>'), sk = el('<div class="iv-ctl">' + btn('hide', 'Сховати ще раз', 'go') + btn('wipe', 'Стерти кола', 'ghost') + '</div>'), inp = F.q('#iv-w'), cv = F.q('canvas'), g = cv.getContext('2d'), svg = F.q('.iv-isle svg'), num = n => n.toLocaleString('uk');
+  let seed = 0, h = null, a = null, isl = [], chest = null, hits = [], found = false, aim = null, G = null;
+  ctl.appendChild(rng({ t: 'Рівень моря', min: 20, max: 85, v: M.sea, u: '%', on: v => { M.sea = v; paint(); } })); ctl.appendChild(rng({ t: 'Гори', min: 0, max: 100, v: M.hill, u: '%', on: v => { M.hill = v; paint(); } })); ctl.appendChild(el(btn('save', two('Зберегти карту', 'Зберегти'))));
+  F.foot.appendChild(ctl); F.foot.appendChild(sk); inp.value = M.w;
+  const PO = { n: () => 7, ms: () => 2600, keys: false, show: i => step(i) }, PL = U.player(F, PO), bar = F.foot.querySelector('.nv-ctl');
+  const word = () => ISLE.norm(M.w), top = () => 1 - M.hill / 200;
+  // колір клітинки з легкою тінню: схил, повернутий ліворуч угору, світліший
+  function ink(at) { const D = g.createImageData(W, H); for (let i = 0; i < W * H; i++) { const c = at(i); D.data[i * 4] = c[0]; D.data[i * 4 + 1] = c[1]; D.data[i * 4 + 2] = c[2]; D.data[i * 4 + 3] = 255; } g.putImageData(D, 0, 0); }
+  const shade = i => { const k = a[i]; if (k < 2) return C[k]; const d = i % W && i >= W ? clamp((h[i] - h[i - W - 1]) * 1.9, -0.13, 0.09) : 0; return C[k].map(v => clamp(v * (1 + d), 0, 255)); };
+  const grey = m => i => { const v = 34 + m[i] * 215; return [v, v, v]; };
+  function build() { seed = ISLE.hash(word()); h = ISLE.make(seed, 4); hits = []; found = false; chest = null; }
+  function lay() { a = ISLE.land(seed, h, M.sea / 100, top()); isl = ISLE.isles(a); }
+  // висота над рівнем моря: море піднялося — гора понизилася
+  const peak = () => Math.max(10, Math.round((0.97 - M.sea / 100) * (1500 + ISLE.dice(seed, 3, 3, 33) * 3500) * (0.25 + M.hill * 0.015) / 10) * 10);
+  // довге ім'я зменшуємо, щоб помістилося на карті
+  const fit = () => svg.querySelectorAll('text').forEach(t => { const l = t.getComputedTextLength(); if (l > 120) t.style.fontSize = parseFloat(getComputedStyle(t).fontSize) * 120 / l + 'px'; });
+  function paint() {
+    lay(); ink(shade); svg.innerHTML = '<text class="nm" x="3" y="76">' + esc(M.w.trim()) + '</text>'; fit(); cv.setAttribute('aria-label', 'Карта острова «' + M.w.trim() + '»');
+    const n = isl.length; F.say(!word() ? 'Напишіть слово або натисніть «Навмання».' : !n ? 'Усе сховалося під водою. Опустіть рівень моря.' : 'Слово «' + esc(M.w.trim()) + '» — це число <b>' + num(seed) + '</b>, а з числа ' + (n > 1 && n < 4 ? 'виросли ' : 'виріс ') + (n > 3 ? 'цілий архіпелаг: ' : '') + '<b>' + pl(n, 'острів', 'острови', 'островів') + '</b>' + '. Найвища гора — ' + num(peak()) + '\u00a0м.');
+    if (G) G.check({ own: M.own && word().length > 1, n: n });
+  }
+  // показ: як із числа виростає карта
+  function step(i) {
+    if (M.view !== 'kroky') return; svg.innerHTML = ''; lay(); const w = esc(M.w.trim() || '…'), cap = t => { svg.innerHTML = '<text class="nm" x="3" y="76">' + t + '</text>'; fit(); };
+    if (!i) { ink(() => [255, 255, 255]); svg.innerHTML = '<g class="nu"><text x="64" y="30">' + w + '</text><path d="M64 36V47M60 43L64 47.500L68 43"/><text class="r" x="64" y="62">' + num(seed) + '</text></g>'; fit(); }
+    else if (i < 5) ink(grey(ISLE.make(seed, i))); else if (i === 5) { const q = grey(h); ink(j => (a[j] < 2 ? C[a[j]] : q(j))); } else { ink(shade); cap(w); }
+    F.say(['Слово перетворюємо на число. Літери ті самі — і число те саме, а зміниш одну літеру — вийде зовсім інше.', 'Із числа отримуємо висоти сорока ділянок: світліша — вища. Вони наче випадкові, але для цього слова завжди однакові.', 'Згладжуємо: між сусідніми ділянками висота змінюється поступово.', 'Додаємо дрібніші пагорби: ще три шари, щоразу дрібніші й нижчі.', 'Опускаємо краї, щоб навколо була вода.', 'Наливаємо море: усе, що нижче за його рівень, стає дном.', 'Розфарбовуємо за висотою: пісок, трава й ліс, скелі, сніг. Острів готовий.'][i]);
+  }
+  // скарб: кожен дотик показує відстань
+  function bury() { const L = []; isl.slice(0, 3).forEach(I => I.forEach(c => { const x = c % W, y = (c - x) / W; if (x > 5 && x < W - 6 && y > 5 && y < H - 6) L.push(c); })); if (!L.length) { chest = null; return; } const c = L[Math.floor(ISLE.dice(seed, M.hide, 11, 40) * L.length)]; chest = { x: c % W + 0.5, y: Math.floor(c / W) + 0.5 }; hits = []; found = false; }
+  function hunt() {
+    svg.innerHTML = hits.map((p, i) => '<circle class="rd' + (i === hits.length - 1 ? ' nw' : '') + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + p.d.toFixed(1) + '"/><circle class="dt" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="1.1"/><text class="ds" x="' + clamp(p.x, 6, W - 6).toFixed(1) + '" y="' + (p.y < 9 ? p.y + 6.500 : p.y - 2.2).toFixed(1) + '">' + Math.round(p.d) + '</text>').join('') + (aim ? '<path class="am" d="M0 ' + aim.y.toFixed(1) + 'H' + W + 'M' + aim.x.toFixed(1) + ' 0V' + H + '"/>' : '') + (found ? '<path class="xx" d="M' + (chest.x - 3) + ' ' + (chest.y - 3) + 'l6 6m0-6l-6 6"/>' : '');
+  }
+  function tap(p) {
+    if (!chest || found) return; p = { x: clamp(p.x, 0, W), y: clamp(p.y, 0, H) }; p.d = Math.hypot(p.x - chest.x, p.y - chest.y); const n = hits.length + 1; if (p.d <= 2.6) { found = true; aim = null; hunt(); F.say('<b>Скарб знайдено!</b> Спроб: ' + n + '.' + (n < 5 ? ' Чудовий результат.' : ' Спробуйте впоратися за чотири.')); if (G) G.check({ hunt: n }); return; }
+    hits.push(p); hunt(); const far = pl(Math.round(p.d), 'клітинка', 'клітинки', 'клітинок');
+    F.say('До скарбу <b>' + far + '</b>. ' + (n === 1 ? 'Отже, він десь на цьому колі. Торкніться карти ще раз.' : n === 2 ? 'Скарб там, де кола перетинаються: таких місць не більш як два.' : n === 3 ? 'Три кола сходяться в одному місці. Туди й тисніть.' : 'Шукайте місце, де сходяться всі кола.'));
+  }
+  function show(k) {
+    M.view = k; F.tab(k); PO.keys = k === 'kroky'; if (k !== 'kroky') PL.pause(); ctl.hidden = k !== 'mapa'; sk.hidden = k !== 'skarb'; bar.hidden = k !== 'kroky'; svg.classList.toggle('hunt', k === 'skarb'); aim = null;
+    if (k === 'kroky') PL.reset(); else { paint(); if (k === 'skarb') { bury(); hunt(); F.say(chest ? 'Десь на суходолі сховано скарб. Торкніться карти, і дізнаєтеся, скільки до нього.' : 'Ховати ніде: суходолу немає. Опустіть рівень моря на вкладці «Острів».'); } }
+  }
+  function fresh() { M.hide = 0; build(); show(M.view === 'kroky' ? 'kroky' : M.view); }
+  inp.addEventListener('input', () => { M.w = inp.value; M.own = ISLE.norm(M.w) !== 'дракон'; fresh(); }); inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); });
+  still(svg, '.hunt'); let go = false; svg.addEventListener('pointerdown', e => { if (M.view !== 'skarb' || !chest || found || e.button) return; go = true; e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) { /* палець уже прибрали */ } aim = at(svg, e); hunt(); });
+  svg.addEventListener('pointermove', e => { if (go) { aim = at(svg, e); hunt(); } }); svg.addEventListener('pointerup', e => { if (!go) return; go = false; aim = null; tap(at(svg, e)); }); svg.addEventListener('pointercancel', () => { go = false; aim = null; hunt(); });
+  function save() { F.say('Готую малюнок…'); const K = document.createElement('canvas'), t = M.w.trim(), face = n => '700 ' + n + 'px Caveat, Onest, sans-serif'; K.width = W * 12; K.height = H * 12; const x = K.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(cv, 0, 0, W * 12, H * 12); x.font = face(108); x.font = face(Math.min(108, Math.floor(108 * (W * 12 - 90) / Math.max(1, x.measureText(t).width)))); x.lineWidth = 14; x.lineJoin = 'round'; x.strokeStyle = 'rgba(255,255,255,.85)'; x.fillStyle = '#1B2B4B'; x.strokeText(t, 36, 912); x.fillText(t, 36, 912); file(F, K, 'ostriv'); }
+  on(F, { any: () => { let w; do { w = ANY[rnd(ANY.length)]; } while (w === M.w); M.w = inp.value = w; M.own = false; fresh(); }, save: save, hide: () => { M.hide++; bury(); hunt(); F.say(chest ? 'Скарб у новому місці. Торкніться карти.' : 'Ховати ніде: опустіть рівень моря.'); }, wipe: () => { if (found) M.hide++; bury(); hunt(); F.say('Кола стерто. Торкніться карти.'); } });
+  G = U.goals(F, [{ t: 'Подивіться на острів свого імені', ok: s => s.own }, { t: 'Знайдіть слово або рівень моря, з якими вийде щонайменше чотири острови', ok: s => s.n > 3 }, { t: 'Знайдіть скарб не більш як за чотири спроби', ok: s => s.hunt < 5 }]);
+  build(); show(M.view); F.isle = () => ({ seed: seed, n: isl.length, chest: chest, hits: hits.length, found: found, view: M.view }); F.main = () => cv.getBoundingClientRect(); return F;
+};
+PIC.ostriv = () => { const w = ISLE.hash('дракон'), a = ISLE.land(w, ISLE.make(w, 4), 0.42), D = {}; for (let y = 0; y < ISLE.H; y += 2) for (let x = 0; x < ISLE.W;) { const c = a[y * ISLE.W + x]; let e = x; while (e < ISLE.W && a[y * ISLE.W + e] === c) e += 2; D[c] = (D[c] || '') + 'M' + x + ' ' + y + 'h' + (e - x) + 'v2.05h-' + (e - x) + 'z'; x = e; } return '<g transform="scale(1.875)" shape-rendering="crispEdges">' + Object.keys(D).map(c => '<path style="fill:' + ['#86B6DD', '#B4D8F0', '#F1DD9E', '#A6CC78', '#639F57', '#A08B78', '#FFF'][c] + '" d="' + D[c] + '"/>').join('') + '</g><path class="xx" d="M150 58l15 15m0-15l-15 15"/>'; };
+/* ===== Чат-бот: яке слово буває після якого ===== */
+const BOT = (() => {
+  // тексти складено для цього сайту; у кожному одна форма дієслів, щоб речення з різних шматків трималися купи
+  const TEXT = {
+    novyny: 'Кіт спить на клавіатурі, поки робот пише листа бабусі. Робот пише листа бабусі, бо бабуся любить листи. Бабуся програмує робота, а робот програмує холодильник. Холодильник співає вночі, бо кіт шукає сметану. Кіт шукає сметану під столом і думає про рибу. Пінгвін їсть морозиво на даху, бо в холодильнику спить кіт. Космонавт їсть вареники на Місяці і думає про бабусю. Бабуся ліпить вареники, поки космонавт летить на Місяць. Дракон гріє чай на перерві, бо директор любить гарячий чай. Директор танцює на перерві, поки ніхто не бачить. Учитель малює дракона на дошці, а дракон малює вчителя. Дракон читає казку на ніч, і робот засинає. Робот миє кота, а кіт миє робота. Сусід шукає велосипед на даху, бо пінгвін любить жарти. Пінгвін їде на велосипеді до школи. Директор шукає кота в бібліотеці, а кіт читає газету. Кіт читає газету і п’є чай із драконом. Дракон п’є чай із бабусею і розповідає жарти. Бабуся розповідає жарти роботу, і робот сміється. Космонавт фотографує хмару, схожу на кота. Пінгвін фотографує директора, поки директор танцює. Учитель пише на дошці вірш про сметану. Сусід співає на балконі, і дракон затуляє вуха. Дракон летить на Місяць по сир. Космонавт лагодить ракету, а сусід лагодить велосипед. Робот лагодить холодильник, бо холодильник їсть шкарпетки. Холодильник їсть шкарпетки і мовчить. Бабуся шукає шкарпетки в холодильнику. Кіт спить у шафі, бо в шафі тепло. Пінгвін спить у холодильнику, бо в холодильнику прохолодно. Учитель питає робота про погоду, а робот питає кота. Кіт мовчить, бо кіт їсть рибу. Директор п’є чай і думає про канікули. Дракон думає про канікули на морі. Сусід летить на канікули з пінгвіном. Робот малює кота на дошці. Бабуся летить на Місяць, бо космонавт любить вареники. Пінгвін любить морозиво, а дракон любить теплий суп. Дракон їсть суп і розповідає казку.',
+    kazka: 'Жив собі дід у хатинці край лісу. Пішов дід до лісу по гриби і зустрів їжака. Їжак ніс яблуко і співав пісеньку. Дід попросив яблуко, а їжак попросив грибок. Заспівав дід пісеньку, і прибіг на неї заєць. Заєць зустрів вовка і злякався. Вовк теж злякався і побіг до річки. Ведмідь ловив рибу в річці і побачив вовка. Вовк попросив рибу, а ведмідь дав йому мед. Мед був солодкий, і вовк подобрішав. Подобрішав вовк і запросив зайця на чай. Заєць узяв яблуко і пішов до вовка в гості. Їжак узяв гриби і пішов до діда в гості. Дід зварив борщ і запросив їжака на вечерю. Ведмідь почув пісеньку і заспівав басом. Вовк почув ведмедя і сховався під ялинкою. Заєць теж сховався під ялинкою. Їжак побачив вовка і сказав, що ліс великий. Дід побачив ведмедя і сказав, що борщ гарячий. Ведмідь з’їв борщ і подякував дідові. Заєць з’їв яблуко і заснув під ялинкою. Вовк приніс мед і заспівав пісеньку. Їжак приніс дрова, а ведмідь приніс рибу. Дід узяв дрова і розпалив вогонь. Вогонь був теплий, і заєць підсів ближче. Вовк підсів до вогню і розповів казку. Ведмідь розповів казку про мед і заснув. Їжак заснув біля вогню. Дід вийшов із хатинки і побачив зорі. І жив собі дід у хатинці край лісу, а їжак жив у нього в гостях.'
+  };
+  const END = /^[.!?…]$/, START = '^';
+  // слова й розділові знаки окремо; велику літеру на початку речення прибираємо, якщо далі це слово буває з малої
+  function read(t) {
+    const K = t.replace(/[`'ʼ‘]/g, '’').match(/\d+(?:[.,:]\d+)+|[\p{L}\p{N}]+(?:[’-][\p{L}\p{N}]+)*|[.!?…]+|[,:;—–]/gu) || [], low = new Set(K.filter(w => w === w.toLowerCase())), S = []; let s = [];
+    const inner = new Set(); K.forEach((w, i) => { if (i && !/^[.!?…]/.test(K[i - 1])) inner.add(w); });
+    K.forEach(w => { if (/^[.!?…]/.test(w)) { if (s.length) { s.push(w.length > 1 && w[0] === '.' ? '…' : w[0]); S.push(s); } s = []; return; } if (!s.length && /[,:;—–]/.test(w)) return; const l = w.toLowerCase(); s.push(!s.length && w !== l && w.slice(1) === l.slice(1) && (low.has(l) || !inner.has(w)) ? l : w); });
+    if (s.length) { s.push('.'); S.push(s); } return S;
+  }
+  // після яких слів (одного чи двох) що траплялося, скільки разів і де саме: n — лічба, at — місця [речення, слово]
+  function learn(S, k) {
+    const M = new Map(); S.forEach((s, j) => { const c = new Array(k).fill(START); s.forEach((w, i) => { const q = c.join(' '); if (!M.has(q)) M.set(q, { n: new Map(), at: [] }); const m = M.get(q); m.n.set(w, (m.n.get(w) || 0) + 1); m.at.push([j, i]); c.push(w); c.shift(); }); });
+    return M;
+  }
+  const key = (L, k) => new Array(k).fill(START).concat(L).slice(-k).join(' ');
+  // вигадливість: 0 — завжди найчастіше слово, 50 — як у тексті, 100 — усі слова однаково можливі
+  function odds(m, v) {
+    const E = Array.from(m.n).sort((a, b) => b[1] - a[1]), top = E[0][1], p = v >= 50 ? 1 - (v - 50) / 50 : 50 / Math.max(v, 0.01), w = E.map((e, i) => (v < 1 ? (i ? 0 : 1) : Math.pow(e[1] / top, p))), sum = w.reduce((a, b) => a + b, 0);
+    return E.map((e, i) => ({ w: e[0], n: e[1], p: w[i] / sum }));
+  }
+  const pick = O => { let r = Math.random(); for (let i = 0; i < O.length; i++) { r -= O[i].p; if (r < 0) return i; } return 0; };
+  const line = L => { const s = L.reduce((t, w) => t + (/^[.!?…,:;]$/.test(w) || !t ? '' : ' ') + w, ''); return s.charAt(0).toUpperCase() + s.slice(1); };
+  return { TEXT: TEXT, read: read, learn: learn, key: key, odds: odds, pick: pick, line: line, end: w => END.test(w) };
+})();
+P.chatbot = host => {
+  const M = keep.bot || (keep.bot = { kind: 'novyny', k: 1, v: 50, own: '' }), MAX = 30, SIGN = { '.': 'крапка', '!': 'знак оклику', '?': 'знак питання', '…': 'три крапки', ',': 'кома', ':': 'двокрапка', ';': 'крапка з комою', '—': 'тире', '–': 'тире' };
+  const F = U.frame(host, { title: 'Як чат-бот добирає слова', lead: 'Він не думає, а рахує, яке слово в тексті стояло після якого.', cls: 'iv-bot', tabs: [['novyny', 'Кумедні новини'], ['kazka', 'Казка'], ['svii', 'Свій текст']], onTab: k => { M.kind = k; open(); } });
+  F.body.innerHTML = '<div class="iv-own" hidden><label for="iv-own">Вставте казку, переказ або власний твір. Що довший текст, то цікавіше.</label><textarea id="iv-own" rows="7" maxlength="60000" spellcheck="false"></textarea><div class="iv-row">' + btn('teach', 'Навчити на цьому тексті', 'go') + '</div></div>' +
+    '<div class="iv-wr"><p class="iv-line"></p><ul class="iv-old" aria-label="Попередні речення"></ul></div><section class="iv-nx"><h3></h3><div class="iv-cand"></div></section><section class="iv-src"><h3>Звідки він це знає</h3><div></div></section>';
+  F.foot.appendChild(el('<div class="iv-ctl"><button type="button" class="nvb go" data-b="play"></button>' + btn('word', 'Слово') + btn('fresh', two('Нове речення', 'Нове'), 'ghost') + btn('edit', two('Змінити текст', 'Текст'), 'ghost') + '<div class="iv-len" role="group" aria-label="Скільки слів пам’ятає"><button type="button" data-k="1">Пам’ятає 1 слово</button><button type="button" data-k="2">2 слова</button></div></div>'));
+  F.foot.querySelector('.iv-ctl').appendChild(rng({ t: 'Вигадливість', min: 0, max: 100, v: M.v, u: '%', on: v => { M.v = v; if (T) paint(); } }));
+  const q = F.q, own = q('.iv-own'), ta = q('#iv-own'); let S = [], T = null, orig = null, L = [], hand = 0, O = [], done = false, run = false, tm = 0, old = [], G = null;
+  const halt = () => { run = false; clearTimeout(tm); tm = 0; }, name = w => (SIGN[w] ? '<b>' + esc(w) + '</b> <small>' + SIGN[w] + '</small>' : '<b>' + esc(w) + '</b>');
+  function open() { // новий текст: рахуємо, що після чого стоїть
+    halt(); L = []; hand = 0; done = false; old = []; const mine = M.kind === 'svii', src = mine ? M.own : BOT.TEXT[M.kind]; S = src ? BOT.read(src) : []; T = S.length ? BOT.learn(S, M.k) : null; orig = new Set(S.map(BOT.line));
+    F.tab(M.kind); own.hidden = !mine || !!T; if (mine) ta.value = M.own || M.edit || ''; F.root.classList.toggle('ask', mine && !T); F.foot.querySelector('.iv-ctl').hidden = !T; q('[data-b="edit"]').hidden = !mine;
+    if (T) { const n = new Set([].concat.apply([], S)).size; paint(); F.say(pl(S.length, 'речення', 'речення', 'речень') + ' прочитано, різних слів: <b>' + n + '</b>. ' + 'Натисніть «Пуск» або оберіть перше слово самі.'); } else F.say('Текст нікуди не надсилається: усе рахує ваш браузер.');
+  }
+  const near = p => { // місце в тексті: що пам'ятає бот і що стояло далі
+    const s = S[p[0]], i = p[1], a = Math.max(0, i - M.k), z = Math.max(0, a - 3), e = Math.min(s.length, i + 4), W = s.map(cap), j = (x, y) => join(W, x, y);
+    return '<li>' + (z ? '…' : '') + j(z, a) + (i > a ? ' <mark>' + j(a, i).trim() + '</mark>' : '') + (SIGN[W[i]] && W[i] !== '—' ? '' : ' ') + '<b>' + esc(W[i]) + '</b>' + j(i + 1, e) + (e < s.length ? '…' : '') + '</li>';
+  };
+  // готове речення розбираємо на найдовші шматочки, які є в тексті
+  function pieces() {
+    const R = []; for (let i = 0; i < L.length - 1;) { let b = null; S.forEach((s, j) => { for (let x = 0; x < s.length; x++) { let n = 0; while (x + n < s.length && i + n < L.length && s[x + n] === L[i + n]) n++; if (n > 1 && (!b || n > b.n)) b = { j: j, x: x, n: n }; } }); if (!b) break; R.push(b); i += Math.max(1, b.n - (i + b.n < L.length ? M.k : 0)); if (i + 1 >= L.length) break; }
+    return R;
+  }
+  const cap = (w, i) => (i ? w : w.charAt(0).toUpperCase() + w.slice(1)), join = (W, a, z) => W.slice(a, z).reduce((t, w) => t + (SIGN[w] && w !== '—' && w !== '–' ? '' : ' ') + esc(w), '');
+  const piece = b => { const W = S[b.j].map(cap), z = b.x + b.n; return '<li>' + join(W, 0, b.x) + ' <mark>' + join(W, b.x, z).trim() + '</mark>' + join(W, z, W.length) + '</li>'; };
+  function paint() {
+    const g = T.get(BOT.key(L, M.k)), mem = L.slice(-M.k); O = done ? [] : BOT.odds(g, M.v);
+    q('.iv-line').innerHTML = L.length ? L.map((w, i) => { const t = i ? w : w.charAt(0).toUpperCase() + w.slice(1), m = !done && i >= L.length - M.k; return (i && !(SIGN[w] && w !== '—' && w !== '–') ? ' ' : '') + (m ? '<mark>' + esc(t) + '</mark>' : esc(t)); }).join('') : '<span>Речення з’явиться тут</span>';
+    q('.iv-old').innerHTML = old.slice(-2).reverse().map(x => '<li>' + esc(x) + '</li>').join('');
+    q('.iv-nx').hidden = done; q('.iv-nx h3').innerHTML = L.length ? 'Що було після «' + esc(mem.join(' ')) + '»' : 'Чим починалися речення'; const shown = O.filter(o => o.p > 0).slice(0, 12), top = shown.length ? shown[0].p : 1;
+    q('.iv-cand').innerHTML = shown.map((o, i) => '<button type="button" data-w="' + i + '"><span>' + name(o.w) + '</span><em class="num">' + (o.p < 0.01 ? '&lt;1' : Math.round(o.p * 100)) + '%</em><i style="width:' + Math.max(4, o.p / top * 100).toFixed(0) + '%"></i></button>').join('') + (O.length > shown.length && M.v ? '<p>і ще ' + pl(O.length - shown.length, 'слово', 'слова', 'слів') + '</p>' : '');
+    const A = done ? [] : g.at, seen = {}, far = A.slice().sort((x, y) => { const X = S[x[0]][x[1]], Y = S[y[0]][y[1]]; return g.n.get(Y) - g.n.get(X); }).filter(x => { const w = S[x[0]][x[1]]; seen[w] = (seen[w] || 0) + 1; return seen[w] < 3; }).slice(0, 5);
+    const src = q('.iv-src'), pc = done ? pieces() : []; src.classList.toggle('all', done); src.querySelector('h3').textContent = done ? (pc.length > 1 ? 'З яких речень узято шматочки' : 'З якого речення це взято') : 'Звідки він це знає'; src.querySelector('div').innerHTML = done ? '<ul>' + pc.slice(0, 8).map(piece).join('') + '</ul>' : '<ul>' + far.map(near).join('') + '</ul>' + (A.length > far.length ? '<p>Усього таких місць у тексті: ' + A.length + '</p>' : '');
+    setBtn(q('[data-b="play"]'), run ? 'Пауза' : 'Пуск', run ? ICO.pause : ICO.play); F.foot.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.k === M.k)); q('.nv-say').setAttribute('aria-live', run ? 'off' : 'polite');
+  }
+  // той самий шматочок тричі поспіль — бот ходить по колу
+  const loop = () => [1, 2, 3, 4, 5, 6].some(n => L.length >= n * 3 && L.slice(-n).every((w, i) => w === L[L.length - 2 * n + i] && w === L[L.length - 3 * n + i]));
+  const quote = x => (SIGN[x] ? SIGN[x] : '«' + esc(x) + '»');
+  function add(i, me) {
+    const o = O[i], many = O.length, prev = L.slice(-M.k).join(' '); L.push(o.w); if (me) hand++; const e = BOT.end(o.w), round = !e && loop(), long = round || (!e && L.length >= MAX); done = e || long; if (done) run = false; const t = BOT.line(L);
+    paint(); if (!done) { F.say((prev ? 'Після «' + esc(prev) + '» ' : 'На початку ') + (many > 1 ? (many < 5 ? 'бувало ' : 'бувало аж ') + pl(many, 'слово', 'різні слова', 'різних слів') + '. ' + (me ? 'Ви обрали ' : 'Випало ') + quote(o.w) + '.' : 'завжди стояло ' + quote(o.w) + ': вибору немає.')); return; }
+    if (long) { F.say(round ? '<b>Зациклився:</b> ' + (M.v < 20 ? 'щоразу бере найчастіше слово й ходить по колу. Додайте вигадливості.' : 'тричі поспіль написав те саме. Буває, коли пам’ятаєш так мало слів.') : 'Речення вийшло надто довгим, тому зупиняємо.'); old.push(t + '…'); }
+    else { const n = !orig.has(t); F.say(n ? '<b>Такого речення в тексті немає.</b> ' + (pieces().length > 1 ? 'Бот склав його зі шматочків.' : 'Бот узяв лише частину іншого.') : 'Це речення є в тексті слово в слово. ' + (M.k > 1 ? 'Що довша пам’ять, то частіше бот повторює прочитане.' : '')); old.push(t); if (G) G.check({ fresh: n, hand: hand === L.length && L.length > 5, own: M.kind === 'svii' }); }
+  }
+  function fresh() { L = []; hand = 0; done = false; paint(); }
+  function turn() { // спершу показуємо, що випало, потім дописуємо
+    if (done) { fresh(); old = old.slice(); } const i = BOT.pick(O), b = q('[data-w="' + i + '"]'); if (b) b.classList.add('on'); tm = setTimeout(() => { tm = 0; add(i, 0); if (run) tm = setTimeout(turn, 450); }, 420);
+  }
+  F.body.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; halt(); const i = +b.dataset.w; add(i, 1); const f = q('[data-w="0"]'); if (f && F.root.contains(document.activeElement) === false) f.focus({ preventScroll: true }); });
+  F.foot.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; halt(); M.k = +b.dataset.k; T = BOT.learn(S, M.k); if (!done && L.length && !T.has(BOT.key(L, M.k))) fresh(); paint(); F.say(M.k > 1 ? 'Тепер зважає на два останні слова: речення доладніші, але частіше повторюють текст.' : 'Тепер зважає лише на одне останнє слово: більше вигадок і більше плутанини.'); });
+  on(F, { play: () => { if (run) { halt(); paint(); } else { clearTimeout(tm); run = true; if (done) fresh(); paint(); turn(); F.reveal('start'); } }, word: () => { halt(); paint(); turn(); }, fresh: () => { halt(); if (L.length && !done) old.push(BOT.line(L) + '…'); fresh(); F.say('Оберіть перше слово або натисніть «Пуск».'); },
+    teach: () => { const t = ta.value.trim(), R = BOT.read(t), n = R.reduce((s, x) => s + x.length, 0); if (n < 25) { F.say('Замало слів: вставте хоча б кілька речень.'); ta.focus(); return; } M.own = t; open(); }, edit: () => { M.edit = M.own; M.own = ''; open(); ta.focus(); } });
+  F.stop.push(halt); G = U.goals(F, [{ t: 'Дочекайтеся речення, якого немає в тексті', ok: s => s.fresh }, { t: 'Складіть смішне речення самі: оберіть кожне слово зі списку', ok: s => s.hand }, { t: 'Навчіть бота на своєму тексті й подивіться, що він напише', ok: s => s.own }]);
+  open(); F.bot = () => ({ L: L.slice(), done: done, run: run, k: M.k, odds: O.slice() }); F.main = () => { const a = q('.iv-wr').getBoundingClientRect(), b = q(done ? '.iv-src' : '.iv-nx').getBoundingClientRect(); return { top: a.top, bottom: b.bottom }; }; return F;
+};
+PIC.chatbot = () => '<text class="hw" x="22" y="48">Кіт <tspan class="mkd">їсть</tspan> …</text><g transform="translate(22 66)">' + [['рибу', 150], ['сметану', 96], ['шкарпетки', 40]].map((r, i) => '<rect class="' + (i ? 'on' : 'on nw') + '" y="' + i * 24 + '" width="' + r[1] + '" height="18" rx="4"/><text class="ct' + (r[1] > 90 ? ' in' : '') + '" x="' + (r[1] > 90 ? 10 : r[1] + 8) + '" y="' + (i * 24 + 13.5) + '">' + r[0] + '</text>').join('') + '</g>';
+/* ===== QR-код: власний кодувальник (версії 1–10, запис байтами) ===== */
+const QRC = (() => {
+  const nums = s => s.split(' ').map(Number);
+  // за рівнями запасу L, M, Q, H і версіями 1–10: скільки запасних чисел у блоці та скільки блоків
+  const EC = ['7 10 15 20 26 18 20 24 30 18', '10 16 26 18 24 16 18 22 22 26', '13 22 18 26 18 24 18 22 20 24', '17 28 22 16 22 28 26 26 24 28'].map(nums);
+  const BL = ['1 1 1 1 1 2 2 2 2 4', '1 1 1 2 2 4 4 4 5 5', '1 1 2 2 4 4 6 6 8 8', '1 1 2 4 4 4 5 6 8 8'].map(nums), MARK = [1, 0, 3, 2];
+  const EXP = [], LOG = []; for (let i = 0, x = 1; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 285; }
+  const mul = (a, b) => (a && b ? EXP[(LOG[a] + LOG[b]) % 255] : 0);
+  function spare(D, n) { // запас Ріда — Соломона: остача від ділення многочленів
+    let g = [1]; for (let i = 0; i < n; i++) { const q = new Array(g.length + 1).fill(0); g.forEach((c, j) => { q[j] ^= c; q[j + 1] ^= mul(c, EXP[i]); }); g = q; }
+    const r = D.concat(new Array(n).fill(0)); for (let i = 0; i < D.length; i++) { const k = r[i]; if (k) g.forEach((c, j) => { r[i + j] ^= mul(c, k); }); } return r.slice(D.length);
+  }
+  const total = v => { let r = (16 * v + 128) * v + 64; if (v > 1) { const a = Math.floor(v / 7) + 2; r -= (25 * a - 10) * a - 55; if (v > 6) r -= 36; } return r >> 3; };
+  const room = (v, l) => total(v) - EC[l][v - 1] * BL[l][v - 1];
+  function make(text, l) {
+    const te = new TextEncoder(), T = [], owner = []; Array.from(text).forEach((c, i) => te.encode(c).forEach(b => { T.push(b); owner.push(i); })); let v = 1; while (v < 11 && T.length * 8 + (v < 10 ? 12 : 20) > room(v, l) * 8) v++; if (v > 10) return null;
+    const head = v < 10 ? 12 : 20, bits = [], put = (x, n) => { for (let i = n - 1; i >= 0; i--) bits.push(x >> i & 1); }, cap = room(v, l); put(4, 4); put(T.length, v < 10 ? 8 : 16); T.forEach(b => put(b, 8)); put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+    const D = []; for (let i = 0; i < bits.length; i += 8) D.push(parseInt(bits.slice(i, i + 8).join(''), 2)); for (let p = 236; D.length < cap; p ^= 253) D.push(p);
+    // блоки: дані та запас, а потім числа всіх блоків упереміш
+    const nb = BL[l][v - 1], ne = EC[l][v - 1], small = Math.floor(total(v) / nb) - ne, long = nb - (cap - small * nb), B = []; for (let i = 0, at = 0; i < nb; i++) { const n = small + (i >= long ? 1 : 0), d = D.slice(at, at + n); B.push({ d: d, e: spare(d, ne), at: at }); at += n; }
+    const S = []; for (let i = 0; i <= small; i++) B.forEach((b, k) => { if (i < b.d.length) S.push([b.d[i], k, 0, b.at + i]); }); for (let i = 0; i < ne; i++) B.forEach((b, k) => S.push([b.e[i], k, 1]));
+    const n = 17 + 4 * v, m = new Uint8Array(n * n), f = new Uint8Array(n * n), w = new Int16Array(n * n).fill(-1), who = new Int16Array(n * n).fill(-1), set = (x, y, d, k) => { if (x < 0 || y < 0 || x >= n || y >= n) return; m[y * n + x] = d ? 1 : 0; f[y * n + x] = k; };
+    // службове: 1 — очі, 2 — решта
+    for (let i = 0; i < n; i++) { set(6, i, i % 2 === 0, 2); set(i, 6, i % 2 === 0, 2); }
+    [[3, 3], [n - 4, 3], [3, n - 4]].forEach(c => { for (let y = -4; y < 5; y++) for (let x = -4; x < 5; x++) { const d = Math.max(Math.abs(x), Math.abs(y)); set(c[0] + x, c[1] + y, d !== 2 && d !== 4, 1); } });
+    if (v > 1) { const na = Math.floor(v / 7) + 2, st = Math.ceil((v * 4 + 4) / (na * 2 - 2)) * 2, A = [6]; for (let p = n - 7; A.length < na; p -= st) A.splice(1, 0, p); A.forEach((y, i) => A.forEach((x, j) => { if ((!i && !j) || (!i && j === na - 1) || (i === na - 1 && !j)) return; for (let b = -2; b < 3; b++) for (let a = -2; a < 3; a++) set(x + a, y + b, Math.max(Math.abs(a), Math.abs(b)) !== 1, 2); })); }
+    const form = k => { const d = MARK[l] << 3 | k; let r = d; for (let i = 0; i < 10; i++) r = r << 1 ^ (r >> 9) * 1335; const b = (d << 10 | r) ^ 21522, g = i => b >> i & 1; for (let i = 0; i < 6; i++) set(8, i, g(i), 2); set(8, 7, g(6), 2); set(8, 8, g(7), 2); set(7, 8, g(8), 2); for (let i = 9; i < 15; i++) set(14 - i, 8, g(i), 2); for (let i = 0; i < 8; i++) set(n - 1 - i, 8, g(i), 2); for (let i = 8; i < 15; i++) set(8, n - 15 + i, g(i), 2); set(8, n - 8, 1, 2); };
+    form(0); if (v > 6) { let r = v; for (let i = 0; i < 12; i++) r = r << 1 ^ (r >> 11) * 7973; const b = v << 12 | r; for (let i = 0; i < 18; i++) { const p = n - 11 + i % 3, q = Math.floor(i / 3); set(p, q, b >> i & 1, 2); set(q, p, b >> i & 1, 2); } }
+    let i = 0; for (let r = n - 1; r > 0; r -= 2) { if (r === 6) r = 5; for (let k = 0; k < n; k++) for (let j = 0; j < 2; j++) { const x = r - j, y = r + 1 & 2 ? k : n - 1 - k, p = y * n + x; if (f[p]) continue; const s = S[i >> 3]; if (s) { m[p] = s[0] >> (7 - i % 8) & 1; w[p] = i >> 3; const z = s[2] ? -1 : (s[3] * 8 + i % 8 - head) >> 3; who[p] = z >= 0 && z < T.length ? owner[z] : -1; } i++; } }
+    // вісім масок: беремо ту, після якої на коді найменше великих плям
+    const MK = [(x, y) => (x + y) % 2, (x, y) => y % 2, x => x % 3, (x, y) => (x + y) % 3, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2, (x, y) => x * y % 2 + x * y % 3, (x, y) => (x * y % 2 + x * y % 3) % 2, (x, y) => ((x + y) % 2 + x * y % 3) % 2];
+    const flip = k => { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!f[y * n + x] && !MK[k](x, y)) m[y * n + x] ^= 1; };
+    const ugly = () => { let s = 0, dark = 0; for (let t = 0; t < 2; t++) for (let a = 0; a < n; a++) { let run = 0, was = -1, h = ''; for (let b = 0; b < n; b++) { const c = t ? m[b * n + a] : m[a * n + b]; h += c; if (c === was) { run++; if (run === 5) s += 3; else if (run > 5) s++; } else { was = c; run = 1; } if (!t) dark += c; } h = '0000' + h + '0000'; for (let p = h.indexOf('1011101'); p >= 0; p = h.indexOf('1011101', p + 1)) if (h.substr(p - 4, 4) === '0000' || h.substr(p + 7, 4) === '0000') s += 40; }
+      for (let y = 1; y < n; y++) for (let x = 1; x < n; x++) { const c = m[y * n + x]; if (c === m[y * n + x - 1] && c === m[(y - 1) * n + x] && c === m[(y - 1) * n + x - 1]) s += 3; } return s + Math.floor(Math.abs(dark / (n * n) * 20 - 10)) * 10; };
+    let best = 0, low = 1e9; for (let k = 0; k < 8; k++) { flip(k); form(k); const s = ugly(); if (s < low) { low = s; best = k; } flip(k); } flip(best); form(best);
+    // скільки зіпсованих чисел витримає блок; у найменших кодів частину запасу стандарт лишає для контролю
+    const own = v === 1 ? [3, 2, 1, 1][l] : v === 2 && !l ? 2 : v === 3 && !l ? 1 : 0;
+    return { n: n, v: v, l: l, mask: best, m: m, f: f, w: w, who: who, T: T, owner: owner, S: S, nb: nb, ne: ne, t: Math.floor((ne - own) / 2), bytes: T.length };
+  }
+  // чи прочитається код із зіпсованими клітинками (номери клітинок)
+  function test(q, bad) { const hit = Array.from({ length: q.nb }, () => new Set()); let eyes = 0; bad.forEach(p => { if (q.f[p] === 1) eyes++; else if (q.w[p] >= 0) hit[q.S[q.w[p]][1]].add(q.w[p]); }); const most = Math.max.apply(null, hit.map(s => s.size)); return { used: most / q.t, ok: most <= q.t, most: most, eyes: eyes }; }
+  return { make: make, test: test, room: room };
+})();
+P.qr = host => {
+  const M = keep.qr || (keep.qr = { t: 'Привіт із зошита!', l: 1, bad: {}, tag: 0, own: false }), LV = [['7%', 'до 7%'], ['15%', 'до 15%'], ['25%', 'до 25%'], ['30%', 'до 30%']];
+  const F = U.frame(host, { title: 'QR-код зсередини', lead: 'Напишіть послання, а тоді дряпайте код пальцем. Коли він перестане читатися?', cls: 'iv-qr' });
+  F.body.innerHTML = '<div class="iv-qc"><svg class="iv-code2" role="img"></svg><div class="iv-gau"><div><i></i></div><p></p></div></div><div class="iv-qs"><label for="iv-qt">Послання</label><textarea id="iv-qt" rows="2" maxlength="130" spellcheck="false"></textarea>' +
+    '<div class="iv-lv"><span id="iv-lv">Запас на подряпини</span><div class="iv-len" role="group" aria-labelledby="iv-lv">' + LV.map((x, i) => '<button type="button" data-l="' + i + '" aria-label="' + x[1] + '">' + x[0] + '</button>').join('') + '</div></div><div class="iv-tag"></div>' +
+    '<div class="iv-pt"><h3>Що де записано</h3><div class="iv-len"><button type="button" data-p="1">Очі</button><button type="button" data-p="2">Службове</button><button type="button" data-p="3">Послання</button><button type="button" data-p="4">Запас</button></div><div class="iv-let" role="group" aria-label="Літери послання: торкніться, щоб побачити їхні клітинки"></div></div></div>';
+  F.foot.appendChild(el('<div class="iv-ctl">' + btn('scratch', 'Подряпати', 'go') + btn('fix', 'Полагодити') + btn('save', two('Зберегти код', 'Зберегти'), 'ghost') + '</div>'));
+  const svg = F.q('.iv-code2'), ta = F.q('#iv-qt'), tag = rng({ t: 'Наліпка посередині', min: 0, max: 60, v: M.tag, u: '%', on: v => { M.tag = v; draw(); talk(); } }); F.q('.iv-tag').appendChild(tag); let q = null, see = 0, let1 = -1, G = null, R = null; ta.value = M.t;
+  const cells = f => { let d = ''; for (let y = 0; y < q.n; y++) for (let x = 0; x < q.n; x++) if (f(y * q.n + x)) { let e = x + 1; while (e < q.n && f(y * q.n + e)) e++; d += 'M' + x + ' ' + y + 'h' + (e - x) + 'v1h-' + (e - x) + 'z'; x = e; } return d; };
+  const part = p => (let1 >= 0 ? q.who[p] === let1 : see === 1 ? q.f[p] === 1 : see === 2 ? q.f[p] === 2 : see === 3 ? q.w[p] >= 0 && !q.S[q.w[p]][2] : see === 4 ? q.w[p] >= 0 && !!q.S[q.w[p]][2] : false);
+  // під наліпкою — квадрат посередині
+  const under = p => { if (!M.tag) return false; const h = q.n * M.tag / 200, c = q.n / 2, x = p % q.n + 0.5, y = Math.floor(p / q.n) + 0.5; return Math.abs(x - c) < h && Math.abs(y - c) < h; };
+  function make() { const t = ta.value, was = q && q.n; const n = QRC.make(t || ' ', M.l); if (!n) return false; q = n; if (was !== q.n) M.bad = {}; return true; }
+  function draw() {
+    const n = q.n, off = see || let1 >= 0, dark = p => !!q.m[p] !== !!M.bad[p], hid = []; for (let p = 0; p < n * n; p++) if (under(p)) hid.push(p); const wrong = Object.keys(M.bad).map(Number).filter(p => !under(p)).concat(hid.filter(p => q.m[p])); R = QRC.test(q, wrong); R.all = wrong.length;
+    const h = n * M.tag / 200, c = n / 2; svg.setAttribute('viewBox', '-4 -4 ' + (n + 8) + ' ' + (n + 8)); svg.setAttribute('aria-label', 'QR-код ' + n + ' на ' + n + ' клітинок');
+    svg.innerHTML = '<rect class="pa" x="-4" y="-4" width="' + (n + 8) + '" height="' + (n + 8) + '"/><path class="q1' + (off ? ' dim' : '') + '" d="' + cells(p => dark(p) && !M.bad[p] && !(off && part(p))) + '"/>' + (off ? '<path class="q3" d="' + cells(p => part(p) && !dark(p)) + '"/><path class="q2" d="' + cells(p => part(p) && dark(p)) + '"/>' : '') + '<path class="b0" d="' + cells(p => M.bad[p] && !dark(p)) + '"/><path class="b1" d="' + cells(p => M.bad[p] && dark(p)) + '"/>' +
+      (M.tag ? '<rect class="tg" x="' + (c - h) + '" y="' + (c - h) + '" width="' + 2 * h + '" height="' + 2 * h + '" rx="' + h * 0.28 + '"/><g transform="translate(' + c + ' ' + c + ') scale(' + h * 0.72 + ')"><circle class="sm" r=".9"/><path class="sl" d="M-.38 -.2v-.12M.38 -.2v-.12M-.45 .2Q0 .68 .45 .2"/></g>' : '');
+    const u = Math.round(R.used * 100), g = F.q('.iv-gau'); g.className = 'iv-gau' + (R.ok ? '' : ' no'); g.querySelector('i').style.width = Math.min(100, u) + '%'; g.querySelector('p').innerHTML = 'Запасу використано: <b>' + (u > 100 ? 'понад 100' : u) + '%</b>'; tag.set(M.tag);
+    F.root.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.l === M.l)); F.root.querySelectorAll('[data-p]').forEach(b => b.setAttribute('aria-pressed', let1 < 0 && +b.dataset.p === see));
+    if (G) G.check({ own: M.own && ta.value.trim().length > 2, used: R.used, ok: R.ok, eyes: R.eyes, l: M.l, tag: M.tag });
+  }
+  function letters() { const L = Array.from(ta.value); F.q('.iv-let').innerHTML = L.slice(0, 48).map((c, i) => '<button type="button" data-i="' + i + '" aria-pressed="' + (i === let1) + '">' + esc(c === ' ' ? '␣' : c === '\n' ? '↵' : c) + '</button>').join('') + (L.length > 48 ? '<span>…</span>' : ''); }
+  const calmly = () => 'У коді <b>' + pl(q.S.length, 'число', 'числа', 'чисел') + '</b>, з них ' + q.S.filter(s => s[2]).length + ' — запас. Код справжній: наведіть на нього телефон.';
+  function talk() {
+    F.say(!R.all ? calmly() : (R.ok ? '<b>Код читається</b>, хоча неправильних клітинок уже ' + R.all + '.' : '<b>Запасу не вистачило:</b> код не прочитається. Полагодьте його або візьміть більший запас.') + (R.eyes > 6 ? ' Зачеплено око, тож телефон може взагалі не помітити код.' : ''));
+  }
+  function look(k) { let1 = -1; see = see === k ? 0 : k; letters(); draw(); F.say(['', 'Три великі ока показують телефону, де код і як він повернутий.', 'Службові клітинки: лінійка з рисок, малі квадратики й запис про обраний запас.', 'Тут послання. Кожне його число займає вісім клітинок.', 'Запас: числа, обчислені з послання. За ними телефон відновлює зіпсоване.'][see] || calmly()); }
+  function text() { if (make()) { M.t = ta.value; M.own = M.t !== 'Привіт із зошита!'; let1 = -1; letters(); draw(); if (ta.value) talk(); else F.say('Напишіть послання: воно одразу стане кодом.'); ta.classList.remove('bad'); } else { ta.classList.add('bad'); F.say('Для такого запасу послання задовге. Скоротіть його або візьміть менший запас.'); } }
+  ta.addEventListener('input', text);
+  let mode = 1, last = null; const put = p => { const a = last || p, k = Math.max(1, Math.ceil(Math.max(Math.abs(p.x - a.x), Math.abs(p.y - a.y)) * 2)); for (let i = 0; i <= k; i++) { const x = Math.floor(a.x + (p.x - a.x) * i / k), y = Math.floor(a.y + (p.y - a.y) * i / k); if (x < 0 || y < 0 || x >= q.n || y >= q.n) continue; const c = y * q.n + x; if (mode) M.bad[c] = 1; else delete M.bad[c]; } last = p; draw(); talk(); };
+  drag(svg, p => { last = null; see = 0; let1 = -1; letters(); const x = Math.floor(p.x), y = Math.floor(p.y); mode = M.bad[y * q.n + x] ? 0 : 1; put(p); }, put);
+  F.body.addEventListener('click', e => {
+    const l = e.target.closest('[data-l]'), p = e.target.closest('[data-p]'), i = e.target.closest('[data-i]');
+    if (l) { const was = M.l; M.l = +l.dataset.l; if (!make()) { M.l = was; F.say('Для такого запасу послання задовге: скоротіть його.'); return; } letters(); draw(); talk(); } if (p) look(+p.dataset.p);
+    if (i) { const k = +i.dataset.i; see = 0; let1 = let1 === k ? -1 : k; letters(); draw(); const f = F.q('[data-i="' + k + '"]'); if (f) f.focus({ preventScroll: true }); const B = q.T.filter((b, j) => q.owner[j] === k), c = Array.from(ta.value)[k]; if (let1 >= 0) F.say((c === ' ' ? 'Пробіл записано' : 'Символ «' + esc(c) + '» записано') + ' так: <b>' + B.join(', ') + '</b>. ' + (B.length > 1 ? 'Це ' + pl(B.length, 'число', 'числа', 'чисел') + ', тобто ' : 'Це ') + pl(B.length * 8, 'клітинка', 'клітинки', 'клітинок') + '.'); else talk(); }
+  });
+  on(F, { scratch: () => { see = 0; let1 = -1; letters(); const n = q.n, a = Math.random() * Math.PI, x = n * (0.35 + Math.random() * 0.45), y = n * (0.35 + Math.random() * 0.45), r = n * 0.16; mode = 1; last = { x: x - Math.cos(a) * r, y: y - Math.sin(a) * r }; put({ x: x + Math.cos(a) * r, y: y + Math.sin(a) * r }); F.reveal('start'); }, fix: () => { M.bad = {}; M.tag = 0; draw(); talk(); },
+    save: () => { see = 0; let1 = -1; letters(); draw(); png(F, svg, 'qr-kod'); } });
+  G = U.goals(F, [{ t: 'Напишіть власне послання й наведіть на код телефон', ok: s => s.own }, { t: 'Дряпайте код, доки не використаєте три чверті запасу, але хай він ще читається', ok: s => s.ok && s.used >= 0.75 }, { t: 'Візьміть найбільший запас і закрийте наліпкою третину ширини коду так, щоб він читався', ok: s => s.l === 3 && s.tag > 33 && s.ok }]);
+  if (!make()) { ta.value = 'Привіт!'; make(); } letters(); draw(); talk(); F.qr = () => ({ q: q, R: R, bad: Object.keys(M.bad).length, tag: M.tag, l: M.l, wrong: p => under(p) }); F.main = () => svg.getBoundingClientRect(); return F;
+};
+PIC.qr = () => { const q = QRC.make('Привіт!', 1), n = q.n; let a = '', b = ''; const hit = p => { const x = p % n, y = Math.floor(p / n); return Math.abs(y - (21 - x * 0.62)) < 0.62 && x > 8 && x < 18; }; for (let p = 0; p < n * n; p++) { const c = 'M' + p % n + ' ' + Math.floor(p / n) + 'h1.02v1.02h-1.02z'; if (hit(p)) { if (!q.m[p]) b += c; } else if (q.m[p]) a += c; } return '<rect class="pa" x="52" y="7" width="136" height="136" rx="6"/><g transform="translate(66.250 21.250) scale(5.119)"><path class="q1" d="' + a + '"/><path class="b1" d="' + b + '"/></g>'; };
+/* ===== Малюнок із кіл: будь-яку лінію креслять кола, що обертаються ===== */
+const FOUR = (() => {
+  const N = 256, len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  // обриси України з Кримом: межі з Natural Earth (вільні дані), спрощено
+  const UA = '147 113 146 114 143 112 135 113 128 110 130 107 126 104 127 96 125 103 123 104 116 105 115 110 110 117 103 119 104 127 101 124 94 126 94 127 90 126 88 124 91 123 91 120 96 114 96 107 98 106 99 108 100 107 103 108 104 107 106 109 109 107 107 106 106 101 103 98 102 93 98 90 99 85 98 82 95 82 94 79 91 78 90 79 88 77 80 73 77 75 72 75 66 78 65 81 57 83 51 86 46 82 43 83 34 81 31 80 28 82 27 79 25 79 21 74 20 74 20 71 25 63 28 64 26 61 26 54 38 41 40 41 42 39 41 34 42 33 37 25 36 20 41 21 45 16 55 15 76 18 77 21 81 21 82 23 84 21 87 20 92 22 93 23 97 20 100 24 109 23 113 26 114 25 114 19 118 13 125 12 131 13 135 9 139 10 142 8 149 8 156 18 156 19 153 19 155 25 154 26 160 28 164 27 165 30 166 30 168 38 170 41 175 41 178 43 181 44 183 43 190 41 193 46 197 49 199 47 207 50 209 50 216 55 219 55 220 60 217 63 215 64 219 67 216 67 215 71 217 72 217 76 218 77 216 84 205 84 203 87 200 88 199 96 191 97 189 99 186 100 183 103 180 102 177 103 172 104 164 112 163 113 166 110 166 107 161 111 162 117 167 125 169 126 176 124 181 125 179 130 173 131 171 130 168 130 164 135 160 135 157 136 153 141 148 141 146 139 148 133 147 130 140 125 136 126 135 125 148 115';
+  const pairs = s => { const a = s.split(' ').map(Number), r = []; for (let i = 0; i < a.length; i += 2) r.push([a[i], a[i + 1]]); return r; };
+  const SHAPE = {
+    ukraina: () => pairs(UA),
+    sertse: () => Array.from({ length: 90 }, (_, i) => { const t = i / 90 * 2 * Math.PI, s = Math.sin(t); return [120 + 4 * 16 * s * s * s, 70 - 4 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))]; }),
+    kit: () => pairs('66 14 72 13 78 17 100 36 110 34 130 34 140 36 162 17 168 13 174 14 176 20 177 44 180 62 182 80 178 98 168 114 154 127 138 135 120 138 102 135 86 127 72 114 62 98 58 80 60 62 63 44 64 20')
+  };
+  // проста лінія: замикаємо, якщо кінці поруч, інакше йдемо туди й назад
+  function loop(L) { const X = L.map(p => p[0]), Y = L.map(p => p[1]), s = Math.max(Math.max.apply(null, X) - Math.min.apply(null, X), Math.max.apply(null, Y) - Math.min.apply(null, Y)); return len(L[0], L[L.length - 1]) < s * 0.25 ? L.concat([L[0]]) : L.concat(L.slice(0, -1).reverse()); }
+  // 256 точок на однаковій відстані одна від одної
+  function even(L) { const D = [0]; for (let i = 1; i < L.length; i++) D.push(D[i - 1] + len(L[i], L[i - 1])); const all = D[D.length - 1], R = []; for (let k = 0, j = 1; k < N; k++) { const d = all * k / N; while (j < L.length - 1 && D[j] < d) j++; const t = (d - D[j - 1]) / (D[j] - D[j - 1] || 1); R.push([L[j - 1][0] + (L[j][0] - L[j - 1][0]) * t, L[j - 1][1] + (L[j][1] - L[j - 1][1]) * t]); } return R; }
+  // розклад на кола: f — скільки обертів за один прохід (мінус — у другий бік), x, y — де стрілка на початку, r — радіус; від найбільшого
+  function split(R) {
+    const K = []; let c = null, all = 0; for (let f = -N / 2; f < N / 2; f++) { let x = 0, y = 0; for (let i = 0; i < N; i++) { const t = -2 * Math.PI * f * i / N, a = Math.cos(t), b = Math.sin(t); x += R[i][0] * a - R[i][1] * b; y += R[i][0] * b + R[i][1] * a; } x /= N; y /= N; if (!f) c = [x, y]; else { K.push({ f: f, x: x, y: y, r: Math.hypot(x, y) }); all += x * x + y * y; } }
+    K.sort((p, q) => q.r - p.r); let left = all; K.forEach(k => { left -= k.r * k.r; k.like = all ? Math.round(100 * (1 - Math.sqrt(Math.max(0, left) / all))) : 100; }); return { c: c, K: K };
+  }
+  // ланцюжок із n кіл у мить t (від 0 до 1): центри кіл і кінчик олівця
+  function chain(S, n, t) { let x = S.c[0], y = S.c[1]; const P0 = [[x, y]]; for (let i = 0; i < n; i++) { const k = S.K[i], a = 2 * Math.PI * k.f * t, s = Math.sin(a), c = Math.cos(a); x += k.x * c - k.y * s; y += k.x * s + k.y * c; P0.push([x, y]); } return P0; }
+  const trace = (S, n, m) => Array.from({ length: m + 1 }, (_, i) => { const c = chain(S, n, i / m); return c[c.length - 1]; });
+  const make = L => split(even(loop(L)));
+  return { SHAPE: SHAPE, loop: loop, even: even, split: split, chain: chain, trace: trace, make: make };
+})();
+P.kola = host => {
+  const M = keep.kola || (keep.kola = { kind: 'ukraina', n: 12, own: null }), MAX = 100, T = 360;
+  const F = U.frame(host, { title: 'Малюнок із кіл', lead: 'Проведіть лінію, а кола, які обертаються, повторять її. Що більше кіл, то точніше.', cls: 'iv-tree iv-kola', tabs: [['ukraina', 'Україна'], ['sertse', 'Серце'], ['kit', 'Кіт'], ['svii', 'Свій малюнок']], onTab: k => { halt(); M.kind = k; load(); } });
+  F.body.innerHTML = '<svg class="iv-draw" viewBox="-8 -8 256 166" role="img" aria-label="Аркуш: проведіть лінію пальцем або мишкою"><path class="gh"/><path class="ci"/><path class="ar"/><path class="al"/><path class="nw"/><circle class="pt" r="1.700"/><text class="hw" x="120" y="78"></text></svg><div class="iv-knob"></div>';
+  const svg = F.q('.iv-draw'), set = (s, d) => svg.querySelector(s).setAttribute('d', d), f1 = v => v.toFixed(1), path = (L, z) => (L.length ? 'M' + L.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L') + (z ? 'Z' : '') : '');
+  const box = F.q('.iv-knob'), kn = rng({ t: 'Кола', min: 1, max: MAX, v: M.n, on: v => { M.n = v; redo(); } }); box.appendChild(kn); box.appendChild(el('<div class="iv-row iv-few">' + [1, 2, 5, 12, 40, 100].map(v => '<button type="button" class="nvb" data-n="' + v + '" aria-label="' + pl(v, 'коло', 'кола', 'кіл') + '">' + v + '</button>').join('') + '</div>')); box.appendChild(el('<div class="iv-spin"><h3>Найбільші кола</h3><ol></ol></div>'));
+  F.foot.appendChild(el('<div class="iv-ctl"><button type="button" class="nvb go" data-b="play"></button>' + btn('save', two('Зберегти малюнок', 'Зберегти')) + btn('wipe', two('Чистий аркуш', 'Стерти'), 'ghost') + '</div>'));
+  let S = null, L = null, tr = [], t = 0, raf = 0, last = 0, G = null, ink = null, lap = false;
+  const halt = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
+  function load() { L = M.kind === 'svii' ? M.own : FOUR.SHAPE[M.kind](); S = L ? FOUR.make(L) : null; t = 0; lap = false; F.tab(M.kind); redo(); }
+  function redo() {
+    svg.querySelector('.hw').textContent = S ? '' : 'Малюйте тут однією лінією'; svg.classList.toggle('empty', !S); const shut = S && FOUR.loop(L).length === L.length + 1; set('.gh', S ? path(L, shut) : ''); svg.querySelector('.gh').classList.toggle('fl', !!shut); tr = S ? FOUR.trace(S, M.n, T) : [];
+    box.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === M.n)); frame();
+    const like = S ? S.K[M.n - 1].like : 0; F.q('.iv-spin ol').innerHTML = S ? S.K.slice(0, 4).map(k => '<li' + (S.K.indexOf(k) < M.n ? '' : ' class="off"') + '><i style="width:' + Math.max(6, k.r / S.K[0].r * 44).toFixed(0) + 'px"></i><span>' + pl(Math.abs(k.f), 'оберт', 'оберти', 'обертів') + (k.f < 0 ? ' ліворуч' : ' праворуч') + '</span></li>').join('') : '';
+    if (!S) { F.say('Проведіть одну лінію, не відриваючи пальця. Кола спробують її повторити.'); return; }
+    F.say((M.n === 1 ? 'Працює ' : 'Працюють ') + '<b>' + pl(M.n, 'коло', 'кола', 'кіл') + '</b>, схожість <b>' + like + '%</b>. ' + (like < 80 ? 'Поки що це лише загальна форма: додайте кіл.' : like < 91 ? 'Уже можна здогадатися, що це.' : like < 97 ? 'Обриси ті самі, бракує лише дрібниць.' : 'На око вже не відрізнити.'));
+    if (G) G.check({ own: M.kind === 'svii', n: M.n, like: like });
+  }
+  function frame() { // усе, що видно в мить t
+    if (!S) { ['.ci', '.ar', '.al', '.nw'].forEach(s => set(s, '')); svg.querySelector('.pt').setAttribute('r', 0); return; }
+    const c = FOUR.chain(S, M.n, t), e = c[c.length - 1]; let d = ''; for (let i = 0; i < M.n; i++) { const r = S.K[i].r; if (r > 0.35) d += 'M' + f1(c[i][0] - r) + ' ' + f1(c[i][1]) + 'a' + f1(r) + ' ' + f1(r) + ' 0 1 0 ' + f1(2 * r) + ' 0a' + f1(r) + ' ' + f1(r) + ' 0 1 0 ' + f1(-2 * r) + ' 0'; }
+    set('.ci', d); set('.ar', path(c)); const k = Math.floor(t * T), on = !!raf || t > 0, tail = 26; set('.al', on && !lap ? path(tr.slice(0, k + 1)) : path(tr)); set('.nw', on && k > 0 ? path(tr.slice(Math.max(0, k - tail), k + 1).concat([e])) : ''); const p = svg.querySelector('.pt'); p.setAttribute('cx', f1(e[0])); p.setAttribute('cy', f1(e[1])); p.setAttribute('r', 1.7);
+    setBtn(F.q('[data-b="play"]'), raf ? 'Пауза' : 'Пуск', raf ? ICO.pause : ICO.play);
+  }
+  function tick(now) { if (!raf) return; if (last) t += Math.min(60, now - last) / 11000; last = now; if (t >= 1) { t -= 1; lap = true; } raf = requestAnimationFrame(tick); frame(); }
+  drag(svg, p => { halt(); ink = [[p.x, p.y]]; svg.classList.add('ink'); svg.querySelector('.hw').textContent = ''; ['.gh', '.ci', '.ar', '.nw'].forEach(s => set(s, '')); svg.querySelector('.pt').setAttribute('r', 0); set('.al', path(ink)); }, p => { const q = ink[ink.length - 1]; if (Math.hypot(p.x - q[0], p.y - q[1]) > 0.7) { ink.push([clamp(p.x, -6, 246), clamp(p.y, -6, 156)]); set('.al', path(ink)); } },
+    () => { svg.classList.remove('ink'); let n = 0; for (let i = 1; i < ink.length; i++) n += Math.hypot(ink[i][0] - ink[i - 1][0], ink[i][1] - ink[i - 1][1]); if (n < 40) { redo(); F.say('Закоротка лінія. Проведіть довшу, не відриваючи пальця.'); return; } M.kind = 'svii'; M.own = ink; load(); });
+  box.addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (!b) return; M.n = +b.dataset.n; kn.set(M.n); redo(); });
+  on(F, { play: () => { if (raf) { halt(); frame(); return; } if (!S) return; last = 0; if (calm()) { t = 0; lap = true; frame(); G.check({ own: M.kind === 'svii', run: true, n: 999, like: 0 }); F.say('Рух вимкнено в налаштуваннях пристрою, тому показано готовий малюнок.'); return; } raf = requestAnimationFrame(tick); frame(); F.reveal('start'); G.check({ own: M.kind === 'svii', run: true, n: 999, like: 0 }); }, save: () => { halt(); if (!S) return; frame(); png(F, svg, 'kola'); }, wipe: () => { halt(); M.kind = 'svii'; M.own = null; load(); } });
+  F.stop.push(halt); G = U.goals(F, [{ t: 'Намалюйте щось своє й запустіть кола', ok: s => s.own && s.run }, { t: 'Доведіть схожість свого малюнка до 95%, узявши не більш як 20 кіл', ok: s => s.own && s.like > 94 && s.n <= 20 }, { t: 'Намалюйте фігуру, якій вистачить двох кіл (схожість 90%)', ok: s => s.own && s.n <= 2 && s.like > 89 }]);
+  load(); F.kola = () => ({ kind: M.kind, n: M.n, t: t, run: !!raf, like: S ? S.K[M.n - 1].like : 0 }); F.main = () => svg.getBoundingClientRect(); return F;
+};
+PIC.kola = () => { const S = FOUR.make(FOUR.SHAPE.ukraina()), f = v => v.toFixed(1), c = FOUR.chain(S, 40, 0.13); return '<path class="al" d="M' + FOUR.trace(S, 60, 220).map(p => f(p[0]) + ' ' + f(p[1])).join('L') + 'Z"/><path class="ci" d="' + c.slice(0, 7).map((p, i) => { const r = S.K[i].r; return 'M' + f(p[0] - r) + ' ' + f(p[1]) + 'a' + f(r) + ' ' + f(r) + ' 0 1 0 ' + f(2 * r) + ' 0a' + f(r) + ' ' + f(r) + ' 0 1 0 ' + f(-2 * r) + ' 0'; }).join('') + '"/><path class="nw" d="M' + c.map(p => f(p[0]) + ' ' + f(p[1])).join('L') + '"/>'; };
+/* ===== Літачки, які вчаться: генетичний алгоритм ===== */
+const GENE = (() => {
+  const W = 48, H = 28, N = 60, G = 64, HOLD = 4, V = 0.3, TURN = 0.15, T = G * HOLD, A = { x: 3, y: 14 }, B = { x: 44, y: 14, r: 1.7 };
+  // стіни рівнів: [x, y, ширина, висота]
+  const MAPS = {
+    stina: { t: 'Одна стіна', w: [[23, 0, 2, 19]] },
+    dvi: { t: 'Дві стіни', w: [[16, 9, 2, 19], [30, 0, 2, 19]] },
+    zmiika: { t: 'Змійка', w: [[13, 0, 2, 18], [23, 10, 2, 18], [33, 0, 2, 18]] }
+  };
+  // біля старту й цілі стін не ставимо
+  const free = (x, y) => Math.hypot(x + 0.5 - A.x, y + 0.5 - A.y) > 3.2 && Math.hypot(x + 0.5 - B.x, y + 0.5 - B.y) > 3.2;
+  function walls(k) { const w = new Uint8Array(W * H); MAPS[k].w.forEach(r => { for (let y = r[1]; y < r[1] + r[3]; y++) for (let x = r[0]; x < r[0] + r[2]; x++) w[y * W + x] = 1; }); return w; }
+  // скільки летіти до цілі з кожної клітинки, якщо обминати стіни
+  function field(w) {
+    const D = new Float32Array(W * H).fill(1e9), Q = [], s = Math.floor(B.y) * W + Math.floor(B.x); D[s] = 0; Q.push(s);
+    while (Q.length) { let m = 0; for (let i = 1; i < Q.length; i++) if (D[Q[i]] < D[Q[m]]) m = i; const c = Q[m]; Q[m] = Q[Q.length - 1]; Q.pop(); const x = c % W, y = (c - x) / W; for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++) { const X = x + dx, Y = y + dy, n = Y * W + X; if ((!dx && !dy) || X < 0 || Y < 0 || X >= W || Y >= H || w[n] || (dx && dy && (w[y * W + X] || w[Y * W + x]))) continue; const d = D[c] + (dx && dy ? 1.414 : 1); if (d < D[n] - 1e-4) { if (D[n] > 1e8) Q.push(n); D[n] = d; } } }
+    return D;
+  }
+  const plane = g => ({ g: g, x: A.x, y: A.y, a: 0, t: 0, best: 1e9, at: 0, st: 0 }); // st: 0 летить, 1 долетів, 2 розбився
+  const gene = () => Math.random() * 2 - 1, born = () => plane(Float32Array.from({ length: G }, gene));
+  const start = () => Array.from({ length: N }, born);
+  function fly(p, w, D) { // одна мить польоту
+    if (p.st || p.t >= T) return; p.a += p.g[Math.floor(p.t / HOLD)] * TURN; p.x += Math.cos(p.a) * V; p.y += Math.sin(p.a) * V; p.t++;
+    const X = Math.floor(p.x), Y = Math.floor(p.y); if (X < 0 || Y < 0 || X >= W || Y >= H || w[Y * W + X]) { p.st = 2; return; }
+    const d = Math.hypot(p.x - B.x, p.y - B.y); if (d < B.r) { p.st = 1; p.best = 0; return; } const q = D[Y * W + X] < 1e8 ? D[Y * W + X] : d + 60; if (q < p.best) { p.best = q; p.at = p.t; }
+  }
+  const score = p => (p.st === 1 ? 1000 + T - p.t : 500 - p.best * 6 - p.at * 0.02);
+  // нове покоління: троє найкращих лишаються, решта — діти двох вдалих літачків із випадковими змінами
+  function next(P0, m) {
+    const S = P0.slice().sort((a, b) => score(b) - score(a)), R = S.slice(0, 3).map(p => plane(p.g)), pick = () => { let b = rnd(N); for (let i = 0; i < 3; i++) b = Math.min(b, rnd(N)); return S[b].g; };
+    while (R.length < N) { const a = pick(), b = pick(), cut = 1 + rnd(G - 1), g = new Float32Array(G); for (let i = 0; i < G; i++) { g[i] = i < cut ? a[i] : b[i]; if (Math.random() < m) g[i] = Math.random() < 0.5 ? gene() : clamp(g[i] + gene() * 0.5, -1, 1); } R.push(plane(g)); }
+    return R;
+  }
+  const all = P0 => P0.every(p => p.st || p.t >= T), done = P0 => P0.reduce((s, p) => s + (p.st === 1 ? 1 : 0), 0), top = P0 => P0.reduce((a, b) => (score(b) > score(a) ? b : a));
+  return { W: W, H: H, N: N, T: T, A: A, B: B, MAPS: MAPS, free: free, walls: walls, field: field, start: start, fly: fly, next: next, all: all, done: done, top: top, plane: plane, score: score };
+})();
+P.litachky = host => {
+  const M = keep.gene || (keep.gene = { map: 'stina', m: 1, own: null }), W = GENE.W, H = GENE.H, N = GENE.N, SP = [1, 3, 10];
+  const F = U.frame(host, { title: 'Літачки, які вчаться', lead: 'Дороги їм ніхто не показує. Нащадків мають ті, хто долетів найдалі.', cls: 'iv-nav iv-gen', tabs: Object.keys(GENE.MAPS).map(k => [k, GENE.MAPS[k].t]).concat([['svoi', 'Свої стіни']]), onTab: k => load(k) });
+  const grid = Array.from({ length: W + 1 }, (_, i) => 'M' + i + ' 0V' + H).join('') + Array.from({ length: H + 1 }, (_, i) => 'M0 ' + i + 'H' + W).join('');
+  F.body.innerHTML = '<svg class="iv-map" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Поле з літачками: стіни можна малювати"><rect class="bg" width="' + W + '" height="' + H + '"/><path class="gr" d="' + grid + '"/><path class="tl"/><path class="tb"/><path class="wl"/><circle class="t1" cx="' + GENE.B.x + '" cy="' + GENE.B.y + '" r="' + GENE.B.r + '"/><circle class="t2" cx="' + GENE.B.x + '" cy="' + GENE.B.y + '" r=".6"/><circle class="s1" cx="' + GENE.A.x + '" cy="' + GENE.A.y + '" r="1"/><text class="hw" x="' + GENE.A.x + '" y="' + (GENE.A.y + 3.2) + '">старт</text><text class="hw" x="' + GENE.B.x + '" y="' + (GENE.B.y + 4) + '">ціль</text><path class="cr"/><path class="pn"/><path class="ph"/></svg>' +
+    '<div class="iv-cmp"><div class="iv-his"><h3>Скільки долетіло</h3><svg viewBox="0 0 280 96" role="img"></svg><p></p></div></div>';
+  const svg = F.q('.iv-map'), set = (s, d) => svg.querySelector(s).setAttribute('d', d), side = F.q('.iv-cmp'), his = F.q('.iv-his svg'), f2 = v => v.toFixed(2);
+  side.appendChild(rng({ t: 'Зміни', min: 0, max: 10, v: M.m, u: '%', on: v => { M.m = v; F.say(v ? 'У кожного нащадка випадково зміниться приблизно ' + v + '% поворотів.' + (v > 4 ? ' Чи не забагато?' : '') : 'Змін не буде: нащадки лише перемішують повороти батьків.'); } })); side.appendChild(el('<div class="iv-row">' + btn('wipe', 'Стерти стіни') + '</div>'));
+  F.foot.appendChild(el('<div class="iv-ctl"><button type="button" class="nvb ghost" data-b="zero" aria-label="Навчати спочатку" title="Навчати спочатку">' + ICO.first + '</button><button type="button" class="nvb go" data-b="play"></button>' + btn('ten', two('Ще 10 поколінь', '+10 поколінь')) + '<button type="button" class="nvb ghost nv-sp" data-b="speed" title="Швидкість"></button></div>'));
+  let w = null, D = null, pop = null, gen = 1, hist = [], cuts = [], run = false, raf = 0, last = 0, acc = 0, hold = 0, best = null, trail = [], sp = 0, own = false, G = null, twin = 0;
+  const dart = p => { const c = Math.cos(p.a), s = Math.sin(p.a), q = (x, y) => f2(p.x + x * c - y * s) + ' ' + f2(p.y + x * s + y * c); return 'M' + q(0.95, 0) + 'L' + q(-0.75, 0.55) + 'L' + q(-0.4, 0) + 'L' + q(-0.75, -0.55) + 'Z'; };
+  const halt = () => { run = false; if (raf) { cancelAnimationFrame(raf); raf = 0; } }, open = () => D[Math.floor(GENE.A.y) * W + Math.floor(GENE.A.x)] < 1e8;
+  function reset() { halt(); pop = GENE.start(); gen = 1; hist = []; cuts = []; best = null; trail = pop.map(() => ''); acc = hold = twin = 0; }
+  function load(k) { M.map = k; own = k === 'svoi'; w = own ? (M.own ? M.own.slice() : new Uint8Array(W * H)) : GENE.walls(k); D = GENE.field(w); F.tab(k); reset(); draw(); chart(); F.say(own && !w.some(v => v) ? 'Намалюйте стіни пальцем або мишкою й натисніть «Пуск».' : 'Перше покоління летить навмання: у кожного свій випадковий список поворотів.'); }
+  function draw() {
+    let a = '', c = '', h = ''; pop.forEach((p, i) => { if (best && !i) h = dart(p); else if (p.st === 2) c += dart(p); else a += dart(p); }); set('.pn', a); set('.cr', c); set('.ph', h);
+    set('.tl', trail.slice(best ? 1 : 0).join('')); set('.tb', best ? trail[0] : ''); let d = ''; for (let i = 0; i < W * H; i++) if (w[i]) d += 'M' + i % W + ' ' + Math.floor(i / W) + 'h1v1h-1z'; set('.wl', d);
+    setBtn(F.q('[data-b="play"]'), run ? 'Пауза' : 'Пуск', run ? ICO.pause : ICO.play); const b = F.q('[data-b="speed"]'); b.textContent = '×' + SP[sp]; b.setAttribute('aria-label', 'Швидкість ' + SP[sp]); F.q('.nv-say').setAttribute('aria-live', run ? 'off' : 'polite');
+  }
+  function chart() { // стовпчик — покоління
+    const L = hist.slice(-40), from = hist.length - L.length, s = 280 / Math.max(20, L.length), last1 = L.length - 1; his.setAttribute('aria-label', 'Долетіло за поколіннями: ' + (hist.length ? hist.slice(-10).join(', ') : 'ще нічого')); his.innerHTML = '<path class="ax" d="M0 95.500H280M0 48H280"/><text x="278" y="44">половина</text>' + L.map((n, i) => '<rect class="' + (i === last1 ? 'nw' : 'al') + '" x="' + f2(i * s) + '" y="' + f2(95 - Math.max(1.5, n / N * 94)) + '" width="' + f2(Math.max(2, s - 2)) + '" height="' + f2(Math.max(1.5, n / N * 94)) + '"/>').join('') + cuts.filter(c => c > from).map(c => '<path class="ct" d="M' + f2((c - from) * s - 1) + ' 0V95"/>').join('');
+    F.q('.iv-his p').textContent = hist.length ? 'Поколінь: ' + hist.length + ', в останньому долетіло ' + hist[hist.length - 1] + ' із ' + N + '.' : 'Стовпчики з’являться після першого покоління.';
+  }
+  function step1() { pop.forEach((p, i) => { if (p.st) return; if (!trail[i]) trail[i] = 'M' + f2(p.x) + ' ' + f2(p.y); GENE.fly(p, w, D); if (p.t % 6 === 0 || p.st) trail[i] += 'L' + f2(p.x) + ' ' + f2(p.y); }); }
+  function done() { // покоління відлітало
+    const n = GENE.done(pop), was = hist.length ? hist[hist.length - 1] : 0, first = n && !hist.some(v => v); hist.push(n); best = GENE.top(pop); if (twin && !M.m) twin++; else if (M.m) twin = 0; const stuck = twin > 4 && !n;
+    const near = Math.round(Math.min.apply(null, pop.map(p => p.best))); chart();
+    F.say('Покоління <b>' + gen + '</b>: долетіло <b>' + n + '</b> із ' + N + '. ' + (stuck ? 'Усі літають однаково, а нового ніхто не пробує. Додайте змін.' : !open() ? 'Дороги до цілі немає: залиште прохід.' : first ? 'Є перші! Їхні повороти дістануться багатьом нащадкам.' : !n ? 'Найближчому лишилося ' + pl(near, 'клітинка', 'клітинки', 'клітинок') + '. Його повороти підуть далі.' : n >= N * 0.9 ? 'Майже всі знають дорогу.' : n > was + 5 ? 'Дорога швидко поширюється.' : n < was - 8 ? 'Дехто звернув не туди: зміни бувають і невдалі.' : ''));
+    if (G) G.check({ half: n >= N / 2, own: own && w.some(v => v), stuck: stuck });
+  }
+  const breed = () => { pop = GENE.next(pop, M.m / 100); gen++; trail = pop.map(() => ''); };
+  function tick(now) {
+    if (!run) return; raf = requestAnimationFrame(tick); const dt = last ? Math.min(50, now - last) : 16; last = now;
+    if (hold > 0) { hold -= dt * SP[sp]; if (hold <= 0) breed(); draw(); return; }
+    acc += dt * 0.068 * SP[sp]; let k = Math.floor(acc); acc -= k; while (k-- > 0) { step1(); if (GENE.all(pop)) { done(); hold = 700; break; } } draw();
+  }
+  function skip(k) { // швидко порахувати кілька поколінь
+    const was = run; halt(); if (GENE.all(pop)) breed(); for (let i = 0; i < k; i++) { while (!GENE.all(pop)) step1(); done(); if (i < k - 1) breed(); } hold = 700; draw(); if (was) play();
+  }
+  function play() { if (calm()) { skip(1); return; } if (GENE.all(pop) && hold <= 0) breed(); run = true; last = 0; raf = requestAnimationFrame(tick); draw(); }
+  let mode = 1, lc = null, hit = false; const dot = p => { const x = clamp(Math.floor(p.x), 0, W - 1), y = clamp(Math.floor(p.y), 0, H - 1), L = lc || [x, y], k = Math.max(1, Math.abs(x - L[0]), Math.abs(y - L[1])); for (let i = 0; i <= k; i++) { const X = Math.round(L[0] + (x - L[0]) * i / k), Y = Math.round(L[1] + (y - L[1]) * i / k); [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(q => { const a = X + q[0], b = Y + q[1]; if (a < W && b < H && GENE.free(a, b) && w[b * W + a] !== mode) { w[b * W + a] = mode; hit = true; } }); } lc = [x, y]; draw(); };
+  drag(svg, p => { lc = null; hit = false; w = w.slice(); mode = w[clamp(Math.floor(p.y), 0, H - 1) * W + clamp(Math.floor(p.x), 0, W - 1)] ? 0 : 1; dot(p); }, dot, () => { if (!hit) return; walls(); });
+  function walls() { M.own = w.slice(); D = GENE.field(w); if (!own) { own = true; M.map = 'svoi'; F.tab('svoi'); } if (hist.length) { cuts.push(hist.length); twin = !M.m && hist[hist.length - 1] > N * 0.8 ? 1 : 0; chart(); } F.say(!open() ? 'Дороги до цілі немає: залиште прохід.' : hist.length ? 'Стіни змінилися. Подивімося, чи літачки перевчаться.' : 'Стіни готові. Натисніть «Пуск».'); draw(); }
+  on(F, { play: () => { if (run) { halt(); draw(); } else { play(); F.reveal('start'); } }, ten: () => { skip(10); F.reveal('start'); }, zero: () => { reset(); draw(); chart(); F.say('Усе забуто: знову випадкові повороти.'); }, speed: () => { sp = (sp + 1) % SP.length; draw(); }, wipe: () => { w = new Uint8Array(W * H); walls(); } });
+  F.stop.push(halt); G = U.goals(F, [{ t: 'Навчіть літачків: хай долетить щонайменше половина', ok: s => s.half }, { t: 'Поставте свою стіну й дочекайтеся, щоб її навчилася обминати половина', ok: s => s.half && s.own }, { t: 'Вимкніть зміни (0%), навчіть усіх, а тоді перегородіть їм дорогу. Чи перевчаться?', ok: s => s.stuck }]);
+  load(M.map); F.gene = () => ({ gen: gen, hist: hist.slice(), run: run, own: own, twin: twin }); F.main = () => svg.getBoundingClientRect(); return F;
+};
+PIC.litachky = () => {
+  const dart = (x, y, a, c) => '<path class="' + c + '" transform="translate(' + x + ' ' + y + ') rotate(' + a + ')" d="M13 0L-10 8L-5 0L-10 -8Z"/>';
+  return '<path class="wl" d="M110 0h10v90h-10z"/><circle class="t1" cx="208" cy="46" r="14"/><circle class="t2" cx="208" cy="46" r="5"/><path class="tb" d="M22 66C60 66 74 118 112 118S160 60 178 53"/>' + dart(178, 53, -20, 'ph') + [[60, 40, -24], [84, 72, 12], [62, 112, 38], [140, 126, -6], [152, 84, -40]].map(p => dart(p[0], p[1], p[2], 'pn')).join('') + dart(94, 24, 8, 'cr');
+};
 /* ---------- добірка та сторінки проєктів ---------- */
 const LIST = [
+  { id: 'vyshyvanka', t: 'Вишиванка з кількох клітинок', d: 'Зафарбуйте кілька клітинок і вишийте ними цілу сорочку.', g: 5, n: '2026-12-29',
+    how: 'Ви малюєте лише шматочок. Комп’ютер віддзеркалює його праворуч, униз і навскіс, а тоді повторює на всьому полотні. Для кожного хрестика він рахує, яку клітинку шматочка взяти.',
+    life: 'Так побудовано багато схем для вишивання, шпалери й кахлі. В іграх траву чи стіну теж вистеляють одним невеликим малюнком, який повторюється.' },
   { id: 'navchy', t: 'Навчіть комп’ютер упізнавати', d: 'Малюйте, а він учитиметься вгадувати ваші малюнки.', g: 5,
     how: 'Комп’ютер зменшує малюнок до 16 × 16 клітинок, порівнює його з кожним прикладом і зважає на найсхожіші. Правил на зразок «кружечок круглий» йому ніхто не писав.',
     life: 'На прикладах учать і програми, які розпізнають голос, почерк чи рослину на фото. Способи там складніші, а прикладів — тисячі й мільйони. Якщо приклади погані, вони теж помиляються. Ваші малюнки нікуди не надсилаються й зникають, коли закрити сайт.' },
-  { id: 'navihator', t: 'Як навігатор шукає дорогу', d: 'Побудуйте лабіринт і порівняйте три способи пошуку.', g: 6,
-    how: '«На всі боки» перевіряє спершу все близьке, потім дальше, тому знаходить найкоротшу дорогу. «З компасом» теж її знаходить, але зазвичай перевіряє менше клітинок. «Навмання вперед» інколи встигає раніше, проте дорога буває дуже довгою.',
-    life: 'Схожі способи працюють у навігаторах, у роботах-пилососах і в іграх, де суперник обходить стіни.' },
+  { id: 'litachky', t: 'Літачки, які вчаться', d: 'Поставте стіну й подивіться, як вони навчаться її обминати.', g: 6, n: '2026-12-29',
+    how: 'Кожен літачок має свій список поворотів. Спершу він випадковий. Комп’ютер дивиться, хто опинився найближче до цілі, перемішує повороти найкращих і трохи їх змінює. Так народжується нове покоління.',
+    life: 'Цей спосіб зветься генетичним алгоритмом. Саме така програма знайшла форму антени для супутників ST5, які NASA запустило 2006 року. Антена схожа на зігнуту скріпку.' },
+  { id: 'ostriv', t: 'Острів із вашого імені', d: 'Напишіть слово, і з нього виросте острів, а на ньому скарб.', g: 6, n: '2026-12-29',
+    how: 'Слово перетворюється на число, а з числа за формулою виходять висоти, які лише здаються випадковими. Їх згладжують, додають дрібніші пагорби й наливають море. Те саме слово дає те саме число, тому й острів той самий.',
+    life: 'У багатьох іграх цілий світ будують з одного числа, яке називають зерном. А скарб ви шукаєте так, як телефон дізнається, де він: за відстанями до кількох супутників.' },
   { id: 'muzyka', t: 'Музика з клітинок', d: 'Складіть мелодію й надішліть її друзям числами.', g: 5,
     how: 'Верхня клітинка стовпчика додає 128, наступна 64, далі 32, 16, 8, 4, 2 і 1. Тому кожному стовпчику відповідає своє число, і за числом можна відновити всі його клітинки.',
     life: 'Цифрова музика — це теж числа. У програмах для музикантів ноти часто розставляють у такій самій сітці.' },
+  { id: 'chatbot', t: 'Як чат-бот добирає слова', d: 'Дайте йому прочитати казку й подивіться, що він напише.', g: 6, n: '2026-12-29',
+    how: 'Бот рахує, які слова в тексті стояли після останнього, і вибирає одне з них: частіше те, що траплялося частіше. Змісту він не розуміє, тому легко пише те, чого в тексті не було.',
+    life: 'Справжні чат-боти теж добирають наступне слово за попередніми. Вони вчилися на величезній кількості текстів і зважають на тисячі слів, тому звучать переконливо. Але переконливо — не завжди правильно: важливе перевіряйте.' },
+  { id: 'navihator', t: 'Як навігатор шукає дорогу', d: 'Побудуйте лабіринт і порівняйте три способи пошуку.', g: 6,
+    how: '«На всі боки» перевіряє спершу все близьке, потім дальше, тому знаходить найкоротшу дорогу. «З компасом» теж її знаходить, але зазвичай перевіряє менше клітинок. «Навмання вперед» інколи встигає раніше, проте дорога буває дуже довгою.',
+    life: 'Схожі способи працюють у навігаторах, у роботах-пилососах і в іграх, де суперник обходить стіни.' },
+  { id: 'qr', t: 'QR-код зсередини', d: 'Сховайте в код послання, подряпайте його й перевірте телефоном.', g: 7, n: '2026-12-29',
+    how: 'Кожну літеру записано числами, а кожне число займає вісім клітинок. Щоб не вийшло великих плям, частину клітинок за правилом перефарбовують навпаки. До послання додано запас: числа, обчислені з нього за формулою. Поки зіпсовано небагато, телефон відновлює втрачене.',
+    life: 'Завдяки запасу подряпана наліпка все одно працює, а посередині коду можна поставити логотип. Будьте уважні: код на вулиці могли переклеїти. Подивіться, яку адресу він відкриває, перш ніж переходити.' },
   { id: 'shyfr', t: 'Таємна записка', d: 'Зашифруйте свою, а потім зламайте чужу.', g: 5,
     how: 'Кожну літеру замінюють на ту, що стоїть далі в абетці на кілька місць. Така заміна зветься шифром Цезаря: як пишуть давні історики, нею користувався полководець Юлій Цезар.',
     life: 'Тут лише 32 ключі, їх можна перебрати за хвилину. У сучасних месенджерах кількість можливих ключів — число із 78 цифр, тому перебирати їх марно.' },
+  { id: 'kola', t: 'Малюнок із кіл', d: 'Проведіть лінію, і її повторять кола, які обертаються.', g: 8, n: '2026-12-29',
+    how: 'Кожне коло обертається зі своєю швидкістю, а центр наступного їде краєм попереднього. Комп’ютер обчислює, якими мають бути кола, щоб кінчик останнього пройшов вашою лінією.',
+    life: 'Розкладати складне на прості коливання понад 200 років тому запропонував Жозеф Фур’є. Тепер так стискають музику й фотографії: найважливіше зберігають, а дрібне відкидають.' },
   { id: 'zhyttia', t: 'Життя клітинок', d: 'Три прості правила, а на екрані цілий світ.', g: 6,
     how: 'Для кожної клітинки комп’ютер рахує сусідів: їх вісім навколо. Усі клітинки змінюються одночасно, і так покоління за поколінням.',
     life: 'Гру придумав 1970 року математик Джон Конвей. Вона показала, що з простих правил може вирости дуже складна поведінка. Так само за правилами моделюють рух натовпу чи поширення пожежі.' },
@@ -88703,23 +89285,24 @@ const LIST = [
 let ctx = { busy: () => null }, slots = [];
 const find = id => LIST.find(x => x.id === id) || null;
 const pic = id => '<svg class="iv-pic iv-p-' + id + '" viewBox="0 0 240 150" aria-hidden="true">' + PIC[id]() + '</svg>';
-const tile = x => '<a class="iv-tile" href="#interaktyv-' + x.id + '">' + pic(x.id) + '<b>' + x.t + '</b><span>' + x.d + '</span><small>від ' + x.g + ' класу</small></a>';
+const isNew = x => !!x.n && Date.now() - Date.parse(x.n) < 45 * 864e5; // позначка «нове» зникає сама через півтора місяця
+const tile = x => '<a class="iv-tile" href="#interaktyv-' + x.id + '">' + pic(x.id) + '<b>' + x.t + '</b><span>' + x.d + '</span><small>від ' + x.g + ' класу' + (isNew(x) ? ' <em>нове</em>' : '') + '</small></a>';
 const cat = L => '<div class="iv-cat">' + L.map(tile).join('') + '</div>';
 const notice = b => '<div class="nv-busy"><p>Інтерактив зараз вимкнено: на цьому пристрої не завершено підсумкову роботу.</p><a class="btn small" href="' + esc(b.href) + '">До підсумкової роботи</a></div>';
 function page(r) {
   const cr = '<div class="crumbs"><a href="#home">Класи</a><i>/</i>', b = ctx.busy();
   if (!r.m) return cr + '<span>Інтерактив</span></div><h1>Інтерактив</h1><p class="nv-intro">Проєкти не з підручника. Оцінок тут немає: пробуйте, помиляйтеся й вигадуйте своє.</p>' + (b ? notice(b) : '') + cat(LIST);
-  const i = LIST.findIndex(x => x.id === r.m), x = LIST[i], n = LIST[(i + 1) % LIST.length], m = LIST[(i + 2) % LIST.length];
+  const i = LIST.findIndex(x => x.id === r.m), x = LIST[i], n = LIST[(i + 1) % LIST.length];
   return cr + '<a href="#interaktyv">Інтерактив</a><i>/</i><span>' + x.t + '</span></div><div class="nv-slot" data-iv="' + x.id + '" data-h="1"></div>' +
     '<div class="iv-info"><section><h2>Як це працює</h2><p>' + x.how + '</p></section><section><h2>Де це в житті</h2><p>' + x.life + '</p></section></div>' +
     '<div class="pager"><a href="#interaktyv">' + '<small>Усі проєкти</small>Інтерактив</a><a class="next" href="#interaktyv-' + n.id + '"><small>Наступний проєкт</small>' + n.t + '</a></div>';
 }
-const home = () => '<div class="sect-h"><h2>Інтерактив</h2><p><a href="#interaktyv">Усі проєкти: ' + LIST.length + '</a></p></div>' + cat(['navchy', 'muzyka', 'navihator'].map(find)).replace('iv-cat', 'iv-cat iv-home');
+const home = () => '<div class="sect-h"><h2>Інтерактив</h2><p><a href="#interaktyv">Усі проєкти: ' + LIST.length + '</a></p></div>' + cat(LIST.slice(0, 3)).replace('iv-cat', 'iv-cat iv-home');
 const fill = b => slots.forEach(h => { if (b) { h.innerHTML = notice(b); return; } try { const F = P[h.dataset.iv](h); h.iv = F; requestAnimationFrame(() => F.reveal('open')); } catch (e) { h.innerHTML = '<div class="nv-busy"><p>Цей проєкт не запустився у вашому браузері. Спробуйте оновити браузер.</p></div>'; if (window.console) console.error(e); } });
 function mount(root) { slots = Array.from(root.querySelectorAll('[data-iv]')); fill(ctx.busy()); }
 // підсумкову роботу почато або завершено в іншій вкладці
 function guard() { const b = ctx.busy(), off = slots.some(h => h.querySelector('.nv-busy')); if (b && !off) { slots.forEach(h => { if (h.iv) h.iv.end(); }); fill(b); } else if (!b && off) fill(null); }
-return { list: LIST, get: find, page: page, home: home, mount: mount, guard: guard, stop: () => { slots.forEach(h => { if (h.iv) h.iv.end(); }); slots = []; }, init: c => { ctx = Object.assign(ctx, c); }, t: { LEARN: LEARN, PATHS: PATHS, CIPH: CIPH, LIFE: LIFE, FRAC: FRAC } };
+return { list: LIST, get: find, page: page, home: home, mount: mount, guard: guard, stop: () => { slots.forEach(h => { if (h.iv) h.iv.end(); }); slots = []; }, init: c => { ctx = Object.assign(ctx, c); }, t: { LEARN: LEARN, PATHS: PATHS, CIPH: CIPH, LIFE: LIFE, FRAC: FRAC, EMB: EMB, ISLE: ISLE, BOT: BOT, QRC: QRC, FOUR: FOUR, GENE: GENE } };
 })(window.NVUI);
 </script>
 <script>
