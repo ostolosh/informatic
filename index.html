@@ -504,7 +504,7 @@ footer p{max-width:80ch;margin:0 0 6px}
 /* на весь екран: для проєктора */
 html.nv-lock{overflow:hidden}
 .nv.full{position:fixed;inset:0;z-index:60;margin:0;border:0;border-radius:0;overflow:auto;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.nv.full .nv-main{flex:1 0 auto;display:flex;flex-direction:column}.nv.full .nv-body{flex:1 0 auto}.nv.full .nv-head p{display:none}
+.nv.full>*{flex:none}.nv.full>.nv-main{flex:1 0 auto;display:flex;flex-direction:column}.nv.full .nv-body{flex:1 0 auto}.nv.full .nv-head p{display:none}
 .nv.full .nv-foot{border-radius:0}
 @media (min-width:1000px){
   .nv.full .nv-head,.nv.full .nv-foot,.nv.full .nv-goals,.nv.full .nv-tabs{padding-left:32px;padding-right:32px}
@@ -539,7 +539,7 @@ html.nv-lock{overflow:hidden}
   .nv-out{min-height:92px}
 }
 /* вузькі телефони: кнопки в одному рядку, спершу менші поля, потім без значків */
-@container (max-width:334px){.nv-btns .nvb{padding:0 9px}.nv-btns .nvb.go{min-width:0}.nv-btns .ghost{min-width:36px;padding:0 5px}}
+@container (max-width:350px){.nv-btns .nvb{padding:0 9px}.nv-btns .nvb.go{min-width:0}.nv-btns .ghost{min-width:36px;padding:0 5px}}
 @container (max-width:298px){.nv-btns .nvb.go svg,.nv-btns [data-p="step"] svg{display:none}}
 
 /* схеми з рухом даних */
@@ -697,7 +697,7 @@ html.nv-lock{overflow:hidden}
 .nv-grid .hnd{position:absolute;right:-9px;bottom:-9px;width:18px;height:18px;background:var(--brand);border:3px solid var(--surface);cursor:crosshair;touch-action:none;z-index:3}
 .nv-grid .hnd::after{content:"";position:absolute;inset:-14px}
 .nv-grid.mini>div{min-height:42px;padding:0 6px;justify-content:center}.nv-grid.mini .fo{align-items:center}.nv-grid.mini .lg{font-size:21px}
-@media (max-width:560px){.nv-grid:not(.mini)>.c{padding:0 5px}.nv-grid:not(.mini) .c.hd{font-size:12.5px;overflow-wrap:normal}.nv-grid.mini>div{padding:0 2px}.nv-grid.mini .lg{font-size:clamp(13px,4.2vw,18px)}}
+@media (max-width:560px){.nv-wd{display:none}.nv-grid:not(.mini)>.c{padding:0 5px}.nv-grid:not(.mini) .c.hd{font-size:12.5px;overflow-wrap:normal}.nv-grid.mini>div{padding:0 2px}.nv-grid.mini .lg{font-size:clamp(13px,4.2vw,18px)}}
 @media (prefers-reduced-motion:no-preference){.nv-grid .pop b{animation:nvpop .35s ease-out}@keyframes nvpop{from{transform:translateY(-22px);opacity:.2}}}
 @media (max-width:820px){.nv-fx,.nv-grid{margin-left:12px;margin-right:12px}.nv-fix{padding:10px 12px 0}.nv-fx{font-size:18px;gap:10px}.nv-grid{grid-auto-rows:auto}.nv-grid>div{padding:0 6px}.nv-grid .c{font-size:15px}.nv-grid input{font-size:16px}.nv-grid .fo small{font-size:11.5px}}
 
@@ -729,6 +729,30 @@ html.nv-lock{overflow:hidden}
 .codehead .nv-go{background:#FFD31A;border-color:#FFD31A;color:#0F1115}.codehead .nv-go:hover{background:#FFE05C}
 @media (max-width:900px){.nv-cat.four{grid-template-columns:repeat(2,minmax(0,1fr))}.nv-cat{grid-template-columns:repeat(2,minmax(0,1fr));padding:26px 24px 30px;gap:32px 28px}}
 @media (max-width:560px){.nv-cat:not(.four){grid-template-columns:minmax(0,1fr);padding:18px 16px 24px;gap:26px}.nv-cat:not(.four) .nv-tile{display:grid;grid-template-columns:118px minmax(0,1fr);column-gap:16px;align-content:start}.nv-cat:not(.four) .nv-tile svg{grid-row:1/4;margin:2px 0 0}.nv-cat.four{padding:16px 14px 20px;gap:22px 16px}.nv-cat.four .nv-tile span{display:none}.nv-tile b{font-size:17px}.nv-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}.nv-tabs button{flex:none}.nv-tabs::after{content:"";flex:0 0 14px}}
+/* телефон, на весь екран */
+@media (max-width:560px){
+  .nv.full .nv-head{padding:12px 8px 8px 14px}.nv.full .nv-head h1,.nv.full .nv-head h2{font-size:17px}
+  .nv.full .nv-scene svg{max-height:max(330px,calc(100vh - 356px));max-height:max(330px,calc(100dvh - 356px))}
+  .nv.nv-comp.full .nv-scene svg{max-height:max(300px,calc(100vh - 440px));max-height:max(300px,calc(100dvh - 440px))}
+}
+/* телефон, повернутий боком: панель в один рядок, процес на висоту екрана */
+@media (max-height:500px) and (min-width:560px){
+  .topbar{position:static}.nv-slot,.nv-here{scroll-margin-top:6px}
+  .nv-head,.nv.full .nv-head{padding:10px 8px 6px 14px}.nv-head h1,.nv-head h2,.nv.full .nv-head h1,.nv.full .nv-head h2{font-size:18px}
+  .nv-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0;padding-bottom:10px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}.nv-tabs button{flex:none}.nv-tabs::after{content:"";flex:0 0 14px}
+  .nv-foot,.nv.full .nv-foot{padding:6px 12px}.nv-say,.nv.full .nv-say{font-size:15px;line-height:1.4;min-height:1.4em;margin-bottom:2px}
+  .nv-ctl{flex-direction:row;align-items:center;gap:12px}.nv-btns{flex-wrap:nowrap}.nv-btns .nvb{min-height:42px}
+  .nv-py .nv-body,.nv-sc .nv-body,.nv-rgb .nv-body{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+  .nv-side,.nv-sc .nv-side{order:0;border:solid var(--line);border-width:0 0 0 1px}
+  .nv-seen{order:0;border:solid var(--line);border-width:0 0 0 1px;grid-template-rows:1fr 1fr}
+  .nv-lines,.nv-blocks{max-height:calc(100vh - 88px)}
+  .nv-net .nv-body{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}.nv-sws{flex-direction:column}.nv-wd{display:none}
+  .nv .nv-scene svg,.nv.full .nv-scene svg,.nv.nv-comp.full .nv-scene svg,.nv.nv-comp:not(.full) .nv-scene svg{max-height:calc(100vh - 106px)}
+  .nv.full .nv-head{position:absolute;right:4px;top:4px;padding:0;z-index:5}.nv.full .nv-head>div:first-child{display:none}.nv.full .nv-acts{margin:0}.nv.full .nv-acts .nvb{background:var(--surface);min-height:40px}
+  .nv.full .nv-tabs{padding:5px 12px;margin-right:56px}.nv.full .nv-tabs button{min-height:38px}
+  .nv.full .nv-lines,.nv.full .nv-blocks{max-height:calc(100vh - 118px)}.nv.full:not(.nv-comp) .nv-scene svg{max-height:calc(100vh - 134px)}.nv.nv-comp.full .nv-scene svg{max-height:calc(100vh - 142px)}
+  .nv-fx{min-height:38px;margin-top:8px}.nv-grid{margin-top:8px;margin-bottom:8px}.nv-grid>div{min-height:37px}.nv-grid .hc{min-height:26px}.nv-grid input{min-height:35px}.nv-grid.mini>div{min-height:30px}.nv-grid:not(.mini) .fo{flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:8px}
+}
 
 </style>
 <div id="app"></div>
@@ -87541,7 +87565,7 @@ function merezha(host, o) {
   const dns = o.grade !== 5; let sc = 'msg', wifi = true, net = true, FR = [], P, goal;
   const F = U.frame(host, { title: 'Куди летить повідомлення', cls: 'nv-net', lead: 'Вимкніть Wi-Fi чи інтернет і подивіться, що зміниться.',
     tabs: [['msg', 'Повідомлення мамі'], ['prn', 'Друк у класі']].concat(dns ? [['web', 'Відкрити сайт']] : []), onTab: id => { sc = id; start(); } });
-  F.body.innerHTML = '<div class="nv-sws">' + sw('wifi', 'Wi-Fi') + sw('net', 'Інтернет від провайдера') + '</div>';
+  F.body.innerHTML = '<div class="nv-sws">' + sw('wifi', 'Wi-Fi') + sw('net', 'Інтернет<span class="nv-wd"> від провайдера</span>') + '</div>';
   const POS = {
     w: { tab: [92, 92], pc: [92, 222], prn: [92, 348], rou: [268, 222], prov: [436, 222], msg: [598, 108], tow: [716, 232], tel: [832, 340], dns: [598, 108], web: [762, 300] },
     n: { tab: [66, 82], pc: [190, 82], prn: [314, 82], rou: [190, 202], prov: [72, 340], msg: [292, 340], tow: [292, 476], tel: [72, 476], dns: [292, 340], web: [292, 476] }
