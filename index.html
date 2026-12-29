@@ -443,7 +443,7 @@ footer p{max-width:80ch;margin:0 0 6px}
 .nv-out mark{background:#FFD31A;color:#0F1115;border-radius:3px;padding:0 3px;margin:0 -3px}
 .nv-out i{font-style:normal;color:#8FD3FF}
 .nv-out .er{color:#FF9C95;font-weight:600}
-.nv-in{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.nv-in{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.nv-in input{scroll-margin:130px 0 200px}
 .nv-in input{flex:1 1 150px;min-width:0;min-height:46px;padding:0 12px;border-radius:10px;border:2px solid #FFD31A;background:var(--surface);color:var(--fg);font:16px var(--f-mono)}
 .nv-in .ping{animation:nvping .5s}
 @keyframes nvping{0%,60%{box-shadow:0 0 0 6px color-mix(in srgb,#FFD31A 60%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
@@ -527,9 +527,12 @@ html.nv-lock{overflow:hidden}
   .nv-py .nv-body,.nv-sc .nv-body{grid-template-columns:minmax(0,1fr)}
   .nv-side{border-left:0;border-top:1px solid var(--line)}
   .nv-sc .nv-side{order:-1;border-top:0;border-bottom:1px solid var(--line)}
-  .nv-lines{max-height:none;font-size:15px;padding:10px 0 4px}
+  .nv-lines{max-height:max(190px,calc(100vh - 500px));max-height:max(190px,calc(100dvh - 500px));font-size:15px;padding:10px 0 4px}
   .ln{grid-template-columns:30px minmax(0,1fr) auto;padding-right:10px;min-height:29px}.ln .no{padding-right:9px;font-size:12px}
-  .nv-blocks{max-height:none;padding:14px}
+  .nv{--sw:min(calc(100vw - 34px),max(230px,calc((100vh - 460px)*1.333)));--sw:min(calc(100vw - 34px),max(230px,calc((100dvh - 460px)*1.333)))}
+  .nv-stage{align-self:center;width:var(--sw);max-width:100%}
+  .nv-blocks{max-height:max(170px,calc(100vh - 266px - var(--sw)*.75));max-height:max(170px,calc(100dvh - 266px - var(--sw)*.75));padding:14px}
+  .nv-py .nv-side{display:contents}.nv-py .nv-bars{order:-1;border-bottom:1px solid var(--line);padding:12px 14px 4px}.nv-py .nv-b .col{height:112px}.nv-py .nv-vars{border-top:1px solid var(--line)}
   .nv-head{padding:14px 8px 10px 14px}.nv-tabs{padding:0 14px 12px}
   .nv-vars{padding:14px;min-height:84px}.nv-foot{padding:8px 12px 10px}
   .nv-say{font-size:16px;min-height:3em;margin-bottom:4px}
@@ -583,7 +586,7 @@ html.nv-lock{overflow:hidden}
 .nv-scene .lbl rect{fill:#0F1115}.nv-scene .lbl text{fill:#fff;font:600 13.500px var(--f-body)}
 :root[data-theme="dark"] .nv-scene .lbl rect{fill:#F1F2F5}:root[data-theme="dark"] .nv-scene .lbl text{fill:#0F1115}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .nv-scene .lbl rect{fill:#F1F2F5}:root:not([data-theme="light"]) .nv-scene .lbl text{fill:#0F1115}}
-@media (max-width:820px){.nv-sws{padding:10px 14px 0}.nv-scene{padding:8px 6px}.nv-scene svg{max-height:none}}
+@media (max-width:820px){.nv-sws{padding:10px 14px 0}.nv-scene{padding:8px 6px}.nv-scene svg{max-height:max(340px,calc(100vh - 355px));max-height:max(340px,calc(100dvh - 355px))}.nv-comp .nv-scene svg{max-height:max(300px,calc(100vh - 437px));max-height:max(300px,calc(100dvh - 437px))}}
 
 /* клавіатура й кнопки моделі комп’ютера */
 @media (min-width:821px){.nv-comp:not(.full) .nv-scene svg{max-height:min(50vh,440px)}}
@@ -672,7 +675,7 @@ html.nv-lock{overflow:hidden}
 .nv-pal{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.nv-pal span{font-size:15px;color:var(--fg-2);margin-right:4px}
 .nv-pal button{width:40px;height:40px;border-radius:50%;border:2px solid var(--fg-2);cursor:pointer;padding:0}
 .nv-pal button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--brand)}
-@media (max-width:820px){.nv-rgb .nv-body{grid-template-columns:minmax(0,1fr)}.nv-seen{border-left:0;border-top:1px solid var(--line);grid-template-rows:none;order:-1;border-bottom:1px solid var(--line)}.nv-seen figure>div{min-height:92px}.nv-mix{padding:14px}.nv-mix label{grid-template-columns:78px minmax(0,1fr) 70px;gap:10px}.nv-seen .near i{min-height:30px}.nv-zoom .nv-body{padding:12px;gap:12px}.nv-lamps{padding:12px 6px 2px}.nv-lamps .rw{gap:1px}.nv-lamp small{font-size:12px}.nv-div>div{grid-template-columns:130px auto;gap:10px}}
+@media (max-width:820px){.nv-rgb .nv-body{grid-template-columns:minmax(0,1fr)}.nv-seen{border-left:0;grid-template-rows:none;grid-template-columns:1fr 1fr;order:-1;border-bottom:1px solid var(--line)}.nv-seen figcaption{padding:7px 12px;font-size:14px;line-height:1.35}.nv-seen .near{border-left:1px solid var(--line)}.nv-seen .near>div{grid-template-columns:repeat(4,1fr)}.nv-seen figure>div{min-height:92px}.nv-mix{padding:14px}.nv-mix label{grid-template-columns:78px minmax(0,1fr) 70px;gap:10px}.nv-seen .near i{min-height:30px}.nv-zoom .nv-body{padding:12px;gap:12px}.nv-lamps{padding:12px 6px 2px}.nv-lamps .rw{gap:1px}.nv-lamp small{font-size:12px}.nv-div>div{grid-template-columns:130px auto;gap:10px}}
 @media (max-width:560px){.nv-zoom .nv-body{gap:8px;padding:12px 10px}.nv-zoom figcaption span{font-size:14px;line-height:1.35;display:block}.nv-pal{gap:7px}.nv-pal button{width:38px;height:38px}}
 
 /* електронна таблиця */
@@ -729,8 +732,16 @@ html.nv-lock{overflow:hidden}
 .codehead .nv-go{background:#FFD31A;border-color:#FFD31A;color:#0F1115}.codehead .nv-go:hover{background:#FFE05C}
 @media (max-width:900px){.nv-cat.four{grid-template-columns:repeat(2,minmax(0,1fr))}.nv-cat{grid-template-columns:repeat(2,minmax(0,1fr));padding:26px 24px 30px;gap:32px 28px}}
 @media (max-width:560px){.nv-cat:not(.four){grid-template-columns:minmax(0,1fr);padding:18px 16px 24px;gap:26px}.nv-cat:not(.four) .nv-tile{display:grid;grid-template-columns:118px minmax(0,1fr);column-gap:16px;align-content:start}.nv-cat:not(.four) .nv-tile svg{grid-row:1/4;margin:2px 0 0}.nv-cat.four{padding:16px 14px 20px;gap:22px 16px}.nv-cat.four .nv-tile span{display:none}.nv-tile b{font-size:17px}.nv-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}.nv-tabs button{flex:none}.nv-tabs::after{content:"";flex:0 0 14px}}
-/* телефон, на весь екран */
+/* невисокий екран ноутбука: процес і панель поміщаються разом */
+@media (max-height:760px) and (min-width:821px){
+  .nv:not(.full) .nv-head{padding:12px 12px 8px 18px}.nv:not(.full) .nv-head p{margin-top:3px}.nv:not(.full) .nv-tabs{padding-bottom:10px}
+  .nv-say{min-height:1.5em;margin-bottom:6px}.nv-foot{padding:8px 18px 10px}
+  .nv:not(.full) .nv-lines{max-height:min(430px,max(200px,calc(100vh - 212px)))}.nv:not(.full) .nv-blocks{max-height:min(470px,max(240px,calc(100vh - 166px)))}
+  .nv-net:not(.full) .nv-scene svg{max-height:min(400px,max(300px,calc(100vh - 262px)))}
+}
+/* телефон: поки на сторінці є модель, шапка сайту не займає місце */
 @media (max-width:560px){
+  .topbar:has(~ main .nv){position:static}.nv-slot,.nv-here{scroll-margin-top:8px}
   .nv.full .nv-head{padding:12px 8px 8px 14px}.nv.full .nv-head h1,.nv.full .nv-head h2{font-size:17px}
   .nv.full .nv-scene svg{max-height:max(330px,calc(100vh - 356px));max-height:max(330px,calc(100dvh - 356px))}
   .nv.nv-comp.full .nv-scene svg{max-height:max(300px,calc(100vh - 440px));max-height:max(300px,calc(100dvh - 440px))}
@@ -743,7 +754,7 @@ html.nv-lock{overflow:hidden}
   .nv-foot,.nv.full .nv-foot{padding:6px 12px}.nv-say,.nv.full .nv-say{font-size:15px;line-height:1.4;min-height:1.4em;margin-bottom:2px}
   .nv-ctl{flex-direction:row;align-items:center;gap:12px}.nv-btns{flex-wrap:nowrap}.nv-btns .nvb{min-height:42px}
   .nv-py .nv-body,.nv-sc .nv-body,.nv-rgb .nv-body{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
-  .nv-side,.nv-sc .nv-side{order:0;border:solid var(--line);border-width:0 0 0 1px}
+  .nv-side,.nv-sc .nv-side,.nv-py .nv-side{display:flex;order:0;border:solid var(--line);border-width:0 0 0 1px}.nv-py .nv-bars{order:0;border:0}.nv-py .nv-vars{border-top:0}.nv-stage{width:100%}
   .nv-seen{order:0;border:solid var(--line);border-width:0 0 0 1px;grid-template-rows:1fr 1fr}
   .nv-lines,.nv-blocks{max-height:calc(100vh - 88px)}
   .nv-net .nv-body{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}.nv-sws{flex-direction:column}.nv-wd{display:none}
@@ -87233,6 +87244,17 @@ function frame(host, o) {
   const onFs = () => { if (!document.fullscreenElement && root.classList.contains('full') && F.fs) F.full(false); F.fs = document.fullscreenElement === root; };
   document.addEventListener('fullscreenchange', onFs);
   F.stop.push(() => { document.removeEventListener('fullscreenchange', onFs); document.documentElement.classList.remove('nv-lock'); });
+  // щоб процес було видно: якщо його закриває шапка сайту чи панель, підсуваємо сторінку. Модель вища за екран — показуємо
+  // головне (F.main) або початок. how: 'start' — запуск спочатку, 'open' — щойно відкрито сторінку моделі, назву не ховаємо
+  F.reveal = how => {
+    if (root.classList.contains('full')) return;
+    const tb = document.querySelector('.topbar'), cs = tb && getComputedStyle(tb), a = cs && cs.position === 'sticky' ? tb.offsetHeight + (parseFloat(cs.top) || 0) : 0;
+    const z = window.innerHeight - F.foot.offsetHeight, y = window.pageYOffset, body = F.body.getBoundingClientRect(), main = F.main && F.main(z - a); let d = 0;
+    const t = body.height <= z - a ? body : main && main.bottom - main.top <= z - a ? main : null, b = t || body;
+    if (t) d = b.bottom > z ? b.bottom - z : Math.min(0, b.top - a); else if (how) d = b.top - a;
+    if (how === 'open') { const top = Math.max(0, Math.min(b.bottom + y - z, root.getBoundingClientRect().top + y - a - 8)); if (top || y) window.scrollTo({ top: top, behavior: 'instant' }); return; }
+    if (Math.abs(d) > 3) window.scrollBy({ top: d, behavior: calm() ? 'instant' : 'smooth' });
+  };
   F.end = () => { F.stop.forEach(f => f()); F.stop = []; live.delete(F); };
   if (o.tabs) {
     const box = q('.nv-tabs');
@@ -87253,6 +87275,8 @@ function player(F, o) {
   F.foot.appendChild(bar);
   const b = n => bar.querySelector('[data-p="' + n + '"]'), time = bar.querySelector('.nv-time'), cnt = bar.querySelector('.nv-cnt');
   const P = { i: 0, on: false, t: 0 };
+  let own = false; const free = () => { own = true; }; // учень сам гортає сторінку — не заважаємо
+  ['wheel', 'touchmove'].forEach(n => window.addEventListener(n, free, { passive: true }));
   const last = () => Math.max(0, o.n() - 1);
   function paint() {
     const n = last(); time.max = Math.max(1, n); time.value = P.i; time.style.setProperty('--p', (n ? P.i / n * 100 : 0) + '%');
@@ -87266,16 +87290,17 @@ function player(F, o) {
   function tick() {
     if (!P.on) return;
     if (P.i >= last()) { P.pause(); if (o.stuck) o.stuck(); return; }
-    P.go(P.i + 1, true); P.t = setTimeout(tick, (o.ms ? o.ms(P.i) : 900) / speed);
+    P.go(P.i + 1, true); if (!own) F.reveal(); P.t = setTimeout(tick, (o.ms ? o.ms(P.i) : 900) / speed);
   }
   P.play = () => { if (P.i >= last() && !(o.wait && o.wait())) P.go(0); P.on = true; paint(); clearTimeout(P.t); tick(); };
   P.step = () => { if (P.on) P.pause(); if (P.i >= last()) { if (o.stuck) o.stuck(); return; } P.go(P.i + 1, true); };
   P.reset = i => { P.pause(); P.i = 0; P.go(i || 0); };
   P.paint = paint;
+  const run = f => { const s = P.i === 0 || P.i >= last(); own = true; f(); own = false; F.reveal(s ? 'start' : ''); };
   b('first').addEventListener('click', () => { P.pause(); P.go(0); });
   b('back').addEventListener('click', () => { P.pause(); P.go(P.i - 1); });
-  b('play').addEventListener('click', () => (P.on ? P.pause() : P.play()));
-  b('step').addEventListener('click', P.step);
+  b('play').addEventListener('click', () => (P.on ? P.pause() : run(P.play)));
+  b('step').addEventListener('click', () => run(P.step));
   b('speed').addEventListener('click', () => { const S = [0.5, 1, 2, 4]; speed = S[(S.indexOf(speed) + 1) % S.length]; paint(); });
   time.addEventListener('input', () => { if (P.on) P.pause(); P.go(+time.value); });
   // стрілки та пульт презентацій (Page Up / Page Down)
@@ -87283,10 +87308,10 @@ function player(F, o) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'Escape' && F.root.classList.contains('full')) { F.full(false); return; }
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || o.keys === false) return;
-    if (e.key === 'ArrowRight' || (e.key === 'PageDown' && F.root.classList.contains('full'))) { e.preventDefault(); P.step(); }
+    if (e.key === 'ArrowRight' || (e.key === 'PageDown' && F.root.classList.contains('full'))) { e.preventDefault(); run(P.step); }
     else if (e.key === 'ArrowLeft' || (e.key === 'PageUp' && F.root.classList.contains('full'))) { e.preventDefault(); P.pause(); P.go(P.i - 1); }
   });
-  F.stop.push(() => { P.on = false; clearTimeout(P.t); });
+  F.stop.push(() => { P.on = false; clearTimeout(P.t); ['wheel', 'touchmove'].forEach(n => window.removeEventListener(n, free)); });
   paint();
   return P;
 }
@@ -87668,6 +87693,8 @@ function kompiuter(host, o) {
   const KBD = '<rect x="-40" y="-22" width="80" height="44" rx="7"/><path d="M-30-10H-24M-18-10H-12M-6-10H0M6-10H12M18-10H24M-27 0H-21M-15 0H-9M-3 0H3M9 0H15M21 0H27M-16 11H16"/>';
   const S = stage(F, { W: [900, 396], N: [380, 466], label: 'Схема комп’ютера: клавіатура, процесор, пам’ять, диск, монітор', svg: () => '<g class="map"></g><g class="trail"></g><g class="devs"></g><g class="pks"></g>', paint: () => { map(); P.go(P.i); } });
   const pos = id => POS[S.nar ? 'n' : 'w'][id];
+  // головне в моделі — схема, а під нею стільки рядів клавіш, скільки вміститься
+  F.main = h => { const t = S.box.getBoundingClientRect(); let b = t.bottom; F.body.querySelectorAll('.nv-kb .keys>div').forEach(x => { const c = x.getBoundingClientRect().bottom + 6; if (c - t.top <= h) b = c; }); return { top: t.top, bottom: b }; };
   F.body.appendChild(el('<div class="nv-kb"><div class="keys">' + ['йцукенгшщзхї', 'фівапролджє', 'ґячсмитьбю'].map((r, i) => '<div>' + Array.from(r).map(c => '<button type="button" data-k="' + c + '">' + c.toUpperCase() + '</button>').join('') + (i === 2 ? '<button type="button" class="w" data-k="back" aria-label="Стерти">⌫</button>' : '') + '</div>').join('') + '<div><button type="button" class="sp" data-k=" ">пробіл</button></div></div><div class="acts"><button type="button" class="nvb" data-x="save">Зберегти файл</button><button type="button" class="nvb" data-x="open">Відкрити файл</button><button type="button" class="nvb" data-x="pow"></button></div></div>'));
   function map() {
     const n = S.nar;
@@ -87702,7 +87729,7 @@ function kompiuter(host, o) {
     const z = FR[FR.length - 1], q = s => F.body.querySelector(s); F.body.querySelectorAll('.nv-kb .keys button').forEach(b => { b.disabled = !z.on; });
     q('[data-x="save"]').disabled = !z.on || !z.ram || z.ram === z.file; q('[data-x="open"]').disabled = !z.on || z.file === null || z.ram === z.file; q('[data-x="pow"]').textContent = z.on ? 'Вимкнути комп’ютер' : 'Увімкнути комп’ютер'; q('[data-x="pow"]').classList.toggle('go', !z.on); U.hold(F);
   }
-  function act(list) { const a = FR.length ? FR[FR.length - 1] : st; let c = Object.assign({}, a, { path: null, at: '' }); FR = [Object.assign({}, c, { say: FR.length ? 'Натисніть «Крок» або «Пуск», щоб побачити ще раз.' : 'Натисніть будь-яку літеру.' })]; list.forEach(x => { c = Object.assign({}, c, { path: null, pk: '', at: '', lost: false }, x); FR.push(c); }); P.pause(); P.reset(); if (list.length) P.play(); }
+  function act(list) { const a = FR.length ? FR[FR.length - 1] : st; let c = Object.assign({}, a, { path: null, at: '' }); FR = [Object.assign({}, c, { say: FR.length ? 'Натисніть «Крок» або «Пуск», щоб побачити ще раз.' : 'Натисніть будь-яку літеру.' })]; list.forEach(x => { c = Object.assign({}, c, { path: null, pk: '', at: '', lost: false }, x); FR.push(c); }); P.pause(); P.reset(); if (list.length) { P.play(); F.reveal(); } }
   function key(k) {
     const z = FR[FR.length - 1], B = s => '<b>' + s + '</b>'; if (!z.on) return;
     if (k === 'back') { if (!z.ram) return; const t = z.ram.slice(0, -1); typed = 2; act([{ path: ['kbd', 'cpu'], pk: '⌫', at: 'cpu', say: 'Клавіатура передає процесору сигнал: натиснуто Backspace.' }, { ram: t, scr: t, at: 'mon', say: 'Процесор прибирає останню літеру з пам’яті, і монітор показує новий текст.' }]); return; }
@@ -88119,7 +88146,7 @@ function build(host) {
   const F = M[id](host, { grade: g }), b = p && F.q('.nv-tabs [data-t="' + p + '"]'); if (b) b.click();
   return F;
 }
-const fill = b => slots.forEach(h => { if (b) { h.innerHTML = notice(b); return; } try { build(h); } catch (e) { h.remove(); if (window.console) console.error(e); } });
+const fill = b => slots.forEach(h => { if (b) { h.innerHTML = notice(b); return; } try { const F = build(h); if (h.dataset.h) requestAnimationFrame(() => F.reveal('open')); } catch (e) { h.remove(); if (window.console) console.error(e); } });
 function mount(root) { slots = Array.from(root.querySelectorAll('[data-nv]')); fill(ctx.busy()); }
 // підсумкову роботу почато або завершено в іншій вкладці: вимикаємо чи повертаємо моделі, відкриті тут
 function guard() {
