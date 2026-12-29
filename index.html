@@ -88962,27 +88962,28 @@ P.chatbot = host => {
     '<div class="iv-wr"><p class="iv-line"></p><ul class="iv-old" aria-label="Попередні речення"></ul></div><section class="iv-nx"><h3></h3><div class="iv-cand"></div></section><section class="iv-src"><h3>Звідки він це знає</h3><div></div></section>';
   F.foot.appendChild(el('<div class="iv-ctl"><button type="button" class="nvb go" data-b="play"></button>' + btn('word', 'Слово') + btn('fresh', two('Нове речення', 'Нове'), 'ghost') + btn('edit', two('Змінити текст', 'Текст'), 'ghost') + '<div class="iv-len" role="group" aria-label="Скільки слів пам’ятає"><button type="button" data-k="1">Пам’ятає 1 слово</button><button type="button" data-k="2">2 слова</button></div></div>'));
   F.foot.querySelector('.iv-ctl').appendChild(rng({ t: 'Вигадливість', min: 0, max: 100, v: M.v, u: '%', on: v => { M.v = v; if (T) paint(); } }));
-  const q = F.q, own = q('.iv-own'), ta = q('#iv-own'); let S = [], T = null, orig = null, L = [], hand = 0, O = [], done = false, run = false, tm = 0, old = [], G = null;
-  const halt = () => { run = false; clearTimeout(tm); tm = 0; }, name = w => (SIGN[w] ? '<b>' + esc(w) + '</b> <small>' + SIGN[w] + '</small>' : '<b>' + esc(w) + '</b>');
+  const q = F.q, own = q('.iv-own'), ta = q('#iv-own'); let S = [], T = null, orig = null, L = [], hand = 0, O = [], done = false, run = false, tm = 0, pend = -1, endAt = 0, old = [], G = null;
+  const halt = () => { run = false; clearTimeout(tm); tm = 0; pend = -1; }, name = w => (SIGN[w] ? '<b>' + esc(w) + '</b> <small>' + SIGN[w] + '</small>' : '<b>' + esc(w) + '</b>');
   function open() { // новий текст: рахуємо, що після чого стоїть
     halt(); L = []; hand = 0; done = false; old = []; const mine = M.kind === 'svii', src = mine ? M.own : BOT.TEXT[M.kind]; S = src ? BOT.read(src) : []; T = S.length ? BOT.learn(S, M.k) : null; orig = new Set(S.map(BOT.line));
     F.tab(M.kind); own.hidden = !mine || !!T; if (mine) ta.value = M.own || M.edit || ''; F.root.classList.toggle('ask', mine && !T); F.foot.querySelector('.iv-ctl').hidden = !T; q('[data-b="edit"]').hidden = !mine;
     if (T) { const n = new Set([].concat.apply([], S)).size; paint(); F.say(pl(S.length, 'речення', 'речення', 'речень') + ' прочитано, різних слів: <b>' + n + '</b>. ' + 'Натисніть «Пуск» або оберіть перше слово самі.'); } else F.say('Текст нікуди не надсилається: усе рахує ваш браузер.');
   }
+  const gap = w => (SIGN[w] && w !== '—' && w !== '–' ? '' : ' ');
   const near = p => { // місце в тексті: що пам'ятає бот і що стояло далі
     const s = S[p[0]], i = p[1], a = Math.max(0, i - M.k), z = Math.max(0, a - 3), e = Math.min(s.length, i + 4), W = s.map(cap), j = (x, y) => join(W, x, y);
-    return '<li>' + (z ? '…' : '') + j(z, a) + (i > a ? ' <mark>' + j(a, i).trim() + '</mark>' : '') + (SIGN[W[i]] && W[i] !== '—' ? '' : ' ') + '<b>' + esc(W[i]) + '</b>' + j(i + 1, e) + (e < s.length ? '…' : '') + '</li>';
+    return '<li>' + (z ? '…' : '') + j(z, a) + (i > a ? gap(W[a]) + '<mark>' + j(a, i).trim() + '</mark>' : '') + gap(W[i]) + '<b>' + esc(W[i]) + '</b>' + j(i + 1, e) + (e < s.length ? '…' : '') + '</li>';
   };
   // готове речення розбираємо на найдовші шматочки, які є в тексті
   function pieces() {
     const R = []; for (let i = 0; i < L.length - 1;) { let b = null; S.forEach((s, j) => { for (let x = 0; x < s.length; x++) { let n = 0; while (x + n < s.length && i + n < L.length && s[x + n] === L[i + n]) n++; if (n > 1 && (!b || n > b.n)) b = { j: j, x: x, n: n }; } }); if (!b) break; R.push(b); i += Math.max(1, b.n - (i + b.n < L.length ? M.k : 0)); if (i + 1 >= L.length) break; }
     return R;
   }
-  const cap = (w, i) => (i ? w : w.charAt(0).toUpperCase() + w.slice(1)), join = (W, a, z) => W.slice(a, z).reduce((t, w) => t + (SIGN[w] && w !== '—' && w !== '–' ? '' : ' ') + esc(w), '');
-  const piece = b => { const W = S[b.j].map(cap), z = b.x + b.n; return '<li>' + join(W, 0, b.x) + ' <mark>' + join(W, b.x, z).trim() + '</mark>' + join(W, z, W.length) + '</li>'; };
+  const cap = (w, i) => (i ? w : w.charAt(0).toUpperCase() + w.slice(1)), join = (W, a, z) => W.slice(a, z).reduce((t, w) => t + gap(w) + esc(w), '');
+  const piece = b => { const W = S[b.j].map(cap), z = b.x + b.n; return '<li>' + join(W, 0, b.x) + gap(W[b.x]) + '<mark>' + join(W, b.x, z).trim() + '</mark>' + join(W, z, W.length) + '</li>'; };
   function paint() {
     const g = T.get(BOT.key(L, M.k)), mem = L.slice(-M.k); O = done ? [] : BOT.odds(g, M.v);
-    q('.iv-line').innerHTML = L.length ? L.map((w, i) => { const t = i ? w : w.charAt(0).toUpperCase() + w.slice(1), m = !done && i >= L.length - M.k; return (i && !(SIGN[w] && w !== '—' && w !== '–') ? ' ' : '') + (m ? '<mark>' + esc(t) + '</mark>' : esc(t)); }).join('') : '<span>Речення з’явиться тут</span>';
+    q('.iv-line').innerHTML = L.length ? L.map((w, i) => { const t = i ? w : w.charAt(0).toUpperCase() + w.slice(1), m = !done && i >= L.length - M.k; return (i ? gap(w) : '') + (m ? '<mark>' + esc(t) + '</mark>' : esc(t)); }).join('') : '<span>Речення з’явиться тут</span>';
     q('.iv-old').innerHTML = old.slice(-2).reverse().map(x => '<li>' + esc(x) + '</li>').join('');
     q('.iv-nx').hidden = done; q('.iv-nx h3').innerHTML = L.length ? 'Що було після «' + esc(mem.join(' ')) + '»' : 'Чим починалися речення'; const shown = O.filter(o => o.p > 0).slice(0, 12), top = shown.length ? shown[0].p : 1;
     q('.iv-cand').innerHTML = shown.map((o, i) => '<button type="button" data-w="' + i + '"><span>' + name(o.w) + '</span><em class="num">' + (o.p < 0.01 ? '&lt;1' : Math.round(o.p * 100)) + '%</em><i style="width:' + Math.max(4, o.p / top * 100).toFixed(0) + '%"></i></button>').join('') + (O.length > shown.length && M.v ? '<p>і ще ' + pl(O.length - shown.length, 'слово', 'слова', 'слів') + '</p>' : '');
@@ -89001,11 +89002,14 @@ P.chatbot = host => {
   }
   function fresh() { L = []; hand = 0; done = false; paint(); }
   function turn() { // спершу показуємо, що випало, потім дописуємо
-    if (done) { fresh(); old = old.slice(); } const i = BOT.pick(O), b = q('[data-w="' + i + '"]'); if (b) b.classList.add('on'); tm = setTimeout(() => { tm = 0; add(i, 0); if (run) tm = setTimeout(turn, 450); }, 420);
+    if (done) fresh(); pend = BOT.pick(O); const b = q('[data-w="' + pend + '"]'); if (b) b.classList.add('on'); tm = setTimeout(land, 420);
   }
+  function land() { const i = pend, one = !run; tm = 0; pend = -1; add(i, 0); if (run) tm = setTimeout(turn, 450); else if (one && done) endAt = Date.now(); }
+  // швидкі натискання: слово, яке вже випало, дописуємо одразу; щойно готове речення не стираємо
+  function word() { const i = pend; halt(); if (i >= 0) { add(i, 0); if (done) { endAt = Date.now(); return; } } else if (done && Date.now() - endAt < 700) return; paint(); turn(); }
   F.body.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; halt(); const i = +b.dataset.w; add(i, 1); const f = q('[data-w="0"]'); if (f && F.root.contains(document.activeElement) === false) f.focus({ preventScroll: true }); });
   F.foot.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; halt(); M.k = +b.dataset.k; T = BOT.learn(S, M.k); if (!done && L.length && !T.has(BOT.key(L, M.k))) fresh(); paint(); F.say(M.k > 1 ? 'Тепер зважає на два останні слова: речення доладніші, але частіше повторюють текст.' : 'Тепер зважає лише на одне останнє слово: більше вигадок і більше плутанини.'); });
-  on(F, { play: () => { if (run) { halt(); paint(); } else { clearTimeout(tm); run = true; if (done) fresh(); paint(); turn(); F.reveal('start'); } }, word: () => { halt(); paint(); turn(); }, fresh: () => { halt(); if (L.length && !done) old.push(BOT.line(L) + '…'); fresh(); F.say('Оберіть перше слово або натисніть «Пуск».'); },
+  on(F, { play: () => { if (run) { halt(); paint(); } else { clearTimeout(tm); run = true; if (done) fresh(); paint(); turn(); F.reveal('start'); } }, word: word, fresh: () => { halt(); if (L.length && !done) old.push(BOT.line(L) + '…'); fresh(); F.say('Оберіть перше слово або натисніть «Пуск».'); },
     teach: () => { const t = ta.value.trim(), R = BOT.read(t), n = R.reduce((s, x) => s + x.length, 0); if (n < 25) { F.say('Замало слів: вставте хоча б кілька речень.'); ta.focus(); return; } M.own = t; open(); }, edit: () => { M.edit = M.own; M.own = ''; open(); ta.focus(); } });
   F.stop.push(halt); G = U.goals(F, [{ t: 'Дочекайтеся речення, якого немає в тексті', ok: s => s.fresh }, { t: 'Складіть смішне речення самі: оберіть кожне слово зі списку', ok: s => s.hand }, { t: 'Навчіть бота на своєму тексті й подивіться, що він напише', ok: s => s.own }]);
   open(); F.bot = () => ({ L: L.slice(), done: done, run: run, k: M.k, odds: O.slice() }); F.main = () => { const a = q('.iv-wr').getBoundingClientRect(), b = q(done ? '.iv-src' : '.iv-nx').getBoundingClientRect(); return { top: a.top, bottom: b.bottom }; }; return F;
@@ -89212,7 +89216,7 @@ P.litachky = host => {
     setBtn(F.q('[data-b="play"]'), run ? 'Пауза' : 'Пуск', run ? ICO.pause : ICO.play); const b = F.q('[data-b="speed"]'); b.textContent = '×' + SP[sp]; b.setAttribute('aria-label', 'Швидкість ' + SP[sp]); F.q('.nv-say').setAttribute('aria-live', run ? 'off' : 'polite');
   }
   function chart() { // стовпчик — покоління
-    const L = hist.slice(-40), from = hist.length - L.length, s = 280 / Math.max(20, L.length), last1 = L.length - 1; his.setAttribute('aria-label', 'Долетіло за поколіннями: ' + (hist.length ? hist.slice(-10).join(', ') : 'ще нічого')); his.innerHTML = '<path class="ax" d="M0 95.500H280M0 48H280"/><text x="278" y="44">половина</text>' + L.map((n, i) => '<rect class="' + (i === last1 ? 'nw' : 'al') + '" x="' + f2(i * s) + '" y="' + f2(95 - Math.max(1.5, n / N * 94)) + '" width="' + f2(Math.max(2, s - 2)) + '" height="' + f2(Math.max(1.5, n / N * 94)) + '"/>').join('') + cuts.filter(c => c > from).map(c => '<path class="ct" d="M' + f2((c - from) * s - 1) + ' 0V95"/>').join('');
+    const L = hist.slice(-40), from = hist.length - L.length, s = 218 / Math.max(20, L.length), last1 = L.length - 1; his.setAttribute('aria-label', 'Долетіло за поколіннями: ' + (hist.length ? hist.slice(-10).join(', ') : 'ще нічого')); his.innerHTML = '<path class="ax" d="M0 95.500H218M0 48H222"/><text x="280" y="52">половина</text>' + L.map((n, i) => '<rect class="' + (i === last1 ? 'nw' : 'al') + '" x="' + f2(i * s) + '" y="' + f2(95 - Math.max(1.5, n / N * 94)) + '" width="' + f2(Math.max(2, s - 2)) + '" height="' + f2(Math.max(1.5, n / N * 94)) + '"/>').join('') + cuts.filter(c => c > from).map(c => '<path class="ct" d="M' + f2((c - from) * s - 1) + ' 0V95"/>').join('');
     F.q('.iv-his p').textContent = hist.length ? 'Поколінь: ' + hist.length + ', в останньому долетіло ' + hist[hist.length - 1] + ' із ' + N + '.' : 'Стовпчики з’являться після першого покоління.';
   }
   function step1() { pop.forEach((p, i) => { if (p.st) return; if (!trail[i]) trail[i] = 'M' + f2(p.x) + ' ' + f2(p.y); GENE.fly(p, w, D); if (p.t % 6 === 0 || p.st) trail[i] += 'L' + f2(p.x) + ' ' + f2(p.y); }); }
