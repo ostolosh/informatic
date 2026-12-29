@@ -397,7 +397,7 @@ footer p{max-width:80ch;margin:0 0 6px}
 .nv-lines{position:relative;max-height:430px;overflow:auto;padding:14px 0 10px;font:16px/1.5 var(--f-mono);outline-offset:-3px}
 .ln{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;min-height:31px;padding:2px 14px 2px 0;border-left:5px solid transparent}
 .ln .no{text-align:right;padding-right:14px;color:var(--fg-2);font-size:13px}
-.ln code{display:block;padding:0;background:none;font-size:inherit;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+.ln code{display:block;padding:0 0 0 calc((var(--i,0) + 2)*1ch);text-indent:calc((var(--i,0) + 2)*-1ch);border-radius:0;background:none;font-size:inherit;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
 .ln .tl,.bk .tl{display:flex;align-items:center;gap:8px;padding-left:8px}
 .ln .kw{color:var(--brand);font-weight:600}.ln .st{color:var(--ok)}.ln .cm{color:var(--fg-2)}.ln .nu{color:inherit}
 .ln.gv{opacity:.72}
@@ -697,7 +697,7 @@ html.nv-lock{overflow:hidden}
 .nv-grid .hnd{position:absolute;right:-9px;bottom:-9px;width:18px;height:18px;background:var(--brand);border:3px solid var(--surface);cursor:crosshair;touch-action:none;z-index:3}
 .nv-grid .hnd::after{content:"";position:absolute;inset:-14px}
 .nv-grid.mini>div{min-height:42px;padding:0 6px;justify-content:center}.nv-grid.mini .fo{align-items:center}.nv-grid.mini .lg{font-size:21px}
-@media (max-width:560px){.nv-grid.mini>div{padding:0 2px}.nv-grid.mini .lg{font-size:clamp(13px,4.2vw,18px)}}
+@media (max-width:560px){.nv-grid:not(.mini)>.c{padding:0 5px}.nv-grid:not(.mini) .c.hd{font-size:12.5px;overflow-wrap:normal}.nv-grid.mini>div{padding:0 2px}.nv-grid.mini .lg{font-size:clamp(13px,4.2vw,18px)}}
 @media (prefers-reduced-motion:no-preference){.nv-grid .pop b{animation:nvpop .35s ease-out}@keyframes nvpop{from{transform:translateY(-22px);opacity:.2}}}
 @media (max-width:820px){.nv-fx,.nv-grid{margin-left:12px;margin-right:12px}.nv-fix{padding:10px 12px 0}.nv-fx{font-size:18px;gap:10px}.nv-grid{grid-auto-rows:auto}.nv-grid>div{padding:0 6px}.nv-grid .c{font-size:15px}.nv-grid input{font-size:16px}.nv-grid .fo small{font-size:11.5px}}
 
@@ -87312,7 +87312,7 @@ function pyView(host, o) {
 
   function join() { src = (given ? given + '\n' : '') + code + (use ? '\n' + use : ''); g0 = given ? given.split('\n').length : 0; g1 = g0 + code.split('\n').length; }
   function draw() {
-    lines.innerHTML = paintPy(src).map((h, i) => '<div class="ln' + (i < g0 || i >= g1 ? ' gv' : '') + (i === g0 && g0 ? ' cut' : '') + (i === g1 ? ' cut' : '') + '" data-l="' + (i + 1) + '"><span class="no">' + (i + 1) + '</span><code>' + (h || ' ') + '</code><span class="tl"></span></div>').join('');
+    lines.innerHTML = paintPy(src).map((h, i) => '<div class="ln' + (i < g0 || i >= g1 ? ' gv' : '') + (i === g0 && g0 ? ' cut' : '') + (i === g1 ? ' cut' : '') + '" data-l="' + (i + 1) + '"><span class="no">' + (i + 1) + '</span><code style="--i:' + /^ */.exec(src.split('\n')[i])[0].length + '">' + (h || ' ') + '</code><span class="tl"></span></div>').join('');
     lines.classList.toggle('has-given', g0 > 0);
   }
   function exec() {
@@ -87555,7 +87555,7 @@ function merezha(host, o) {
 
   function map() {
     const n = S.nar, p = POS[n ? 'n' : 'w'];
-    let h = n ? '<rect class="zone" x="6" y="6" width="368" height="252" rx="16"/><rect class="zone out" x="6" y="270" width="368" height="280" rx="16"/>' + T(364, 246, 'Локальна мережа класу', 'zt', 'end') + T(182, 294, 'Інтернет', 'zt')
+    let h = n ? '<rect class="zone" x="6" y="6" width="368" height="252" rx="16"/><rect class="zone out" x="6" y="270" width="368" height="280" rx="16"/>' + T(22, 224, 'Локальна', 'zt', 'start') + T(22, 243, 'мережа класу', 'zt', 'start') + T(190, 374, 'Інтернет', 'zt')
       : '<rect class="zone" x="10" y="10" width="330" height="400" rx="18"/><rect class="zone out" x="358" y="10" width="532" height="400" rx="18"/>' + T(28, 38, 'Локальна мережа класу', 'zt', 'start') + T(376, 38, 'Інтернет', 'zt', 'start');
     h += LINK[sc].map(l => { const a = p[l[0]], b = p[l[1]], cut = (l[0] === 'tab' && !wifi) || (l[0] === 'rou' && !net), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; return '<line class="lk' + (l[2] ? ' air' : '') + (cut ? ' cut' : '') + '" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/>' + (l[0] === 'tab' ? T(n ? mx - 30 : mx + 26, n ? my + 16 : my - 10, 'Wi-Fi', 'lt') : l[0] === 'pc' ? T(n ? 296 : mx, n ? 168 : my - 10, 'кабель', 'lt') : '') + (cut ? '<path class="brk" d="M' + (mx - 11) + ' ' + (my - 11) + 'l22 22m0-22l-22 22"/>' : ''); }).join('');
     S.q('.map').innerHTML = h;
@@ -87824,8 +87824,8 @@ function rastr(host) {
 function formuly(host, o) {
   const g = o.grade || 9, A = 'ABCDEFGH', id = (c, r) => A[c] + r, num = v => (typeof v === 'number' ? String(Math.round(v * 100) / 100).replace('.', ',') : v);
   const TABS = {
-    buy: { t: 'Вартість покупки', cols: 4, rows: 5, cells: { A1: 'Товар', B1: 'Ціна', C1: 'Кількість', D1: 'Вартість', A2: 'Зошит', B2: 15, C2: 4, A3: 'Ручка', B3: 12, C3: 3, A4: 'Лінійка', B4: 18, C4: 2, A5: 'Пенал', B5: 95, C5: 1 }, from: [3, 2], to: [[3, 2], [3, 3], [3, 4], [3, 5]], refs: [[1, 2, 0, 0], [2, 2, 0, 0]], w: ['1.3fr', '1fr', '1fr', '1.3fr'], hd: 1 },
-    kurs: { t: 'Курс і знак $', cols: 3, rows: 7, cells: { A1: 'Курс, грн', B1: 42, A3: 'Товар', B3: 'Ціна, $', C3: 'Ціна, грн', A4: 'Флешка', B4: 8, A5: 'Мишка', B5: 12, A6: 'Килимок', B6: 5, A7: 'Навушники', B7: 20 }, from: [2, 4], to: [[2, 4], [2, 5], [2, 6], [2, 7]], refs: [[1, 4, 0, 0], [1, 1, 0, 0]], w: ['1.3fr', '1fr', '1.4fr'], hd: 3, fix: [[1, 'B1']] },
+    buy: { t: 'Вартість покупки', cols: 4, rows: 5, cells: { A1: 'Товар', B1: 'Ціна', C1: 'Кількість', D1: 'Вартість', A2: 'Зошит', B2: 15, C2: 4, A3: 'Ручка', B3: 12, C3: 3, A4: 'Лінійка', B4: 18, C4: 2, A5: 'Пенал', B5: 95, C5: 1 }, from: [3, 2], to: [[3, 2], [3, 3], [3, 4], [3, 5]], refs: [[1, 2, 0, 0], [2, 2, 0, 0]], w: ['1.2fr', '.8fr', '1.15fr', '1.15fr'], hd: 1 },
+    kurs: { t: 'Курс і знак $', cols: 3, rows: 7, cells: { A1: 'Курс, грн', B1: 42, A3: 'Товар', B3: 'Ціна, $', C3: 'Ціна, грн', A4: 'Флешка', B4: 8, A5: 'Мишка', B5: 12, A6: 'Килимок', B6: 5, A7: 'Колонка', B7: 20 }, from: [2, 4], to: [[2, 4], [2, 5], [2, 6], [2, 7]], refs: [[1, 4, 0, 0], [1, 1, 0, 0]], w: ['1.3fr', '1fr', '1.4fr'], hd: 3, fix: [[1, 'B1']] },
     mult: { t: 'Таблиця множення', cols: 6, rows: 6, cells: (() => { const c = { A1: '×' }; for (let i = 1; i <= 5; i++) { c[A[i] + 1] = i; c['A' + (i + 1)] = i; } return c; })(), from: [1, 2], to: (() => { const a = []; for (let r = 2; r <= 6; r++) for (let c = 1; c <= 5; c++) a.push([c, r]); return a; })(), refs: [[0, 2, 0, 0], [1, 1, 0, 0]], w: ['.7fr', '1fr', '1fr', '1fr', '1fr', '1fr'], hd: 1, fix: [[0, '$A'], [1, '$1']], ro: 1 }
   };
   const list = ['buy'].concat(g >= 7 ? ['kurs'] : [], g >= 8 ? ['mult'] : []); let cur = TABS.buy, key = 'buy', P, goal, note = '', drag = false; const did = {};
