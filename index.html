@@ -88885,8 +88885,8 @@ P.ostriv = host => {
   const grey = m => i => { const v = 34 + m[i] * 215; return [v, v, v]; };
   function build() { seed = ISLE.hash(word()); h = ISLE.make(seed, 4); hits = []; found = false; chest = null; }
   function lay() { a = ISLE.land(seed, h, M.sea / 100, top()); isl = ISLE.isles(a); }
-  // висота над рівнем моря: море піднялося — гора понизилася
-  const peak = () => Math.max(10, Math.round((0.97 - M.sea / 100) * (1500 + ISLE.dice(seed, 3, 3, 33) * 3500) * (0.25 + M.hill * 0.015) / 10) * 10);
+  // висота над рівнем моря: море піднялося — гора понизилася; за звичайного рівня моря сніг лежить лише вище за півтора кілометра
+  const peak = () => Math.max(10, Math.round((0.97 - M.sea / 100) * (4200 + ISLE.dice(seed, 3, 3, 33) * 3100) * (0.2 + M.hill * 0.0167) / 10) * 10);
   // довге ім'я зменшуємо, щоб помістилося на карті
   const fit = () => svg.querySelectorAll('text').forEach(t => { const l = t.getComputedTextLength(); if (l > 120) t.style.fontSize = parseFloat(getComputedStyle(t).fontSize) * 120 / l + 'px'; });
   function paint() {
