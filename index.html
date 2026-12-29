@@ -451,7 +451,7 @@ footer p{max-width:80ch;margin:0 0 6px}
 .nv-bars{display:flex;gap:6px;padding:16px 18px 6px;align-items:flex-end}
 .nv-b{flex:1 1 0;min-width:0;max-width:64px;text-align:center}
 .nv-b .col{height:150px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
-.nv-b .col i{display:block;background:var(--surface);border:2px solid var(--brand);border-radius:6px 6px 0 0;min-height:6px}
+.nv-b .col i{display:block;flex:none;background:var(--surface);border:2px solid var(--brand);border-radius:6px 6px 0 0;min-height:6px}
 .nv-b b{font:700 27px/32px var(--f-hand);color:var(--brand)}
 .nv-b small{display:block;border-top:2px solid var(--fg-2);font:500 12px/20px var(--f-mono);color:var(--fg-2);margin:0 -3px}
 .nv-b em{display:block;font:600 15px/20px var(--f-mono);font-style:normal;min-height:20px;color:var(--nv-red)}
@@ -87375,7 +87375,7 @@ function pyView(host, o) {
     const v = {}; f.sc.forEach(s => s.v.forEach(x => { if (x[1].t === 's' && /^-?\d+$/.test(x[1].s)) v[x[0]] = +x[1].s; }));
     const n = a.map(Number), mx = Math.max.apply(null, n.map(Math.abs).concat(1)), fx = {}, done = cfg.done ? cfg.done(v, a.length, f) : () => false, dim = cfg.dim ? cfg.dim(v, a.length, f) : () => false;
     f.fx.forEach(x => { if (x.n === cfg.n) fx[x.i] = 1; });
-    box.innerHTML = a.map((x, i) => '<div class="nv-b' + (fx[i] ? ' fx' : '') + (done(i) ? ' done' : '') + (dim(i) ? ' dim' : '') + '"><div class="col"><b>' + esc(x) + '</b><i style="height:' + Math.round(12 + 88 * Math.abs(n[i]) / mx) + '%"></i></div><small>' + i + '</small><em>' + (cfg.ptr || []).filter(p => v[p] === i).map(esc).join(', ') + '</em></div>').join('');
+    box.innerHTML = a.map((x, i) => '<div class="nv-b' + (fx[i] ? ' fx' : '') + (done(i) ? ' done' : '') + (dim(i) ? ' dim' : '') + '"><div class="col"><b>' + esc(x) + '</b><i style="height:calc((100% - 32px)*' + (Math.abs(n[i]) / mx).toFixed(3) + ')"></i></div><small>' + i + '</small><em>' + (cfg.ptr || []).filter(p => v[p] === i).map(esc).join(', ') + '</em></div>').join('');
     const b = listOf(pf);
     if (an && b && b.length === a.length) { const d = a.map((x, i) => i).filter(i => a[i] !== b[i]); if (d.length === 2 && a[d[0]] === b[d[1]] && a[d[1]] === b[d[0]] && box.children[0].animate) { const w = box.children[1].offsetLeft - box.children[0].offsetLeft, go = (el, k) => el.firstChild.animate([{ transform: 'translateX(' + k * w + 'px)' }, { transform: 'none' }], { duration: 420 / speed, easing: 'ease-in-out' }); go(box.children[d[0]], d[1] - d[0]); go(box.children[d[1]], d[0] - d[1]); } }
   }
