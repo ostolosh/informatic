@@ -408,7 +408,7 @@ footer p{max-width:80ch;margin:0 0 6px}
 .nv-edit svg{width:18px;height:18px}
 .nv-ta{width:100%;min-height:180px;border:0;padding:14px 16px;background:transparent;color:var(--fg);font:16px/31px var(--f-mono);resize:vertical;outline-offset:-3px}
 .nv.editing .nv-ctl{opacity:.35;pointer-events:none}
-.nv-vars{padding:16px 18px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:104px;min-width:0}
+.nv-vars{padding:16px 18px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:max(104px,var(--var,0px));min-width:0}
 .nv-var{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;min-width:0}
 .nv-var .vn{font:600 16px var(--f-mono);overflow-wrap:anywhere}
 .nv-box{display:inline-block;min-width:46px;max-width:100%;text-align:center;border:2px solid var(--brand);border-radius:7px;padding:0 13px 0 9px;font:700 28px/38px var(--f-hand);color:var(--brand);background:var(--surface);overflow-wrap:anywhere}
@@ -438,7 +438,7 @@ footer p{max-width:80ch;margin:0 0 6px}
 .nv-more{font-size:14px;color:var(--fg-2);text-align:center}
 .nv-out{background:var(--code-bg);color:var(--code-fg);padding:10px 16px 14px;min-height:112px}
 .nv-out h3{font:600 13px var(--f-body);color:#A6ACB8;margin:0 0 6px;letter-spacing:0}
-.nv-out pre{margin:0;font:17px/1.5 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:200px;overflow:auto}
+.nv-out pre{margin:0;font:17px/1.5 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;min-height:min(200px,calc(var(--out,1)*1.5em));max-height:200px;overflow:auto}
 .nv-out .nv-hint{color:#8B92A0;font-family:var(--f-body)}
 .nv-out mark{background:#FFD31A;color:#0F1115;border-radius:3px;padding:0 3px;margin:0 -3px}
 .nv-out i{font-style:normal;color:#8FD3FF}
@@ -534,7 +534,7 @@ html.nv-lock{overflow:hidden}
   .nv-blocks{max-height:max(170px,calc(100vh - 266px - var(--sw)*.75));max-height:max(170px,calc(100dvh - 266px - var(--sw)*.75));padding:14px}
   .nv-py .nv-side{display:contents}.nv-py .nv-bars{order:-1;border-bottom:1px solid var(--line);padding:12px 14px 4px}.nv-py .nv-b .col{height:112px}.nv-py .nv-vars{border-top:1px solid var(--line)}
   .nv-head{padding:14px 8px 10px 14px}.nv-tabs{padding:0 14px 12px}
-  .nv-vars{padding:14px;min-height:84px}.nv-foot{padding:8px 12px 10px}
+  .nv-vars{padding:14px;min-height:max(84px,var(--var,0px))}.nv-foot{padding:8px 12px 10px}
   .nv-say{font-size:16px;min-height:3em;margin-bottom:4px}
   .nv-goals{padding:14px}
   .nv-ctl{flex-direction:column-reverse;align-items:stretch;gap:4px}.nv-line{gap:10px}.nv-cnt{min-width:46px}.nv-btns{gap:4px}.nv-btns .nvb{padding:0 14px}.nv-btns .nvb.go{min-width:106px}.nv-btns .ghost{padding:0 8px;min-width:42px}
@@ -87246,14 +87246,14 @@ function frame(host, o) {
   F.stop.push(() => { document.removeEventListener('fullscreenchange', onFs); document.documentElement.classList.remove('nv-lock'); });
   // щоб процес було видно: якщо його закриває шапка сайту чи панель, підсуваємо сторінку. Модель вища за екран — показуємо
   // головне (F.main) або початок. how: 'start' — запуск спочатку, 'open' — щойно відкрито сторінку моделі, назву не ховаємо
-  F.reveal = how => {
+  F.reveal = (how, now) => {
     if (root.classList.contains('full')) return;
     const tb = document.querySelector('.topbar'), cs = tb && getComputedStyle(tb), a = cs && cs.position === 'sticky' ? tb.offsetHeight + (parseFloat(cs.top) || 0) : 0;
     const z = window.innerHeight - F.foot.offsetHeight, y = window.pageYOffset, body = F.body.getBoundingClientRect(), main = F.main && F.main(z - a); let d = 0;
     const t = body.height <= z - a ? body : main && main.bottom - main.top <= z - a ? main : null, b = t || body;
     if (t) d = b.bottom > z ? b.bottom - z : Math.min(0, b.top - a); else if (how) d = b.top - a;
     if (how === 'open') { const top = Math.max(0, Math.min(b.bottom + y - z, root.getBoundingClientRect().top + y - a - 8)); if (top || y) window.scrollTo({ top: top, behavior: 'instant' }); return; }
-    if (Math.abs(d) > 3) window.scrollBy({ top: d, behavior: calm() ? 'instant' : 'smooth' });
+    if (Math.abs(d) > 3) window.scrollBy({ top: d, behavior: now || calm() ? 'instant' : 'smooth' });
   };
   F.end = () => { F.stop.forEach(f => f()); F.stop = []; live.delete(F); };
   if (o.tabs) {
@@ -87290,7 +87290,7 @@ function player(F, o) {
   function tick() {
     if (!P.on) return;
     if (P.i >= last()) { P.pause(); if (o.stuck) o.stuck(); return; }
-    P.go(P.i + 1, true); if (!own) F.reveal(); P.t = setTimeout(tick, (o.ms ? o.ms(P.i) : 900) / speed);
+    P.go(P.i + 1, true); if (!own) F.reveal('', true); P.t = setTimeout(tick, (o.ms ? o.ms(P.i) : 900) / speed);
   }
   P.play = () => { if (P.i >= last() && !(o.wait && o.wait())) P.go(0); P.on = true; paint(); clearTimeout(P.t); tick(); };
   P.step = () => { if (P.on) P.pause(); if (P.i >= last()) { if (o.stuck) o.stuck(); return; } P.go(P.i + 1, true); };
@@ -87367,11 +87367,16 @@ function pyView(host, o) {
   function exec() {
     R = window.PYSTEP.run(src, { inputs: inputs, seed: seed }); hist = {}; q('.nv-out').hidden = !R.out.length && !R.error && !/\b(print|input)\s*\(/.test(src);
     R.frames.forEach((f, i) => f.sc.forEach(s => s.v.forEach(v => { const k = s.id + '|' + v[0], h = hist[k] || (hist[k] = []), j = JSON.stringify(v[1]); if (!h.length || h[h.length - 1].j !== j) h.push({ i: i, d: v[1], j: j }); })));
+    // місце під змінні й вивід — одразу на всю програму, щоб модель не росла під час показу: міряємо крок, де змінних найбільше
+    const box = q('.nv-vars'), size = f => f.sc.reduce((m, x) => m + 1 + x.v.length, 0), big = R.frames.reduce((m, f, i) => (size(f) >= size(R.frames[m]) ? i : m), 0);
+    box.innerHTML = varsHtml(R.frames[big], big);
+    F.body.style.setProperty('--var', Math.min(340, Math.ceil(box.lastElementChild.getBoundingClientRect().bottom - box.getBoundingClientRect().top + (parseFloat(getComputedStyle(box).paddingBottom) || 0))) + 'px');
+    F.body.style.setProperty('--out', Math.min(8, R.out.map(x => x.s).join('').replace(/\n$/, '').split('\n').length + (R.error && R.error.type ? 1 : 0)));
   }
   // список чисел стовпчиками: видно, що порівнюємо, що міняємо місцями й що вже на своєму місці
   const listOf = f => { if (!f || !cfg) return null; for (let k = f.sc.length - 1; k >= 0; k--) { const v = f.sc[k].v.find(x => x[0] === cfg.n); if (v) return v[1].t === 'l' ? v[1].a : null; } return null; };
   function bars(f, pf, an) {
-    const box = q('.nv-bars'), a = listOf(f); box.hidden = !a; if (!a) return;
+    const box = q('.nv-bars'), a = listOf(f); box.hidden = !cfg; if (!a) { box.innerHTML = cfg ? '<div class="nv-b"><div class="col"></div><small>&nbsp;</small><em></em></div>' : ''; return; }
     const v = {}; f.sc.forEach(s => s.v.forEach(x => { if (x[1].t === 's' && /^-?\d+$/.test(x[1].s)) v[x[0]] = +x[1].s; }));
     const n = a.map(Number), mx = Math.max.apply(null, n.map(Math.abs).concat(1)), fx = {}, done = cfg.done ? cfg.done(v, a.length, f) : () => false, dim = cfg.dim ? cfg.dim(v, a.length, f) : () => false;
     f.fx.forEach(x => { if (x.n === cfg.n) fx[x.i] = 1; });
