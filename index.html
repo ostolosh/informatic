@@ -345,9 +345,9 @@ footer p{max-width:80ch;margin:0 0 6px}
 
 /* ---------- Наочно ----------
    Аркуш у клітинку. Синя ручка — те, що записано раніше; червона ручка вчителя — те, що змінилося щойно. */
-:root{--nv-red:#D02F22;--nv-line:#DDE5F2;--nv-mark:#FFEB94;--nv-l:42%;--f-hand:"Caveat","Onest",system-ui,sans-serif}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--nv-red:#FF8A82;--nv-line:#23272F;--nv-mark:#4A3E0E;--nv-l:68%}}
-:root[data-theme="dark"]{--nv-red:#FF8A82;--nv-line:#23272F;--nv-mark:#4A3E0E;--nv-l:68%}
+:root{--nv-red:#D02F22;--nv-line:#DDE5F2;--nv-mark:#FFEB94;--nv-vis:#D0DCF7;--nv-lk:#AEB0B7;--nv-l:42%;--f-hand:"Caveat","Onest",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--nv-red:#FF8A82;--nv-line:#23272F;--nv-mark:#4A3E0E;--nv-vis:#443D1C;--nv-lk:#575B64;--nv-l:68%}}
+:root[data-theme="dark"]{--nv-red:#FF8A82;--nv-line:#23272F;--nv-mark:#4A3E0E;--nv-vis:#443D1C;--nv-lk:#575B64;--nv-l:68%}
 .nv{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:0 0 24px;min-width:0;outline:0}
 .nv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 12px 12px 18px}
 .nv-head h2{font-size:clamp(18px,2.4vw,23px)}.nv-head h1{font-size:clamp(21px,3vw,29px)}
@@ -446,7 +446,7 @@ footer p{max-width:80ch;margin:0 0 6px}
 .nv-in{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.nv-in input{scroll-margin:130px 0 200px}
 .nv-in input{flex:1 1 150px;min-width:0;min-height:46px;padding:0 12px;border-radius:10px;border:2px solid #FFD31A;background:var(--surface);color:var(--fg);font:16px var(--f-mono)}
 .nv-in .ping{animation:nvping .5s}
-@keyframes nvping{0%,60%{box-shadow:0 0 0 6px color-mix(in srgb,#FFD31A 60%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes nvping{0%,60%{box-shadow:0 0 0 6px rgba(255,211,26,.6)}100%{box-shadow:0 0 0 0 transparent}}
 /* список стовпчиками */
 .nv-bars{display:flex;gap:6px;padding:16px 18px 6px;align-items:flex-end}
 .nv-b{flex:1 1 0;min-width:0;max-width:64px;text-align:center}
@@ -564,7 +564,7 @@ html.nv-lock{overflow:hidden}
 .nv-scene .sub,.nv-scene .lt{font:500 13px var(--f-body);fill:var(--fg-2)}
 .nv-scene .lk{stroke:var(--line);stroke-width:4;stroke-linecap:round}
 .nv-scene .lk.air,.nv-scene .air{stroke-dasharray:.1 10;stroke-width:5}
-.nv-scene .lk:not(.cut){stroke:color-mix(in srgb,var(--fg-2) 45%,var(--surface))}
+.nv-scene .lk:not(.cut){stroke:var(--nv-lk)}
 .nv-scene .lk.cut{opacity:.6}
 .nv-scene .brk{stroke:var(--nv-red);stroke-width:4;fill:none;stroke-linecap:round}
 .nv-scene .was{stroke:var(--brand);stroke-width:5;stroke-linecap:round}
@@ -764,6 +764,130 @@ html.nv-lock{overflow:hidden}
   .nv.full .nv-lines,.nv.full .nv-blocks{max-height:calc(100vh - 118px)}.nv.full:not(.nv-comp) .nv-scene svg{max-height:calc(100vh - 134px)}.nv.nv-comp.full .nv-scene svg{max-height:calc(100vh - 142px)}
   .nv-fx{min-height:38px;margin-top:8px}.nv-grid{margin-top:8px;margin-bottom:8px}.nv-grid>div{min-height:37px}.nv-grid .hc{min-height:26px}.nv-grid input{min-height:35px}.nv-grid.mini>div{min-height:30px}.nv-grid:not(.mini) .fo{flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:8px}
 }
+
+/* ---------- Інтерактив ----------
+   Той самий зошит: синє — те, що є, червоне — щойно змінилося, жовте — на що дивимося. */
+.iv-cat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 24px;margin-top:26px}
+.iv-home{margin-top:0}
+.iv-tile{display:grid;align-content:start;gap:4px;color:var(--fg);text-decoration:none;min-width:0;border-radius:14px}
+.iv-pic{display:block;width:100%;height:auto;overflow:hidden;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background-color:var(--surface);background-image:linear-gradient(var(--nv-line) 1px,transparent 1px),linear-gradient(90deg,var(--nv-line) 1px,transparent 1px);background-size:20px 20px;background-position:-1px -1px;transition:border-color .15s}
+.iv-tile:hover{text-decoration:none}.iv-tile:hover .iv-pic{border-color:var(--brand)}
+.iv-tile b{font:600 19px/1.3 var(--f-body)}
+.iv-tile span{line-height:1.45}
+.iv-tile small{font-size:14px}
+.nv .iv-pad path,.nv .iv-ex path,.nv .iv-map path,.nv .iv-field path,.nv .iv-rules path,.nv .iv-whl path,.nv .iv-draw path,.iv-pic path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.iv-pic .k,.iv-pad .k,.iv-ex .k{stroke:var(--brand);stroke-width:5}
+.iv-pic .r2{stroke:var(--nv-red);stroke-width:9}.iv-pic .tr2{stroke:var(--line);stroke-width:9}
+.iv-pic .tr{font:700 38px var(--f-hand);fill:var(--nv-red)}
+.nv .bg{fill:var(--surface)}
+.nv .iv-map .vis,.iv-pic .vis,.nv .iv-draw .fl{fill:var(--nv-vis)}
+.nv .iv-map .nw,.nv .iv-field .dd,.iv-pic .dd,.nv .iv-rules .dd{fill:var(--nv-mark)}
+.nv .iv-map .wl,.iv-pic .wl{fill:var(--fg)}
+.nv .iv-map .way,.iv-pic .way{stroke:var(--nv-red);stroke-width:.3}
+.nv .gr{stroke:var(--nv-line);stroke-width:1px;vector-effect:non-scaling-stroke}
+.pin circle{fill:var(--brand);stroke:var(--surface);stroke-width:.12}.pin.b circle{fill:var(--nv-red)}
+.pin text{font:700 .95px var(--f-body);fill:var(--surface)}
+.nv .iv-field .al,.iv-p-zhyttia .al,.nv .iv-rules .al{fill:var(--brand)}
+.nv .iv-field .nw,.iv-p-zhyttia .nw,.nv .iv-rules .nw{fill:var(--nv-red)}
+.nv .iv-draw .al,.iv-p-derevo .al{stroke:var(--brand)}.nv .iv-draw .nw,.iv-p-derevo .nw{stroke:var(--nv-red)}
+.nv .iv-draw .so{fill:var(--brand);stroke:none}
+.iv-pic .of{fill:var(--surface);stroke:var(--line);stroke-width:1.5}.iv-pic .on{fill:var(--brand)}.iv-pic .on.nw{fill:var(--nv-red)}
+/* спільне */
+[class*=" iv-"].nv .nv-head p{text-wrap:balance}.iv-learn .nv-say,.iv-ciph .nv-say{min-height:1.6em;margin:0}
+.iv-row{display:flex;flex-wrap:wrap;gap:8px}
+.iv-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.iv-ctl .nvb.go{min-width:126px}
+.iv-rng{display:grid;grid-template-columns:auto minmax(90px,1fr) 46px;align-items:center;gap:12px;font-size:15px}
+.iv-rng b{text-align:right;font-weight:600}
+.iv-ctl .iv-rng{flex:1 1 230px}
+.iv-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;margin:8px 0 30px}
+.iv-info h2{font-size:20px;margin-bottom:8px}.iv-info p{margin:0;max-width:62ch}
+/* навчіть комп'ютер */
+.iv-learn .nv-body{display:grid;grid-template-columns:clamp(220px,calc(100vh - 295px),360px) minmax(0,1fr);gap:22px;padding:20px 18px}
+.iv-pad>svg{display:block;width:100%;aspect-ratio:1;background:var(--surface);border:2px solid var(--fg);border-radius:14px;touch-action:none;cursor:crosshair}
+.iv-pad .k{stroke-width:4}.iv-pad .gh text{font:700 11px var(--f-hand);fill:var(--fg-2)}
+.iv-lab{background:var(--surface);margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}.iv-ask{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px -6px 4px 0}.iv-lab p{margin:0;font-weight:600}
+.iv-who{display:flex;flex-wrap:wrap;gap:8px}.iv-who .nvb{flex:1 1 120px}
+.iv-side{display:grid;gap:14px;align-content:start;min-width:0}
+.iv-eye{display:flex;align-items:center;gap:14px}.iv-eye svg{flex:none;width:96px;height:96px;background:var(--surface);border:1px solid var(--fg-2)}.iv-eye rect{fill:var(--fg)}
+.iv-eye p{margin:0;background:var(--surface);font-size:15px;color:var(--fg-2)}
+.iv-cls{display:grid;gap:10px}
+.iv-cl{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr) 52px;align-items:center;gap:8px 12px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.iv-cl.top{border-color:var(--nv-red);box-shadow:inset 0 0 0 1px var(--nv-red)}
+.iv-cl input{min-width:0;width:100%;min-height:40px;padding:0 8px;border:1px solid transparent;border-bottom-color:var(--fg-2);background:transparent;color:var(--fg);font:600 16px var(--f-body)}
+.iv-bar{height:10px;border-radius:9px;background:var(--surface-2);overflow:hidden}.iv-bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .2s}
+.iv-cl.top .iv-bar i{background:var(--nv-red)}.iv-cl>b{text-align:right;min-height:1.6em}
+.iv-ex{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;min-height:44px;align-items:center}
+.iv-ex button{width:44px;height:44px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer}
+.iv-ex button.nr{border-color:var(--nv-red);box-shadow:inset 0 0 0 2px var(--nv-red)}
+.iv-ex button:hover{border-color:var(--fg)}.iv-ex svg{display:block;width:100%;height:100%}.iv-ex .k{stroke-width:7}
+/* навігатор */
+.iv-nav .nv-body{padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:start}
+.iv-map{display:block;width:100%;max-height:min(62vh,560px);overflow:visible;touch-action:none;cursor:crosshair}
+.iv-cmp{background:var(--surface);display:grid;gap:14px}.iv-cmp .nvb{flex:1 1 150px}
+.iv-cmp table{width:100%;border-collapse:collapse;font-size:15px}.iv-cmp caption{text-align:left;font-weight:600;padding:0 0 4px}
+.nv .iv-cmp th,.nv .iv-cmp td{padding:7px 5px;border:0;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle;background:none;color:var(--fg);font:400 15px/1.35 var(--f-body);letter-spacing:0;text-transform:none;white-space:nowrap}.nv .iv-cmp th:first-child{text-align:left}.nv .iv-cmp thead th{color:var(--fg-2);font-size:13px}
+.nv .iv-cmp .cur>*{font-weight:600;background:var(--nv-mark)}
+/* музика */
+.iv-grid{--rl:76px;display:grid;grid-template-columns:var(--rl) repeat(var(--n),minmax(0,1fr));gap:4px;padding:16px 18px 8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.iv-grid .rl{font-size:14px;color:var(--fg-2);align-self:center;background:var(--surface)}
+.iv-grid button{height:38px;padding:0;border:1px solid var(--line);border-radius:7px;background:var(--surface);cursor:pointer}
+.iv-grid .b4{background:var(--surface-2)}
+.iv-grid button:hover{border-color:var(--brand)}
+.iv-grid button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand)}.iv-grid .dr[aria-pressed="true"]{background:var(--fg);border-color:var(--fg)}
+.iv-grid .pl{background:var(--nv-mark)}.iv-grid button.pl[aria-pressed="true"]{background:var(--nv-red);border-color:var(--nv-red)}
+.iv-grid output{font:500 13px/24px var(--f-mono);text-align:center;color:var(--fg-2);background:var(--surface);border-radius:4px;min-width:0}.iv-grid output.pl{color:var(--fg)}
+.iv-code{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;padding:12px 18px 16px;background:var(--surface);border-top:1px solid var(--line)}
+.iv-code label,.iv-code p{grid-column:1/-1;margin:0}.iv-code label{font-weight:600}.iv-code p{font-size:15px;color:var(--fg-2)}
+.iv-code input{min-width:0;min-height:46px;padding:0 12px;border:1px solid var(--fg-2);border-radius:10px;background:var(--surface);color:var(--fg);font:500 16px var(--f-mono)}.iv-code input.bad{border-color:var(--nv-red)}
+.iv-len{display:flex;gap:6px}.iv-len button{min-height:42px;padding:0 12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:500 15px var(--f-body);border-radius:9px;cursor:pointer}.iv-len button[aria-pressed="true"]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);font-weight:600}
+/* таємна записка */
+.iv-ciph .nv-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;padding:16px 18px;align-items:center}
+.iv-whl svg{display:block;width:100%;max-height:clamp(270px,calc(100vh - 350px),470px);touch-action:none;cursor:grab}.iv-whl svg:active{cursor:grabbing}
+.o1,.o2{fill:var(--surface);stroke:var(--fg);stroke-width:1.4}.o3{fill:var(--surface);stroke:var(--brand);stroke-width:1.4}.o2{fill:var(--surface-2)}
+.iv-whl .in{transition:transform .25s ease-out}
+@media (prefers-reduced-motion:reduce){.iv-whl .in{transition:none}}
+.nv .iv-whl .sp,.iv-pic .sp{stroke:var(--line);stroke-width:.6}.nv .iv-whl .ptr{display:none}.iv-pic .ptr{display:none}
+.pi,.ci{font:600 12px var(--f-body);fill:var(--fg)}.ci{fill:var(--brand)}
+.pi.mk,.ci.mk{fill:var(--nv-red);font-weight:700;font-size:17px}
+.iv-pic .ky{font:700 52px var(--f-hand);fill:var(--nv-red)}
+.iv-whl{position:relative}.iv-key{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);pointer-events:none;text-align:center}.iv-key p{margin:0;color:var(--fg-2);font-weight:600}
+.iv-key div{display:flex;align-items:center;gap:2px}.iv-key b{min-width:56px;font:700 54px/1 var(--f-hand);color:var(--nv-red)}.iv-key .nvb{pointer-events:auto;min-width:44px;min-height:44px;padding:0;border-radius:50%;font-size:24px}
+.iv-txt{display:grid;gap:8px;background:var(--surface);padding:14px;border:1px solid var(--line);border-radius:12px;min-width:0}
+.iv-txt label,.iv-txt h3{font:600 16px var(--f-body);letter-spacing:0;margin:0}
+.iv-txt textarea{width:100%;min-height:92px;padding:10px 12px;border:1px solid var(--fg-2);border-radius:10px;background:var(--surface);color:var(--fg);font:500 18px/1.5 var(--f-body);resize:vertical}.iv-txt textarea[readonly]{background:var(--surface-2);border-color:var(--line)}
+.iv-out{margin:0 0 6px;font:700 28px/1.25 var(--f-hand);color:var(--brand);overflow-wrap:anywhere;min-height:2.5em;white-space:pre-wrap}.iv-out.won{color:var(--nv-red)}
+/* життя */
+.iv-field{display:block;width:100%;max-height:max(300px,calc(100vh - 230px));touch-action:none;cursor:crosshair}
+.iv-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;padding:12px 18px;background:var(--surface);border-top:1px solid var(--line)}
+.iv-rules>div{display:flex;gap:12px;align-items:center}.iv-rules svg{flex:none;width:46px;height:46px;overflow:visible}.iv-rules p{margin:0;font-size:15px;line-height:1.4}.nv .iv-rules .gr{stroke:var(--fg-2)}
+/* дерево */
+.iv-tree .nv-body{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:center}
+.iv-draw{display:block;width:100%;height:min(54vh,470px);padding:14px}
+.iv-knob{display:grid;gap:12px;padding:16px 18px;background:var(--surface);align-self:stretch;align-content:center;border-left:1px solid var(--line)}
+.iv-knob .iv-rng{grid-template-columns:76px minmax(0,1fr) 46px}
+.iv-chk{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px;cursor:pointer}.iv-chk input{width:20px;height:20px;accent-color:var(--brand);margin:0;flex:none}
+.nv.full .iv-map,.nv.full .iv-field{max-height:calc(100vh - 330px)}.nv.full .iv-draw{height:calc(100vh - 320px)}.nv.full .iv-whl svg{max-height:max(270px,calc(100vh - 292px))}
+@media (min-width:1000px){.nv.full.iv-learn .nv-body{grid-template-columns:clamp(320px,calc(100vh - 400px),720px) minmax(0,1fr);align-content:start}.nv.full:not(.iv-tree):not(.iv-life):not(.iv-mus) .nv-body,.nv.full .iv-grid,.nv.full .iv-code,.nv.full .iv-rules{padding-left:32px;padding-right:32px}.nv.full .iv-grid button{height:clamp(38px,6.2vh,64px)}.nv.full .iv-txt textarea{font-size:24px}.nv.full .iv-out{font-size:40px}}
+@media (max-width:1080px){.nav{gap:2px}.nav a{padding:8px 9px}}
+@media (max-width:820px){
+  .iv-cat{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
+  .iv-info{grid-template-columns:minmax(0,1fr)}
+  .iv-learn .nv-body,.iv-nav .nv-body,.iv-ciph .nv-body,.iv-tree .nv-body{grid-template-columns:minmax(0,1fr);gap:14px}
+  .iv-pad>svg{width:min(100%,46vh);margin:0 auto}
+  .iv-tree .nv-body{gap:0}.iv-draw{height:42vh}.iv-knob{border-left:0;border-top:1px solid var(--line);padding:12px 14px;gap:6px}
+  .iv-map{max-height:52vh}.iv-whl svg{max-height:48vh}.iv-field{max-height:60vh}
+}
+@media (max-width:560px){
+  .nav{gap:2px}.nav a{padding:7px 8px;font-size:14.5px}
+  .iv-cat{grid-template-columns:minmax(0,1fr)}.iv-tile{grid-template-columns:132px minmax(0,1fr);column-gap:14px}.iv-tile .iv-pic{grid-row:1/4;margin:0;border-radius:10px;align-self:start}.iv-tile b{font-size:17px}.iv-tile span{font-size:15px}
+  .iv-learn .nv-body,.iv-ciph .nv-body,.iv-nav .nv-body{padding:12px 10px}
+  .iv-cl{grid-template-columns:minmax(0,130px) minmax(0,1fr) 46px}
+  .iv-grid{--rl:62px;gap:3px;padding:12px 8px 6px}.iv-grid .rl{font-size:12.5px;letter-spacing:-.02em;white-space:nowrap}.iv-grid button{height:36px;border-radius:6px}.iv-grid output{font-size:12px;letter-spacing:-.04em}
+  .iv-code{padding:12px 10px 14px}.iv-rules{grid-template-columns:minmax(0,1fr);padding:12px}
+  .iv-ctl{gap:6px}.iv-ctl .nvb{padding:0 10px}.iv-ctl .nvb.go{min-width:95px}.iv-ctl .nvb.ghost{padding:0 8px;min-width:40px}.iv-cmp .iv-row{order:-1}.iv-txt textarea{min-height:76px;font-size:17px}.iv-out{font-size:25px}
+}
+@media (max-width:560px),(max-height:690px){.iv-key b{min-width:42px;font-size:44px}.iv-key .nvb{min-width:40px;min-height:40px}.iv-key p{line-height:1.2}}
 
 </style>
 <div id="app"></div>
@@ -87205,7 +87329,7 @@ const ico = (d, x) => '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidd
 const ICO = {
   first: ico('<path d="M4 4v6h6"/><path d="M4.6 10A8 8 0 1 1 4 14"/>'),
   back: ico('<path d="M15 5l-8 7 8 7"/>'), step: ico('<path d="M9 5l8 7-8 7"/>'),
-  play: ico('<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>'), pause: ico('<path d="M8 5v14M16 5v14" stroke-width="3.4"/>'),
+  play: ico('<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>'), pause: ico('<path d="M8 5v14M16 5v14" stroke-width="3.4"/>'), stop: ico('<path d="M7 7h10v10H7z" fill="currentColor"/>'),
   full: ico('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'), less: ico('<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>'),
   pen: ico('<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>'), x: ico('<path d="M5 5l14 14M19 5L5 19"/>')
 };
@@ -87258,7 +87382,7 @@ function frame(host, o) {
   F.end = () => { F.stop.forEach(f => f()); F.stop = []; live.delete(F); };
   if (o.tabs) {
     const box = q('.nv-tabs');
-    F.tab = id => { box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === id)); };
+    F.tab = id => { box.querySelectorAll('button').forEach(b => { const on = b.dataset.t === id, l = b.offsetLeft - box.offsetLeft; b.setAttribute('aria-pressed', on); if (on && (l < box.scrollLeft || l + b.offsetWidth > box.scrollLeft + box.clientWidth - 24)) box.scrollLeft = l - 24; }); }; // на телефоні обрана вкладка не ховається за краєм
     o.tabs.forEach(t => { const b = el('<button type="button" data-t="' + t[0] + '" aria-pressed="false">' + esc(t[1]) + '</button>'); b.addEventListener('click', () => { F.tab(t[0]); o.onTab(t[0]); }); box.appendChild(b); });
   }
   live.add(F);
@@ -87542,7 +87666,9 @@ function scrView(host, o) {
   return F;
 }
 function stopAll() { Array.from(live).forEach(F => F.end()); }
-return { esc: esc, el: el, calm: calm, ICO: ICO, tally: tally, frame: frame, player: player, goals: goals, pyView: pyView, scrView: scrView, stopAll: stopAll, hold: hold, pencil: pencil, speed: () => speed };
+// після швидкого змаху пальцем Chrome «з'їдає» наступний дотик до кнопки; без власних жестів браузера цього не буває
+const still = (x, sel) => x.addEventListener('touchstart', e => { if (!sel || e.target.closest(sel)) e.preventDefault(); }, { passive: false });
+return { esc: esc, still: still, el: el, calm: calm, ICO: ICO, tally: tally, frame: frame, player: player, goals: goals, pyView: pyView, scrView: scrView, stopAll: stopAll, hold: hold, pencil: pencil, speed: () => speed };
 })();
 
 /* ---------- Наочно: моделі процесів ---------- */
@@ -87863,6 +87989,7 @@ function rastr(host) {
   q('.nv-pal').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; pen = b.dataset.p; F.root.querySelectorAll('.nv-pal button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
   const pt = e => { const r = (drag ? drag.box : e.currentTarget).getBoundingClientRect(), v = view(); return [v[0] + (e.clientX - r.left) / r.width * v[2], v[1] + (e.clientY - r.top) / r.height * v[3]]; };
   F.body.querySelectorAll('.pic').forEach((b, side) => {
+    U.still(b, '.node');
     b.addEventListener('pointerdown', e => { const n = e.target.closest('.node'); drag = { box: b, side: side, n: n ? +n.dataset.n : -1, x: e.clientX, y: e.clientY, cx: cx, cy: cy, far: false }; if (n || z > 1.05 || side === 0) { try { b.setPointerCapture(e.pointerId); } catch (_) { /* старий браузер */ } } });
     b.addEventListener('pointermove', e => { if (!drag) return; if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 5) drag.far = true; if (drag.n >= 0) { const p = pt(e); sail[drag.n] = [Math.round(Math.max(2, Math.min(158, p[0])) * 10) / 10, Math.round(Math.max(2, Math.min(118, p[1])) * 10) / 10]; if (drag.far) { did.node = 1; note = 'Ви пересунули один <b>вузол</b>, а комп’ютер перекреслив усю фігуру. У растровому малюнку довелося б перефарбувати тисячі пікселів.'; } draw(); return; } if (drag.far && z > 1.05) { const r = b.getBoundingClientRect(); cx = drag.cx - (e.clientX - drag.x) / r.width * W / z; cy = drag.cy - (e.clientY - drag.y) / r.height * H / z; draw(); } });
     const up = e => { if (!drag) return; const d = drag; if (!d.far && d.side === 0 && e.type === 'pointerup') { const r = cv.getBoundingClientRect(), v = view(); if (r.width / v[2] / K >= 7) { const p = pt(e), X = Math.floor(p[0] * K), Y = Math.floor(p[1] * K), g = low.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = pen; g.fillRect(X, Y, 1, 1); did.px = (did.px || 0) + 1; note = 'Перефарбовано один <b>піксель</b> зі 172 800: стовпець ' + (X + 1) + ', рядок ' + (Y + 1) + '. Растровий малюнок змінюють піксель за пікселем.'; } else note = 'Щоб перефарбувати піксель, спершу збільште малюнок.'; } drag = null; draw(); };
@@ -87924,6 +88051,7 @@ function formuly(host, o) {
   grid.addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; const t = e.target.value.trim().replace(',', '.'); if (!/^-?\d+(\.\d+)?$/.test(t)) { e.target.classList.add('bad'); return; } e.target.classList.remove('bad'); cur.cells[k] = +t; const hit = cur.to.slice(0, P.i + 1).filter(c => cur.refs.some(x => { const p = shift(x, c); return id(p[0], p[1]) === k; })).map(c => id(c[0], c[1])); did.edit = did.edit || hit.length > 0; note = 'Ви змінили ' + k + '. ' + (hit.length ? 'Формула в ' + hit.join(', ') + ' перерахувалася сама.' : 'Сюди формула ще не звертається.'); P.go(P.i); note = ''; });
   fixb.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; const i = +b.dataset.f, r = cur.refs[cur.fix[i][0]]; if (key === 'kurs') { r[2] = r[3] = r[2] ? 0 : 1; } else if (i) r[3] = r[3] ? 0 : 1; else r[2] = r[2] ? 0 : 1; fixTxt(); P.reset(); });
   // протягування за маркер заповнення
+  U.still(grid, '.hnd');
   grid.addEventListener('pointerdown', e => { if (!e.target.classList.contains('hnd')) return; e.preventDefault(); drag = true; P.pause(); try { grid.setPointerCapture(e.pointerId); } catch (_) { /* старий браузер */ } });
   grid.addEventListener('pointermove', e => { if (!drag) return; const t = document.elementFromPoint(e.clientX, e.clientY), c = t && t.closest && t.closest('.c'); if (!c) return; const n = cur.to.findIndex(x => x[0] === +c.dataset.c && x[1] === +c.dataset.r); if (n >= 0 && n !== P.i) P.go(n, n > P.i); });
   ['pointerup', 'pointercancel'].forEach(t => grid.addEventListener(t, () => { drag = false; }));
@@ -88207,6 +88335,393 @@ return { list: LIST, get: find, has: id => !!TOP[id], slot: slot, page: page, ho
 })(window.NVUI, window.NVMODELS, window.NVPROGRAMS);
 </script>
 <script>
+/* ---------- Інтерактив: проєкти поза підручником ----------
+   Щоб додати проєкт: рядок у LIST, функція в P (місце на сторінці → каркас NVUI.frame) і малюнок у PIC. */
+window.INTERAKTYV = (function (U) {
+'use strict';
+const esc = U.esc, el = U.el, calm = U.calm, ICO = U.ICO, still = U.still;
+const P = {}, PIC = {}, keep = {}; // keep — роботу учня пам'ятаємо, поки відкрито сайт
+const rnd = n => Math.floor(Math.random() * n), clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const pl = (n, a, b, c) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c);
+const btn = (id, t, c, i) => '<button type="button" class="nvb ' + (c || '') + '" data-b="' + id + '">' + (i || '') + '<span>' + t + '</span></button>';
+const on = (F, map) => F.root.addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b && map[b.dataset.b]) map[b.dataset.b](b); });
+const setBtn = (b, t, i) => { b.innerHTML = (i || '') + '<span>' + t + '</span>'; };
+// повзунок із підписом і значенням
+function rng(o) {
+  const x = el('<label class="iv-rng"><span>' + o.t + '</span><input class="nv-time" type="range" min="' + o.min + '" max="' + o.max + '" step="' + (o.step || 1) + '"><b class="num"></b></label>'), i = x.querySelector('input');
+  x.set = v => { i.value = v; i.style.setProperty('--p', (i.value - o.min) / (i.max - o.min) * 100 + '%'); x.querySelector('b').textContent = i.value + (o.u || ''); };
+  x.max = m => { i.max = m; }; i.addEventListener('input', () => { x.set(i.value); o.on(+i.value); }); x.set(o.v); return x;
+}
+// точка сцени під пальцем або мишкою
+const at = (svg, e) => { const m = svg.getScreenCTM(); return m ? new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()) : { x: 0, y: 0 }; };
+function drag(svg, down, move, up) {
+  still(svg); let go = false; const end = e => { if (!go) return; go = false; if (up) up(at(svg, e)); };
+  svg.addEventListener('pointerdown', e => { if (e.button || go) return; go = true; e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) { /* палець уже прибрали */ } down(at(svg, e), e); });
+  svg.addEventListener('pointermove', e => { if (go) (e.getCoalescedEvents ? e.getCoalescedEvents().concat(e) : [e]).forEach(k => move(at(svg, k))); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => svg.addEventListener(n, end));
+}
+function copy(t, b) {
+  const was = b.innerHTML, ok = () => { setBtn(b, 'Скопійовано'); setTimeout(() => { b.innerHTML = was; }, 1500); };
+  const old = () => { const a = el('<textarea style="position:fixed;opacity:0"></textarea>'); a.value = t; document.body.appendChild(a); a.select(); let k = false; try { k = document.execCommand('copy'); } catch (e) { /* нижче скажемо, що не вийшло */ } a.remove(); if (k) ok(); else { setBtn(b, 'Не вийшло: виділіть текст'); setTimeout(() => { b.innerHTML = was; }, 2500); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, old); else old();
+}
+const wide = host => host.getBoundingClientRect().width > 700;
+/* ===== Навчіть комп'ютер: упізнає малюнок за найсхожішими прикладами ===== */
+const LEARN = (() => {
+  const N = 16, SURE = 0.7; // нижче цієї схожості чесно кажемо «такого не бачив»
+  // малюнок → 16×16 чисел: вирівнюємо розмір і місце, щоб великий і маленький кружечок були схожі
+  function vec(S) {
+    const Q = []; S.forEach(s => { for (let i = 0; i + 1 < s.length || (s.length === 2 && i < 2); i += 2) { const x = s[i], y = s[i + 1], u = i + 3 < s.length ? s[i + 2] : x, w = i + 3 < s.length ? s[i + 3] : y, k = Math.max(1, Math.ceil(Math.hypot(u - x, w - y) / 2)); for (let j = 0; j < k; j++) Q.push([x + (u - x) * j / k, y + (w - y) * j / k]); } });
+    const v = new Array(N * N).fill(0); if (!Q.length) return v;
+    const X = Q.map(p => p[0]), Y = Q.map(p => p[1]), a = Math.min.apply(null, X), b = Math.max.apply(null, X), c = Math.min.apply(null, Y), d = Math.max.apply(null, Y), k = (N - 4) / Math.max(b - a, d - c, 8);
+    Q.forEach(p => { const x = (p[0] - (a + b) / 2) * k + N / 2, y = (p[1] - (c + d) / 2) * k + N / 2; for (let r = Math.max(0, Math.floor(y) - 3); r < Math.min(N, y + 3); r++) for (let q = Math.max(0, Math.floor(x) - 3); q < Math.min(N, x + 3); q++) { const h = Math.exp(-(Math.pow(q + 0.5 - x, 2) + Math.pow(r + 0.5 - y, 2)) / 2); if (h > v[r * N + q]) v[r * N + q] = h; } });
+    return v;
+  }
+  function sim(a, b) { let s = 0, x = 0, y = 0; for (let i = 0; i < a.length; i++) { s += a[i] * b[i]; x += a[i] * a[i]; y += b[i] * b[i]; } return x && y ? s / Math.sqrt(x * y) : 0; }
+  function guess(C, v) {
+    const R = C.map((c, i) => { const s = c.ex.map((e, j) => [sim(v, e.v), i, j]).sort((a, b) => b[0] - a[0]), t = s.slice(0, 3); return { s: s, m: t.length ? t.reduce((a, x) => a + x[0], 0) / t.length : -1 }; });
+    const w = R.map(r => (r.m < 0 ? 0 : Math.exp(r.m * 8))), sum = w.reduce((a, b) => a + b, 0) || 1, p = w.map(x => x / sum), best = p.indexOf(Math.max.apply(null, p)), near = R[best].s.slice(0, 3), sure = near.length ? near[0][0] : 0;
+    return { p: p, best: best, near: near, sure: sure, known: sure >= SURE };
+  }
+  // готові приклади: ті самі фігури, щоразу трохи інакші
+  function make(k) {
+    const r = 22 + rnd(16), X = 50 + rnd(14) - 7, Y = 50 + rnd(14) - 7, j = () => Math.random() * 6 - 3, t = Math.random() * 0.4 - 0.2, pt = (a, q) => [+(X + Math.cos(a + t) * q + j()).toFixed(1), +(Y + Math.sin(a + t) * q + j()).toFixed(1)], line = (A, B) => { const o = []; for (let i = 0; i <= 5; i++) o.push(A[0] + (B[0] - A[0]) * i / 5, A[1] + (B[1] - A[1]) * i / 5); return o.map(x => +x.toFixed(1)); }, q = Math.PI / 4;
+    if (k === 0) { const o = [], s = 0.8 + Math.random() * 0.4; for (let i = 0; i <= 22; i++) { const a = i / 22 * 6.4 - 1.6; o.push(+(X + Math.cos(a) * r * s).toFixed(1), +(Y + Math.sin(a) * r).toFixed(1)); } return [o]; }
+    if (k === 1) return [line(pt(q, r), pt(q * 5, r)), line(pt(q * 3, r), pt(q * 7, r))];
+    if (k === 2) { const a = pt(-2 * q, r), b = pt(-2 * q + 2.09, r), c = pt(-2 * q + 4.19, r); return [line(a, b).concat(line(b, c), line(c, a))]; }
+    return [line([X - r, Y + j()], [X + r, Y + j()])];
+  }
+  return { N: N, vec: vec, sim: sim, guess: guess, make: make };
+})();
+const inkPath = S => S.map(s => (s.length === 2 ? 'M' + s[0] + ' ' + s[1] + 'h.1' : 'M' + s.slice(0, 2).join(' ') + 'L' + s.slice(2).join(' '))).join('');
+const thumb = (S, c) => '<svg viewBox="0 0 100 100" aria-hidden="true"><path class="' + (c || 'k') + '" d="' + inkPath(S) + '"/></svg>';
+P.navchy = host => {
+  const F = U.frame(host, { title: 'Навчіть комп’ютер упізнавати', lead: 'Намалюйте щось і скажіть, що це. Після кількох прикладів комп’ютер почне вгадувати сам.', cls: 'iv-learn' });
+  const fresh = () => ({ C: [{ n: 'Кружечок', ex: [] }, { n: 'Хрестик', ex: [] }], hit: 0, all: 0, row: 0, miss: false });
+  const M = keep.navchy || (keep.navchy = fresh()), NEXT = ['Кружечок', 'Хрестик', 'Трикутник', 'Риска']; let S = [], g = null;
+  F.body.innerHTML = '<div class="iv-pad"><svg viewBox="0 0 100 100" role="img" aria-label="Аркуш для малювання"><path class="k"/><g class="gh"></g></svg><div class="iv-lab"><div class="iv-ask"><p>Що ви намалювали?</p>' + btn('wipe', 'Стерти', 'ghost') + '</div><div class="iv-who"></div></div></div>' +
+    '<div class="iv-side"><div class="iv-eye"><svg viewBox="0 0 16 16" role="img" aria-label="Малюнок очима комп’ютера: 16 на 16 клітинок"></svg><p>Так ваш малюнок бачить комп’ютер: 16 × 16 клітинок.</p></div><div class="iv-cls"></div><div class="iv-row">' + btn('more', 'Додати назву') + btn('ready', 'Готові приклади') + btn('zero', 'Почати спочатку', 'ghost') + '</div></div>';
+  const q = F.q, svg = q('.iv-pad svg'), ink = svg.querySelector('.k');
+  const ready = () => M.C.length > 1 && M.C.every(c => c.ex.length > 1), low = s => s.toLowerCase();
+  function look() { // що бачить комп'ютер і що думає
+    ink.setAttribute('d', inkPath(S)); svg.querySelector('.gh').innerHTML = S.length ? '' : '<text x="50" y="53" text-anchor="middle">малюйте тут</text>';
+    const v = S.length ? LEARN.vec(S) : null; g = v && ready() ? LEARN.guess(M.C, v) : null;
+    q('.iv-eye svg').innerHTML = v ? v.map((x, i) => (x > 0.08 ? '<rect x="' + i % 16 + '" y="' + Math.floor(i / 16) + '" width="1.02" height="1.02" opacity="' + x.toFixed(2) + '"/>' : '')).join('') : '';
+    F.root.querySelectorAll('.iv-cl').forEach((c, i) => { const p = g ? Math.round(g.p[i] * 100) : 0; c.classList.toggle('top', !!g && g.known && g.best === i); c.querySelector('.iv-bar i').style.width = p + '%'; c.querySelector('.iv-bar+b').textContent = g ? p + '%' : ''; });
+    F.root.querySelectorAll('.iv-ex button').forEach(b => b.classList.toggle('nr', !!g && g.near.some(n => n[1] === +b.dataset.c && n[2] === +b.dataset.j)));
+  }
+  function cards() {
+    q('.iv-cls').innerHTML = M.C.map((c, i) => '<div class="iv-cl"><input value="' + esc(c.n) + '" maxlength="16" data-n="' + i + '" aria-label="Назва малюнка ' + (i + 1) + '"><span class="iv-bar"><i></i></span><b class="num"></b><div class="iv-ex">' + (c.ex.length ? c.ex.map((e, j) => '<button type="button" data-c="' + i + '" data-j="' + j + '" title="Прибрати приклад" aria-label="Прибрати приклад ' + (j + 1) + '">' + thumb(e.s) + '</button>').join('') : '<span class="nv-hint">прикладів ще немає</span>') + '</div></div>').join('');
+    q('.iv-who').innerHTML = M.C.map((c, i) => '<button type="button" class="nvb" data-is="' + i + '">' + esc(c.n) + '</button>').join('');
+    q('[data-b="more"]').hidden = M.C.length > 3; look();
+  }
+  const G = U.goals(F, [
+    { t: 'Покажіть по три приклади кожного малюнка', ok: s => s.C.every(c => c.ex.filter(e => e.own).length > 2) }, { t: 'Доможіться, щоб комп’ютер вгадав 5 разів поспіль', ok: s => s.row > 4 },
+    { t: 'Перехитруйте його: намалюйте так, щоб він помилився', ok: s => s.miss }, { t: 'Додайте третю назву й навчіть упізнавати ще й цей малюнок', ok: s => s.C.length > 2 && s.C[2].ex.length > 2 }]);
+  const think = () => { if (!S.length) return; if (!g) { const c = M.C.find(x => x.ex.length < 2); F.say('Поки що я не знаю, що це. Підкажіть: натисніть назву малюнка.' + (c ? ' Потрібно хоча б по два приклади кожного.' : '')); return; }
+    F.say(g.known ? 'Гадаю, це <b>' + esc(low(M.C[g.best].n)) + '</b>: ' + Math.round(g.p[g.best] * 100) + '%. Червоним обведено найсхожіші приклади. Натисніть правильну назву.' : 'Такого я ще не бачив. Найближче — <b>' + esc(low(M.C[g.best].n)) + '</b>, але я не певен. Що це?'); };
+  const hello = () => F.say(M.all ? 'Вгадано ' + M.hit + ' з ' + M.all + '. Намалюйте ще щось.' : ready() ? 'Приклади вже є. Намалюйте щось своє: комп’ютер спробує вгадати.' : 'Комп’ютер ще нічого не вміє. Намалюйте кружечок або хрестик і натисніть його назву.');
+  drag(svg, p => { S.push([+p.x.toFixed(1), +p.y.toFixed(1)]); look(); }, p => { const s = S[S.length - 1], n = s.length, x = clamp(p.x, 0, 100), y = clamp(p.y, 0, 100); if (Math.hypot(x - s[n - 2], y - s[n - 1]) > 1.5) { s.push(+x.toFixed(1), +y.toFixed(1)); ink.setAttribute('d', inkPath(S)); } }, () => { look(); think(); });
+  F.root.addEventListener('click', e => {
+    const w = e.target.closest('[data-is]'), x = e.target.closest('.iv-ex button');
+    if (x) { M.C[+x.dataset.c].ex.splice(+x.dataset.j, 1); cards(); F.say('Приклад прибрано. Погані приклади збивають комп’ютер з пантелику.'); return; }
+    if (!w) return; const i = +w.dataset.is, c = M.C[i];
+    if (!S.length) { F.say('Спершу намалюйте щось на аркуші.'); return; }
+    let t = 'Запам’ятав: це <b>' + esc(low(c.n)) + '</b>.'; if (g) { const ok = g.best === i; M.all++; if (ok) { M.hit++; M.row++; } else { M.row = 0; if (M.C.every(k => k.ex.length > 2)) M.miss = true; }
+      t = (ok ? 'Вгадав! ' : 'Помилився: думав, що це ' + esc(low(M.C[g.best].n)) + '. Запам’ятав і цей приклад. ') + 'Вгадано ' + M.hit + ' з ' + M.all + '.'; }
+    c.ex.push({ s: S, v: LEARN.vec(S), own: true }); if (c.ex.length > 24) c.ex.shift(); S = []; cards(); F.say(t + (g ? '' : ready() ? ' Прикладів досить: тепер я пробуватиму вгадувати.' : '')); G.check(M);
+  });
+  F.root.addEventListener('input', e => { if (e.target.dataset.n) { const i = +e.target.dataset.n; M.C[i].n = e.target.value.trim() || 'Малюнок ' + (i + 1); F.root.querySelector('[data-is="' + i + '"]').textContent = M.C[i].n; } });
+  on(F, { wipe: () => { S = []; look(); hello(); }, more: () => { M.C.push({ n: NEXT[M.C.length] || 'Малюнок ' + (M.C.length + 1), ex: [] }); S = []; cards(); F.say('Впишіть назву нового малюнка й покажіть хоча б два приклади.'); },
+    ready: () => { const K = M.C.filter(c => NEXT.indexOf(c.n) >= 0); K.forEach(c => { for (let k = 0; k < 6; k++) { const s = LEARN.make(NEXT.indexOf(c.n)); c.ex.push({ s: s, v: LEARN.vec(s) }); } c.ex = c.ex.slice(-24); }); S = []; cards(); F.say(!K.length ? 'Готові приклади є лише для назв «Кружечок», «Хрестик», «Трикутник» і «Риска».' : K.length < M.C.length ? 'Додано по 6 прикладів до знайомих назв. Решту намалюйте самі.' : 'Додано по 6 прикладів. Тепер намалюйте щось своє.'); },
+    zero: () => { Object.assign(M, fresh()); S = []; cards(); hello(); } });
+  cards(); hello(); F.main = () => q('.iv-pad').getBoundingClientRect(); return F;
+};
+PIC.navchy = () => { const b = [[26, 24, 74, 76], [75, 25, 25, 74]]; return '<path class="k" d="M70 38C44 34 28 54 31 78C34 104 56 114 76 107C100 99 106 74 95 55C89 44 78 39 62 41"/><g transform="translate(118 6) scale(.52)"><path class="k" d="' + inkPath(b) + '"/></g><g transform="translate(172 6) scale(.52)"><path class="k" d="' + inkPath([[28, 26, 72, 72], [70, 22, 30, 78]]) + '"/></g><path class="tr2" d="M128 84H216"/><path class="r2" d="M128 84H204"/><text class="tr" x="172" y="122" text-anchor="middle">87%</text>'; };
+/* ===== Навігатор: три способи шукати дорогу ===== */
+const PATHS = (() => {
+  // порядок, у якому перевіряли клітинки, і знайдена дорога
+  function run(kind, m) {
+    const W = m.w, H = m.h, from = new Map(), order = [], ok = (x, y) => x >= 0 && y >= 0 && x < W && y < H && !m.wall.has(y * W + x), near = c => { const x = c % W, y = Math.floor(c / W); return [[x + 1, y], [x, y + 1], [x - 1, y], [x, y - 1]].filter(p => ok(p[0], p[1])).map(p => p[1] * W + p[0]); };
+    const h = c => Math.abs(c % W - m.b % W) + Math.abs(Math.floor(c / W) - Math.floor(m.b / W));
+    if (kind === 'vglyb') { const st = [[m.a, -1]]; while (st.length) { const t = st.pop(), c = t[0]; if (from.has(c)) continue; from.set(c, t[1]); order.push(c); if (c === m.b) break; near(c).reverse().forEach(n => { if (!from.has(n)) st.push([n, c]); }); } }
+    else if (kind === 'shyrshe') { const Q = [m.a]; from.set(m.a, -1); for (let i = 0; i < Q.length; i++) { const c = Q[i]; order.push(c); if (c === m.b) break; near(c).forEach(n => { if (!from.has(n)) { from.set(n, c); Q.push(n); } }); } }
+    else { const g = new Map([[m.a, 0]]), open = new Set([m.a]), done = new Set(); from.set(m.a, -1);
+      while (open.size) { let c = -1, f = 1e9, hh = 1e9; open.forEach(k => { const x = g.get(k) + h(k), y = h(k); if (x < f || (x === f && y < hh)) { c = k; f = x; hh = y; } }); open.delete(c); done.add(c); order.push(c); if (c === m.b) break; near(c).forEach(n => { const d = g.get(c) + 1; if (!done.has(n) && (!g.has(n) || d < g.get(n))) { g.set(n, d); from.set(n, c); open.add(n); } }); } }
+    let path = null; if (order[order.length - 1] === m.b) { path = [m.b]; while (from.get(path[0]) >= 0) path.unshift(from.get(path[0])); }
+    return { order: order, path: path };
+  }
+  function maze(w, h) { // лабіринт із кількома зайвими проходами, щоб доріг було більше ніж одна
+    const wall = new Set(); for (let i = 0; i < w * h; i++) wall.add(i); const st = [[0, 0]]; wall.delete(0);
+    while (st.length) { const t = st[st.length - 1], o = [[2, 0], [0, 2], [-2, 0], [0, -2]].map(d => [t[0] + d[0], t[1] + d[1], t[0] + d[0] / 2, t[1] + d[1] / 2]).filter(p => p[0] >= 0 && p[1] >= 0 && p[0] < w && p[1] < h && wall.has(p[1] * w + p[0])); if (!o.length) { st.pop(); continue; } const p = o[rnd(o.length)]; wall.delete(p[1] * w + p[0]); wall.delete(p[3] * w + p[2]); st.push([p[0], p[1]]); }
+    let k = Math.round(w * h / 28); for (let i = 0; i < 900 && k; i++) { const x = rnd(w), y = rnd(h), c = y * w + x; if (wall.has(c) && x % 2 !== y % 2) { wall.delete(c); k--; } }
+    return { w: w, h: h, wall: wall, a: 0, b: w * h - 1 };
+  }
+  function first(w, h) { // перша карта: стіна-гачок між стартом і фінішем
+    const wall = new Set(), my = (h - 1) / 2, X = Math.round(w * 0.6); for (let y = my - 4; y <= my + 4; y++) wall.add(y * w + X); for (let x = X - Math.round(w * 0.25); x < X; x++) { wall.add((my - 4) * w + x); wall.add((my + 4) * w + x); }
+    return { w: w, h: h, wall: wall, a: my * w + 2, b: my * w + w - 3 };
+  }
+  return { run: run, maze: maze, first: first };
+})();
+const cellPath = (L, w, s) => L.map(c => 'M' + c % w + ' ' + Math.floor(c / w) + 'h' + (s || 1) + 'v' + (s || 1) + 'h-' + (s || 1) + 'z').join('');
+const linePath = (L, w) => 'M' + L.map(c => (c % w + 0.5) + ' ' + (Math.floor(c / w) + 0.5)).join('L');
+const pin = (c, w, t, k) => '<g class="pin ' + k + '" transform="translate(' + (c % w + 0.5) + ' ' + (Math.floor(c / w) + 0.5) + ')"><circle r=".72"/><text y=".33" text-anchor="middle">' + t + '</text></g>';
+P.navihator = host => {
+  const KIND = { shyrshe: ['На всі боки', 'Розходимося на всі боки відразу, наче кола на воді. У програмуванні це «пошук у ширину».'], vglyb: ['Навмання вперед', 'Ідемо вперед, доки можна, а з глухого кута повертаємося. Це «пошук у глибину».'], kompas: ['З компасом', 'Додаємо пройдені кроки й відстань до Б, наче стін немає. Беремо клітинку, де разом найменше. Це алгоритм A* («а зірочка»).'] }, IDS = Object.keys(KIND);
+  const F = U.frame(host, { title: 'Як навігатор шукає дорогу', lead: 'Малюйте стіни пальцем або мишкою, пересувайте А і Б. Потім порівняйте три способи пошуку.', cls: 'iv-nav', tabs: IDS.map(k => [k, KIND[k][0]]), onTab: k => { kind = k; calc(); } });
+  const big = wide(host), w = big ? 31 : 15, h = big ? 15 : 17; let m = PATHS.first(w, h), kind = 'shyrshe', R, res = {}, own = false, pl2;
+  F.body.innerHTML = '<svg class="iv-map" viewBox="-.1 -.1 ' + (w + 0.2) + ' ' + (h + 0.2) + '" role="img" aria-label="Карта ' + w + ' на ' + h + ' клітинок"><rect class="bg" width="' + w + '" height="' + h + '"/><path class="gr" d="' + Array.from({ length: w + 1 }, (_, i) => 'M' + i + ' 0V' + h).join('') + Array.from({ length: h + 1 }, (_, i) => 'M0 ' + i + 'H' + w).join('') + '"/><path class="vis"/><path class="nw"/><path class="wl"/><path class="way"/><g class="pins"></g></svg><div class="iv-cmp"><table><caption>Ця карта</caption><thead><tr><th scope="col">Спосіб</th><th scope="col">Перевірено</th><th scope="col">Дорога</th></tr></thead><tbody></tbody></table><div class="iv-row">' + btn('maze', 'Новий лабіринт') + btn('none', 'Прибрати стіни') + '</div></div>';
+  const q = F.q, svg = q('.iv-map'), set = (s, d) => svg.querySelector(s).setAttribute('d', d);
+  const table = () => { q('.iv-cmp tbody').innerHTML = IDS.map(k => '<tr' + (k === kind ? ' class="cur"' : '') + '><th scope="row">' + KIND[k][0] + '</th><td class="num">' + (res[k] ? res[k].n : '?') + '</td><td class="num">' + (res[k] ? res[k].p || 'немає' : '?') + '</td></tr>').join(''); };
+  function show(i) {
+    const n = R.order.length, end = i > n, L = R.order.slice(0, Math.min(i, n)), k = Math.max(3, Math.round(n / 40));
+    set('.vis', cellPath(L, w)); set('.nw', end || !i ? '' : cellPath(L.slice(-k), w)); const way = svg.querySelector('.way'); way.setAttribute('d', end && R.path ? linePath(R.path, w) : '');
+    if (!i) F.say(KIND[kind][1]); else if (!end) F.say('Перевірено ' + pl(L.length, 'клітинку', 'клітинки', 'клітинок') + '.');
+    else {
+      res[kind] = { n: n, p: R.path ? R.path.length - 1 : 0 }; table(); const all = IDS.every(x => res[x]), s = R.path ? 'Дорогу знайдено: <b>' + pl(R.path.length - 1, 'крок', 'кроки', 'кроків') + '</b>. Для цього перевірено ' + pl(n, 'клітинку', 'клітинки', 'клітинок') + '. ' : 'Дороги немає: перевірено все, куди можна дійти, — ' + pl(n, 'клітинку', 'клітинки', 'клітинок') + '. ';
+      F.say(s + (!R.path ? '' : all ? (res.vglyb.p > res.kompas.p ? '«Навмання вперед» дає довшу дорогу, а два інші способи — найкоротшу.' : 'На цій карті всі способи дають однаково коротку дорогу.') : 'Спробуйте на цій карті інший спосіб.'));
+      if (G) G.check({ res: res, all: all, none: !R.path && own });
+    }
+  }
+  function calc(clear) { if (clear) res = {}; R = PATHS.run(kind, m); set('.wl', cellPath(Array.from(m.wall), w)); q('.pins').innerHTML = pin(m.a, w, 'А', 'a') + pin(m.b, w, 'Б', 'b'); table(); if (pl2) pl2.reset(); }
+  pl2 = U.player(F, { n: () => (R ? R.order.length + 2 : 1), show: show, ms: () => clamp(7000 / R.order.length, 18, 130) });
+  const G = U.goals(F, [{ t: 'Порівняйте всі три способи на одній карті', ok: s => s.all }, { t: 'Побудуйте стіни так, щоб дороги не було', ok: s => s.none }, { t: 'Знайдіть карту, де «Навмання вперед» перевірить менше клітинок, ніж «З компасом»', ok: s => s.res.vglyb && s.res.kompas && s.res.kompas.p && s.res.vglyb.n < s.res.kompas.n }]);
+  let what = 0, last = -1; const cell = p => clamp(Math.floor(p.y), 0, h - 1) * w + clamp(Math.floor(p.x), 0, w - 1);
+  function put(c) { if (what === 'a' || what === 'b') { if (c === m.a || c === m.b || m.wall.has(c)) return; m[what] = c; } else { if (c === m.a || c === m.b) return; if (what > 0) m.wall.add(c); else m.wall.delete(c); own = true; } calc(true); }
+  drag(svg, p => { const c = cell(p), n = k => Math.hypot(k % w + 0.5 - p.x, Math.floor(k / w) + 0.5 - p.y) < 0.9; what = n(m.a) ? 'a' : n(m.b) ? 'b' : m.wall.has(c) ? -1 : 1; last = c; if (what === 1 || what === -1) put(c); }, p => {
+    const c = cell(p); if (c === last) return; const x0 = last % w, y0 = Math.floor(last / w), x1 = c % w, y1 = Math.floor(c / w), k = typeof what === 'string' ? 1 : Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); for (let i = 1; i <= k; i++) put(Math.round(y0 + (y1 - y0) * i / k) * w + Math.round(x0 + (x1 - x0) * i / k)); last = c; });
+  on(F, { maze: () => { m = PATHS.maze(w, h); own = false; calc(true); }, none: () => { m.wall = new Set(); own = false; calc(true); } });
+  F.tab(kind); calc(true); F.map = () => m; F.main = () => svg.getBoundingClientRect(); return F;
+};
+PIC.navihator = () => { const w = 15, h = 9, m = PATHS.first(w, 9); m.wall = new Set([35, 50, 65, 80, 95, 110, 55, 70, 85, 100, 115, 130, 25, 10]); m.a = 46; m.b = 73; const r = PATHS.run('kompas', m); return '<g transform="translate(9 9) scale(14.8)"><path class="vis" d="' + cellPath(r.order, w) + '"/><path class="wl" d="' + cellPath(Array.from(m.wall), w) + '"/><path class="way" d="' + linePath(r.path, w) + '"/>' + pin(m.a, w, 'А', 'a') + pin(m.b, w, 'Б', 'b') + '</g>'; };
+/* ===== Музика з клітинок: стовпчик — мить, рядок — звук ===== */
+const MUS = { rows: [['до верхнє', 523.25], ['ля', 440], ['соль', 392], ['мі', 329.63], ['ре', 293.66], ['до', 261.63], ['барабан', 0], ['тарілка', 0]], start: [6, 16, 33, 0, 66, 0, 33, 16, 10, 16, 33, 0, 18, 0, 9, 0] };
+P.muzyka = host => {
+  const F = U.frame(host, { title: 'Музика з клітинок', lead: 'Кожен стовпчик — мить, кожен рядок — звук. Зафарбуйте клітинки й натисніть «Пуск».', cls: 'iv-mus' });
+  const M = keep.muzyka || (keep.muzyka = { a: MUS.start.slice(), n: wide(host) ? 16 : 8, bpm: 110 }), AC = window.AudioContext || window.webkitAudioContext;
+  let ac = null, out = null, noise = null, tm = 0, raf = 0, next = 0, step = 0, seen = [], cur = -1, on1 = false, G = null;
+  F.body.innerHTML = '<div class="iv-grid"></div><div class="iv-code"><div class="iv-len" role="group" aria-label="Кількість кроків"><button type="button" data-b="s8">8 кроків</button><button type="button" data-b="s16">16 кроків</button></div>' + btn('clear', 'Очистити', 'ghost') + '<label for="iv-code">Ваша музика числами</label><input id="iv-code" type="text" spellcheck="false" autocomplete="off" inputmode="text">' + btn('copy', 'Копіювати') + '<p>Стовпчик перетворюється на число, а рядок чисел — це вся мелодія. Надішліть його друзям: вони вставлять числа сюди й почують те саме.</p></div>';
+  F.foot.appendChild(el('<div class="iv-ctl"><button type="button" class="nvb go" data-b="play"></button>' + btn('rand', 'Випадкова') + '</div>')); const ctl = F.foot.querySelector('.iv-ctl');
+  ctl.appendChild(rng({ t: 'Темп', min: 60, max: 180, step: 5, v: M.bpm, on: v => { M.bpm = v; } }));
+  const grid = F.q('.iv-grid'), code = F.q('#iv-code'), bit = r => 1 << (7 - r), has = (c, r) => !!(M.a[c] & bit(r));
+  function build() {
+    grid.style.setProperty('--n', M.n); let h = ''; for (let r = 0; r < 8; r++) { h += '<span class="rl">' + MUS.rows[r][0] + '</span>'; for (let c = 0; c < M.n; c++) h += '<button type="button" class="' + (r > 5 ? 'dr' : 'nt') + (c % 4 === 0 ? ' b4' : '') + '" data-c="' + c + '" data-r="' + r + '"></button>'; }
+    h += '<span class="rl">число</span>'; for (let c = 0; c < M.n; c++) h += '<output data-o="' + c + '"></output>'; grid.innerHTML = h;
+    ['8', '16'].forEach(k => F.q('[data-b="s' + k + '"]').setAttribute('aria-pressed', String(M.n === +k))); paint();
+  }
+  function paint(skip) {
+    grid.querySelectorAll('button').forEach(b => { const o = has(+b.dataset.c, +b.dataset.r); b.setAttribute('aria-pressed', o); b.setAttribute('aria-label', MUS.rows[+b.dataset.r][0] + ', крок ' + (+b.dataset.c + 1)); });
+    grid.querySelectorAll('output').forEach(o => { o.textContent = M.a[+o.dataset.o]; }); if (!skip) { code.value = M.a.slice(0, M.n).join(' '); code.classList.remove('bad'); }
+  }
+  const cnt = () => M.a.slice(0, M.n).reduce((s, x) => { while (x) { s += x & 1; x >>= 1; } return s; }, 0);
+  const check = () => { const a = M.a.slice(0, M.n); if (G) G.check({ on: on1, n: cnt(), mir: cnt() > 3 && a.join() === a.slice().reverse().join(), beat: a.every((x, i) => i % 4 || x & 2) }); };
+  function tone(r, t) {
+    const g = ac.createGain(); g.connect(out);
+    if (r === 7) { const s = ac.createBufferSource(), f = ac.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 7000; s.buffer = noise; s.connect(f); f.connect(g); g.gain.setValueAtTime(0.3, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.07); s.start(t); s.stop(t + 0.09); return; }
+    const o = ac.createOscillator(); o.connect(g); if (r === 6) { o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.16); g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.24); o.start(t); o.stop(t + 0.26); return; }
+    o.type = 'triangle'; o.frequency.value = MUS.rows[r][1]; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.42, t + 0.008); g.gain.exponentialRampToValueAtTime(0.001, t + 0.5); o.start(t); o.stop(t + 0.52);
+  }
+  function sound() { if (!AC) return false; if (!ac) { try { ac = new AC(); } catch (e) { return false; } out = ac.createDynamicsCompressor(); const v = ac.createGain(); v.gain.value = 0.55; out.connect(v); v.connect(ac.destination); noise = ac.createBuffer(1, ac.sampleRate * 0.1, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } if (ac.state === 'suspended') ac.resume(); return true; }
+  const light = c => { if (cur === c) return; cur = c; grid.querySelectorAll('.pl').forEach(x => x.classList.remove('pl')); if (c >= 0) grid.querySelectorAll('[data-c="' + c + '"],[data-o="' + c + '"]').forEach(x => x.classList.add('pl')); };
+  const now = () => (ac ? ac.currentTime : performance.now() / 1000);
+  function plan() { while (next < now() + 0.12) { const c = step % M.n; if (ac && next > now() - 0.05) for (let r = 0; r < 8; r++) if (has(c, r)) tone(r, Math.max(next, now())); seen.push([next, c]); next += 30 / M.bpm; step++; } }
+  function draw() { if (!on1) return; while (seen.length && seen[0][0] <= now()) light(seen.shift()[1]); raf = requestAnimationFrame(draw); }
+  const face = () => { const b = F.q('[data-b="play"]'); setBtn(b, on1 ? 'Стоп' : 'Пуск', on1 ? ICO.stop : ICO.play); };
+  function stop() { on1 = false; clearInterval(tm); cancelAnimationFrame(raf); seen = []; if (out && ac) { ac.suspend(); } light(-1); face(); }
+  function play() { const s = sound(); on1 = true; step = 0; next = now() + 0.06; seen = []; clearInterval(tm); tm = setInterval(plan, 25); plan(); raf = requestAnimationFrame(draw); face(); F.say(s ? 'Музика повторюється по колу, а клітинки можна міняти просто під час гри. Не чути? Перевірте гучність і беззвучний режим.' : 'Цей браузер не вміє створювати звук, тож видно лише рух.'); check(); }
+  let mode = false, lastC = null, hot = null; still(grid); const touch = b => { if (!b || b === lastC) return; lastC = b; const c = +b.dataset.c, r = +b.dataset.r; if (has(c, r) !== mode) { M.a[c] ^= bit(r); paint(); if (mode && !on1 && sound()) tone(r, ac.currentTime + 0.01); check(); } };
+  grid.addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (!b || e.button) return; if (b.hasPointerCapture && b.hasPointerCapture(e.pointerId)) b.releasePointerCapture(e.pointerId); mode = !has(+b.dataset.c, +b.dataset.r); lastC = null; hot = b; touch(b); });
+  // з клавіатури та програм для незрячих приходить лише click
+  grid.addEventListener('click', e => { const b = e.target.closest('button'), was = hot; hot = null; if (!b || b === was) return; mode = !has(+b.dataset.c, +b.dataset.r); lastC = null; touch(b); lastC = null; });
+  grid.addEventListener('pointermove', e => { if (!lastC || !e.buttons) return; const b = document.elementFromPoint(e.clientX, e.clientY); if (b && b.dataset.r && grid.contains(b)) touch(b); });
+  const up = () => { lastC = null; }; window.addEventListener('pointerup', up);
+  grid.addEventListener('keydown', e => { const b = e.target.closest('button'); if (!b) return; const d = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key]; if (d) { const t = grid.querySelector('button[data-c="' + (+b.dataset.c + d[0]) + '"][data-r="' + (+b.dataset.r + d[1]) + '"]'); if (t) { e.preventDefault(); t.focus(); } } });
+  code.addEventListener('input', () => { const t = code.value.trim().split(/[\s,;-]+/).filter(Boolean), ok = t.length && t.length <= 16 && t.every(x => /^\d{1,3}$/.test(x) && +x < 256); code.classList.toggle('bad', !ok); if (!ok) { F.say('Потрібно до 16 чисел від 0 до 255, між ними — пропуски.'); return; } const v = code.value; M.a = t.map(Number); while (M.a.length < 16) M.a.push(0); if (t.length > 8 && M.n === 8) { M.n = 16; build(); code.value = v; } else paint(true); F.say('Числа прочитано: ось ця мелодія.'); check(); });
+  const len = n => { if (M.n === n) return; M.n = n; if (n === 16 && !M.a.slice(8).some(Boolean)) M.a = M.a.slice(0, 8).concat(M.a.slice(0, 8)); build(); check(); };
+  on(F, { play: () => { if (on1) { stop(); return; } play(); F.reveal('start'); }, clear: () => { M.a = new Array(16).fill(0); paint(); }, copy: b => copy(M.a.slice(0, M.n).join(' '), b), s8: () => len(8), s16: () => len(16),
+    rand: () => { let p = 1 + rnd(4); M.a = M.a.map((_, i) => { let v = i % 4 === 0 ? 2 : i % 4 === 2 ? 1 : 0; if (i % 2 === 0 ? Math.random() < 0.85 : Math.random() < 0.4) { p = clamp(p + rnd(5) - 2, 0, 5); v |= bit(p); } return v; }); paint(); check(); if (!on1) play(); } });
+  const hid = () => { if (document.hidden && on1) stop(); }; document.addEventListener('visibilitychange', hid);
+  F.stop.push(() => { stop(); document.removeEventListener('visibilitychange', hid); window.removeEventListener('pointerup', up); if (ac) ac.close().catch(() => {}); });
+  G = U.goals(F, [{ t: 'Складіть мелодію щонайменше з 8 звуків і запустіть її', ok: s => s.on && s.n > 7 && M.a.slice(0, M.n).join() !== MUS.start.slice(0, M.n).join() }, { t: 'Поставте барабан на кожен четвертий крок: 1, 5, 9…', ok: s => s.beat && M.a.slice(0, M.n).join() !== MUS.start.slice(0, M.n).join() }, { t: 'Зробіть мелодію, однакову зліва направо і справа наліво', ok: s => s.mir }]);
+  build(); face(); F.say('Це лише приклад. Натисніть «Пуск», а потім міняйте клітинки на свій смак.'); F.playing = () => on1; F.main = () => grid.getBoundingClientRect(); return F;
+};
+PIC.muzyka = () => { let h = ''; for (let c = 0; c < 8; c++) for (let r = 0; r < 6; r++) { const o = MUS.start[c] & (1 << (7 - [0, 1, 2, 3, 5, 6][r])); h += '<rect class="' + (o ? (c === 4 ? 'on nw' : 'on') : 'of') + '" x="' + (22 + c * 25) + '" y="' + (4 + r * 24) + '" width="21" height="20" rx="4"/>'; } return h; };
+/* ===== Таємна записка: шифр із двох кіл ===== */
+const CIPH = (() => {
+  const A = 'абвгґдеєжзиіїйклмнопрстуфхцчшщьюя', N = A.length;
+  const shift = (t, k) => Array.from(t).map(c => { const l = c.toLowerCase(), i = A.indexOf(l); if (i < 0) return c; const r = A[((i + k) % N + N) % N]; return l === c ? r : r.toUpperCase(); }).join('');
+  const top = t => { const n = {}; Array.from(t.toLowerCase()).forEach(c => { if (A.indexOf(c) >= 0) n[c] = (n[c] || 0) + 1; }); return Object.keys(n).sort((a, b) => n[b] - n[a] || A.indexOf(a) - A.indexOf(b)).map(c => [c, n[c]]); };
+  // у кожній записці найчастіша літера — «о»: на цьому тримається підказка
+  const NOTES = ['Головне правило: ніколи й нікому не повідомляй свого пароля.', 'Робот потай полив усі рослини, поки ніхто не бачив.', 'Молоко скінчилося, тому кіт оголосив голосний протест.', 'Код до скрині з морозивом: сорок вісім.', 'Того, хто прочитав це, можна брати до розвідки.', 'Скоро свято, але про подарунок поки що нікому ані слова.', 'Під третьою лавкою хтось сховав золоту скріпку й горох.', 'Дощ скоро скінчиться, тож готуймо велосипеди до походу.'];
+  const pt = (i, r) => { const a = (i / N * 360 - 90) * Math.PI / 180; return [(Math.cos(a) * r).toFixed(1), (Math.sin(a) * r).toFixed(1)]; };
+  const ring = (r, c, m) => Array.from(A).map((l, i) => { const p = pt(i, r); return '<text class="' + c + (m === i ? ' mk' : '') + '" data-i="' + i + '" transform="translate(' + p[0] + ' ' + p[1] + ') rotate(' + (i / N * 360).toFixed(2) + ')" y="4" text-anchor="middle">' + l + '</text>'; }).join('');
+  const wheel = () => { let s = ''; for (let i = 0; i < N; i++) { const a = pt(i + 0.5, 66), b = pt(i + 0.5, 104); s += 'M' + a.join(' ') + 'L' + b.join(' '); } return '<circle class="o1" r="104"/><circle class="o2" r="85"/><g class="in"><circle class="o3" r="66"/>' + ring(75, 'ci') + '</g><path class="sp" d="' + s + '"/>' + ring(94, 'pi') + '<path class="ptr" d="M0-108l-6-9h12z"/>'; };
+  return { A: A, N: N, shift: shift, top: top, NOTES: NOTES, wheel: wheel };
+})();
+P.shyfr = host => {
+  const N = CIPH.N, M = keep.shyfr || (keep.shyfr = { k: 5, t: 'Зустрінемось після уроків біля фонтана', w: '', mode: 'enc', won: 0, note: 0, key: 0, bag: [] });
+  const F = U.frame(host, { title: 'Таємна записка', lead: 'Зовнішнє коло — звичайні літери, внутрішнє — шифр. Поверніть внутрішнє коло: на скільки літер, такий і ключ.', cls: 'iv-ciph', tabs: [['enc', 'Зашифрувати'], ['dec', 'Розшифрувати'], ['hack', 'Зламати чужу']], onTab: t => { M.mode = t; if (t === 'hack' && !M.key) deal(); else if (t === 'hack') M.k = M.try || 0; open(); } });
+  F.body.innerHTML = '<div class="iv-whl"><svg viewBox="-120 -120 240 240" role="img" aria-label="Два кола з літерами">' + CIPH.wheel() + '</svg><div class="iv-key"><p>ключ</p><div><button type="button" class="nvb" data-b="minus" aria-label="Повернути на літеру назад">−</button><b class="num"></b><button type="button" class="nvb" data-b="plus" aria-label="Повернути на літеру вперед">+</button></div></div></div><div class="iv-txt"><label for="iv-in"></label><textarea id="iv-in" rows="3" maxlength="300" spellcheck="false"></textarea><h3></h3><p class="iv-out" aria-live="off"></p><div class="iv-row">' + btn('copy', 'Копіювати') + btn('hint', 'Підказка') + btn('next', 'Інша записка') + '</div></div>';
+  const q = F.q, svg = q('.iv-whl svg'), inn = svg.querySelector('.in'), ta = q('#iv-in'); let turn = 0, hintOn = false, last = -1, G = null;
+  const enc = () => M.mode === 'enc', src = () => (enc() ? M.t : M.mode === 'dec' ? M.w : CIPH.shift(CIPH.NOTES[M.note], M.key)), res = () => CIPH.shift(src(), enc() ? M.k : -M.k);
+  function deal() { if (!M.bag.length) M.bag = CIPH.NOTES.map((_, i) => i).filter(i => i !== M.note || !M.key).sort(() => Math.random() - 0.5); M.note = M.bag.pop(); M.key = 3 + rnd(N - 6); M.k = M.try = 0; M.done = false; hintOn = false; }
+  function spin() { const to = -M.k / N * 360; let d = (to - turn) % 360; if (d > 180) d -= 360; if (d < -180) d += 360; turn += d; inn.style.transform = 'rotate(' + turn + 'deg)'; }
+  function draw() {
+    spin(); q('.iv-key b').textContent = M.k; const s = src(), o = res(), hk = M.mode === 'hack'; q('.iv-out').textContent = o || ' ';
+    const f = hintOn && hk ? CIPH.top(s)[0][0] : null, L = s.toLowerCase(), j = f ? CIPH.A.indexOf(f) : last >= 0 ? last : L ? CIPH.A.indexOf(Array.from(L).find(c => CIPH.A.indexOf(c) >= 0) || '') : -1, p = f ? CIPH.A.indexOf('о') : enc() ? j : (j - M.k + N) % N, c = f ? j : enc() ? (j + M.k) % N : j;
+    svg.querySelectorAll('[data-i]').forEach(x => x.classList.toggle('mk', j >= 0 && +x.dataset.i === (x.classList.contains('ci') ? c : p)));
+    if (hk) { M.try = M.k; if (M.k === M.key && !M.done) { M.done = true; M.won++; } const won = M.k === M.key; q('.iv-out').classList.toggle('won', won);
+      F.say(won ? 'Зламано! Ключ — <b>' + M.key + '</b>. Усього зламано записок: ' + M.won + '.' : hintOn ? 'Найчастіша літера в записці — <b>«' + f + '»</b>. В українських текстах найчастіше трапляється «о». Поверніть коло так, щоб дві червоні літери стали одна навпроти одної.' : 'Крутіть коло, доки в тексті не з’явиться зміст. Ключів лише 32, тож записка довго не встоїть.'); }
+    else { q('.iv-out').classList.remove('won'); if (j < 0) F.say(enc() ? 'Напишіть записку українською.' : 'Вставте сюди зашифровану записку й виставте ключ, який вам назвали.'); else F.say(M.k ? (enc() ? 'Літера <b>«' + CIPH.A[p] + '»</b> стає <b>«' + CIPH.A[c] + '»</b>: зсув на ' + pl(M.k, 'літеру', 'літери', 'літер') + '. Ключ передайте окремо, не в записці.' : 'Літера <b>«' + CIPH.A[c] + '»</b> повертається в <b>«' + CIPH.A[p] + '»</b>.') : 'Ключ 0 нічого не змінює. Поверніть коло.'); }
+    if (G) G.check({ m: M.mode, k: M.k, o: o, t: M.t, won: M.won, own: ta.dataset.own });
+  }
+  function open() {
+    const hk = M.mode === 'hack'; F.tab(M.mode); last = -1; ta.readOnly = hk; ta.value = src(); ta.placeholder = enc() ? 'Ваша записка' : 'Зашифрований текст';
+    q('.iv-txt label').textContent = enc() ? 'Ваша записка' : hk ? 'Перехоплено записку' : 'Зашифрована записка'; q('.iv-txt h3').textContent = enc() ? 'Шифр' : hk ? 'Що виходить із цим ключем' : 'Прочитано';
+    q('[data-b="hint"]').hidden = q('[data-b="next"]').hidden = !hk; q('[data-b="copy"]').hidden = hk; draw();
+  }
+  const key = k => { M.k = (k % N + N) % N; draw(); };
+  ta.addEventListener('input', () => { if (enc()) { M.t = ta.value; ta.dataset.own = '1'; } else M.w = ta.value; const c = Array.from(ta.value.slice(0, ta.selectionStart).toLowerCase()).reverse().find(x => CIPH.A.indexOf(x) >= 0); last = c ? CIPH.A.indexOf(c) : -1; draw(); });
+  let a0 = 0, k0 = 0; const ang = p => Math.atan2(p.y, p.x) / Math.PI * 180; let acc = 0;
+  drag(svg, p => { a0 = ang(p); k0 = M.k; acc = 0; }, p => { let d = ang(p) - a0; if (d > 180) d -= 360; if (d < -180) d += 360; a0 = ang(p); acc += d; const k = Math.round(k0 - acc / 360 * N); if (((k % N) + N) % N !== M.k) key(k); });
+  on(F, { minus: () => key(M.k - 1), plus: () => key(M.k + 1), copy: b => copy(res(), b), hint: () => { hintOn = true; draw(); }, next: () => { deal(); open(); } });
+  G = U.goals(F, [{ t: 'Зашифруйте власну записку', ok: s => s.m === 'enc' && s.own && s.k > 0 && s.t.replace(/[^\p{L}]/gu, '').length > 9 }, { t: 'Доберіть ключ, щоб шифр починався з літери «я»', ok: s => s.m === 'enc' && s.k > 0 && /^\s*я/i.test(s.o) }, { t: 'Зламайте три чужі записки', ok: s => s.won > 2 }]);
+  open(); return F;
+};
+PIC.shyfr = () => '<g transform="translate(120 74) scale(.66)">' + CIPH.wheel().replace('<g class="in">', '<g class="in" transform="rotate(' + (-5 / 33 * 360) + ')">').replace('class="pi" data-i="0"', 'class="pi mk" data-i="0"').replace('class="ci" data-i="5"', 'class="ci mk" data-i="5"') + '<text class="ky" y="14" text-anchor="middle">5</text></g>';
+/* ===== Життя: три правила для клітинок (гру придумав Джон Конвей) ===== */
+const LIFE = (() => {
+  const FIG = { zholud: '.O.....|...O...|OO..OOO', planer: '.O.|..O|OOO', pulsar: '..OOO...OOO..|.............|O....O.O....O|O....O.O....O|O....O.O....O|..OOO...OOO..|.............|..OOO...OOO..|O....O.O....O|O....O.O....O|O....O.O....O|.............|..OOO...OOO..',
+    harmata: '........................O...........|......................O.O...........|............OO......OO............OO|...........O...O....OO............OO|OO........O.....O...OO..............|OO........O...O.OO....O.O...........|..........O.....O.......O...........|...........O...O....................|............OO......................' };
+  function next(a, w, h) { const b = new Uint8Array(a.length); for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x, n = a[i - w - 1] + a[i - w] + a[i - w + 1] + a[i - 1] + a[i + 1] + a[i + w - 1] + a[i + w] + a[i + w + 1]; b[i] = n === 3 || (n === 2 && a[i]) ? 1 : 0; } return b; }
+  function put(a, w, h, f) { const L = FIG[f].split('|'), y0 = Math.floor((h - L.length) / 2), x0 = Math.floor((w - L[0].length) / 2); L.forEach((s, y) => Array.from(s).forEach((c, x) => { if (c === 'O') a[(y0 + y) * w + x0 + x] = 1; })); return a; }
+  // фігуру, яка долетіла до краю невидимих полів, прибираємо цілою: її уламки не повернуться на аркуш
+  function edge(a, w, h) { const st = []; for (let x = 0; x < w; x++) st.push(w + x, 2 * w + x, (h - 2) * w + x, (h - 3) * w + x); for (let y = 0; y < h; y++) st.push(y * w + 1, y * w + 2, y * w + w - 2, y * w + w - 3); while (st.length) { const i = st.pop(); if (!a[i]) continue; a[i] = 0; const X = i % w, Y = (i - X) / w; for (let y = Math.max(0, Y - 2); y <= Math.min(h - 1, Y + 2); y++) for (let x = Math.max(0, X - 2); x <= Math.min(w - 1, X + 2); x++) if (a[y * w + x]) st.push(y * w + x); } return a; }
+  return { FIG: FIG, next: next, put: put, edge: edge };
+})();
+P.zhyttia = host => {
+  const big = wide(host), cw = big ? 56 : 24, ch = clamp(Math.floor((window.innerHeight - (big ? 270 : 300)) / (host.getBoundingClientRect().width / cw)), 17, big ? 24 : 25), E = 14, w = cw + 2 * E, h = ch + 2 * E, T = [['zholud', 'Жолудь'], ['planer', 'Планер'], ['pulsar', 'Пульсар']].concat(big ? [['harmata', 'Гармата']] : [], [['vypadkove', 'Випадкове поле'], ['svoia', 'Свій малюнок']]);
+  const F = U.frame(host, { title: 'Життя клітинок', lead: 'Зафарбуйте кілька клітинок і натисніть «Пуск». Далі все вирішують три правила.', cls: 'iv-life', tabs: T, onTab: f => load(f) });
+  const TIP = { zholud: 'Із семи клітинок виросте ціле місто. Натисніть «Пуск».', planer: 'Планер: п’ять клітинок, які самі перелітають аркушем.', pulsar: 'Пульсар повторює себе через кожні три покоління.', harmata: 'Гармата випускає новий планер кожні 30 поколінь.', vypadkove: 'Що лишиться від випадкових клітинок? Натисніть «Пуск».' };
+  const mini = (on8, c, r) => '<svg viewBox="0 0 3 3" aria-hidden="true"><path class="gr" d="M0 0H3V3H0ZM1 0V3M2 0V3M0 1H3M0 2H3"/><path class="al" d="' + on8.map(i => 'M' + i % 3 + ' ' + Math.floor(i / 3) + 'h1v1h-1z').join('') + '"/><path class="' + c + '" d="M1 1h1v1h-1z"/></svg><p>' + r + '</p>';
+  F.body.innerHTML = '<svg class="iv-field" viewBox="0 0 ' + cw + ' ' + ch + '" role="img" aria-label="Поле ' + cw + ' на ' + ch + ' клітинок"><rect class="bg" width="' + cw + '" height="' + ch + '"/><path class="gr" d="' + Array.from({ length: cw + 1 }, (_, i) => 'M' + i + ' 0V' + ch).join('') + Array.from({ length: ch + 1 }, (_, i) => 'M0 ' + i + 'H' + cw).join('') + '"/><path class="dd"/><path class="al"/><path class="nw"/></svg><div class="iv-rules"><div>' + mini([0, 2, 7], 'nw', 'Рівно три сусіди — народжується нова клітинка') + '</div><div>' + mini([1, 3], 'al', 'Два або три сусіди — клітинка живе далі') + '</div><div>' + mini([5], 'dd', 'Менше двох або більше трьох — зникає') + '</div></div>';
+  F.foot.appendChild(el('<div class="iv-ctl"><button type="button" class="nvb ghost" data-b="back" aria-label="До початку" title="До початку">' + ICO.first + '</button><button type="button" class="nvb go" data-b="play"></button>' + btn('step', 'Крок') + btn('clear', 'Очистити', 'ghost') + '</div>'));
+  F.foot.querySelector('.iv-ctl').appendChild(rng({ t: 'Швидкість', min: 1, max: 20, v: keep.lifeV || 8, on: v => { keep.lifeV = v; } }));
+  const svg = F.q('.iv-field'), set = (s, d) => svg.querySelector(s).setAttribute('d', d); let a = new Uint8Array(w * h), prev = null, pp = null, start = a, gen = 0, run = false, tm = 0, own = false, G = null, msg = '';
+  const cells = f => { let d = ''; for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) if (f((y + E) * w + x + E)) d += 'M' + x + ' ' + y + 'h1v1h-1z'; return d; };
+  const same = (x, y) => !!x && !!y && x.every((v, i) => v === y[i]), count = x => x.reduce((s, v) => s + v, 0);
+  function draw() {
+    set('.al', cells(i => a[i] && (!prev || prev[i]))); set('.nw', cells(i => a[i] && prev && !prev[i])); set('.dd', cells(i => !a[i] && prev && prev[i]));
+    let away = 0; a.forEach((v, i) => { const x = i % w - E, y = Math.floor(i / w) - E; if (v && (x < 0 || y < 0 || x >= cw || y >= ch)) away++; });
+    const n = count(a); F.say((gen || n ? 'Покоління <b>' + gen + '</b>, живих клітинок: <b>' + n + '</b>' + (away ? ', з них за краєм аркуша ' + away : '') + '. ' : 'Поле порожнє: зафарбуйте кілька клітинок. ') + (msg || (gen && gen < 6 ? 'Червоні щойно народилися, бліді щойно зникли.' : ''))); F.q('.nv-say').setAttribute('aria-live', run ? 'off' : 'polite'); setBtn(F.q('[data-b="play"]'), run ? 'Пауза' : 'Пуск', run ? ICO.pause : ICO.play);
+  }
+  function step() {
+    const b = LIFE.edge(LIFE.next(a, w, h), w, h); pp = prev; prev = a; a = b; gen++; msg = ''; const n = count(a), still = same(a, prev), two = !still && same(a, pp);
+    if (!n) { msg = 'Усі клітинки зникли.'; run = false; } else if (still) { msg = 'Фігура завмерла: більше нічого не зміниться.'; run = false; } else if (two) msg = 'Фігура мигає: два стани змінюють один одного.';
+    if (G) G.check({ own: own, still: still && n > 0, two: two, long: gen > 60 && n > 0 && !still && !two && count(start) < 8 });
+  }
+  const tick = () => { if (!run) return; step(); draw(); tm = setTimeout(tick, 1000 / (keep.lifeV || 8)); };
+  const halt = () => { run = false; clearTimeout(tm); }, begin = (x, t) => { halt(); a = x; start = x.slice(); prev = pp = null; gen = 0; msg = t || ''; draw(); };
+  function load(f) { own = f === 'svoia'; const x = new Uint8Array(w * h); F.tab(f);
+    if (f === 'vypadkove') { for (let y = 0; y < ch; y++) for (let k = 0; k < cw; k++) if (Math.random() < 0.28) x[(y + E) * w + k + E] = 1; } else if (!own) LIFE.put(x, w, h, f); begin(x, TIP[f]); }
+  let mode = 1, lc = null; const dot = p => { const x = clamp(Math.floor(p.x), 0, cw - 1), y = clamp(Math.floor(p.y), 0, ch - 1), L = lc || [x, y], k = Math.max(1, Math.abs(x - L[0]), Math.abs(y - L[1])); for (let i = 0; i <= k; i++) a[(Math.round(L[1] + (y - L[1]) * i / k) + E) * w + Math.round(L[0] + (x - L[0]) * i / k) + E] = mode; lc = [x, y]; draw(); };
+  drag(svg, p => { halt(); own = true; F.tab('svoia'); prev = pp = null; gen = 0; msg = ''; lc = null; const i = (clamp(Math.floor(p.y), 0, ch - 1) + E) * w + clamp(Math.floor(p.x), 0, cw - 1) + E; a = a.slice(); mode = a[i] ? 0 : 1; dot(p); }, dot, () => { start = a.slice(); });
+  on(F, { play: () => { if (run) { halt(); draw(); } else if (count(a)) { run = true; tick(); F.reveal('start'); } else draw(); }, step: () => { halt(); if (count(a)) step(); draw(); }, back: () => begin(start.slice()), clear: () => load('svoia') });
+  F.stop.push(halt); G = U.goals(F, [{ t: 'Намалюйте фігуру, яка завмирає й не змінюється', ok: s => s.own && s.still }, { t: 'Намалюйте фігуру, яка мигає', ok: s => s.own && s.two }, { t: 'Знайдіть фігуру до 7 клітинок, яка змінюється понад 60 поколінь', ok: s => s.own && s.long }]);
+  load('zholud'); F.life = () => ({ gen: gen, n: count(a), run: run }); F.main = () => svg.getBoundingClientRect(); return F;
+};
+PIC.zhyttia = () => { const w = 60, h = 60; let a = LIFE.put(new Uint8Array(w * h), w, h, 'zholud'), p = null; for (let i = 0; i < 38; i++) { p = a; a = LIFE.next(a, w, h); } const d = f => { let s = ''; for (let y = 0; y < 15; y++) for (let x = 0; x < 24; x++) if (f((y + 21) * w + x + 20)) s += 'M' + x + ' ' + y + 'h1v1h-1z'; return s; }; return '<g transform="translate(10 0) scale(10)"><path class="dd" d="' + d(i => !a[i] && p[i]) + '"/><path class="al" d="' + d(i => a[i] && p[i]) + '"/><path class="nw" d="' + d(i => a[i] && !p[i]) + '"/></g>'; };
+/* ===== Дерево з одного правила: фрактали ===== */
+const FRAC = (() => {
+  const f1 = x => x.toFixed(1);
+  // повертає шари: у кожному — відрізки одного рівня
+  function tree(o) {
+    const L = []; let cur = [[0, 0, 0, 100, 1]]; const r = o.rnd ? (() => { let s = o.seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647 - 0.5; }; })() : () => 0;
+    for (let i = 0; i < o.n; i++) { const S = [], nx = []; cur.forEach(b => { const a = b[2] * Math.PI / 180, x = b[0] + Math.sin(a) * b[3], y = b[1] - Math.cos(a) * b[3]; S.push([b[0], b[1], x, y]); if (i + 1 < o.n) [-1, 1].forEach(k => nx.push([x, y, b[2] + k * o.ang + o.wind + r() * 26, b[3] * o.len / 100 * (1 + r() * 0.35)])); }); L.push(S); cur = nx; }
+    return L;
+  }
+  function koch(n) { let P0 = [[0, 0], [100, 0], [50, 86.603]].map(p => [p[0] * 3, -p[1] * 3]); P0 = [P0[0], P0[2], P0[1]]; for (let i = 0; i < n; i++) { const Q = []; P0.forEach((a, j) => { const b = P0[(j + 1) % P0.length], dx = (b[0] - a[0]) / 3, dy = (b[1] - a[1]) / 3, c = [a[0] + dx, a[1] + dy], d = [a[0] + 2 * dx, a[1] + 2 * dy]; Q.push(a, c, [c[0] + dx * 0.5 + dy * 0.86603, c[1] + dy * 0.5 - dx * 0.86603], d); }); P0 = Q; } return P0; }
+  function sier(n) { let T = [[0, 0, 300]]; for (let i = 0; i < n; i++) T = [].concat.apply([], T.map(t => { const s = t[2] / 2; return [[t[0], t[1], s], [t[0] + s, t[1], s], [t[0] + s / 2, t[1] - s * 0.86603, s]]; })); return T; }
+  const segs = S => S.map(s => 'M' + f1(s[0]) + ' ' + f1(s[1]) + 'L' + f1(s[2]) + ' ' + f1(s[3])).join('');
+  return { tree: tree, koch: koch, sier: sier, segs: segs, poly: P1 => 'M' + P1.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L') + 'Z', tri: T => T.map(t => 'M' + f1(t[0]) + ' ' + f1(t[1]) + 'h' + f1(t[2]) + 'l' + f1(-t[2] / 2) + ' ' + f1(-t[2] * 0.86603) + 'z').join('') };
+})();
+P.derevo = host => {
+  const M = keep.derevo || (keep.derevo = { kind: 'tree', tree: 8, koch: 3, sier: 4, ang: 27, len: 74, wind: 0, rnd: false, seed: 77 }), MAX = { tree: 12, koch: 5, sier: 7 };
+  const RULE = { tree: 'Правило: на кінці гілки ростуть дві менші.', koch: 'Правило: на середині кожної сторони виростає зубчик.', sier: 'Правило: з кожного трикутника вирізаємо середину.' };
+  const F = U.frame(host, { title: 'Дерево з одного правила', lead: 'Одне просте правило, повторене багато разів, дає складний малюнок.', cls: 'iv-tree', tabs: [['tree', 'Дерево'], ['koch', 'Сніжинка'], ['sier', 'Трикутник']], onTab: k => { halt(); M.kind = k; panel(); draw(); } });
+  F.body.innerHTML = '<svg class="iv-draw" role="img"></svg><div class="iv-knob"></div>';
+  F.foot.appendChild(el('<div class="iv-ctl"><button type="button" class="nvb go" data-b="grow"></button>' + btn('save', 'Зберегти малюнок') + '</div>'));
+  const svg = F.q('.iv-draw'), box = F.q('.iv-knob'); let tm = 0, growing = false, lev = null, G = null;
+  function panel() {
+    box.innerHTML = ''; const add = (t, k, a, b, u) => { const x = rng({ t: t, min: a, max: b, v: M[k], u: u, on: v => { halt(); M[k] = v; draw(); } }); x.dataset.k = k; box.appendChild(x); }; add('Рівні', M.kind, M.kind === 'tree' ? 1 : 0, MAX[M.kind], '');
+    if (M.kind === 'tree') { add('Кут', 'ang', 0, 90, '°'); add('Довжина', 'len', 50, 82, '%'); add('Вітер', 'wind', -15, 15, '°'); const b = el('<label class="iv-chk"><input type="checkbox"' + (M.rnd ? ' checked' : '') + '><span>Як у природі: трохи випадковості</span></label>'); b.querySelector('input').addEventListener('change', e => { M.rnd = e.target.checked; M.seed = 1 + rnd(1e6); draw(); }); box.appendChild(b); }
+  }
+  function draw() {
+    const n = lev === null ? M[M.kind] : lev; let h = '', X = [], Y = [], c; const pts = (x, y) => { X.push(x); Y.push(y); };
+    if (M.kind === 'tree') { const full = FRAC.tree(Object.assign({}, M, { n: M.tree })), L = full.slice(0, n); full.forEach(S => S.forEach(s => { pts(s[0], s[1]); pts(s[2], s[3]); })); h = L.map((S, i) => '<path class="' + (i === n - 1 && i ? 'nw' : 'al') + '" stroke-width="' + Math.max(0.9, 11 * Math.pow(0.68, i)).toFixed(2) + '" d="' + FRAC.segs(S) + '"/>').join(''); c = Math.pow(2, n) - 1; F.say(RULE.tree + ' Рівнів: ' + n + ', гілок: <b>' + c.toLocaleString('uk') + '</b>.' + (n > 1 ? ' Червоні виросли останніми.' : '')); }
+    else if (M.kind === 'koch') { const K = FRAC.koch(n); pts(0, 87); pts(300, -260); c = 3 * Math.pow(4, n); h = '<path class="al fl" stroke-width="2" d="' + FRAC.poly(K) + '"/>'; F.say(RULE.koch + ' Відрізків: <b>' + c.toLocaleString('uk') + '</b>. Лінія дедалі довшає, а сніжинка лишається в тих самих межах.'); }
+    else { const T = FRAC.sier(n); pts(0, 0); pts(300, -260); c = Math.pow(3, n); h = '<path class="al so" d="' + FRAC.tri(T) + '"/>'; F.say(RULE.sier + ' Трикутників: <b>' + c.toLocaleString('uk') + '</b>.'); }
+    const mm = (A, f) => A.reduce((a, b) => (f(a, b) ? a : b)), x0 = mm(X, (a, b) => a < b), x1 = mm(X, (a, b) => a > b), y0 = mm(Y, (a, b) => a < b), y1 = mm(Y, (a, b) => a > b), pw = Math.max(x1 - x0, 1) + 24, ph = Math.max(y1 - y0, 1) + 24;
+    svg.setAttribute('viewBox', [(x0 + x1 - pw) / 2, (y0 + y1 - ph) / 2, pw, ph].map(v => v.toFixed(1)).join(' ')); svg.setAttribute('aria-label', RULE[M.kind]); svg.innerHTML = h;
+    setBtn(F.q('[data-b="grow"]'), growing ? 'Стоп' : 'Виростити', growing ? ICO.stop : ICO.play); if (G) G.check({ k: M.kind, n: n, c: c, M: M });
+  }
+  function halt() { if (!growing) return; growing = false; clearTimeout(tm); lev = null; }
+  function grow() { growing = true; lev = M.kind === 'tree' ? 1 : 0; const go = () => { draw(); if (lev >= M[M.kind]) { growing = false; lev = null; draw(); return; } tm = setTimeout(() => { lev++; go(); }, 550); }; go(); F.reveal('start'); }
+  function save() { // малюнок стає файлом PNG
+    const v = svg.getAttribute('viewBox').split(' ').map(Number), k = 1400 / Math.max(v[2], v[3]), W = Math.round(v[2] * k), H = Math.round(v[3] * k), c = svg.cloneNode(true), A = Array.from(svg.children);
+    c.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); c.setAttribute('width', W); c.setAttribute('height', H); Array.from(c.children).forEach((x, i) => { const s = getComputedStyle(A[i]); x.setAttribute('style', 'fill:' + s.fill + ';stroke:' + s.stroke + ';stroke-width:' + s.strokeWidth + ';stroke-linecap:round;stroke-linejoin:round'); });
+    const im = new Image(); im.onload = () => { const K = el('<canvas width="' + W + '" height="' + H + '"></canvas>'), g = K.getContext('2d'); g.fillStyle = getComputedStyle(F.root).backgroundColor; g.fillRect(0, 0, W, H); g.drawImage(im, 0, 0); const l = el('<a download="' + { tree: 'derevo', koch: 'snizhynka', sier: 'trykutnyk' }[M.kind] + '.png"></a>'); K.toBlob(b => { if (!b) { im.onerror(); return; } l.href = URL.createObjectURL(b); document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 20000); F.say('Готово: малюнок шукайте серед завантажень.'); }, 'image/png'); };
+    im.onerror = () => F.say('Не вдалося зберегти. Зробіть знімок екрана.'); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(c));
+  }
+  on(F, { grow: () => { if (growing) { halt(); draw(); } else grow(); }, save: () => { halt(); draw(); save(); } }); F.stop.push(() => { growing = false; clearTimeout(tm); });
+  G = U.goals(F, [{ t: 'Виростіть дерево, у якому понад 1000 гілок', ok: s => s.k === 'tree' && s.c > 1000 }, { t: 'Складіть дерево з прямих кутів', ok: s => s.k === 'tree' && s.M.ang === 90 && s.n > 4 }, { t: 'Доведіть сніжинку до 768 відрізків', ok: s => s.k === 'koch' && s.c === 768 }]);
+  F.tab(M.kind); panel(); draw(); F.main = () => svg.getBoundingClientRect(); return F;
+};
+PIC.derevo = () => '<g transform="translate(120 147) scale(.375)">' + FRAC.tree({ n: 9, ang: 27, len: 74, wind: 0 }).map((S, i) => '<path class="' + (i === 8 ? 'nw' : 'al') + '" stroke-width="' + Math.max(1.6, 13 * Math.pow(0.68, i)).toFixed(1) + '" d="' + FRAC.segs(S) + '"/>').join('') + '</g>';
+/* ---------- добірка та сторінки проєктів ---------- */
+const LIST = [
+  { id: 'navchy', t: 'Навчіть комп’ютер упізнавати', d: 'Малюйте, а він учитиметься вгадувати ваші малюнки.', g: 5,
+    how: 'Комп’ютер зменшує малюнок до 16 × 16 клітинок, порівнює його з кожним прикладом і зважає на найсхожіші. Правил на зразок «кружечок круглий» йому ніхто не писав.',
+    life: 'На прикладах учать і програми, які розпізнають голос, почерк чи рослину на фото. Способи там складніші, а прикладів — тисячі й мільйони. Якщо приклади погані, вони теж помиляються. Ваші малюнки нікуди не надсилаються й зникають, коли закрити сайт.' },
+  { id: 'navihator', t: 'Як навігатор шукає дорогу', d: 'Побудуйте лабіринт і порівняйте три способи пошуку.', g: 6,
+    how: '«На всі боки» перевіряє спершу все близьке, потім дальше, тому знаходить найкоротшу дорогу. «З компасом» теж її знаходить, але зазвичай перевіряє менше клітинок. «Навмання вперед» інколи встигає раніше, проте дорога буває дуже довгою.',
+    life: 'Схожі способи працюють у навігаторах, у роботах-пилососах і в іграх, де суперник обходить стіни.' },
+  { id: 'muzyka', t: 'Музика з клітинок', d: 'Складіть мелодію й надішліть її друзям числами.', g: 5,
+    how: 'Верхня клітинка стовпчика додає 128, наступна 64, далі 32, 16, 8, 4, 2 і 1. Тому кожному стовпчику відповідає своє число, і за числом можна відновити всі його клітинки.',
+    life: 'Цифрова музика — це теж числа. У програмах для музикантів ноти часто розставляють у такій самій сітці.' },
+  { id: 'shyfr', t: 'Таємна записка', d: 'Зашифруйте свою, а потім зламайте чужу.', g: 5,
+    how: 'Кожну літеру замінюють на ту, що стоїть далі в абетці на кілька місць. Така заміна зветься шифром Цезаря: як пишуть давні історики, нею користувався полководець Юлій Цезар.',
+    life: 'Тут лише 32 ключі, їх можна перебрати за хвилину. У сучасних месенджерах кількість можливих ключів — число із 78 цифр, тому перебирати їх марно.' },
+  { id: 'zhyttia', t: 'Життя клітинок', d: 'Три прості правила, а на екрані цілий світ.', g: 6,
+    how: 'Для кожної клітинки комп’ютер рахує сусідів: їх вісім навколо. Усі клітинки змінюються одночасно, і так покоління за поколінням.',
+    life: 'Гру придумав 1970 року математик Джон Конвей. Вона показала, що з простих правил може вирости дуже складна поведінка. Так само за правилами моделюють рух натовпу чи поширення пожежі.' },
+  { id: 'derevo', t: 'Дерево з одного правила', d: 'Повторюйте просте правило й отримайте крону.', g: 7,
+    how: 'Команда «намалюй гілку» двічі викликає саму себе для менших гілок. У програмуванні це називають рекурсією, а такі малюнки — фракталами.',
+    life: 'На фрактали схожі папороть, цвітна капуста романеско, русла річок і блискавки. У кіно та іграх так створюють ліси й гори.' }
+];
+let ctx = { busy: () => null }, slots = [];
+const find = id => LIST.find(x => x.id === id) || null;
+const pic = id => '<svg class="iv-pic iv-p-' + id + '" viewBox="0 0 240 150" aria-hidden="true">' + PIC[id]() + '</svg>';
+const tile = x => '<a class="iv-tile" href="#interaktyv-' + x.id + '">' + pic(x.id) + '<b>' + x.t + '</b><span>' + x.d + '</span><small>від ' + x.g + ' класу</small></a>';
+const cat = L => '<div class="iv-cat">' + L.map(tile).join('') + '</div>';
+const notice = b => '<div class="nv-busy"><p>Інтерактив зараз вимкнено: на цьому пристрої не завершено підсумкову роботу.</p><a class="btn small" href="' + esc(b.href) + '">До підсумкової роботи</a></div>';
+function page(r) {
+  const cr = '<div class="crumbs"><a href="#home">Класи</a><i>/</i>', b = ctx.busy();
+  if (!r.m) return cr + '<span>Інтерактив</span></div><h1>Інтерактив</h1><p class="nv-intro">Проєкти не з підручника. Оцінок тут немає: пробуйте, помиляйтеся й вигадуйте своє.</p>' + (b ? notice(b) : '') + cat(LIST);
+  const i = LIST.findIndex(x => x.id === r.m), x = LIST[i], n = LIST[(i + 1) % LIST.length], m = LIST[(i + 2) % LIST.length];
+  return cr + '<a href="#interaktyv">Інтерактив</a><i>/</i><span>' + x.t + '</span></div><div class="nv-slot" data-iv="' + x.id + '" data-h="1"></div>' +
+    '<div class="iv-info"><section><h2>Як це працює</h2><p>' + x.how + '</p></section><section><h2>Де це в житті</h2><p>' + x.life + '</p></section></div>' +
+    '<div class="pager"><a href="#interaktyv">' + '<small>Усі проєкти</small>Інтерактив</a><a class="next" href="#interaktyv-' + n.id + '"><small>Наступний проєкт</small>' + n.t + '</a></div>';
+}
+const home = () => '<div class="sect-h"><h2>Інтерактив</h2><p><a href="#interaktyv">Усі проєкти: ' + LIST.length + '</a></p></div>' + cat(['navchy', 'muzyka', 'navihator'].map(find)).replace('iv-cat', 'iv-cat iv-home');
+const fill = b => slots.forEach(h => { if (b) { h.innerHTML = notice(b); return; } try { const F = P[h.dataset.iv](h); h.iv = F; requestAnimationFrame(() => F.reveal('open')); } catch (e) { h.innerHTML = '<div class="nv-busy"><p>Цей проєкт не запустився у вашому браузері. Спробуйте оновити браузер.</p></div>'; if (window.console) console.error(e); } });
+function mount(root) { slots = Array.from(root.querySelectorAll('[data-iv]')); fill(ctx.busy()); }
+// підсумкову роботу почато або завершено в іншій вкладці
+function guard() { const b = ctx.busy(), off = slots.some(h => h.querySelector('.nv-busy')); if (b && !off) { slots.forEach(h => { if (h.iv) h.iv.end(); }); fill(b); } else if (!b && off) fill(null); }
+return { list: LIST, get: find, page: page, home: home, mount: mount, guard: guard, stop: () => { slots.forEach(h => { if (h.iv) h.iv.end(); }); slots = []; }, init: c => { ctx = Object.assign(ctx, c); }, t: { LEARN: LEARN, PATHS: PATHS, CIPH: CIPH, LIFE: LIFE, FRAC: FRAC } };
+})(window.NVUI);
+</script>
+<script>
 (function () {
 'use strict';
 
@@ -88324,6 +88839,7 @@ function copyText(text, ok) {
 function progChip(pk) {
   return '<span class="chip p-' + pk + '"><i class="dot"></i>' + PROG[pk].name + '</span>';
 }
+var IV = window.INTERAKTYV || null; // проєкти поза підручником (теж окремий скрипт)
 var NV = window.NAOCHNO || null; // наочні моделі (окремий скрипт вище); якщо їх немає, сайт працює без них
 function codeBlock(code, lang, nv) { // nv — дані для кнопки «Покроково»: {given, use, vars, prev}
   return '<div class="codewrap"><div class="codehead"><span>' + esc(lang || 'код') + '</span>' + (NV && nv ? NV.button(code, lang, nv) : '') + '<button type="button" data-a="copy">Копіювати</button></div><pre><code>' + esc(code) + '</code></pre></div>';
@@ -88386,6 +88902,7 @@ function parseRoute() {
   if (r === 'zhurnal') return { v: 'zhurnal' };
   if (r === 'prezentacii') return { v: 'prezentacii', g: GRADES.indexOf(+p[1]) >= 0 ? +p[1] : 0 };
   if (r === 'zastosunok') return { v: 'zastosunok' };
+  if (r === 'interaktyv' && IV) return { v: 'interaktyv', g: 0, m: IV.get(p[1]) ? p[1] : null };
   if (r === 'naochno' && NV) return { v: 'naochno', g: GRADES.indexOf(+p[1]) >= 0 ? +p[1] : 0, m: NV.get(p[1]) ? p[1] : null };
   return { v: 'home' };
 }
@@ -88468,7 +88985,7 @@ function topbar(r) {
     '<a class="brand" href="#home" aria-label="Інформатика 5–11, на головну">' +
     logoSvg(40) +
     '<span><b>Інформатика 5–11</b><span>Ривкінд · Морзе · Бондаренко</span></span></a>' +
-    '<nav class="nav" aria-label="Основна навігація"><a href="#home"' + cur('home') + '>Класи</a>' + (NV ? '<a href="#naochno"' + cur('naochno') + '>Наочно</a>' : '') + '<a href="#pidsumkovi"' + (finV ? ' aria-current="page"' : '') + '>Підсумкові</a><a href="#prezentacii"' + cur('prezentacii') + '>Презентації</a><a href="#ocinuvannya"' + cur('ocinuvannya') + '>Оцінювання</a><a href="#zhurnal"' + cur('zhurnal') + '>Журнал</a></nav>' +
+    '<nav class="nav" aria-label="Основна навігація"><a href="#home"' + cur('home') + '>Класи</a>' + (NV ? '<a href="#naochno"' + cur('naochno') + '>Наочно</a>' : '') + (IV ? '<a href="#interaktyv"' + cur('interaktyv') + '>Інтерактив</a>' : '') + '<a href="#pidsumkovi"' + (finV ? ' aria-current="page"' : '') + '>Підсумкові</a><a href="#prezentacii"' + cur('prezentacii') + '>Презентації</a><a href="#ocinuvannya"' + cur('ocinuvannya') + '>Оцінювання</a><a href="#zhurnal"' + cur('zhurnal') + '>Журнал</a></nav>' +
     '</div></header>';
   h += '<div class="gradebar"><div class="wrap"><span class="lab">Клас</span><nav class="pills" aria-label="Вибір класу">';
   GRADES.forEach(function (x) {
@@ -88525,6 +89042,7 @@ function viewHome() {
   });
   h += '</div>';
   if (NV) h += NV.home();
+  if (IV) h += IV.home();
   h += '<div class="sect-h"><h2>Програми авторів</h2><p>У кожному класі теми розкладені за розділами того підручника, який ви обираєте</p></div><div class="progs3">';
   AUTHORS.forEach(function (pk) {
     h += '<div class="pcard p-' + pk + '"><h3><i class="dot"></i>' + PROG[pk].name + '</h3><p>' + esc(PROG[pk].authors) + '. Підручники «Інформатика» для 5–9 класів і підручник рівня стандарту «10 (11) клас».</p></div>';
@@ -89389,6 +89907,7 @@ var app, lastId = null;
 function render() {
   var r = parseRoute(), body;
   if (NV) NV.stop();
+  if (IV) IV.stop();
   if (r.v === 'klas') body = viewKlas(r);
   else if (r.v === 'tema') body = viewTema(r);
   else if (r.v === 'kontrol') body = viewKontrol(r);
@@ -89399,9 +89918,11 @@ function render() {
   else if (r.v === 'pidsumkova') body = viewPidsumkova(r);
   else if (r.v === 'zastosunok') body = viewZastosunok();
   else if (r.v === 'naochno') body = NV.page(r);
+  else if (r.v === 'interaktyv') body = IV.page(r);
   else body = viewHome();
   app.innerHTML = topbar(r) + '<main><div class="wrap">' + body + '</div></main>' + footer();
   if (NV) NV.mount(app);
+  if (IV) IV.mount(app);
   var title = 'Інформатика 5–11';
   if (r.v === 'tema') title = TOPIC[r.id].t.title + ' · ' + title;
   else if (r.v === 'klas') title = r.g + ' клас · ' + title;
@@ -89410,6 +89931,7 @@ function render() {
   else if (r.v === 'prezentacii') title = 'Презентації · ' + title;
   else if (r.v === 'pidsumkovi') title = 'Підсумкові роботи · ' + title;
   else if (r.v === 'zastosunok') title = 'Застосунок · ' + title;
+  else if (r.v === 'interaktyv') title = (r.m ? IV.get(r.m).t : 'Інтерактив') + ' · ' + title;
   else if (r.v === 'naochno') title = (r.m ? NV.get(r.m).t : 'Наочно' + (r.g ? ', ' + r.g + ' клас' : '')) + ' · ' + title;
   else if (r.v === 'pidsumkova') title = FIN[r.kind].title + ', ' + r.g + ' клас · ' + title;
   document.title = title;
@@ -89422,6 +89944,7 @@ function render() {
 function rerenderPanel() {
   var r = parseRoute(), p = $('#panel'); if (!p) return render();
   if (NV) NV.stop();
+  if (IV) IV.stop();
   if (r.v === 'tema' && r.tab === 'test') p.innerHTML = testPanel();
   else if (r.v === 'kontrol') p.innerHTML = testPanel();
   else if (r.v === 'pidsumkova') p.innerHTML = finalPanel(r);
@@ -89516,6 +90039,10 @@ function init() {
   document.addEventListener('click', function (e) { if (!e.target.closest('.search')) { var b = $('#sres'); if (b) b.className = 'sres'; } });
   window.addEventListener('hashchange', render);
   testGuard(); finAwayWatch();
+  if (IV) {
+    IV.init({ busy: finBusy });
+    window.addEventListener('storage', function (e) { if (e.key === KEY) IV.guard(); });
+  }
   if (NV) {
     NV.init({ busy: finBusy, toast: toast, topic: function (id) { return TOPIC[id]; }, grades: GRADES });
     window.addEventListener('storage', function (e) { if (e.key === KEY) NV.guard(); });
