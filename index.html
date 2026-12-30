@@ -1340,9 +1340,77 @@ button.nv-msg{min-height:40px;border:1.5px solid var(--fg-2);cursor:pointer;touc
 .efs b{font:600 16px var(--f-mono);color:var(--fg-2)}.efs .en{font-size:16.5px;font-weight:600}.efs select{min-height:40px;max-width:100%;padding:0 6px;border:1px solid var(--fg-2);border-radius:9px;background:var(--surface);color:var(--fg);font:500 15px var(--f-body)}
 .efs .e2{grid-column:2/4;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:15px;color:var(--fg-2)}.efs .e2>div{display:flex;align-items:center;gap:8px}.efs .nv-num button{width:36px;min-height:38px}.efs .nv-num output{width:40px;font:600 15.5px/38px var(--f-body)}
 .efr li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 10px;margin:0;padding:3px 0 4px;border-bottom:1px solid var(--line);font-size:16px}.efr i{grid-column:2;font-style:normal;color:var(--fg-2)}.efr u{text-decoration:none;color:var(--fg);font-weight:600}
-.nv-knd.eq4{grid-template-columns:repeat(2,minmax(0,1fr))}.eq4 button{min-height:50px;font-size:16.5px}
+.nv-knd.eq4{grid-template-columns:repeat(2,minmax(0,1fr))}.nv-knd.eq4 button{min-height:50px;font-size:16.5px}
 @media (max-width:820px){.nv-poi .nv-pan{gap:12px}}
 @media (max-width:480px){.efs .e2{flex-wrap:nowrap;grid-column:1/4;gap:10px;padding-left:26px}.efs .e2>div{flex:1 1 50%;flex-direction:column;align-items:flex-start;gap:1px;font-size:14px}.efs .nv-num button{width:42px}}
+/* пункти й підпункти */
+.nv-pkt .pks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;align-content:start;padding:16px}
+.pks section{min-width:0;padding:10px 0 12px;border:1.5px solid var(--fg-2);border-radius:3px;background:var(--surface)}.pks h4{margin:0 0 6px;padding:0 14px;font:600 16px/1.4 var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pks ol{list-style:none;margin:0;padding:0;outline-offset:3px}.pks li{display:flex;align-items:center;gap:8px;height:31px;margin:0;padding:0 8px 0 14px;font-size:16px;line-height:1.2;white-space:nowrap}.pks [data-ls] li{cursor:pointer}
+.pks li.l1{padding-left:36px}.pks li.l2{padding-left:58px}.pks li span{overflow:hidden;text-overflow:ellipsis}.pks li b{flex:none;min-width:24px;font:600 15.5px/24px var(--f-mono)}.pks li.on{background:var(--nv-mark)}
+.pks b.bad{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2px}.pks b.nil{border-bottom:2px dashed var(--bad)}.pks b.ch{box-sizing:content-box;margin:0 -5px;padding:0 5px;border-radius:5px;background:var(--brand);color:var(--brand-fg)}
+.nv-pkt .pgue{grid-template-columns:minmax(0,360px);justify-content:center}
+.pkw{margin:0;font-size:16px}.nv-pkt .nv-bar[hidden]{display:none}
+.pko{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pko button{display:flex;align-items:center;gap:9px;min-height:46px;padding:4px 12px;border:1.5px solid var(--fg-2);border-radius:10px;background:var(--surface);color:var(--fg);font:500 15px/1.2 var(--f-body);text-align:left;cursor:pointer;touch-action:manipulation}.pko button:hover{border-color:var(--brand)}.pko button:disabled{opacity:.38;cursor:default}
+.pko svg{flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.nv-pkt kbd{padding:2px 7px;border:1px solid var(--fg-2);border-bottom-width:3px;border-radius:6px;background:var(--surface-2);color:var(--fg);font:600 14px var(--f-body);white-space:nowrap}
+.pkn{display:flex;flex-direction:column;gap:2px;margin:0}.pkn div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:4px 0}.pkn dt{font-size:16px}.pkn dd{margin:0;font:600 24px var(--f-mono)}.pkn dd.nw{color:var(--nv-red)}
+@media (max-width:820px){.nv-pkt .nv-pan{gap:10px}.nv-pkt .pks{gap:8px;padding:10px}.nv-pkt .pcmp{grid-template-columns:78px minmax(0,1fr)}.pcmp .man li span{display:none}.pcmp .man li,.pcmp .man li.l1,.pcmp .man li.l2{justify-content:center;padding:0 4px}.pcmp .man h4{padding:0;text-align:center}.pks h4{font-size:15px;padding:0 10px}
+.pmod li{gap:5px;padding:0 4px 0 7px;font-size:14.5px}.pmod li.l1{padding-left:17px}.pmod li.l2{padding-left:26px}.pmod li b{font-size:13.5px}.pko button{padding:4px 9px;gap:7px;min-height:44px;font-size:14.5px}.nv-pkt kbd{font-size:13px;padding:2px 5px}}
+/* документ на чужому комп'ютері: сторінку міряємо в em, щоб вона зменшувалася цілою */
+.nv-dok .dks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:12px 16px 16px;align-content:start;align-items:start;font-size:15px}
+.dks figure{display:flex;flex-direction:column;align-items:center;min-width:0;margin:0}.dks figcaption{display:flex;align-items:flex-end;align-self:stretch;min-height:22px;margin-bottom:5px;font:600 15.5px/1.3 var(--f-body)}
+.dcp{position:relative;box-sizing:border-box;width:17.4em;height:22.6em;padding:1em;overflow:hidden;border:1.5px solid var(--fg-2);background:#fff;color:#1B1D22;font-size:1em;line-height:1.4}
+.dcp .hd{margin-bottom:.3em;font-weight:700;line-height:1.15}.dcp.f0 .hd{font-family:var(--f-hand);font-size:1.95em}.dcp.f1 .hd{font-family:var(--f-display);font-size:1.12em}.dcp .hd.alt{font:700 1.5em/1.15 Georgia,"Times New Roman",serif}
+.dcp .im{float:right;width:6em;margin:.25em 0 .35em .7em}.dcp .im.mv{float:none;margin:.4em 0}.dcp .im svg{display:block;width:100%;height:auto}.dcp .tx b{color:#B3261E}.dcp .tx.alt{font:400 1.13em/1.4 Georgia,"Times New Roman",serif}
+.dcp .ls{margin:.45em 0}.dcp .ls span{display:block}.dcp .ls i{display:inline-block;width:1.4em;font-style:normal;color:#1546CE}.dcp .tb{clear:both}.dcp table{width:100%;border-collapse:collapse;font-size:.94em}.dcp .wide table{width:140%}.nv-dok .dcp tr th,.nv-dok .dcp tr td{padding:.16em .5em;border:1px solid #1B1D22;background:none;color:#1B1D22;font:400 1em/1.4 var(--f-body);text-align:left;text-transform:none;letter-spacing:0}.nv-dok .dcp tr th{background:#DCE6FB;font-weight:600}
+.dcp .ad{margin-top:.4em;font:700 1.35em/1.1 var(--f-hand);color:#1546CE}.dcp.txt div{margin-bottom:.8em;font:400 .86em/1.5 var(--f-mono)}
+.dcp .fd{cursor:pointer;touch-action:manipulation}.dcp .fd:hover{background:#EEF2FB}.dcp .fd:focus-visible{outline:2px solid #1546CE;outline-offset:1px}.dcp .fd.hit{border-radius:.4em;box-shadow:0 0 0 2.5px #D02F22}
+.d-phone .dcp{width:18.4em;height:24em;font-size:.86em;border:.5em solid #6F7480;border-radius:1.7em}.dcp.qm{display:flex;align-items:center;justify-content:center}.qm span{font:700 6em/1 var(--f-hand);color:#1546CE}
+.dkg{display:flex;flex-direction:column;gap:6px;font-size:16px}.dkf button{flex:1 1 0;padding:0 4px;min-width:0}.dkf button:not(:first-child):not(:last-child){border-right-width:0}
+.dkp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dkp button{min-height:48px;padding:5px 12px;border:1.5px solid var(--fg-2);border-radius:10px;background:var(--surface);color:var(--fg);font:500 15px/1.2 var(--f-body);text-align:left;cursor:pointer;touch-action:manipulation}.dkp button:hover{border-color:var(--brand)}.dkp button[aria-pressed="true"]{border-color:var(--brand);box-shadow:inset 0 0 0 2px var(--brand)}
+.dkc,.dkl{list-style:none;margin:0;padding:0}.dkc li{display:flex;align-items:center;gap:10px;margin:0;padding:3px 0;font-size:16px}.dkc i{flex:none;position:relative;width:18px;height:18px}.dkc .y i::after{content:"";position:absolute;left:5px;top:0;width:6px;height:12px;border:solid var(--ok);border-width:0 3px 3px 0;transform:rotate(42deg)}
+.dkc .n i::before,.dkc .n i::after{content:"";position:absolute;left:8px;top:1px;width:3px;height:16px;border-radius:2px;background:var(--bad);transform:rotate(45deg)}.dkc .n i::after{transform:rotate(-45deg)}.dkc .n{color:var(--fg-2)}
+.dkn{margin:0;font-size:16px}.dkl li{margin:0;padding:7px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.4}
+@media (max-width:820px){.nv-dok .nv-pan{gap:12px}.nv-dok .dks{gap:8px;padding:10px;font-size:calc((100vw - 64px)/35.6)}.dks figcaption{font-size:14px;min-height:36px}}
+@supports (width:1cqw){.nv-dok .dks{container-type:inline-size}.dks figure{font-size:calc((100cqw - 46px)/35.4)}@media (max-width:820px){.dks figure{font-size:calc((100cqw - 28px)/35.4)}}}
+/* полагодьте комп'ютер */
+:root{--nv-mbd:#DCEBDD}:root[data-theme="dark"]{--nv-mbd:#1D3226}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--nv-mbd:#1D3226}}
+.nv-rem .cs{fill:var(--surface-2);stroke:var(--fg);stroke-width:2.4}.nv-rem .mbd{fill:var(--nv-mbd);stroke:var(--fg-2);stroke-width:1.4}.nv-rem .ml{font:500 14px var(--f-body);fill:var(--fg-2)}
+.nv-rem .wr0{fill:none;stroke:var(--fg-2);stroke-width:3;stroke-linecap:round}.nv-rem .pw{fill:var(--surface);stroke:var(--fg);stroke-width:2.2}.nv-rem .pwi{fill:none;stroke:var(--fg);stroke-width:2.2;stroke-linecap:round;pointer-events:none}.nv-rem .pk .pw{cursor:pointer}
+.nv-rem .led{fill:var(--surface);stroke:var(--fg-2);stroke-width:1.6}.nv-rem .led.on{fill:#28C76F;stroke:#0E7A41}
+.nv-rem .pl{font:600 15px var(--f-body);fill:var(--fg);stroke:none}.nv-rem .pl.sm{font-size:14px}.nv-rem .fnb path{fill:var(--fg-2);stroke:none}.nv-rem .spin{animation:nvspin .9s linear infinite}@keyframes nvspin{to{transform:rotate(360deg)}}
+.nv-rem .ov{fill:transparent;stroke:transparent;stroke-width:3}.nv-rem .pk .prt{cursor:pointer}.nv-rem .pk .prt:hover .ov{stroke:var(--fg-2)}.nv-rem .prt.on .ov{stroke:var(--brand);stroke-width:3.6}.nv-rem .prt.hot .ov{stroke:var(--nv-red);stroke-width:4}
+.nv-rem .slt{fill:none;stroke:var(--fg-2);stroke-width:2;stroke-dasharray:6 5}.nv-rem .nwt{fill:var(--nv-mark);stroke:var(--fg);stroke-width:1.2}.nv-rem .nwx{font:600 13px var(--f-body);fill:var(--fg)}
+.nv-rem .blk{fill:#14161C}.nv-rem .st0{font:500 17px var(--f-body);fill:#B9BECB}.nv-rem .st1{font:600 18px var(--f-mono);fill:#fff}.nv-rem .cur0{stroke:#fff;stroke-width:3}.nv-rem .ld0{fill:none;stroke:#7FB0FF;stroke-width:4;stroke-dasharray:60 34}
+.nv-rem .wp{fill:#7FC4F0}.nv-rem .hl{fill:#4E9E57}.nv-rem .sn{fill:#FFE27A}.nv-rem .ic0{fill:#fff}
+.nv-rem .spk0{fill:var(--fg);stroke:none}.nv-rem .wv{fill:none;stroke:var(--fg);stroke-width:2.4;stroke-linecap:round}.nv-rem .bp{font:700 25px var(--f-hand);fill:var(--nv-red)}.nv-rem .ml2{font:500 16px var(--f-body);fill:var(--fg)}
+.nv-rem .thb{fill:var(--surface-2);stroke:var(--fg-2);stroke-width:1.4}.nv-rem .thf{fill:var(--nv-red)}.nv-rem .nv-bar[hidden]{display:none}
+.sgn{margin:0;display:flex;flex-direction:column}.sgn div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:center;min-height:34px;border-bottom:1px solid var(--line);font-size:16px}.sgn dt{color:var(--fg-2)}.sgn dd{margin:0;font-weight:600}.sgn i{display:block;width:54px;border-bottom:2px dotted var(--fg-2)}
+.prc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}.prc h4{flex:1 0 100%;margin:0;font:600 18px/1.3 var(--f-body)}.prc p{flex:1 0 100%;margin:0 0 4px;font-size:16px;line-height:1.4;color:var(--fg-2)}.rpn{font-size:16px}.rpn b{font:600 20px var(--f-mono)}
+.nv-hand.own{margin:0;color:var(--brand);font-size:25px;line-height:1.15}
+@media (max-width:820px){.nv-rem .nv-pan{gap:12px}.nv-rem.ows .nv-body>.nv-pan{order:-1}.nv-rem.ows .nv-body>.nv-scene{border-top:1px solid var(--line)}}
+@media (prefers-reduced-motion: reduce){.nv-rem .spin{animation:none}}
+/* розумний дім: малюнок має власні кольори, смужки — кольори теми */
+.nv-dim .nv-scene{cursor:default;outline-offset:-3px}.nv-dim .sky{fill:#CFE8F8}.nv-dim .sky.n{fill:#26345F}.nv-dim .su{fill:#FFC22E}.nv-dim .mo{fill:#F7F0CC}.nv-dim .gr{fill:#6E9B5B}
+.nv-dim .rf{fill:#BF5540;stroke:#1B1D22;stroke-width:2;stroke-linejoin:round}.nv-dim .fr{fill:none;stroke:#1B1D22;stroke-width:3}.nv-dim .fa{fill:#EBD9B4}
+.nv-dim .rm{fill:#FFFBEF}.nv-dim .rm.dk{fill:#7C87A8}.nv-dim .rm.lm{fill:#FFF0B0}.nv-dim .gl{fill:#CFE8F8;stroke:#1B1D22;stroke-width:2}.nv-dim .gl.n{fill:#26345F}
+.nv-dim .ln{fill:none;stroke:#1B1D22;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.nv-dim .ps{fill:none;stroke:#1B1D22;stroke-width:4;stroke-linecap:round}.nv-dim .wh{fill:#fff;stroke:#1B1D22;stroke-width:1.8;stroke-linejoin:round}
+.nv-dim .sf{fill:#8FB8A8;stroke:#1B1D22;stroke-width:1.8;stroke-linejoin:round}.nv-dim .dr{fill:#A9764B;stroke:#1B1D22;stroke-width:1.8}.nv-dim .ey{fill:#1B1D22}.nv-dim .cu{fill:#E58F6B;stroke:#1B1D22;stroke-width:1.6;stroke-linejoin:round}.nv-dim .cu.q{fill:#7E9CC8}
+.nv-dim .bl{fill:#4C7BE0;stroke:#1B1D22;stroke-width:1.8;stroke-linejoin:round}.nv-dim .m1{fill:#34405E}.nv-dim .m2{fill:#E0643C}.nv-dim .m3{fill:#F6CFA8}.nv-dim .m4{fill:#4A2E1D}.nv-dim .ct{fill:#fff;stroke:#1B1D22;stroke-width:1.6;stroke-linejoin:round}
+.nv-dim .sh{fill:#C9CEDB;stroke:#1B1D22;stroke-width:1.8;stroke-linejoin:round}.nv-dim .sh.on{fill:#FFC22E}.nv-dim .co{fill:#FFD95A;fill-opacity:.55}.nv-dim .ht,.nv-dim .cl,.nv-dim .wv,.nv-dim .ry{fill:none;stroke-width:2.6;stroke-linecap:round}.nv-dim .ht,.nv-dim .ry,.nv-dim .wv{stroke:#D02F22}.nv-dim .cl{stroke:#1E72C8}
+.nv-dim .sr{fill:#C9CEDB;stroke:#1B1D22;stroke-width:1.8}.nv-dim .sr.on{fill:#E5382A}.nv-dim .hg{fill:#D8342A}
+.nv-dim .nv-scene .rn{font:500 13.5px var(--f-body);fill:#4A4E59}.nv-dim .nv-scene .rn.n{fill:#1B1D22}.nv-dim .nv-scene .zz{font:700 15px var(--f-hand);fill:#1B1D22}.nv-dim .nv-scene .al{font:800 26px var(--f-body);fill:#C4281C}
+.nv-dim .nv-scene .sk{font:600 16px var(--f-body);fill:#1B1D22}.nv-dim .nv-scene .sk.n{fill:#fff}.nv-dim .nv-scene .sk.ck{font:600 21px var(--f-mono)}.nv-dim .nv-scene .sk.mn{font:500 14.5px var(--f-body)}
+.nv-dim .nv-scene .lb{font:500 14px var(--f-body);fill:var(--fg-2)}.nv-dim .nv-scene .lb.b{font-weight:600;fill:var(--fg)}.nv-dim .nv-scene .lb.q{opacity:.6}.nv-dim .nv-scene .hl{font:500 13px var(--f-mono);fill:var(--fg-2)}
+.nv-dim .rb{fill:var(--surface);stroke:var(--fg-2);stroke-width:1}.nv-dim .tk{stroke:var(--fg-2);stroke-width:1;fill:none}.nv-dim .cu0{fill:none;stroke:var(--fg);stroke-width:2.4}
+.nv-dim .cc.t{fill:var(--fg-2)}.nv-dim .cc.ok{fill:var(--brand)}.nv-dim .cc.nz{fill:var(--nv-red)}.nv-dim .px{fill:var(--nv-red)}.nv-dim .cc.ex{fill:url(#dmx);stroke:var(--nv-red);stroke-width:1.6}.nv-dim .cc.ms{fill:none;stroke:var(--fg);stroke-width:1.8;stroke-dasharray:3.500 2.500}
+.rul{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 12px;align-items:center;font-size:16.5px}.rul>div:not(.nv-sgm){display:flex;gap:8px;min-width:0}.rul select{flex:1 1 auto;min-width:0;height:44px;padding:0 8px;border:1.5px solid var(--fg-2);border-radius:9px;background:var(--surface);color:var(--fg);font:500 16px var(--f-body)}
+.rul .nv-num{flex:none}.rul .nv-num button{width:34px}.rul .nv-num output{width:46px;font:600 16px/42px var(--f-mono)}.rul .nv-sgm button{padding:0 11px}.rul>span{font-weight:600}
+.lg3{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;margin:0;padding:0;font-size:15.5px}.lg3 li{display:flex;align-items:center;gap:7px;margin:0}.lg3 b{font:600 17px var(--f-mono)}.lg3 i{flex:none;width:15px;height:17px;border-radius:2px}.lg3 .ok{background:var(--brand)}
+.lg3 .ex{border:1.6px solid var(--nv-red);background:repeating-linear-gradient(135deg,var(--nv-red) 0 2px,transparent 2px 5px)}.lg3 .ms{border:1.8px dashed var(--fg)}
+.rsw{display:flex;flex-direction:column;gap:9px}.rsw .nv-switch{width:100%;min-height:50px;padding:7px 14px 7px 12px;border-radius:12px;font:500 16px/1.3 var(--f-body);text-align:left}.rsw .nv-switch i{flex:none}.rsw [aria-checked="false"] span{color:var(--fg-2);text-decoration:line-through}
+.nv-dim .nv-bar[hidden]{display:none}.nv-dim .nv-pan{gap:13px}.nv-dim .nv-hand.own{font-size:23px}
+@media (max-width:820px){.rul select{font-size:16px;padding:0 4px}.rul{gap:8px 9px}.rul .nv-num button{width:30px}.rul .nv-num output{width:42px}.rul .nv-sgm button{padding:0 8px}}
 
 /* ---------- Інтерактив ----------
    Той самий зошит: синє — те, що є, червоне — щойно змінилося, жовте — на що дивимося. */
@@ -91602,6 +91670,7 @@ function poiava(host) {
   F.main = () => S.box.getBoundingClientRect(); F.tab('set'); open(); F.V = () => ({ E: E, G: G, mode: mode, g: g, ok: quiz.ok, a: quiz.a, run: quiz.run, last: quiz.last, o: quiz.o }); return F;
 }
 
+K.PIX = PIX; // малюнки-краєвиди потрібні й сусідній моделі
 Object.assign(M, { poiava: poiava });
 })(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
 
@@ -92002,6 +92071,442 @@ function kylymok(host) {
 Object.assign(M, { zhabka: zhabka, kylymok: kylymok });
 })(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
 
+/* ---------- Наочно, 6 клас: розумний дім (датчик, правило, пристрій) ----------
+   День поділено на 24 години. Для кожної відомо, хто де, чи темно надворі й скільки градусів. */
+(function (U, R, M, K) {
+'use strict';
+const T = K.T, MON = { w: ['Грудень', 'Січень', 'Лютий'], m: ['Квітень', 'Жовтень', 'Березень'], s: ['Червень', 'Липень', 'Серпень'] };
+/* умови: напис у списку, короткий підпис рядка, перевірка */
+const CND = {
+  kit: ['на кухні хтось є', 'хтось на кухні', h => h.p === 'kit' || h.c], nokit: ['на кухні нікого', 'кухня порожня', h => h.p !== 'kit' && !h.c],
+  home: ['удома хтось є', 'хтось удома', h => h.p !== 'out'], out: ['удома нікого', 'дім порожній', h => h.p === 'out'],
+  dark: ['надворі темно', 'темно', h => h.d], light: ['надворі світло', 'світло', h => !h.d],
+  cold: ['холодніше за', 'нижче', (h, n) => h.t < n], hot: ['тепліше за', 'вище', (h, n) => h.t > n]
+}, HEAT = { cold: 1, hot: 1 };
+const DEV = {
+  lamp: { n: 'Лампа', g: 'лампу на кухні', y: 'лампа світить', x: 'лампа не світить', a: 'kit', b: 'dark', op: 'і', s: 'dark', w: () => 'Хто зайшов на кухню, не має сидіти в темряві. А порожню кухню освітлювати не треба.' },
+  heat: { n: 'Обігрівач', g: 'обігрівач', y: 'обігрівач гріє', x: 'обігрівач вимкнено', a: 'home', b: 'cold', op: 'і', s: 'cold', w: n => 'Коли надворі холодніше за ' + n + '°, грійте тих, хто вдома. Порожній дім гріти не треба.' },
+  cool: { n: 'Кондиціонер', g: 'кондиціонер', y: 'кондиціонер працює', x: 'кондиціонер вимкнено', a: 'home', b: 'hot', op: 'і', s: 'hot', w: n => 'Коли надворі тепліше за ' + n + '°, охолоджуйте тих, хто вдома. Порожній дім охолоджувати не треба.' },
+  alarm: { n: 'Сигналізація', g: 'сигналізацію', y: 'сигналізація сторожить', x: 'сигналізацію вимкнено', a: 'out', b: 'dark', op: 'або', s: 'out', w: () => 'Сторожіть порожній дім. А щойно стемніє, сторожіть завжди, навіть коли всі вдома.' },
+  win: { n: 'Вікно', g: 'вікно', y: 'вікно зачинене', x: 'вікно відчинене', a: 'out', b: 'cold', op: 'або', s: 'out', w: n => 'Зачиняйте вікно, коли всі пішли. І коли холодніше за ' + n + '°, теж зачиняйте.' },
+  curt: { n: 'Штори', g: 'штори', y: 'штори зачинені', x: 'штори відчинені', a: 'dark', b: 'hot', op: 'або', s: 'dark', w: n => 'Зачиняйте штори, коли темно. І в спеку, коли тепліше за ' + n + '°, теж зачиняйте.' }
+};
+/* хто шумить: гучні й тихі пристрої для кожної умови */
+const LOUD = { kit: ['грає музика', 'вмикається телевізор', 'гуде кавоварка'], dark: ['гуде пилосос', 'гуде пральна машина', 'вмикається телевізор'], cold: ['гуде тепловентилятор', 'гуде нагрівач води'], out: ['гуде пилосос', 'гуде пральна машина'] },
+  CALM = { kit: ['світить лампа'], dark: ['зачиняються штори', 'світить ліхтар у дворі'], cold: ['зачиняється вікно', 'тепліє підлога'], out: ['замикаються двері', 'вимикається світло'] },
+  IFS = { kit: 'на кухні рух', dark: 'надворі темно', cold: 'надворі нижче ', out: 'удома нікого' }, WHY = { kit: 'Датчик руху не знає, хто ходить: людина чи кіт.', dark: 'Темно цілу ніч, тому пристрій гудів, доки всі спали.', cold: 'Найхолодніше перед світанком, саме тоді пристрій і вмикався.' };
+const gr = t => (t < 0 ? '−' + -t : t) + '°'; // справжній мінус, а не дефіс
+const hh = h => (h % 24 < 10 ? '0' : '') + h % 24 + ':00';
+
+/* один день: o — хто ходить на кухню вночі: 'man', 'cat' або ніхто */
+function day(k, o) {
+  const wk = R.int(6, 7), go = wk + R.int(1, 2), bk = R.int(13, 17), dn = R.int(18, 20), sl = R.int(21, 23), nv = o ? R.int(1, 4) : -1, dk = k === 'w' ? [8, R.int(16, 17)] : k === 's' ? [5, 21] : [R.int(6, 7), R.int(18, 19)], lo = k === 'w' ? R.int(-8, -4) : k === 's' ? R.int(17, 19) : R.int(2, 5), am = k === 'w' ? 5 : k === 's' ? R.int(10, 13) : R.int(9, 12), H = [];
+  for (let h = 0; h < 24; h++) {
+    const q = h >= 5 && h <= 15 ? (h - 5) / 10 : 1 - (h + 9) % 24 / 14; // найхолодніше о п'ятій ранку, найтепліше о третій дня
+    H.push({ h: h, p: h === nv && o === 'man' ? 'kit' : h < wk || h >= sl ? 'bed' : h < go || h === bk || h === dn ? 'kit' : h < bk ? 'out' : 'liv', c: h === nv && o === 'cat', d: h < dk[0] || h >= dk[1], t: Math.round(lo + am * (0.5 - 0.5 * Math.cos(Math.PI * q))) });
+  }
+  return { H: H, wk: wk, go: go, bk: bk, sl: sl, nv: nv, dk: dk, lo: lo, hi: lo + am };
+}
+const need = (D, n, h) => { const a = CND[D.a][2](h, n), b = CND[D.b][2](h, n); return D.op === 'і' ? a && b : a || b; };
+const good = (D, n, H) => { const c = f => H.filter(f).length, a = h => CND[D.a][2](h, n), b = h => CND[D.b][2](h, n); return c(h => a(h) && !b(h)) && c(h => b(h) && !a(h)) && c(h => need(D, n, h)) > 1 && c(h => !need(D, n, h)) > 1; };
+
+function dim(host) {
+  let tab = 'rule', v, dv, rl = {}, hr = 0, lived = 0, nar = false, S, nt, lg;
+  const F = U.frame(host, { title: 'Розумний дім', cls: 'nv-duo nv-dim', lead: 'Датчик помічає, правило вирішує, пристрій діє.', tabs: [['rule', 'Правила'], ['night', 'Нічний шум'], ['log', 'Журнал датчиків']], onTab: x => { tab = x; open(); } }), A = K.moves(F);
+  function noisy() { // чотири правила, з яких рівно одне шумить уночі
+    return R.till(() => {
+      const D = day('m', 'cat'), g = R.of(['kit', 'dark', 'cold']), o = R.of(['kit', 'dark', 'cold'].filter(x => x !== g)), n = R.int(D.lo + 1, D.lo + 5), Q = R.mix([{ c: g, d: R.of(LOUD[g]), l: 1 }, { c: g, d: R.of(CALM[g]) }, { c: 'out', d: R.of(LOUD.out), l: 1 }, { c: o, d: R.of(CALM[o]) }]);
+      return { D: D, g: Q.filter(q => q.l && q.c === g)[0], Q: Q, n: n, off: [0, 0, 0, 0] };
+    }, z => { const c = z.D.H.filter(h => h.p === 'bed' && CND[z.g.c][2](h, z.n)).length; return c && (z.g.c !== 'cold' || c > 1 && c < 6) && new Set(z.Q.map(q => q.d)).size === 4; });
+  }
+  function vary() {
+    v = R.till(() => { const a = R.of(['lamp', 'lamp', 'heat', 'cool']), k = a === 'cool' ? 's' : a === 'heat' ? 'm' : R.of(['w', 'm']), o = R.of({ w: ['alarm'], m: ['alarm', 'win', 'win'], s: ['curt', 'curt', 'alarm'] }[k]), D = day(k, 'man'), N = {}; [a, o].forEach(x => { N[x] = R.int(D.lo + 3, D.hi - 2); }); return { a: a, o: o, D: D, N: N, m: R.of(MON[k]) }; }, z => [z.a, z.o].every(x => good(DEV[x], z.N[x], z.D.H)));
+    rl = {}; [v.a, v.o].forEach(x => { const n = v.N[x] + (DEV[x].b === 'cold' ? R.int(3, 5) : -R.int(3, 5)); rl[x] = { a: DEV[x].s, na: n, op: 'і', b: '', nb: n }; }); dv = v.a; nt = noisy(); lg = { run: 0, last: '', a: '' };
+    const D = x => ({ k: x === v.a ? 'and' : 'or', p: { id: x, N: v.N[x], a: DEV[x].a, b: DEV[x].b, op: DEV[x].op }, t: 'Налаштуйте <b>' + DEV[x].g + '</b> так, щоб день минув без помилок', ok: z => z.tab === 'rule' && z.dv === x && z.full && !z.err });
+    return { goals: [D(v.a), D(v.o), { k: 'night', p: nt.Q.indexOf(nt.g), t: 'Знайдіть правило, через яке вночі шумно, і вимкніть <b>лише його</b>', ok: z => z.tab === 'night' && z.full && z.only }, { k: 'log', t: 'Прочитайте журнал датчиків правильно <b>тричі поспіль</b>', ok: z => z.run >= 3 }] };
+  }
+  F.body.innerHTML = '<div class="nv-pan"></div>'; const pan = F.body.querySelector('.nv-pan'), first = vary();
+  const D = () => (tab === 'rule' ? v.D : tab === 'night' ? nt.D : lg.D), val = (c, n, h) => CND[c][2](h, n), on = h => { const q = rl[dv], a = val(q.a, q.na, h); return q.b ? (q.op === 'і' ? a && val(q.b, q.nb, h) : a || val(q.b, q.nb, h)) : a; }, must = h => need(DEV[dv], v.N[dv], h), loud = h => nt.Q.some((q, i) => q.l && !nt.off[i] && val(q.c, nt.n, h));
+
+  /* малюнок: власні кольори, однакові у світлій і темній темах */
+  const man = (x, y, sit) => '<g transform="translate(' + x + ' ' + y + ')' + (sit ? '' : ' scale(.88)') + '">' + (sit ? '<path class="m1" d="M-9-15H9V0H3V-9H-3V0H-9Z"/><g transform="translate(0 6)">' : '<path class="m1" d="M-7-20H7L6 0H1.500L0-13-1.500 0H-6Z"/><g>') + '<path class="m2" d="M-10-18V-33Q-10-42 0-42T10-33V-18Z"/><circle class="m3" cx="0" cy="-49" r="8"/><path class="m4" d="M-8.500-48Q-10-60 0-60T8.500-48Q4-54 0-54T-8.500-48Z"/></g></g>';
+  const cat = (x, y) => '<g transform="translate(' + x + ' ' + y + ')"><path class="ct" d="M-15-15H7L9-26 14-22H19L24-26 25-15Q24-9 17-9V0H12V-7H-9V0H-14V-8Q-18-10-15-15Z"/><path class="ln" d="M-15-13Q-25-14-23-27"/><circle class="ey" cx="14" cy="-17" r="1.300"/><circle class="ey" cx="20" cy="-17" r="1.300"/></g>';
+  function rooms(g, c) {
+    const x = g.x, m = x + g.r, X = x + 2 * g.r, a = 72, b = 154, dev = tab === 'rule' ? dv : '', w = dev && on(c), nz = tab === 'night' && lived && c.p === 'bed' && loud(c), lit = dev === 'lamp' ? w : c.p === 'kit' && c.d, rm = (x0, y0, k) => '<rect class="rm ' + k + '" x="' + x0 + '" y="' + y0 + '" width="' + g.r + '" height="78"/>', nm = (x0, y0, s, k) => T(x0 + 8, y0 + 17, s, 'rn' + (k === 'dk' ? ' n' : ''), 'start');
+    const kb = c.d ? 'dk' : '', kl = c.d && c.p !== 'liv' ? 'dk' : c.d ? 'lm' : '', kk = lit ? 'lm' : c.d ? 'dk' : '', kh = c.d ? 'dk' : '', lx = x + g.r - 46, wx = x + g.r - 58;
+    return rm(x, a, kb) + rm(m, a, kl) + rm(x, b, kk) + rm(m, b, kh) + nm(x, a, 'спальня', kb) + nm(m, a, 'вітальня', kl) + nm(x, b, 'кухня', kk) + nm(m, b, 'коридор', kh) +
+      '<rect class="gl' + (c.d ? ' n' : '') + '" x="' + wx + '" y="' + (a + 14) + '" width="42" height="34"/><path class="ln" d="M' + (wx + 21) + ' ' + (a + 14) + 'v34M' + wx + ' ' + (a + 31) + 'h42"/>' + (dev === 'curt' ? (w ? '<path class="cu" d="M' + (wx - 4) + ' ' + (a + 10) + 'h25v44h-25ZM' + (wx + 21) + ' ' + (a + 10) + 'h25v44h-25Z"/>' : '<path class="cu" d="M' + (wx - 6) + ' ' + (a + 10) + 'h10v44h-10ZM' + (wx + 38) + ' ' + (a + 10) + 'h10v44h-10Z"/>') : '') +
+      '<path class="ps" d="M' + (x + 10) + ' ' + (a + 34) + 'v42M' + (x + 98) + ' ' + (a + 56) + 'v20"/><rect class="wh" x="' + (x + 11) + '" y="' + (a + 54) + '" width="86" height="13"/><rect class="wh" x="' + (x + 13) + '" y="' + (a + 45) + '" width="24" height="10" rx="4"/>' +
+      (c.p === 'bed' ? '<circle class="m3" cx="' + (x + 28) + '" cy="' + (a + 41) + '" r="8.500"/><path class="m4" d="M' + (x + 19) + ' ' + (a + 42) + 'q-2-12 9-12t9 11q-5-6-9-6t-9 7Z"/><path class="bl" d="M' + (x + 36) + ' ' + (a + 56) + 'q3-15 18-15h28q13 0 13 15Z"/>' + (nz ? T(x + 52, a + 36, '!', 'al', 'middle') + '<path class="wv" d="M' + (x + 62) + ' ' + (a + 20) + 'q6 8 0 16M' + (x + 70) + ' ' + (a + 15) + 'q10 13 0 26"/>' : T(x + 46, a + 36, 'z', 'zz', 'middle') + T(x + 56, a + 28, 'z', 'zz', 'middle')) : '') +
+      '<path class="sf" d="M' + (m + 12) + ' ' + (a + 38) + 'h62v14h6v24h-74v-24h6Z"/><path class="ln" d="M' + (m + 12) + ' ' + (a + 54) + 'h62"/>' + (c.p === 'liv' ? man(m + 43, a + 77, 1) : '') +
+      (dev === 'heat' ? '<rect class="wh" x="' + (m + 104) + '" y="' + (a + 48) + '" width="50" height="24" rx="3"/><path class="ln" d="' + [1, 2, 3, 4].map(i => 'M' + (m + 104 + i * 10) + ' ' + (a + 48) + 'v24').join('') + '"/>' + (w ? '<path class="ht" d="' + [0, 1, 2].map(i => 'M' + (m + 113 + i * 16) + ' ' + (a + 42) + 'q-5-6 0-11t0-11').join('') + '"/>' : '') : dev === 'cool' ? '<rect class="wh" x="' + (m + 96) + '" y="' + (a + 12) + '" width="58" height="17" rx="4"/><path class="ln" d="M' + (m + 104) + ' ' + (a + 24) + 'h42"/>' + (w ? '<path class="cl" d="' + [0, 1, 2].map(i => 'M' + (m + 109 + i * 16) + ' ' + (a + 34) + 'q-5 6 0 11t0 11').join('') + '"/>' : '') : dev === 'win' ? '<rect class="gl' + (c.d ? ' n' : '') + '" x="' + (m + 104) + '" y="' + (a + 16) + '" width="46" height="38"/>' + (w ? '<path class="ln" d="M' + (m + 127) + ' ' + (a + 16) + 'v38"/><path class="ps" d="M' + (m + 121) + ' ' + (a + 35) + 'h4"/>' : '<path class="wh" d="M' + (m + 104) + ' ' + (a + 16) + 'l-16 7v38l16-7Z"/>') : '') +
+      '<rect class="wh" x="' + (x + 12) + '" y="' + (b + 24) + '" width="28" height="52" rx="3"/><path class="ln" d="M' + (x + 12) + ' ' + (b + 42) + 'h28M' + (x + 34) + ' ' + (b + 31) + 'v6M' + (x + 34) + ' ' + (b + 48) + 'v9"/><rect class="sf" x="' + (x + 44) + '" y="' + (b + 46) + '" width="44" height="30"/><path class="ln" d="M' + (x + 66) + ' ' + (b + 50) + 'v26M' + (x + 52) + ' ' + (b + 36) + 'h22v9h-22ZM' + (x + 74) + ' ' + (b + 39) + 'h7"/>' +
+      (dev === 'lamp' && w ? '<path class="co" d="M' + (lx - 11) + ' ' + (b + 22) + 'H' + (lx + 11) + 'L' + (lx + 36) + ' ' + (b + 78) + 'H' + (lx - 36) + 'Z"/>' : '') + '<path class="ln" d="M' + lx + ' ' + b + 'v11"/><path class="sh' + (lit ? ' on' : '') + '" d="M' + (lx - 6) + ' ' + (b + 11) + 'h12l8 11h-28Z"/>' + (c.p === 'kit' ? man(lx, b + 77) : c.c ? cat(lx, b + 77) : '') +
+      '<rect class="dr" x="' + (X - 52) + '" y="' + (b + 16) + '" width="36" height="61"/><circle class="ey" cx="' + (X - 23) + '" cy="' + (b + 48) + '" r="2.600"/><path class="ln" d="M' + (m + 24) + ' ' + (b + 30) + 'h46"/><path class="sf" d="M' + (m + 34) + ' ' + (b + 30) + 'l-8 12v22h20v-22l-8-12Z"/>' +
+      '<path class="fr" d="M' + x + ' 72H' + X + 'V232H' + x + 'ZM' + m + ' 72V232M' + x + ' 152H' + X + '"/>';
+  }
+  function front(g) { // дім зовні: у журналі не видно, хто вдома
+    const x = g.x, m = x + g.r, X = x + 2 * g.r, w = (a, b) => '<rect class="gl n" x="' + a + '" y="' + b + '" width="52" height="38"/><path class="cu q" d="M' + (a - 3) + ' ' + (b - 3) + 'h29v44h-29ZM' + (a + 26) + ' ' + (b - 3) + 'h29v44h-29Z"/>'; return '<rect class="fa" x="' + x + '" y="72" width="' + 2 * g.r + '" height="160"/>' + w(x + g.r / 2 - 26, 94) + w(m + g.r / 2 - 26, 94) + w(x + g.r / 2 - 26, 176) + '<rect class="dr" x="' + (m + g.r / 2 - 20) + '" y="166" width="40" height="66"/><circle class="ey" cx="' + (m + g.r / 2 + 12) + '" cy="202" r="3"/><path class="fr" d="M' + x + ' 72H' + X + 'V232H' + x + 'Z"/>';
+  }
+  function rows() {
+    if (tab === 'rule') { const q = rl[dv], lb = (c, n) => CND[c][1] + (HEAT[c] ? ' ' + gr(n) : ''); return [[lb(q.a, q.na), h => (val(q.a, q.na, h) ? 't' : '')], q.b ? [lb(q.b, q.nb), h => (val(q.b, q.nb, h) ? 't' : '')] : ['друга умова', () => '', 'q'], [DEV[dv].n.toLowerCase(), h => { const o = on(h), n = must(h); return o && n ? 'ok' : o ? 'ex' : n ? 'ms' : ''; }, 'b']]; }
+    if (tab === 'night') return [['рух на кухні', h => (val('kit', 0, h) ? 't' : '')], ['темно', h => (h.d ? 't' : '')], ['шум', h => (loud(h) ? (h.p === 'bed' ? 'nz' : 't') : ''), 'b']];
+    const L = lg.D; return [['рух на кухні', h => (h.p === 'kit' ? 't' : '')], ['рух у кімнаті', h => (h.p === 'liv' ? 't' : '')], ['двері', h => (h.h === L.go || h.h === L.bk ? 't' : '')], ['світло', h => (h.d && (h.p === 'kit' || h.p === 'liv') ? 't' : '')]];
+  }
+  function scene() {
+    const g = nar ? { w: 400, x: 48, r: 168, lx: 6, cx: 108, cw: 12, tx: 23 } : { w: 560, x: 100, r: 190, lx: 12, cx: 134, cw: 17.3, tx: 64 }, d = D(), H = d.H, c = H[hr], m = g.x + g.r, X = m + g.r, f = (hr + 0.5 - d.dk[0]) / (d.dk[1] - d.dk[0]), n = c.d ? ' n' : '', al = tab === 'rule' && dv === 'alarm', w = al && on(c), Q = rows(), ph = Q.length > 3 ? 22 : 28, ch = Q.length > 3 ? 18 : 22, open = tab !== 'log' || lg.a;
+    const mh = Math.max(4, Math.min(64, (c.t + 10) * 1.45));
+    return '<defs><pattern id="dmx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="px" width="3.200" height="7"/></pattern></defs><rect class="sky' + n + '" width="' + g.w + '" height="238" rx="8"/>' +
+      (c.d ? '<path class="mo" d="M' + (g.w * 0.12) + ' 18a14 14 0 1 0 12 21a12 12 0 0 1-12-21Z"/>' + [[0.28, 22], [0.4, 12], [0.62, 16], [0.7, 34], [0.03, 66], [0.94, 74]].map(p => '<circle class="mo" cx="' + g.w * p[0] + '" cy="' + p[1] + '" r="1.600"/>').join('') : '<circle class="su" cx="' + (24 + f * (g.w - 48)).toFixed(1) + '" cy="' + (60 - 42 * Math.sin(Math.PI * f)).toFixed(1) + '" r="12"/>') +
+      '<path class="gr" d="M0 231H' + g.w + 'V232q0 8-8 8H8q-8 0-8-8Z"/><path class="rf" d="M' + (g.x - 16) + ' 72L' + m + ' 34L' + (X + 16) + ' 72Z"/>' + (al ? '<path class="sr' + (w ? ' on' : '') + '" d="M' + (m - 11) + ' 34v-7a11 11 0 0 1 22 0v7Z"/>' + (w ? '<path class="ry" d="M' + (m - 18) + ' 24l-10-4M' + (m + 18) + ' 24l10-4M' + (m - 13) + ' 13l-6-8M' + (m + 13) + ' 13l6-8"/>' : '') : '') + (open ? rooms(g, c) : front(g)) +
+      '<rect class="wh" x="' + (g.tx - 5) + '" y="96" width="10" height="78" rx="5"/><rect class="hg" x="' + (g.tx - 2.5) + '" y="' + (168 - mh) + '" width="5" height="' + (mh + 6) + '"/><circle class="hg" cx="' + g.tx + '" cy="176" r="8"/>' + T(g.tx, 206, gr(c.t), 'sk' + n, 'middle') + T(g.w - 12, 28, hh(hr), 'sk ck' + n, 'end') + (nar ? '' : T(g.w - 12, 48, tab === 'rule' ? v.m : '', 'sk mn' + n, 'end')) +
+      Q.map((r, i) => { const y = 250 + i * ph; return T(g.lx, y + ch / 2 + 5, r[0], 'lb' + (r[2] ? ' ' + r[2] : ''), 'start') + '<rect class="rb" x="' + g.cx + '" y="' + y + '" width="' + 24 * g.cw + '" height="' + ch + '"/>' + H.map(h => { const k = h.h < lived ? r[1](h) : ''; return k ? '<rect class="cc ' + k + '" x="' + (g.cx + h.h * g.cw + 1).toFixed(1) + '" y="' + (y + 1.5) + '" width="' + (g.cw - 2).toFixed(1) + '" height="' + (ch - 3) + '" rx="2"/>' : ''; }).join(''); }).join('') +
+      [0, 6, 12, 18, 24].map(h => '<path class="tk" d="M' + (g.cx + h * g.cw) + ' 246V' + (250 + Q.length * ph) + '"/>' + T(g.cx + h * g.cw, 265 + Q.length * ph, String(h), 'hl', h === 24 ? 'end' : 'middle')).join('') + (lived ? '<rect class="cu0" x="' + (g.cx + hr * g.cw - 0.5) + '" y="246" width="' + (g.cw + 1) + '" height="' + (Q.length * ph + 2) + '" rx="3"/>' : '');
+  }
+  S = K.stage(F, { W: [560, 358], N: [400, 358], label: 'Дім у розрізі й смужки за 24 години', svg: n => { nar = n; return scene(); }, paint: () => {} }); F.body.insertBefore(S.box, pan);
+  const draw = () => { S.q('svg').innerHTML = scene(); S.box.setAttribute('aria-valuenow', hr); S.box.setAttribute('aria-valuetext', hh(hr)); };
+  const bar = K.bar(F, ''), ctl = () => { bar.hidden = tab === 'log'; bar.innerHTML = K.btn('go', A.busy() ? 'Одразу вечір' : 'Прожити день', A.busy() ? '' : 'go'); };
+  const count = () => { const c = { ok: 0, ex: 0, ms: 0 }; v.D.H.forEach(h => { const o = on(h), n = must(h); if (o && n) c.ok++; else if (o) c.ex++; else if (n) c.ms++; }); return c; };
+  function panel() {
+    K.keep(pan, 'k', () => {
+      if (tab === 'rule') {
+        const q = rl[dv], full = lived === 24, c = count(), o = Object.keys(CND).map(k => [k, CND[k][0] + (HEAT[k] ? '…' : '')]), sl = (k, a) => K.sel(k, a, q[k], k === 'a' ? 'Перша умова' : 'Друга умова').replace('<select', '<select data-k="s' + k + '"'), st = k => (HEAT[q[k]] ? '<span class="nv-num"><button type="button" data-n="' + k + '" data-d="-1" data-k="' + k + '-" aria-label="Менше">−</button><output>' + gr(q['n' + k]) + '</output><button type="button" data-n="' + k + '" data-d="1" data-k="' + k + '+" aria-label="Більше">+</button></span>' : '');
+        pan.innerHTML = '<div class="nv-sgm" role="group" aria-label="Пристрій">' + [v.a, v.o].map(x => '<button type="button" data-dv="' + x + '" data-k="' + x + '" aria-pressed="' + (x === dv) + '">' + DEV[x].n + '</button>').join('') + '</div><p class="nv-hand own">' + DEV[dv].w(v.N[dv]) + '</p><div class="rul"><b>Якщо</b><div>' + sl('a', o) + st('a') + '</div><div class="nv-sgm" role="group" aria-label="Сполучник">' + ['і', 'або'].map(x => '<button type="button" data-op="' + x + '" data-k="o' + x + '" aria-pressed="' + (q.op === x) + '"' + (q.b ? '' : ' disabled') + '>' + x + '</button>').join('') + '</div><div>' + sl('b', [['', 'без другої умови']].concat(o)) + st('b') + '</div><b>то</b><span>' + DEV[dv].y + '</span></div>' +
+          '<ul class="lg3">' + [['ok', 'вчасно'], ['ex', 'даремно'], ['ms', 'бракувало']].map(x => '<li><i class="' + x[0] + '"></i>' + x[1] + (full ? ' <b>' + c[x[0]] + '</b>' : '') + '</li>').join('') + '</ul>';
+      } else if (tab === 'night') pan.innerHTML = '<p class="nv-qst">Які правила діють у домі</p><div class="rsw">' + nt.Q.map((q, i) => '<button type="button" class="nv-switch" role="switch" aria-checked="' + !nt.off[i] + '" data-rl="' + i + '" data-k="r' + i + '"><i></i><span>Якщо ' + IFS[q.c] + (q.c === 'cold' ? gr(nt.n) : '') + ', ' + q.d + '</span></button>').join('') + '</div>';
+      else pan.innerHTML = '<p class="nv-qst">' + lg.q + '</p><div class="nv-knd nv-kn3 eq4">' + lg.o.map((s, i) => '<button type="button" data-an="' + i + '" data-k="a' + i + '" class="' + (lg.a ? (i === lg.r ? 'ok' : i === lg.i ? 'no' : '') : '') + '"' + (lg.a ? ' disabled' : '') + '>' + s + '</button>').join('') + '</div>' + (lg.a ? '<div class="nv-row">' + K.btn('next', 'Далі', 'go') + '<span class="nv-hand">' + (lg.run ? 'поспіль: ' + lg.run : '') + '</span></div>' : '');
+    });
+  }
+  const PL = { kit: 'На кухні хтось є', liv: 'Хтось у вітальні', bed: 'Усі сплять', out: 'Удома нікого' }, wx = h => (h.d ? 'темно' : 'світло') + ', ' + gr(h.t);
+  function tell() { // що було о вибраній годині
+    const h = D().H[hr], t = '<b>' + hh(hr) + '</b> ';
+    if (tab === 'rule') { const o = on(h); F.say(t + PL[h.p] + ', ' + wx(h) + '. ' + K.cap(DEV[dv][o ? 'y' : 'x']) + (o === must(h) ? ': так і треба.' : ', а <b>має бути навпаки</b>.')); }
+    else if (tab === 'night') F.say(t + PL[h.p] + (h.c ? ', на кухні кіт' : '') + ', ' + wx(h) + '. ' + (loud(h) ? (h.p === 'bed' ? '<b>Шумно!</b> Яке з правил спрацювало?' : 'Шумно, але ніхто не спить.') : 'Тихо.'));
+    else { const q = rows().filter(r => r[1](h)).map(r => r[0]); F.say(t + (q.length ? 'Датчики помітили: ' + K.list(q, 'і') + '.' : 'Жоден датчик нічого не помітив.')); }
+  }
+  function result() {
+    if (tab === 'rule') {
+      const c = count(), q = rl[dv], W = DEV[dv], err = c.ex + c.ms, pair = q.b && [q.a, q.b].sort().join() === [W.a, W.b].sort().join(), tn = pair && (!HEAT[W.b] || (q.a === W.b ? q.na : q.nb) === v.N[dv]);
+      F.say(!err ? '<b>День без помилок.</b> Правило спрацьовувало саме тоді, коли треба.' : (c.ex ? 'Даремних годин: <b>' + c.ex + '</b>. ' : '') + (c.ms ? 'Бракувало годин: <b>' + c.ms + '</b>. ' : '') + (!q.b ? 'Однієї умови тут замало, додайте другу.' : tn && q.op !== W.op ? (q.op === 'і' ? '«І» чекає, доки справдяться обидві умови водночас.' : 'Для «або» досить однієї з двох умов.') : 'Торкніться години з помилкою: що тоді помітили датчики?')); F.goal.check({ tab: tab, dv: dv, full: true, err: err, run: lg.run });
+    } else {
+      const H = nt.D.H.filter(h => h.p === 'bed' && loud(h)), i = nt.Q.indexOf(nt.g), more = nt.off.filter((x, j) => x && j !== i).length;
+      F.say(H.length ? 'О <b>' + hh(H[0].h) + '</b> шумно, а всі сплять. Торкніться червоної години: що тоді помітили датчики?' : more ? 'Тихо, але вимкнено й потрібні правила. Лишіть без роботи тільки винне.' : '<b>Уночі тихо.</b> ' + WHY[nt.g.c]); F.goal.check({ tab: tab, full: true, only: !H.length && !more && nt.off[i], run: lg.run });
+    }
+  }
+  function play() {
+    if (A.busy()) { A.end(); return; } lived = 0; hr = 0; if (tab === 'rule') panel(); F.say(tab === 'rule' ? 'Дім живе за вашим правилом. Стежте за годинником і пристроєм.' : 'Минає доба. Слухайте, коли зашумить.');
+    A.run(24 * 380, k => { const h = Math.min(23, Math.floor(k * 24)); if (h !== hr || !lived) { hr = h; lived = h + 1; draw(); } }, () => { hr = 23; lived = 24; if (tab === 'night') { const z = nt.D.H.filter(h => h.p === 'bed' && loud(h))[0]; if (z) hr = z.h; } draw(); ctl(); panel(); result(); }); ctl();
+  }
+  function stop() { A.drop(); lived = 0; hr = 0; draw(); ctl(); panel(); }
+  function ask() {
+    const z = R.till(() => { const k = R.of(['out', 'bed', 'nv']), D = day(R.of(['w', 'm']), k === 'nv' ? 'man' : k === 'bed' ? '' : R.of(['', 'man'])); return { k: k, D: D }; }, z => z.k !== lg.last), d = z.D, s = (a, b) => 'з ' + hh(a) + ' до ' + hh(b), nv = z.k === 'nv', a = nv ? [d.nv, d.nv === 4 ? 1 : d.nv + 1, d.go, d.sl].map(h => 'о ' + hh(h)) : [s(d.go, d.bk), s(d.sl, d.wk), s(d.bk, d.sl), s(d.wk, d.go)], w = a[z.k === 'bed' ? 1 : 0];
+    Object.assign(lg, { D: d, last: z.k, k: z.k, a: '', q: { out: 'Коли вдома нікого немає?', bed: 'Коли в домі сплять?', nv: 'О котрій серед ночі хтось заходив на кухню?' }[z.k], o: R.mix(a) }); lg.r = lg.o.indexOf(w); hr = 0; lived = 24; draw(); ctl(); panel(); F.say('Штори зсунуто, але датчики все записали. Що можна дізнатися з журналу?');
+  }
+  U.goals(F, 'dim', () => { F.goal.set(vary()); open(); }).set(first);
+  K.on(F, { go: play, next: ask });
+  pan.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.q; if (!k) return; rl[dv][k] = e.target.value; stop(); F.say('Правило змінено. Проживіть день іще раз.'); });
+  K.press(pan, '[data-dv]', b => { dv = b.dataset.dv; stop(); hello(); }); K.press(pan, '[data-op]', b => { rl[dv].op = b.dataset.op; stop(); F.say(b.dataset.op === 'і' ? '«І»: потрібні обидві умови водночас.' : '«Або»: досить однієї з двох умов.'); });
+  K.press(pan, '[data-n]', b => { const k = 'n' + b.dataset.n; rl[dv][k] = Math.max(-15, Math.min(40, rl[dv][k] + +b.dataset.d)); stop(); });
+  K.press(pan, '[data-rl]', b => { const i = +b.dataset.rl; nt.off[i] = nt.off[i] ? 0 : 1; stop(); F.say(nt.off[i] ? 'Правило вимкнено. Проживіть добу й перевірте.' : 'Правило знову діє.'); });
+  K.press(pan, '[data-an]', b => {
+    if (lg.a) return; lg.i = +b.dataset.an; lg.a = 'y'; const ok = lg.i === lg.r, d = lg.D; lg.run = ok ? lg.run + 1 : 0; hr = lg.k === 'out' ? d.go + 2 : lg.k === 'bed' ? 0 : d.nv; if (lg.k === 'bed' && d.nv === 0) hr = 5; draw(); panel(); F.goal.check({ run: lg.run });
+    F.say((ok ? '<b class="t">Правильно.</b> ' : '<b class="f">Ні, ' + lg.o[lg.r] + '.</b> ') + { out: 'Двері відчинилися, і руху немає, доки вони не відчиняться знову. Це прочитає й чужий, якщо журнал не захищено паролем.', bed: 'Ні руху, ні світла, а двері не відчинялися. Розпорядок дня теж особисті дані.', nv: 'Навіть склянка води вночі лишила слід у журналі.' }[lg.k]); const n = pan.querySelector('[data-b=next]'); if (n) n.focus({ preventScroll: true });
+  });
+  S.box.addEventListener('click', e => { if (A.busy() || !lived) return; const p = K.spot(S.q('svg'), e), g = nar ? [108, 12] : [134, 17.3], h = Math.floor((p[0] - g[0]) / g[1]); if (p[1] < 244 || h < 0 || h > 23) return; hr = h; draw(); tell(); });
+  S.box.tabIndex = 0; S.box.setAttribute('role', 'slider'); S.box.setAttribute('aria-label', 'Година доби'); S.box.setAttribute('aria-valuemin', 0); S.box.setAttribute('aria-valuemax', 23);
+  S.box.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!d) return; e.preventDefault(); if (A.busy() || !lived) return; hr = (hr + d + 24) % 24; draw(); tell(); });
+  const hello = () => F.say(tab === 'rule' ? 'Правило вже є, але надто просте. Проживіть день і погляньте, що вийде.' : 'Уночі щось будить увесь дім. Проживіть добу й погляньте, коли саме.');
+  function open() { if (tab === 'log') { A.drop(); ask(); return; } stop(); hello(); }
+  F.main = () => S.box.getBoundingClientRect(); F.tab('rule'); open(); F.V = () => ({ tab: tab, dv: dv, rule: rl[dv], N: v.N[dv], c: count(), g: nt.Q.indexOf(nt.g), gt: nt.g.c, r: lg.r, run: lg.run, k: lg.k, busy: A.busy(), lived: lived, H: D().H }); return F;
+}
+
+Object.assign(M, { dim: dim });
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
+
+/* ---------- Наочно, 6 клас: документ на чужому комп'ютері ----------
+   Сторінка справжня: іншим шрифтом той самий текст займає інше місце, і браузер сам переносить рядки. */
+(function (U, R, M, K) {
+'use strict';
+const FM = ['DOCX', 'ODT', 'PDF', 'TXT', 'RTF'], PL = [['mine', 'Ваш комп’ютер'], ['other', 'Комп’ютер без вашого шрифту'], ['prog', 'Інша програма'], ['phone', 'Телефон']];
+const DOCS = [
+  { t: 'Хто живе в ставку', p: 'Карась зимує біля дна. <b>Узимку</b> він майже не рухається.', l: ['карась', 'окунь', 'щука'], r: [['Риба', 'Довжина'], ['Карась', '30 см'], ['Щука', '90 см']], x: 'fish' },
+  { t: 'Замок на горі', p: 'Вежі будували з каменю. <b>Згори</b> було видно всю долину.', l: ['вежа', 'міст', 'криниця'], r: [['Частина', 'Висота'], ['Вежа', '25 м'], ['Мур', '8 м']], x: 'cast' },
+  { t: 'Як росте дуб', p: 'Спершу жолудь пускає корінь. <b>Потім</b> з’являється стебло.', l: ['корінь', 'стовбур', 'крона'], r: [['Вік', 'Висота'], ['10 років', '4 м'], ['100 років', '25 м']], x: 'oak' },
+  { t: 'Про вулкани', p: 'Магма піднімається тріщинами. <b>Назовні</b> її називають лавою.', l: ['кратер', 'жерло', 'лава'], r: [['Вулкан', 'Висота'], ['Етна', '3357 м'], ['Везувій', '1281 м']], x: 'volc' },
+  { t: 'Планета Сатурн', p: 'Кільця складаються з льоду. <b>Їх</b> видно навіть у шкільний телескоп.', l: ['кільця', 'супутники', 'хмари'], r: [['Планета', 'Рік триває'], ['Земля', '1 рік'], ['Сатурн', '29 років']], x: 'sat' }
+];
+/* що може змінитися на сторінці і чому */
+const WHY = {
+  font: ['заголовок', 'Такого шрифту на цьому комп’ютері немає, тому програма взяла свій.'],
+  text: ['текст', 'Замінений шрифт ширший, тому рядки переносяться в інших місцях.'],
+  img: ['малюнок', 'Текст зайняв інше місце, і малюнок з’їхав.'],
+  mark: ['список', 'Маркер був символом із вашого шрифту. Тут його немає, тому видно квадратик.'],
+  tab: ['таблиця', 'Ця програма інакше рахує ширину стовпців, і таблиця вилізла за поле.']
+};
+const EFF = (f, d) => (f === 'TXT' ? ['txt'] : f === 'PDF' ? [] : d === 'mine' ? (f === 'RTF' ? ['img'] : []) : d === 'other' ? ['font', 'text', 'img', 'mark'] : d === 'prog' ? ['img', 'tab'] : ['font', 'text', 'img', 'mark', 'tab']);
+const NEED = [
+  ['Реферат віддають на друк у копіцентр. Усе має лишитися на своїх місцях.', 'PDF'], ['Запрошення з гарним шрифтом батьки відкриють на телефонах.', 'PDF'], ['Оголошення для всієї школи: однаковий вигляд у кожного, і щоб ніхто випадково не змінив.', 'PDF'],
+  ['Подруга допише свою половину проєкту.', 'DOCX'], ['Учитель залишить виправлення просто в тексті.', 'DOCX'], ['Роботу почали в класі, а закінчать удома на іншому комп’ютері.', 'DOCX'], ['Шаблон оголошення: кожен клас упише свою дату.', 'DOCX'],
+  ['Список слів для програми-перекладача. Їй потрібні лише літери.', 'TXT'], ['Коротка нотатка, яку має відкрити навіть найпростіша програма.', 'TXT'], ['Слова пісні для титрів: шрифт і кольори додадуть потім.', 'TXT']
+];
+const NWHY = { PDF: 'PDF виглядає однаково всюди, а змінити його складно.', DOCX: 'DOCX зберігає оформлення, і його зручно редагувати далі.', TXT: 'У TXT лише літери: оформлення зникне, зате відкриє будь-хто.' };
+
+function dokument(host) {
+  let tab = 'see', v, fmt = 'DOCX', dev = 'mine', add = false, D, got = [], miss = 0, quiz;
+  const F = U.frame(host, { title: 'Документ на чужому комп’ютері', cls: 'nv-duo nv-dok', lead: 'Збережіть у різних форматах і відкрийте на інших пристроях.', tabs: [['see', 'Відкрити деінде'], ['dif', 'Що змінилося'], ['pick', 'Дібрати формат']], onTab: x => { tab = x; open(); } });
+  function vary() {
+    const a = R.of(['other', 'prog', 'phone']), b = R.of(['prog', 'phone', 'other'].filter(x => x !== a)); v = { d: R.of(DOCS), f: R.int(0, 1), m: R.of(['✓', '★', '➤']), a: a, b: b, c: R.some(['font', 'text', 'img', 'mark', 'tab'], 3) }; D = v.d; got = []; miss = 0; quiz = { run: 0, last: '' };
+    const where = { other: 'на комп’ютері без вашого шрифту', prog: 'в іншій програмі', phone: 'на телефоні' };
+    return { goals: [{ k: 'same', p: a, t: 'Відкрийте документ <b>' + where[a] + '</b> так, щоб нічого не з’їхало й не зникло', ok: z => z.tab === 'see' && z.dev === a && !EFF(z.fmt, z.dev).length },
+      { k: 'edit', p: b, t: 'Допишіть рядок <b>' + where[b] + '</b>, і щоб малюнок не зник', ok: z => z.tab === 'see' && z.dev === b && z.add && z.fmt !== 'TXT' && z.fmt !== 'PDF' },
+      { k: 'dif', p: v.c, t: 'Покажіть на сторінці <b>3 зміни</b> після відкриття на чужому комп’ютері', ok: z => z.got === 3 },
+      { k: 'need', t: 'Доберіть формат під потребу <b>тричі поспіль</b>', ok: z => z.run >= 3 }] };
+  }
+  F.body.innerHTML = '<div class="nv-scene dks"></div><div class="nv-pan"></div>'; const box = F.body.querySelector('.dks'), pan = F.body.querySelector('.nv-pan'), first = vary();
+  const PICT = () => '<svg viewBox="0 0 120 80">' + K.PIX[D.x] + '</svg>';
+  function page(E, o) { // E — перелік змін на цій сторінці
+    const h = x => E.indexOf(x) >= 0, m = o.fmt === 'TXT' ? '-' : h('mark') ? '□' : v.m, btn = (k, s, c) => (o.find ? '<div role="button" tabindex="0" data-pt="' + k + '" aria-label="' + WHY[k][0] + '" class="fd ' + (got.indexOf(k) >= 0 ? 'hit ' : '') + (c || '') + '">' + s + '</div>' : '<div class="' + (c || '') + '">' + s + '</div>');
+    if (o.fmt === 'TXT') return '<div class="dcp txt"><div>' + D.t + '</div><div>' + D.p.replace(/<.?b>/g, '') + '</div><div>' + D.l.map(x => '- ' + x).join('<br>') + '</div><div>' + D.r.map(r => r.join('  ')).join('<br>') + '</div>' + (add ? '<div>Дописано ще рядок.</div>' : '') + '</div>';
+    const im = btn('img', PICT(), 'im' + (h('img') ? ' mv' : '')), P = btn('text', D.p, 'tx' + (h('text') ? ' alt' : ''));
+    return '<div class="dcp f' + v.f + '">' + btn('font', D.t, 'hd' + (h('font') ? ' alt' : '')) + (h('img') ? P + im : im + P) + btn('mark', D.l.map(x => '<span><i>' + m + '</i>' + x + '</span>').join(''), 'ls') + btn('tab', '<table>' + D.r.map((r, i) => '<tr>' + r.map(c => (i ? '<td>' : '<th>') + c + (i ? '</td>' : '</th>')).join('') + '</tr>').join('') + '</table>', 'tb' + (h('tab') ? ' wide' : '')) + (add ? '<div class="ad">Дописано ще рядок.</div>' : '') + '</div>';
+  }
+  function draw() {
+    const E = tab === 'dif' ? v.c : EFF(fmt, dev), name = tab === 'dif' ? 'Чужий комп’ютер' : tab === 'pick' ? (quiz.a ? 'В отримувача: ' + quiz.a : 'В отримувача') : PL.filter(p => p[0] === dev)[0][1];
+    box.innerHTML = '<figure><figcaption>У вас</figcaption>' + (() => { const a = add; add = false; const s = page([], {}); add = a; return s; })() + '</figure><figure class="d-' + (tab === 'see' ? dev : tab === 'pick' ? quiz.dv : 'other') + '"><figcaption>' + name + '</figcaption>' + (tab === 'pick' ? (quiz.a ? page(EFF(quiz.a, quiz.dv), { fmt: quiz.a }) : '<div class="dcp qm"><span>?</span></div>') : page(E, { fmt: fmt === 'TXT' && tab === 'see' ? 'TXT' : '', find: tab === 'dif' })) + '</figure>';
+  }
+  function panel() {
+    K.keep(pan, 'k', () => {
+      if (tab === 'see') {
+        const E = EFF(fmt, dev), chk = [[!E.length, 'Вигляд той самий'], [fmt !== 'TXT', 'Малюнок і таблиця на сторінці'], [fmt !== 'PDF', 'Легко дописати']];
+        pan.innerHTML = '<div class="dkg"><span>Зберегти як</span><div class="nv-sgm dkf" role="group" aria-label="Формат">' + FM.map(f => '<button type="button" data-fm="' + f + '" data-k="' + f + '" aria-pressed="' + (f === fmt) + '">' + f + '</button>').join('') + '</div></div><div class="dkg"><span>Відкрити тут</span><div class="dkp">' + PL.map(p => '<button type="button" data-dv="' + p[0] + '" data-k="' + p[0] + '" aria-pressed="' + (p[0] === dev) + '">' + p[1] + '</button>').join('') + '</div></div><ul class="dkc">' + chk.map(c => '<li class="' + (c[0] ? 'y' : 'n') + '"><i aria-hidden="true"></i>' + c[1] + '<span class="nv-sr">: ' + (c[0] ? 'так' : 'ні') + '</span></li>').join('') + '</ul><div class="nv-row">' + K.btn('add', 'Дописати рядок') + '</div>';
+      } else if (tab === 'dif') pan.innerHTML = '<p class="nv-qst">На чужому комп’ютері три речі виглядають інакше. Торкніться їх на правій сторінці.</p><p class="dkn">Знайдено: <b>' + got.length + '</b> з 3' + (miss ? ', хибних спроб: ' + miss : '') + '</p><ul class="dkl">' + got.map(k => '<li><b>' + K.cap(WHY[k][0]) + '.</b> ' + WHY[k][1] + '</li>').join('') + '</ul>' + (got.length === 3 ? '<div class="nv-row">' + K.btn('more', 'Інша сторінка') + '</div>' : '');
+      else pan.innerHTML = '<p class="nv-qst">' + quiz.q[0] + '</p><div class="nv-knd nv-kn3">' + ['DOCX', 'PDF', 'TXT'].map(f => '<button type="button" data-an="' + f + '" data-k="a' + f + '" class="' + (quiz.a ? (f === quiz.q[1] ? 'ok' : f === quiz.a ? 'no' : '') : '') + '"' + (quiz.a ? ' disabled' : '') + '>' + f + '</button>').join('') + '</div>' + (quiz.a ? '<div class="nv-row">' + K.btn('next', 'Далі', 'go') + '<span class="nv-hand">' + (quiz.run ? 'поспіль: ' + quiz.run : '') + '</span></div>' : '');
+    });
+  }
+  function words() {
+    const E = EFF(fmt, dev); if (fmt === 'TXT') return 'У TXT лишилися <b>тільки літери</b>: ні шрифту, ні малюнка, ні таблиці.'; if (fmt === 'PDF') return 'PDF носить шрифти й розмітку із собою, тому <b>всюди однаковий</b>.';
+    if (dev === 'mine') return fmt === 'RTF' ? 'RTF тримає лише просте оформлення: малюнок без обтікання став окремим рядком.' : 'На вашому комп’ютері все на місці. Відкрийте деінде.';
+    return dev === 'other' ? 'Шрифту немає, програма взяла інший. Через нього <b>з’їхали рядки й малюнок</b>.' : dev === 'prog' ? 'Програми по-різному рахують розміри: малюнок і таблиця <b>з’їхали</b>.' : 'На телефоні немає шрифту, а екран вужчий: сторінку <b>складено інакше</b>.';
+  }
+  const check = () => F.goal.check({ tab: tab, dev: dev, fmt: fmt, add: add, got: got.length, run: quiz.run });
+  const see = () => { draw(); panel(); F.say(words()); check(); };
+  U.goals(F, 'dokument', () => { F.goal.set(vary()); fmt = 'DOCX'; dev = 'mine'; add = false; open(); }).set(first);
+  K.press(pan, '[data-fm]', b => { fmt = b.dataset.fm; add = false; see(); }); K.press(pan, '[data-dv]', b => { dev = b.dataset.dv; add = false; see(); });
+  const tap = b => {
+    if (tab !== 'dif') return; const k = b.dataset.pt; if (got.indexOf(k) >= 0 || got.length === 3) return; const ok = v.c.indexOf(k) >= 0; if (ok) got.push(k); else miss++; const n = [].indexOf.call(box.querySelectorAll('[data-pt]'), b); draw(); panel(); box.querySelectorAll('[data-pt]')[n].focus({ preventScroll: true });
+    F.say(ok ? '<b class="t">Так.</b> ' + WHY[k][1] + (got.length === 3 ? ' Усі три зміни знайдено.' : '') : 'Тут усе так само: порівняйте з лівою сторінкою.'); check();
+  };
+  K.press(box, '[data-pt]', tap); box.addEventListener('keydown', e => { const b = e.target.closest('[data-pt]'); if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tap(b); } });
+  function ask() { const q = R.till(() => R.of(NEED), q => q[0] !== quiz.last && (q[1] !== quiz.fm || !R.int(0, 3))); quiz.last = q[0]; quiz.fm = q[1]; quiz.q = q; quiz.a = ''; quiz.dv = R.of(['other', 'phone', 'prog']); D = R.of(DOCS); draw(); panel(); F.say('Подумайте: документ ще змінюватимуть чи лише дивитимуться?'); }
+  K.press(pan, '[data-an]', b => { if (quiz.a) return; quiz.a = b.dataset.an; const ok = quiz.a === quiz.q[1]; quiz.run = ok ? quiz.run + 1 : 0; draw(); panel(); F.say((ok ? '<b class="t">Правильно.</b> ' : '<b class="f">Краще ' + quiz.q[1] + '.</b> ') + NWHY[quiz.q[1]]); check(); const n = pan.querySelector('[data-b=next]'); if (n) n.focus({ preventScroll: true }); });
+  K.on(F, { next: ask, more: () => { v.c = R.till(() => R.some(['font', 'text', 'img', 'mark', 'tab'], 3), a => a.slice().sort().join() !== v.c.slice().sort().join()); D = v.d = R.of(DOCS); got = []; miss = 0; open(); },
+    add: () => { if (fmt === 'PDF') { F.say('PDF призначено для перегляду й друку. <b>Дописати в ньому складно</b>: збережіть у форматі для редагування.'); return; } add = true; draw(); F.say(fmt === 'TXT' ? 'Рядок дописано, але оформлення й малюнка в TXT немає.' : 'Рядок дописано: ' + fmt + ' можна редагувати.'); check(); } });
+  function open() { D = v.d; add = false; if (tab === 'pick') { ask(); return; } draw(); panel(); F.say(tab === 'see' ? words() : 'Порівняйте дві сторінки. Кожна зміна має свою причину.'); }
+  F.main = () => box.getBoundingClientRect(); F.tab('see'); open(); F.V = () => ({ fmt: fmt, dev: dev, c: v.c, got: got, need: quiz.q && quiz.q[1], run: quiz.run, eff: EFF(fmt, dev) }); return F;
+}
+
+Object.assign(M, { dokument: dokument });
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
+
+/* ---------- Наочно, 6 клас: пункти й підпункти (номери вручну й автоматичні) ----------
+   Обидва списки мають ті самі пункти. У ручному номер — просто набраний текст, в автоматичному його щоразу рахує програма. */
+(function (U, R, M, K) {
+'use strict';
+const pl = R.pl, FLAT = [
+  { t: 'План походу', a: ['Скласти список речей', 'Купити продукти', 'Зібрати рюкзак', 'Перевірити намет', 'Дійти до озера', 'Розпалити вогнище', 'Зварити кашу', 'Прибрати за собою'], s: ['Взяти ліхтарик', 'Набрати води', 'Зробити фото'] },
+  { t: 'Як спекти пиріг', a: ['Вимити руки', 'Просіяти борошно', 'Збити яйця', 'Замісити тісто', 'Нарізати яблука', 'Викласти у форму', 'Поставити в духовку', 'Накрити на стіл'], s: ['Додати корицю', 'Змастити форму', 'Нагріти духовку'] },
+  { t: 'Прибирання класу', a: ['Відчинити вікна', 'Підняти стільці', 'Підмести підлогу', 'Витерти дошку', 'Полити квіти', 'Скласти книжки', 'Винести сміття', 'Опустити стільці'], s: ['Витерти пил', 'Змінити воду', 'Зачинити вікна'] },
+  { t: 'Шкільний концерт', a: ['Обрати пісні', 'Скласти сценарій', 'Знайти ведучих', 'Провести репетицію', 'Прикрасити залу', 'Перевірити звук', 'Запросити гостей', 'Виступити'], s: ['Намалювати афішу', 'Підготувати костюми', 'Записати відео'] },
+  { t: 'Посадити дерево', a: ['Обрати місце', 'Викопати яму', 'Налити води', 'Поставити саджанець', 'Засипати корінь', 'Притоптати землю', 'Прив’язати до кілка', 'Полити'], s: ['Додати компост', 'Зробити табличку', 'Прибрати інструменти'] }
+];
+const TREE = [
+  { t: 'Речі в похід', a: [['Одяг', 0], ['Куртка', 1], ['Їжа', 0], ['Напої', 1], ['Вода', 2], ['Чай', 2], ['Хліб', 1], ['Намет', 0]] },
+  { t: 'Шкільна газета', a: [['Новини', 0], ['Спорт', 1], ['Футбол', 2], ['Шахи', 2], ['Гуртки', 1], ['Інтерв’ю', 0], ['Фото', 0], ['Обкладинка', 1]] },
+  { t: 'Тварини нашого краю', a: [['Птахи', 0], ['Лелека', 1], ['Сова', 1], ['Звірі', 0], ['Хижаки', 1], ['Вовк', 2], ['Рись', 2], ['Риби', 0]] },
+  { t: 'Комп’ютерний кабінет', a: [['Пристрої', 0], ['Введення', 1], ['Миша', 2], ['Мікрофон', 2], ['Виведення', 1], ['Монітор', 2], ['Програми', 0], ['Браузер', 1]] },
+  { t: 'Подорож Україною', a: [['Карпати', 0], ['Говерла', 1], ['Синевир', 1], ['Поділля', 0], ['Кам’янець', 1], ['Фортеця', 2], ['Каньйон', 2], ['Київ', 0]] },
+  { t: 'Пиріг', a: [['Тісто', 0], ['Борошно', 1], ['Яйця', 1], ['Начинка', 0], ['Фрукти', 1], ['Яблука', 2], ['Груші', 2], ['Глазур', 0]] }
+];
+const numb = L => { const c = [0, 0, 0]; return L.map(x => { c[x.l]++; for (let i = x.l + 1; i < 3; i++) c[i] = 0; return c.slice(0, x.l + 1).join('.') + '.'; }); };
+const tidy = L => { let ch = false; L.forEach((x, i) => { const m = i ? Math.min(2, L[i - 1].l + 1) : 0; if (x.l > m) { x.l = m; ch = true; } }); return ch; }; // підпункт не може стояти без пункту над ним
+const cut = s => s.replace(/\.$/, '');
+
+function punkty(host) {
+  let tab = 'cmp', v, L, sel = 0, acts = 0, chg = [], quiz, hold = false, no = 0;
+  const F = U.frame(host, { title: 'Пункти й підпункти', cls: 'nv-duo nv-pkt', lead: 'Той самий список: номери набрали вручну й номери ставить програма.', tabs: [['cmp', 'Порівняти'], ['mod', 'За зразком'], ['gue', 'Передбачити номер']], onTab: x => { tab = x; open(); } });
+  const it = (t, l, n) => ({ id: ++no, t: t, l: l, n: n });
+  function vary() {
+    const f = R.of(FLAT), n = R.int(7, 8), tr = R.of(TREE), p = R.int(2, n - 1), i = R.int(1, 5); v = { f: f, base: f.a.slice(0, n), tr: tr, sw: i, ex: R.of(f.s), at: R.int(2, 7), num: R.of(['2.3', '3.2', '1.1.1', '2.1.1', '3.1.1', '1.2.1', '4.2']) }; quiz = { run: 0, last: '' };
+    v.cmp = v.base.map((t, i) => it(t, 0, (i + 1) + '.')); v.mod = tr.a.map(x => it(x[0], 0)); const a = v.mod[i]; v.mod[i] = v.mod[i + 1]; v.mod[i + 1] = a; v.mod.splice(v.at, 0, it(v.ex, 0)); v.keep = { cmp: v.cmp.map(x => Object.assign({}, x)), mod: v.mod.map(x => Object.assign({}, x)) };
+    return { goals: [{ k: 'broke', p: p, t: '<b>Однією дією</b> зіпсуйте в ручному списку рівно <b>' + p + '</b> ' + pl(p, 'номер', 'номери', 'номерів'), ok: z => z.tab === 'cmp' && z.acts === 1 && z.bad === p },
+      { k: 'num', p: v.num, t: 'Отримайте в автоматичному списку номер <b>' + v.num + '</b>', ok: z => z.tab === 'cmp' && z.N.indexOf(v.num + '.') >= 0 },
+      { k: 'mod', t: 'Складіть список точно за зразком: порядок, рівні, нічого зайвого', ok: z => z.tab === 'mod' && z.same },
+      { k: 'gue', t: 'Передбачте номер після зміни <b>двічі поспіль</b>', ok: z => z.run >= 2 }] };
+  }
+  F.body.innerHTML = '<div class="nv-scene pks"></div><div class="nv-pan"></div>'; const box = F.body.querySelector('.pks'), pan = F.body.querySelector('.nv-pan'), first = vary(); L = v.cmp;
+  const wrong = () => { const N = numb(L); return L.filter((x, i) => x.n && x.n !== N[i]).length; }, want = () => v.tr.a.map(x => ({ t: x[0], l: x[1] }));
+  const hits = () => { const W = want(), a = numb(W), b = numb(L); return W.filter((x, i) => L[i] && L[i].t === x.t && b[i] === a[i]).length; }, same = () => L.length === v.tr.a.length && hits() === L.length;
+  const row = (x, n, i, c, man) => '<li data-i="' + i + '" class="' + (i === sel && c !== 'smp' ? 'on ' : '') + 'l' + x.l + '"><b class="' + (man ? (x.n ? (x.n !== n ? 'bad' : '') : 'nil') : chg.indexOf(x.id) >= 0 ? 'ch' : '') + '">' + (man ? x.n || '&nbsp;' : n) + '</b><span>' + U.esc(x.t) + '</span></li>';
+  const paper = (h, L, c, man, th) => { const N = numb(L); return '<section class="' + c + '"><h4>' + h + '</h4><ol' + (c === 'smp' ? '' : ' data-ls="' + c + '"') + '>' + L.map((x, i) => row(x, N[i], i, c, man)).join('') + '</ol></section>'; };
+  function draw() {
+    box.innerHTML = tab === 'cmp' ? paper('Вручну', L, 'man', true) + paper('Автоматично', L, 'aut') : tab === 'mod' ? paper('Зразок', want(), 'smp') + paper('Ваш список', L, 'aut') : paper(quiz.a ? 'Після зміни' : v.qt, L, 'aut');
+    box.className = 'nv-scene pks p' + tab; const o = box.querySelector('.aut ol'); if (tab !== 'gue') { o.tabIndex = 0; o.setAttribute('role', 'group'); o.setAttribute('aria-label', 'Список: стрілки вибирають пункт, Tab і Shift+Tab змінюють рівень, Esc повертає звичайний Tab'); }
+  }
+  const OPS = [['ins', 'Вставити нижче', '<path d="M12 5V19M5 12H19"/>'], ['del', 'Видалити', '<path d="M5 12H19"/>'], ['tab', '<kbd>Tab</kbd> рівень нижче'], ['up', '<kbd>Shift+Tab</kbd> рівень вище'], ['mu', 'Пересунути вище', '<path d="M12 20V5M6 11l6-6 6 6"/>'], ['md', 'Пересунути нижче', '<path d="M12 4V19M6 13l6 6 6-6"/>']];
+  function panel() {
+    K.keep(pan, 'k', () => {
+      if (tab === 'gue') { pan.innerHTML = '<p class="nv-qst">' + quiz.t + '</p><div class="nv-knd nv-kn3 eq4">' + quiz.o.map((o, i) => '<button type="button" data-an="' + i + '" data-k="a' + i + '" class="' + (quiz.a ? (i === quiz.ok ? 'ok' : i === quiz.a - 1 ? 'no' : '') : '') + '"' + (quiz.a ? ' disabled' : '') + '>' + cut(o) + '</button>').join('') + '</div>' + (quiz.a ? '<div class="nv-row">' + K.btn('next', 'Далі', 'go') + '<span class="nv-hand">' + (quiz.run ? 'поспіль: ' + quiz.run : '') + '</span></div>' : ''); return; }
+      const can = { ins: L.length < 10, del: L.length > 2, tab: sel > 0 && L[sel].l < 2 && L[sel].l <= L[sel - 1].l, up: L[sel].l > 0, mu: sel > 0, md: sel < L.length - 1 };
+      pan.innerHTML = '<p class="pkw">Вибрано: <b>' + U.esc(L[sel].t) + '</b></p><div class="pko">' + OPS.map(o => '<button type="button" data-op="' + o[0] + '" data-k="' + o[0] + '"' + (can[o[0]] ? '' : ' disabled') + '>' + (o[2] ? '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' + o[2] + '</svg>' : '') + '<span>' + o[1] + '</span></button>').join('') + '</div>' +
+        (tab === 'cmp' ? '<dl class="pkn"><div><dt>Хибних номерів у ручному</dt><dd class="' + (wrong() ? 'nw' : '') + '">' + wrong() + '</dd></div><div><dt>Програма перерахувала</dt><dd>' + chg.length + '</dd></div></dl>' : '<dl class="pkn"><div><dt>Пунктів, як на зразку</dt><dd>' + hits() + '</dd></div></dl>');
+    });
+  }
+  const NAME = () => '«' + U.esc(L[sel].t) + '»';
+  function act(o) {
+    if (tab === 'gue') return; const was = {}, N0 = numb(L), x = L[sel]; L.forEach((x, i) => { was[x.id] = N0[i]; }); let t = '';
+    if (o === 'ins') { if (L.length >= 10) return; const free = v.f.s.filter(s => !L.some(y => y.t === s)); L.splice(sel + 1, 0, it(tab === 'cmp' && free.length ? free[0] : 'Новий пункт', x.l)); sel++; t = 'Вставлено ' + NAME() + '. '; }
+    else if (o === 'del') { if (L.length < 3) return; t = 'Видалено ' + NAME() + '. '; L.splice(sel, 1); sel = Math.min(sel, L.length - 1); }
+    else if (o === 'tab') { if (!sel || x.l > 1 || x.l > L[sel - 1].l) { F.say(!sel ? 'Перший пункт не може стати підпунктом: над ним нічого немає.' : 'Нижче вже не можна: спершу потрібен пункт рівнем вище.'); return; } x.l++; t = NAME() + ' тепер підпункт. '; }
+    else if (o === 'up') { if (!x.l) { F.say(NAME() + ' уже на найвищому рівні.'); return; } x.l--; t = NAME() + ' на рівень вище. '; }
+    else { const j = sel + (o === 'mu' ? -1 : 1); if (j < 0 || j >= L.length) return; L[sel] = L[j]; L[j] = x; sel = j; t = 'Пункт пересунуто. '; }
+    tidy(L); const N = numb(L); chg = L.filter((x, i) => was[x.id] !== N[i]).map(x => x.id); acts++; draw(); panel(); const w = wrong(), z = { tab: tab, acts: acts, bad: w, N: N, same: tab === 'mod' && same() };
+    F.say(tab === 'mod' ? (z.same ? '<b>Точно за зразком.</b> Жодного номера набирати не довелося.' : t + 'Номери програма перерахувала сама.') : t + (chg.length ? 'Програма перерахувала сама. ' : 'Інші номери не змінилися. ') + (w ? 'У ручному <b>' + w + ' ' + pl(w, 'хибний номер', 'хибні номери', 'хибних номерів') + '</b>: кожен довелося б виправляти.' : 'У ручному поки все правильно.')); F.goal.check(z);
+  }
+  /* передбачення */
+  const DO = { del: (L, i) => { L.splice(i, 1); }, ins: (L, i) => { L.splice(i + 1, 0, it('Новий пункт', L[i].l)); }, tab: (L, i) => { L[i].l++; }, up: (L, i) => { L[i].l--; } };
+  function ask() {
+    let z = null; R.till(() => {
+      const tr = R.of(TREE), A = tr.a.map(x => it(x[0], x[1])), op = R.of(['del', 'ins', 'tab', 'up']), i = R.int(0, 6), j = R.int(1, 7), n0 = numb(A), B = A.map(x => Object.assign({}, x)), a = A[i], b = A[j]; z = null; if (j < i || (j === i && op === 'del') || (j === i && op === 'ins') || op === quiz.last) return null;
+      if (op === 'tab' && (!i || a.l > 1 || a.l > A[i - 1].l || (A[i + 1] && A[i + 1].l > a.l))) return null; if (op === 'up' && (!a.l || (A[i + 1] && A[i + 1].l > a.l))) return null; DO[op](B, i); if (tidy(B)) return null;
+      const n1 = numb(B)[B.findIndex(x => x.id === b.id)]; if (n1 === n0[j]) return null; const other = R.some(numb(B).concat(n0).filter((x, k, all) => x !== n1 && x !== n0[j] && all.indexOf(x) === k && x.length === n1.length), 2); if (other.length < 2) return null;
+      z = { tr: tr, A: A, B: B, op: op, a: a, b: b, n1: n1, n0: n0[j], o: other }; return z;
+    }, x => !!x);
+    quiz.last = z.op; quiz.a = 0; quiz.z = z; quiz.o = [z.n1, z.n0].concat(z.o).sort((a, b) => (a < b ? -1 : 1)); quiz.ok = quiz.o.indexOf(z.n1); const q = x => '«' + U.esc(x.t) + '»'; v.qt = z.tr.t;
+    quiz.t = { del: 'Пункт ' + q(z.a) + ' видалять.', ins: 'Після ' + q(z.a) + ' вставлять новий пункт такого самого рівня.', tab: 'Для ' + q(z.a) + ' натиснуть <kbd>Tab</kbd>.', up: 'Для ' + q(z.a) + ' натиснуть <kbd>Shift+Tab</kbd>.' }[z.op] + ' Який номер матиме ' + q(z.b) + '?';
+    L = z.A; sel = L.indexOf(z.b); chg = []; draw(); panel(); F.say('Tab опускає пункт на рівень нижче, Shift+Tab піднімає.');
+  }
+  K.press(pan, '[data-an]', b => {
+    if (quiz.a) return; quiz.a = +b.dataset.an + 1; const z = quiz.z, ok = quiz.a - 1 === quiz.ok, n0 = numb(z.A), was = {}; z.A.forEach((x, i) => { was[x.id] = n0[i]; }); quiz.run = ok ? quiz.run + 1 : 0; L = z.B; const N = numb(L); chg = L.filter((x, i) => was[x.id] !== N[i]).map(x => x.id); sel = L.findIndex(x => x.id === z.b.id); draw(); panel();
+    F.say((ok ? '<b class="t">Правильно.</b> ' : '<b class="f">Ні.</b> ') + 'Був ' + cut(z.n0) + ', став ' + cut(z.n1) + '. Позначено всі номери, які змінила програма.'); F.goal.check({ run: quiz.run }); const n = pan.querySelector('[data-b=next]'); if (n) n.focus({ preventScroll: true });
+  });
+  function open() {
+    acts = 0; chg = []; sel = 1; hold = false; undo.hidden = tab === 'gue'; if (tab === 'gue') { ask(); return; } L = v[tab]; draw(); panel();
+    F.say(tab === 'cmp' ? 'Виберіть пункт і змініть список. Обидва змінюються однаково, а номери поводяться по-різному.' : 'Номери ставить програма. Вам лишаються порядок і рівні.');
+  }
+  U.goals(F, 'punkty', () => { F.goal.set(vary()); open(); }).set(first);
+  K.press(pan, '[data-op]', b => act(b.dataset.op)); K.press(box, '[data-ls] li', b => { if (tab === 'gue') return; sel = +b.dataset.i; hold = true; draw(); panel(); box.querySelector('.aut ol').focus({ preventScroll: true }); });
+  box.addEventListener('focusout', () => { setTimeout(() => { if (!box.contains(document.activeElement)) hold = false; }, 0); });
+  box.addEventListener('keydown', e => { // після клацання по пункту Tab працює, як у текстовому редакторі; Esc повертає звичайний перехід
+    if (tab === 'gue') return; if (e.key === 'Escape' && hold) { hold = false; e.stopPropagation(); F.say('Tab знову переходить між кнопками сторінки.'); return; }
+    const go = o => { e.preventDefault(); act(o); box.querySelector('.aut ol').focus({ preventScroll: true }); };
+    if (e.key === 'Tab' && hold) { go(e.shiftKey ? 'up' : 'tab'); return; } if (e.key === 'Enter') { go('ins'); return; } if (e.key === 'Delete') { go('del'); return; }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); if (e.altKey) { go(e.key === 'ArrowUp' ? 'mu' : 'md'); return; } sel = Math.max(0, Math.min(L.length - 1, sel + (e.key === 'ArrowUp' ? -1 : 1))); hold = true; draw(); panel(); box.querySelector('.aut ol').focus({ preventScroll: true }); }
+  });
+  const undo = K.bar(F, K.btn('undo', 'Повернути як було', 'ghost'));
+  K.on(F, { next: ask, undo: () => { if (tab === 'gue') return; v[tab] = v.keep[tab].map(x => Object.assign({}, x)); open(); F.say('Список знову такий, як на початку.'); } });
+  F.main = () => box.getBoundingClientRect(); F.tab('cmp'); open(); F.V = () => ({ L: L.map(x => ({ id: x.id, t: x.t, l: x.l, n: x.n })), N: numb(L), sel: sel, acts: acts, bad: wrong(), want: want(), ok: quiz.ok, o: quiz.o, run: quiz.run }); return F;
+}
+
+Object.assign(M, { punkty: punkty });
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
+
+/* ---------- Наочно, 6 клас: полагодіть комп'ютер (за ознаками знайти деталь) ---------- */
+(function (U, R, M, K) {
+'use strict';
+const T = K.T;
+const PT = { psu: ['Блок живлення', 'Дає струм усім деталям.'], cool: ['Кулер', 'Охолоджує процесор.'], ram: ['Оперативна пам’ять (ОЗП)', 'Тримає програми й дані, доки комп’ютер працює.'], gpu: ['Відеокарта', 'Готує зображення для монітора.'], disk: ['Накопичувач', 'Зберігає систему, програми й файли.'] }, IDS = Object.keys(PT);
+/* чого бракує першим, те й видно: без струму решту ознак просто не помітити */
+const out = b => (b.psu ? 'dead' : b.ram ? 'beep' : b.gpu ? 'dark' : b.disk ? 'none' : b.cool ? 'hot' : 'ok'), OF = { dead: 'psu', beep: 'ram', dark: 'gpu', none: 'disk', hot: 'cool' };
+function film(b) {
+  const o = out(b), f = (ms, x) => ({ ms: ms, s: Object.assign({ led: 1, fan: b.cool ? 2 : 1, scr: 'ns', snd: '', hot: 0 }, x) });
+  if (o === 'dead') return [f(400, { led: 0, fan: 0 })]; if (o === 'beep') return [f(900, {}), f(300, { snd: 'beep' })]; if (o === 'dark') return [f(1500, {}), f(300, { snd: b.disk ? '' : 'mel' })];
+  if (o === 'none') return [f(1500, { scr: 'boot' }), f(300, { scr: 'msg' })]; if (o === 'hot') return [f(1300, { scr: 'boot' }), f(1100, { scr: 'desk', snd: 'mel' }), f(2400, { scr: 'desk', heat: 1 }), f(300, { led: 0, fan: 0, hot: 1, off: 1 })];
+  return [f(1300, { scr: 'boot' }), f(300, { scr: 'desk', snd: 'mel' })];
+}
+const LAB = { dead: 'Без блока живлення струм не дійшов до жодної деталі.', beep: 'Без оперативної пам’яті робота не починається, і плата подає сигнали.', dark: 'Система запустилася, бо чути мелодію, але зображення готувати нікому.', none: 'Деталі працюють, а системи немає: вона зберігалася на накопичувачі.', hot: 'Процесор перегрівся, і комп’ютер вимкнувся сам, щоб не зіпсуватися.', ok: 'Усе на місці: система завантажилася.' };
+const ASK = { dead: 'не подав жодних ознак життя', beep: 'запищав, а екран лишився чорним', dark: 'зіграв мелодію запуску, але без зображення', none: 'увімкнувся, та не знайшов системи', hot: 'трохи попрацював і вимкнувся від перегріву' };
+const OWN = [
+  ['psu', 'Натискаю кнопку, а у відповідь тиша. Жоден вогник не світиться.'], ['psu', 'Учора працював, а сьогодні ні світла, ні шуму. Розетка справна.'],
+  ['ram', 'Вентилятори гудуть, екран чорний, і щось пищить.'], ['ram', 'Після вмикання чути короткі сигнали, а на екрані нічого.'],
+  ['gpu', 'Чую мелодію запуску, а екран чорний. Інший монітор теж чорний.'], ['gpu', 'Музика грає, клавіші працюють, а зображення немає.'],
+  ['disk', 'Пише, що систему не знайдено.'], ['disk', 'Замість робочого столу напис: немає з чого завантажитися.'],
+  ['cool', 'Перші хвилини все добре, а потім корпус гарячий, і він вимикається.'], ['cool', 'Вимикається посеред гри. Якщо охолоне, знову вмикається.'],
+  ['ok', 'Посеред роботи зникло світло. Незбережений твір пропав, решта файлів на місці.'], ['ok', 'Екран чорний, а кабель монітора лежить на підлозі.']
+];
+const OWHY = { psu: 'Немає жодних ознак, отже, немає струму.', ram: 'Сигнали й чорний екран: робота навіть не почалася без оперативної пам’яті.', gpu: 'Система працює, бо є звук. Бракує лише зображення.', disk: 'Комп’ютер шукає систему на накопичувачі й не знаходить.', cool: 'Спершу працює, а коли нагріється, вимикається: не охолоджується процесор.' };
+
+function remont(host) {
+  let tab = 'lab', v, bad, neu, sel = 'psu', st = null, on = false, end = false, heat = 0, pc = 0, rep = 0, nar = false, S, quiz;
+  const F = U.frame(host, { title: 'Полагодьте комп’ютер', cls: 'nv-duo nv-rem', lead: 'Кожна деталь виказує себе: вогником, звуком чи екраном.', tabs: [['lab', 'Дослід'], ['fix', 'Ремонт'], ['own', 'Зі слів власника']], onTab: x => { tab = x; open(); } }), A = K.moves(F);
+  function vary() {
+    const two = R.of([['psu', 'ram'], ['psu', 'gpu'], ['psu', 'disk'], ['psu', 'cool'], ['ram', 'gpu'], ['ram', 'disk'], ['ram', 'cool'], ['gpu', 'cool']]); v = { lab: R.of(Object.keys(ASK)), one: R.of(IDS), two: two }; quiz = { run: 0, last: '', a: '' }; pc = 0; rep = 0;
+    return { goals: [{ k: 'lab', p: v.lab, t: 'Дослід: вийміть <b>одну</b> деталь так, щоб комп’ютер ' + ASK[v.lab], ok: z => z.tab === 'lab' && z.end && z.out === v.lab && z.n === 1 },
+      { k: 'one', p: v.one, t: 'Комп’ютер 1: полагодьте за <b>одну</b> заміну', ok: z => z.tab === 'fix' && z.pc === 0 && z.end && z.out === 'ok' && z.rep === 1 },
+      { k: 'two', p: two, t: 'Комп’ютер 2: зламано дві деталі. Полагодьте за <b>дві</b> заміни', ok: z => z.tab === 'fix' && z.pc === 1 && z.end && z.out === 'ok' && z.rep === 2 },
+      { k: 'own', t: 'Назвіть винну деталь зі слів власника <b>тричі поспіль</b>', ok: z => z.run >= 3 }] };
+  }
+  F.body.innerHTML = '<div class="nv-pan"></div>'; const pan = F.body.querySelector('.nv-pan'), first = vary(); bad = {}; neu = {};
+  /* малюнок */
+  const fan = (x, y, r, go) => '<circle class="sc" cx="' + x + '" cy="' + y + '" r="' + r + '"/><g class="fnb' + (go ? ' spin' : '') + '" style="transform-origin:' + x + 'px ' + y + 'px">' + [0, 72, 144, 216, 288].map(a => '<path d="M' + x + ' ' + y + 'q' + r * 0.7 + ' ' + -r * 0.62 + ' ' + r * 0.18 + ' ' + -r * 0.84 + 'q' + -r * 0.42 + ' ' + r * 0.3 + ' ' + -r * 0.18 + ' ' + r * 0.84 + 'Z" transform="rotate(' + a + ' ' + x + ' ' + y + ')"/>').join('') + '</g><circle class="dt" cx="' + x + '" cy="' + y + '" r="' + r * 0.16 + '"/>';
+  const DRAWP = {
+    psu: s => '<rect x="20" y="20" width="150" height="70" rx="4"/>' + fan(51, 55, 23, s.fan) + '<path class="nf" d="M85 74H148M85 82H148"/>' + T(84, 44, 'блок', 'pl', 'start') + T(84, 62, 'живлення', 'pl', 'start'),
+    cool: s => '<rect x="36" y="116" width="92" height="88" rx="6"/>' + fan(82, 160, 38, s.fan === 1) + T(82, 221, 'кулер', 'pl', 'middle'),
+    ram: () => [148, 168].map(x => '<rect x="' + x + '" y="114" width="13" height="92" rx="2"/><path class="dt" d="M' + (x + 3) + ' 122h7v14h-7ZM' + (x + 3) + ' 142h7v14h-7ZM' + (x + 3) + ' 162h7v14h-7ZM' + (x + 3) + ' 182h7v14h-7Z"/>').join('') + T(165, 221, 'ОЗП', 'pl', 'middle'),
+    gpu: s => '<path d="M30 234H216V276H30Z"/><path class="yl" d="M52 276H150V283H52Z"/>' + fan(56, 255, 16, s.fan) + T(84, 260, 'відеокарта', 'pl', 'start'),
+    disk: () => '<rect x="242" y="116" width="58" height="82" rx="5"/><circle class="sc" cx="271" cy="150" r="20"/><circle class="dt" cx="271" cy="150" r="4"/><path class="nf" d="M285 170L275 154M252 188H290"/>' + T(270, 216, 'накопичувач', 'pl sm', 'middle')
+  }, SLOT = { psu: [20, 20, 150, 70], cool: [36, 116, 92, 88], ram: [146, 112, 37, 96], gpu: [30, 234, 186, 48], disk: [242, 116, 58, 82] };
+  function casep(s) {
+    return '<rect class="cs" x="6" y="6" width="310" height="322" rx="11"/><rect class="mbd" x="20" y="102" width="204" height="214" rx="5"/>' + T(30, 306, 'материнська плата', 'ml', 'start') + '<path class="wr0" d="M170 56C206 56 204 84 206 102M170 70C254 70 270 82 270 116"/><circle class="pw" cx="286" cy="36" r="14"/><path class="pwi" d="M286 27V36M280 31.500a8 8 0 1 0 12 0"/><circle class="led' + (s.led ? ' on' : '') + '" cx="286" cy="66" r="5.500"/>' +
+      IDS.map(k => { const b = SLOT[k], gone = tab === 'lab' && bad[k], hot = quiz.a && tab === 'own' && k === quiz.q[0]; return '<g class="prt' + (k === sel && tab !== 'own' ? ' on' : '') + (gone ? ' gone' : '') + (hot ? ' hot' : '') + '" data-pt="' + k + '">' + (gone ? '<rect class="slt" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" rx="5"/>' : '<g class="dev">' + DRAWP[k](s) + '</g>') + (neu[k] ? '<g transform="translate(' + (b[0] + b[2] - 6) + ' ' + (b[1] + 4) + ')"><rect class="nwt" x="-20" y="-11" width="40" height="20" rx="4"/>' + T(0, 4, 'нова', 'nwx', 'middle') + '</g>' : '') + '<rect class="ov" x="' + (b[0] - 4) + '" y="' + (b[1] - 4) + '" width="' + (b[2] + 8) + '" height="' + (b[3] + 8) + '" rx="8"/></g>'; }).join('');
+  }
+  const SCR = { off: '', ns: T(100, 66, 'Немає сигналу', 'st0', 'middle'), boot: '<circle class="ld0" cx="100" cy="58" r="15"/>' + T(100, 102, 'Завантаження', 'st0', 'middle'), msg: T(14, 34, 'Систему', 'st1', 'start') + T(14, 56, 'не знайдено', 'st1', 'start') + '<path class="cur0" d="M14 74h10"/>', desk: '<path class="wp" d="M0 0H200V124H0Z"/><path class="hl" d="M0 124V84Q50 50 100 80T200 70V124Z"/><circle class="sn" cx="152" cy="34" r="13"/>' + [0, 1, 2].map(i => '<rect class="ic0" x="12" y="' + (12 + i * 26) + '" width="18" height="18" rx="4"/>').join('') };
+  function mon(x, y, k, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')"><path class="cs" d="M84 134H116V152H138V159H62V152H84Z"/><rect class="cs" x="-8" y="-8" width="216" height="142" rx="8"/><svg x="0" y="0" width="200" height="124" viewBox="0 0 200 124"><rect class="blk" width="200" height="124"/>' + SCR[s.scr] + '</svg></g>'; }
+  const snd = (x, y, s) => (s.snd ? '<g transform="translate(' + x + ' ' + y + ')"><path class="spk0" d="M-12-5H-5L4-13V13L-5 5H-12Z"/><path class="wv" d="M10-7Q15 0 10 7M16-12Q24 0 16 12"/></g>' + T(x + 34, y + 6, s.snd === 'beep' ? 'пік-пік-пік' : nar ? 'мелодія' : 'мелодія запуску', s.snd === 'beep' ? 'bp' : 'ml2', 'start') : '');
+  const thr = (x, y, w, s) => (s.heat || s.hot ? '<rect class="thb" x="' + x + '" y="' + y + '" width="' + w + '" height="14" rx="7"/><rect class="thf" x="' + x + '" y="' + y + '" width="' + (w * Math.max(0.12, s.hot ? 1 : heat)).toFixed(1) + '" height="14" rx="7"/>' + T(x, y + 33, s.hot ? (nar ? '5 хвилин: перегрів' : 'Минуло 5 хвилин: перегрів') : 'Процесор гріється', 'ml2', 'start') : '');
+  const now = () => st || { led: 0, fan: 0, scr: 'off', snd: '', hot: 0 };
+  function scene() { const s = now(); return nar ? '<g transform="translate(3 116)">' + casep(s) + '</g>' + mon(16, 11, 0.6, s) + snd(176, 30, s) + thr(166, 58, 152, s) : casep(s) + mon(344, 20, 1, s) + snd(352, 214, s) + thr(340, 246, 208, s); }
+  S = K.stage(F, { W: [560, 334], N: [328, 450], label: 'Відкритий системний блок і монітор', svg: n => { nar = n; return scene(); }, paint: () => {} }); F.body.insertBefore(S.box, pan);
+  const draw = () => { S.q('svg').innerHTML = scene(); S.box.classList.toggle('pk', tab !== 'own'); };
+  const bar = K.bar(F, '');
+  function ctl() { const had = bar.contains(document.activeElement); bar.hidden = tab === 'own'; bar.innerHTML = K.btn('pow', on ? 'Вимкнути' : 'Увімкнути', on ? '' : 'go') + (tab === 'fix' && rep ? K.btn('undo', 'Повернути як було', 'ghost') : tab === 'lab' && IDS.some(k => bad[k]) ? K.btn('undo', 'Поставити все назад', 'ghost') : ''); if (had) bar.querySelector('button').focus({ preventScroll: true }); }
+  const SG = () => { const s = now(), q = !st; return [['Вогник', q ? '' : s.off || !s.led ? 'не світиться' : 'світиться'], ['Вентилятори', q ? '' : s.fan === 1 ? 'крутяться' : s.fan === 2 || (s.off && bad.cool) ? 'кулер стоїть' : 'стоять'], ['Екран', q ? '' : s.off ? 'працював і згас' : { ns: 'немає сигналу', boot: 'завантаження', msg: '«Систему не знайдено»', desk: 'робочий стіл' }[s.scr]], ['Звук', q ? '' : s.snd === 'beep' ? 'пищить' : s.snd === 'mel' ? 'мелодія запуску' : 'тиша']]; };
+  function panel() {
+    K.keep(pan, 'k', () => {
+      if (tab === 'own') { pan.innerHTML = '<p class="nv-hand own">«' + quiz.q[1] + '»</p><p class="nv-qst">Що перевірити насамперед?</p><div class="nv-knd nv-kn3 eq4">' + IDS.concat(['ok']).map(k => '<button type="button" data-an="' + k + '" data-k="a' + k + '" class="' + (quiz.a ? (k === quiz.q[0] ? 'ok' : k === quiz.a ? 'no' : '') : '') + '"' + (quiz.a ? ' disabled' : '') + '>' + (k === 'ok' ? 'Деталі справні' : k === 'ram' ? 'Оперативна пам’ять' : PT[k][0]) + '</button>').join('') + '</div>' + (quiz.a ? '<div class="nv-row">' + K.btn('next', 'Далі', 'go') + '<span class="nv-hand">' + (quiz.run ? 'поспіль: ' + quiz.run : '') + '</span></div>' : ''); return; }
+      const p = PT[sel]; pan.innerHTML = (tab === 'fix' ? '<div class="nv-sgm" role="group" aria-label="Який комп’ютер">' + [0, 1].map(i => '<button type="button" data-pc="' + i + '" data-k="pc' + i + '" aria-pressed="' + (pc === i) + '">Комп’ютер ' + (i + 1) + '</button>').join('') + '</div>' : '') + '<dl class="sgn">' + SG().map(x => '<div><dt>' + x[0] + '</dt><dd>' + (x[1] || '<i></i>') + '</dd></div>').join('') + '</dl><div class="prc"><h4>' + p[0] + '</h4><p>' + p[1] + '</p>' + K.btn('do', tab === 'lab' ? (bad[sel] ? 'Поставити назад' : 'Вийняти') : 'Замінити новою').replace('<button', '<button data-k="do"') + (tab === 'fix' ? '<span class="rpn">Замін: <b>' + rep + '</b></span>' : '') + '</div>';
+    });
+  }
+  const count = () => IDS.filter(k => bad[k]).length;
+  function off() { A.drop(); on = false; end = false; st = null; heat = 0; }
+  function power(then) {
+    if (on) { off(); draw(); ctl(); panel(); F.say('Комп’ютер вимкнено. Тепер деталі можна чіпати.'); return; } off(); on = true; const L = film(bad), all = L.reduce((a, x) => a + x.ms, 0); let was = -1; ctl(); if (!then) F.say('Дивіться й слухайте: вогник, вентилятори, екран, звук.');
+    A.run(all, k => { let t = k * all, i = 0; while (i < L.length - 1 && t >= L[i].ms) t -= L[i++].ms; heat = L[i].s.heat ? t / L[i].ms : L[i].s.hot ? 1 : 0; st = L[i].s; if (i !== was) { was = i; draw(); panel(); } else if (st.heat) { const f = S.q('.thf'); if (f) f.setAttribute('width', ((nar ? 152 : 208) * Math.max(0.12, heat)).toFixed(1)); } }, () => { st = L[L.length - 1].s; draw(); end = true; if (st.off) on = false; ctl(); panel(); if (then) then(); else result(); });
+  }
+  function result() {
+    const o = out(bad), n = count(); if (tab === 'lab') F.say(n > 1 && o !== 'ok' ? LAB[o] + ' Бракує ще деталей: їхніх ознак поки не видно.' : LAB[o]);
+    else if (o !== 'ok') F.say((rep ? 'Ще не полагоджено. ' : '') + { dead: 'Жодних ознак життя. Яка деталь дає струм?', beep: 'Струм є, але робота не почалася. Чого бракує одразу після вмикання?', dark: 'Система працює, адже чути мелодію. Не видно лише зображення.', none: 'Екран працює й навіть пояснює, чого шукає комп’ютер.', hot: 'Спершу все працювало, а вимкнулося, коли нагрілося.' }[o]);
+    else { const need = pc ? 2 : 1; F.say(rep === need ? '<b>Полагоджено.</b> Зайвих замін немає.' : 'Працює, але замін ' + rep + ', а зламано ' + (need === 1 ? 'одну деталь' : 'дві деталі') + '. Поверніть як було й міняйте лише винні.'); }
+    F.goal.check({ tab: tab, end: end, out: o, n: n, pc: pc, rep: rep, run: quiz.run });
+  }
+  function act() {
+    const was = on; off(); if (tab === 'lab') { bad[sel] = !bad[sel]; F.say((was ? 'Живлення вимкнено. ' : '') + (bad[sel] ? 'Деталь вийнято: ' : 'Деталь на місці: ') + PT[sel][0].toLowerCase() + '. Увімкніть і погляньте.'); }
+    else { bad[sel] = false; neu[sel] = true; rep++; F.say((was ? 'Живлення вимкнено, деталь замінено. ' : 'Деталь замінено. ') + 'Увімкніть і перевірте, чи змінилися ознаки.'); } draw(); ctl(); panel();
+  }
+  function load() { bad = {}; neu = {}; rep = 0; off(); if (tab === 'fix') (pc ? v.two : [v.one]).forEach(k => { bad[k] = true; }); draw(); ctl(); panel(); }
+  function open() { sel = 'psu'; F.root.classList.toggle('ows', tab === 'own'); if (tab === 'own') { ask(); return; } load(); F.say(tab === 'lab' ? 'Комп’ютер справний. Вийміть деталь, увімкніть і погляньте, що зміниться.' : pc ? 'Тут зламано дві деталі. Другу видно лише тоді, коли замінено першу.' : 'Тут зламано одну деталь. Спершу увімкніть і зберіть ознаки.'); }
+  function ask() { const q = R.till(() => R.of(OWN), q => q[1] !== quiz.last && q[0] !== quiz.lp); quiz.last = q[1]; quiz.lp = q[0]; quiz.q = q; quiz.a = ''; bad = {}; neu = {}; off(); draw(); ctl(); panel(); F.say('Згадайте ознаки з досліду.'); }
+  U.goals(F, 'remont', () => { F.goal.set(vary()); open(); }).set(first);
+  K.on(F, { pow: () => power(), do: act, undo: () => { load(); F.say(tab === 'lab' ? 'Усі деталі знову на місці.' : 'Комп’ютер знову зламаний, як на початку.'); }, next: ask });
+  K.press(pan, '[data-pc]', b => { pc = +b.dataset.pc; open(); });
+  K.press(pan, '[data-an]', b => { if (quiz.a) return; quiz.a = b.dataset.an; const w = quiz.q[0], ok = quiz.a === w; quiz.run = ok ? quiz.run + 1 : 0; const i = OWN.indexOf(quiz.q); F.goal.check({ run: quiz.run }); panel(); F.say((ok ? '<b class="t">Правильно.</b> ' : '<b class="f">Ні.</b> ') + (w === 'ok' ? (i === OWN.length - 1 ? 'Спершу перевіряють кабелі: деталі тут ні до чого.' : 'Без струму оперативна пам’ять завжди очищується. Тому файли зберігають на накопичувач.') : OWHY[w])); const n = pan.querySelector('[data-b=next]'); if (n) n.focus({ preventScroll: true }); if (w !== 'ok') { bad[w] = true; on = false; power(() => {}); } });
+  S.box.addEventListener('click', e => { const g = e.target.closest('[data-pt]'); if (!g || tab === 'own') { if (e.target.closest('.pw,.pwi') && tab !== 'own') power(); return; } sel = g.dataset.pt; draw(); panel(); });
+  S.box.tabIndex = 0; S.box.setAttribute('role', 'group'); S.box.setAttribute('aria-label', 'Системний блок: стрілки вибирають деталь'); S.box.addEventListener('keydown', e => { if (tab === 'own') return; const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); sel = IDS[(IDS.indexOf(sel) + d + IDS.length) % IDS.length]; draw(); panel(); F.say(PT[sel][0] + '. ' + PT[sel][1]); });
+  F.main = () => S.box.getBoundingClientRect(); F.tab('lab'); open(); F.V = () => ({ tab: tab, sel: sel, bad: IDS.filter(k => bad[k]), out: out(bad), on: on, end: end, rep: rep, pc: pc, q: quiz.q && quiz.q[0], run: quiz.run, of: OF }); return F;
+}
+
+Object.assign(M, { remont: remont });
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
+
 /* ---------- Наочно: добірка моделей, місця в темах і кнопка «Покроково» ----------
    Щоб показати модель на початку конспекту іншої теми, додайте рядок у TOP. Тема може мати й дві моделі: тоді над ними буде перемикач. */
 window.NAOCHNO = (function (U, M, G, K) {
@@ -92041,6 +92546,10 @@ const LIST = [
   { id: 'formaty', t: 'Що втратить малюнок', d: 'Збережіть у JPEG, PNG і GIF та погляньте крізь лупу, що зникло.', g: [6] },
   { id: 'dvifihury', t: 'Фігура з двох фігур', d: 'Місяць, кільце чи листок: складіть їх сумою, різницею й перетином.', g: [6] },
   { id: 'poiava', t: 'Хто з’явиться першим', d: 'Налаштуйте ефекти на слайді й погляньте на смузі часу, що за чим.', g: [6] },
+  { id: 'punkty', t: 'Пункти й підпункти', d: 'Чому набрані вручну номери збиваються, а автоматичні ні.', g: [6] },
+  { id: 'dokument', t: 'Документ на чужому комп’ютері', d: 'Де з’їде текст, а де все лишиться на місці: DOCX, ODT, PDF, TXT, RTF.', g: [6] },
+  { id: 'remont', t: 'Полагодьте комп’ютер', d: 'Не вмикається, пищить чи показує чорний екран? Знайдіть винну деталь.', g: [6] },
+  { id: 'dim', t: 'Розумний дім', d: 'Задайте правила для датчиків і подивіться, як дім проживе за ними день.', g: [6] },
   { id: 'rastr', t: 'Малюнок під лупою', d: 'Пікселі та вузли: дві різні будови малюнка.', g: [6, 7] },
   { id: 'python', t: 'Програма крок за кроком', d: 'Python: що змінює кожен рядок. Тут же можна написати свою програму.', g: [6, 7, 8, 9, 10, 11] },
   { id: 'formuly', t: 'Формула, яку копіюють', d: 'Як змінюються адреси клітинок і навіщо потрібен знак $.', g: [6, 7, 8] },
@@ -92101,6 +92610,10 @@ const DRAW = (() => {
     formaty: '<path class="p" d="M22 24H86L104 42V124H22Z"/><path class="k" d="M86 24V42H104"/><path class="yf" d="M63 54l8 17 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2z"/>' + [0, 1, 2, 3].map(r => [0, 1, 2, 3].map(c => ((r + c) % 3 ? '<rect class="' + (r * c % 2 ? 'm2' : 'yf') + '" x="' + (146 + c * 18) + '" y="' + (44 + r * 18) + '" width="18" height="18"/>' : '')).join('')).join('') + '<circle class="r" cx="182" cy="80" r="50"/><path class="r" d="M217 115l16 18M112 78H128M122 71l8 7-8 7"/>',
     dvifihury: '<path class="yf" d="M91.800 33.500A46 46 0 1 0 91.800 116.500 42 42 0 0 1 91.800 33.500Z"/><path class="k" d="M91.800 33.500A46 46 0 1 0 91.800 116.500 42 42 0 0 1 91.800 33.500Z"/><path class="dsh" d="M91.800 33.500A42 42 0 0 1 91.800 116.500"/><path class="m2" d="M193 34L223 74H208V112H178V74H163Z"/><path class="k" d="M193 34L223 74H208V112H178V74H163Z"/><path class="r" d="M178 74H208"/>',
     poiava: '<rect class="p" x="22" y="16" width="136" height="78"/><path class="bld" d="M36 32H116"/><rect class="yf" x="36" y="46" width="46" height="34"/><rect class="k" x="36" y="46" width="46" height="34"/><path class="k" d="M96 58H142M96 70H128"/><rect class="p" x="182" y="30" width="32" height="50" rx="16"/><path class="k" d="M182 52H214M198 30V52"/><path class="thin" d="M22 110H222M22 126H222"/><rect class="m" x="24" y="104" width="62" height="12" rx="3"/><rect class="m2" x="86" y="120" width="84" height="12" rx="3"/><path class="r" d="M86 98V138"/>',
+    punkty: [18, 128].map((x, i) => '<rect class="p" x="' + x + '" y="16" width="94" height="118" rx="3"/>' + (i ? ['1.', '2.', '2.1.', '3.'] : ['1.', '2.', '2.', '3.']).map((s, r) => tx(x + 8 + (i && r === 2 ? 10 : 0), 43 + r * 26, s, !i && r > 1 ? 'tr' : 't', 'start') + '<path class="k" d="M' + (x + (i && r === 2 ? 56 : 36)) + ' ' + (37 + r * 26) + 'H' + (x + [82, 74, 84, 78][r]) + '"/>').join('')).join('') + '<path class="r" d="M22 89H48M22 115H48"/>',
+    dokument: '<path class="p" d="M20 14H106V136H20Z"/><path class="bld" d="M30 30H82"/><rect class="yf" x="68" y="42" width="29" height="22"/><path class="k" d="M30 47H60M30 59H60M30 74H96M30 86H88"/><path class="k thin" d="M30 100H96V124H30ZM30 112H96M63 100V124"/><path class="p" d="M134 14H220V136H134Z"/><path class="bld" d="M144 30H210M144 40H172"/><path class="k" d="M144 56H208M144 68H200M144 80H190"/><rect class="yf" x="144" y="92" width="29" height="22"/><path class="r" d="M140 88H178V118H140Z"/><path class="k thin" d="M144 126H226"/>',
+    remont: '<rect class="p" x="26" y="16" width="104" height="118" rx="5"/><rect class="p" x="36" y="26" width="46" height="26"/><circle class="k" cx="50" cy="39" r="9"/><rect class="m2" x="36" y="62" width="72" height="62" rx="3"/><circle class="p" cx="60" cy="82" r="14"/><path class="k" d="M60 70V94M48 82H72"/><path class="yf" d="M42 104H100V116H42Z"/><path class="k" d="M42 104H100V116H42Z"/><rect class="r" x="84" y="66" width="18" height="32" rx="2"/><path class="k" d="M90 70V94M96 70V94"/><rect class="p" x="150" y="26" width="76" height="56" rx="4"/><path class="k" d="M188 82V98M170 99H206"/>' + tx(188, 63, '?', 'tr') + '<path class="r" d="M150 118l12-8v18l-12-6zM172 112q6 7 0 14M181 107q10 12 0 24"/>',
+    dim: '<path class="p" d="M62 54V108H178V54"/><path class="rf0" d="M50 56L120 18L190 56Z"/><path class="k" d="M50 56L120 18L190 56ZM120 56V108"/><rect class="yf" x="76" y="66" width="30" height="28"/><path class="k" d="M76 66H106V94H76ZM91 66V94M76 80H106"/><path class="k" d="M150 60v8M142 76h16l-4-8h-8Z"/><path class="r" d="M134 84q16 14 32 0M140 93q10 8 20 0"/><path class="m" d="M208 20a11 11 0 1 0 9 17a10 10 0 0 1-9-17Z"/>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => '<rect class="' + ([1, 8, 9].indexOf(i) >= 0 ? 'fb' : 'p') + '" x="' + (24 + i * 16) + '" y="120" width="13" height="16" rx="2"/>').join(''),
     python: '<rect class="m" x="14" y="64" width="112" height="25"/><path class="r" d="M14 65V88"/><path class="k" d="M28 28H92M28 52H108M44 76H112M44 100H94M28 124H78"/>' + tx(150, 87, '3') + '<path class="r th" d="M138 84L164 73"/><rect class="rb" x="174" y="54" width="52" height="44" rx="7"/>' + tx(200, 87, '10', 'tr'),
     olivets: '<path class="k" d="M' + hex.slice(0, 5).map(p => p.join(' ')).join('L') + '"/><path class="r" d="M' + hex[4].join(' ') + 'L' + (hex[4][0] - 12) + ' ' + (hex[4][1] - 20.8) + '"/><g transform="translate(' + (hex[4][0] - 12) + ' ' + (hex[4][1] - 20.8) + ') rotate(152)">' + U.pencil(0) + '</g>',
     merezha: '<path class="k dotd" d="M48 76H84"/><path class="k" d="M146 76H184"/><path class="r" d="M146 76H162"/>' + dev('tab', 30, 76) + dev('rou', 115, 76) + dev('srv', 208, 76) + '<g class="pk" transform="translate(163 76) scale(.8)"><rect x="-17" y="-12" width="34" height="24" rx="3"/><path d="M-16-10L0 3L16-10"/></g>',
@@ -92113,7 +92626,7 @@ const DRAW = (() => {
   };
 })();
 // лівий край малюнка збігається з лівим краєм підпису
-const LEFT = { poiava: 20, dvifihury: 24, formaty: 20, shary: 20, korobky: 14, zhabka: 6, kylymok: 10, potiahy: 10, obmanka: 28, kasa: 28, strilky: 28, adresa: 28, kabinet: 18, procesy: 14, prystroi: 24, faily: 16, poshuk: 14, chat: 16, parol: 18, slaid: 11, znaky: 10, zrazok: 20, obtikannia: 20, zalyvka: 54, labirynt: 18, koordynaty: 20, strichka: 12, python: 12, olivets: 45, merezha: 9, kompiuter: 14, rastr: 66, formuly: 28, bity: 20, kolir: 24, sortuvannia: 20 };
+const LEFT = { dim: 22, remont: 24, dokument: 20, punkty: 18, poiava: 20, dvifihury: 24, formaty: 20, shary: 20, korobky: 14, zhabka: 6, kylymok: 10, potiahy: 10, obmanka: 28, kasa: 28, strilky: 28, adresa: 28, kabinet: 18, procesy: 14, prystroi: 24, faily: 16, poshuk: 14, chat: 16, parol: 18, slaid: 11, znaky: 10, zrazok: 20, obtikannia: 20, zalyvka: 54, labirynt: 18, koordynaty: 20, strichka: 12, python: 12, olivets: 45, merezha: 9, kompiuter: 14, rastr: 66, formuly: 28, bity: 20, kolir: 24, sortuvannia: 20 };
 const pic = id => '<svg viewBox="' + LEFT[id] + ' 0 240 150" aria-hidden="true">' + DRAW[id] + '</svg>';
 const klasy = g => { const run = g.length > 2 && g[g.length - 1] - g[0] === g.length - 1; return (run ? g[0] + '–' + g[g.length - 1] : g.join(', ').replace(/, (\d+)$/, ' і $1')) + (g.length > 1 ? ' класи' : ' клас'); };
 const tile = x => '<a class="nv-tile" href="#naochno-' + x.id + '">' + pic(x.id) + '<b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span><small>' + klasy(x.g) + '</small></a>';
