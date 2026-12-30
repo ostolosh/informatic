@@ -91620,7 +91620,7 @@ function korobky(host) {
     });
   }
   function open() { FR = run(start(), cmds()); S.q('svg').innerHTML = scene(); prog(); P.reset(0); }
-  P = U.player(F, { n: () => FR.length, show: show, note: i => (FR[i] ? text(i) : ''), look: () => 900, again: i => (tab === 'game' ? 1500 : 2400) + (i === FR.length - 1 ? 1500 : 0) });
+  P = U.player(F, { n: () => FR.length, show: show, note: i => (FR[i] ? text(i) : ''), look: () => 900 });
   U.goals(F, 'korobky', () => { F.goal.set(vary()); open(); }).set(first);
   pan.addEventListener('change', e => { const k = e.target.dataset.q || ''; if (e.target.tagName !== 'SELECT') return; const i = +k.slice(1); if (k[0] === 'k') kinds[i] = e.target.value; else prog2[i][k[0] === 'x' ? 0 : 1] = e.target.value; open(); });
   pan.addEventListener('input', e => { const k = e.target.dataset.q || ''; if (k[0] !== 'g') return; const x = e.target.value.replace(/[^\d-]/g, ''); if (x !== e.target.value) e.target.value = x; if (P.i) P.reset(0); G1[k.slice(1)] = x; });
@@ -91832,7 +91832,7 @@ function potiahy(host) {
     });
   }
   function open() { make(); S.q('svg').innerHTML = scene(); len(); prog(); P.reset(0); }
-  P = U.player(F, { n: () => FR.length, show: show, note: i => (FR[i] ? text(i) : ''), look: () => 1300, again: i => 1700 + (i === FR.length - 1 ? 1500 : 0) });
+  P = U.player(F, { n: () => FR.length, show: show, note: i => (FR[i] ? text(i) : ''), look: () => 1300 });
   U.goals(F, 'potiahy', () => { F.goal.set(vary()); open(); }).set(first);
   pan.addEventListener('change', e => { const q = e.target.dataset.q; if (!q) return; const i = +q.slice(-1), k = q.slice(0, -1), c = o().B[i]; c[k] = e.target.value; if (k === 'p') { c.op = c.p === 'z' ? '=' : '>'; c.v = c.p === 'z' ? KIND[0] : 8; } if (c.p === 'n') c.v = +c.v; open(); });
   pan.addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (!b) return; const t = o().T[0]; t.n = clamp(t.n + +b.dataset.n, 1, 20); K.keep(pan, 'n', open); });
@@ -92049,7 +92049,7 @@ function zhabka(host) {
     });
   }
   function open() { make(); S.q('svg').innerHTML = scene(); prog(); P.reset(0); }
-  P = U.player(F, { n: () => FR.length, show: show, note: i => (FR[i] ? text(i) : ''), look: () => 1100, again: i => 1500 + (i === FR.length - 1 ? 1600 : 0) });
+  P = U.player(F, { n: () => FR.length, show: show, note: i => (FR[i] ? text(i) : ''), look: () => 1100 });
   U.goals(F, 'zhabka', () => { F.goal.set(vary()); open(); }).set(first);
   pan.addEventListener('change', e => { const q = e.target.dataset.q, x = e.target.value; if (!q) return; if (q === 'c') A.c = x; else if (q === 'N') A.N = +x; else B[q] = q === 'op' ? x : +x; open(); });
   K.press(pan, '[data-lp]', b => { A.loop = b.dataset.lp; open(); const e = pan.querySelector('[data-lp="' + A.loop + '"]'); if (e) e.focus({ preventScroll: true }); });
@@ -92124,7 +92124,8 @@ function kylymok(host) {
     });
   }
   function open() { make(); S.q('svg').innerHTML = scene(); prog(); P.reset(0); }
-  P = U.player(F, { n: () => FR.length, show: show, note: i => (FR[i] ? text(i) : ''), look: () => 500, ms: i => { const f = FR[i]; return !f || i < 4 || i === FR.length - 1 ? 0 : tab === 'rug' ? (f.s === 1 && f.r + f.c > 4 ? 560 : 0) : f.y || f.e || (f.r === 2 && f.c === 1) ? 0 : 420; }, again: i => (FR[i] && FR[i].s === 2 ? 1700 : 1500) + (i === FR.length - 1 ? 1500 : 0) });
+  const pace = (a, b) => Math.max(a, Math.min(b, 30000 / FR.length)); // однакові плитки: малий килимок повільніше, великий швидше, щоб не нудити
+  P = U.player(F, { n: () => FR.length, show: show, note: i => (FR[i] ? text(i) : ''), look: () => 500, ms: i => { const f = FR[i]; return !f || i < 4 || i === FR.length - 1 ? 0 : tab === 'rug' ? (f.s === 1 && f.r + f.c > 4 ? pace(600, 1200) : 0) : f.y || f.e || (f.r === 2 && f.c === 1) ? 0 : pace(420, 900) * (f.c === 1 ? 2 : 1); }, again: i => (FR[i] && FR[i].s === 2 ? 2800 : 0) });
   U.goals(F, 'kylymok', () => { F.goal.set(vary()); open(); }).set(first);
   pan.addEventListener('change', e => { const q = e.target.dataset.q, x = e.target.value; if (!q || q === 'g') return; if (tab === 'rug') A[q] = q === 'R' ? +x : q === 'C' ? (x === 'ряд' ? x : +x) : x; else { B[q] = q === 'op' ? x : +x; if (q === 'n') guess = ''; } open(); });
   pan.addEventListener('input', e => { if (e.target.dataset.q !== 'g') return; const x = e.target.value.replace(/\D/g, ''); e.target.value = x; if (P.i) { P.reset(0); } guess = x; });
@@ -92260,7 +92261,7 @@ function dim(host) {
   }
   function play() {
     if (A.busy()) { A.end(); return; } lived = 0; hr = 0; if (tab === 'rule') panel(); F.say(tab === 'rule' ? 'Дім живе за вашим правилом. Стежте за годинником і пристроєм.' : 'Минає доба. Слухайте, коли зашумить.');
-    A.run(24 * 380, k => { const h = Math.min(23, Math.floor(k * 24)); if (h !== hr || !lived) { hr = h; lived = h + 1; draw(); } }, () => { hr = 23; lived = 24; if (tab === 'night') { const z = nt.D.H.filter(h => h.p === 'bed' && loud(h))[0]; if (z) hr = z.h; } draw(); ctl(); panel(); result(); }); ctl();
+    A.run(24 * 480, k => { const h = Math.min(23, Math.floor(k * 24)); if (h !== hr || !lived) { hr = h; lived = h + 1; draw(); } }, () => { hr = 23; lived = 24; if (tab === 'night') { const z = nt.D.H.filter(h => h.p === 'bed' && loud(h))[0]; if (z) hr = z.h; } draw(); ctl(); panel(); result(); }); ctl();
   }
   function stop() { A.drop(); lived = 0; hr = 0; draw(); ctl(); panel(); }
   function ask() {
@@ -92926,9 +92927,9 @@ const PT = { psu: ['Блок живлення', 'Дає струм усім де
 const out = b => (b.psu ? 'dead' : b.ram ? 'beep' : b.gpu ? 'dark' : b.disk ? 'none' : b.cool ? 'hot' : 'ok'), OF = { dead: 'psu', beep: 'ram', dark: 'gpu', none: 'disk', hot: 'cool' };
 function film(b) {
   const o = out(b), f = (ms, x) => ({ ms: ms, s: Object.assign({ led: 1, fan: b.cool ? 2 : 1, scr: 'ns', snd: '', hot: 0 }, x) });
-  if (o === 'dead') return [f(400, { led: 0, fan: 0 })]; if (o === 'beep') return [f(900, {}), f(300, { snd: 'beep' })]; if (o === 'dark') return [f(1500, {}), f(300, { snd: b.disk ? '' : 'mel' })];
-  if (o === 'none') return [f(1500, { scr: 'boot' }), f(300, { scr: 'msg' })]; if (o === 'hot') return [f(1300, { scr: 'boot' }), f(1100, { scr: 'desk', snd: 'mel' }), f(2400, { scr: 'desk', heat: 1 }), f(300, { led: 0, fan: 0, hot: 1, off: 1 })];
-  return [f(1300, { scr: 'boot' }), f(300, { scr: 'desk', snd: 'mel' })];
+  if (o === 'dead') return [f(1500, { led: 0, fan: 0 })]; if (o === 'beep') return [f(2000, {}), f(900, { snd: 'beep' })]; if (o === 'dark') return [f(2600, {}), f(900, { snd: b.disk ? '' : 'mel' })];
+  if (o === 'none') return [f(2600, { scr: 'boot' }), f(900, { scr: 'msg' })]; if (o === 'hot') return [f(2400, { scr: 'boot' }), f(1500, { scr: 'desk', snd: 'mel' }), f(2800, { scr: 'desk', heat: 1 }), f(300, { led: 0, fan: 0, hot: 1, off: 1 })];
+  return [f(2400, { scr: 'boot' }), f(900, { scr: 'desk', snd: 'mel' })];
 }
 const LAB = { dead: 'Без блока живлення струм не дійшов до жодної деталі.', beep: 'Без оперативної пам’яті робота не починається, і плата подає сигнали.', dark: 'Система запустилася, бо чути мелодію, але зображення готувати нікому.', none: 'Деталі працюють, а системи немає: вона зберігалася на накопичувачі.', hot: 'Процесор перегрівся, і комп’ютер вимкнувся сам, щоб не зіпсуватися.', ok: 'Усе на місці: система завантажилася.' };
 const ASK = { dead: 'не подав жодних ознак життя', beep: 'запищав, а екран лишився чорним', dark: 'зіграв мелодію запуску, але без зображення', none: 'увімкнувся, та не знайшов системи', hot: 'трохи попрацював і вимкнувся від перегріву' };
