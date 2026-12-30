@@ -693,8 +693,8 @@ html.nv-lock{overflow:hidden}
 /* електронна таблиця */
 .nv-fx{display:flex;align-items:center;gap:14px;margin:14px 18px 0;padding:0 14px;min-height:46px;border:1px solid var(--fg-2);border-radius:8px;background:var(--surface);font:600 20px var(--f-mono)}
 .nv-fx .ad{min-width:34px}.nv-fx i{font:italic 600 17px Georgia,serif;color:var(--fg-2);border-left:1px solid var(--line);padding-left:14px}
-.nv-sheet .r0{color:var(--brand)}.nv-sheet .r1{color:var(--ok)}
-.nv-sheet em{font-style:normal;font-weight:700;color:var(--nv-red)}
+.nv-fcp .r0{color:var(--brand)}.nv-fcp .r1{color:var(--ok)}
+.nv-fcp em{font-style:normal;font-weight:700;color:var(--nv-red)}
 .nv-fix{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 0}
 .nv-grid{display:grid;margin:14px 18px 18px;border:1px solid var(--fg-2);border-width:1px 0 0 1px;background:var(--surface);touch-action:pan-y}
 .nv-grid>div{border:solid var(--line);border-width:0 1px 1px 0;min-height:50px;display:flex;align-items:center;min-width:0;position:relative;padding:0 10px}
@@ -88602,7 +88602,7 @@ function formuly(host, o) {
   };
   const NAME = { buy: 'Вартість покупки', kurs: 'Курс і знак $', mult: 'Таблиця множення' }, list = ['buy'].concat(g >= 7 ? ['kurs'] : [], g >= 8 ? ['mult'] : []), V = {}; let cur, c0, key, P, note = '', drag = false;
   const open = (k, anew) => { if (anew || !V[k]) { V[k] = MAKE[k](); V[k].c0 = Object.assign({}, V[k].cells); } key = k; cur = V[k]; c0 = cur.c0; note = ''; build(); F.goal.set(cur); P.reset(); };
-  const F = U.frame(host, { title: 'Формула, яку копіюють', cls: 'nv-sheet', lead: 'Формулу пишуть один раз, а потім протягують на всю таблицю.', tabs: list.length > 1 ? list.map(k => [k, NAME[k]]) : null, onTab: k => open(k) });
+  const F = U.frame(host, { title: 'Формула, яку копіюють', cls: 'nv-fcp', lead: 'Формулу пишуть один раз, а потім протягують на всю таблицю.', tabs: list.length > 1 ? list.map(k => [k, NAME[k]]) : null, onTab: k => open(k) });
   F.body.innerHTML = '<div class="nv-fx"><b class="ad"></b><i>fx</i><span class="fm"></span></div><div class="nv-fix"></div><div class="nv-grid" role="table" aria-label="Електронна таблиця"></div>';
   const q = s => F.body.querySelector(s), grid = q('.nv-grid'), fixb = q('.nv-fix');
   const shift = (ref, to) => { const f = cur.from; return [ref[2] ? ref[0] : ref[0] + to[0] - f[0], ref[3] ? ref[1] : ref[1] + to[1] - f[1]]; };
