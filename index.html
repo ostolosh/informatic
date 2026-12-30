@@ -1505,7 +1505,7 @@ button.nv-msg{min-height:40px;border:1.5px solid var(--fg-2);cursor:pointer;touc
 .nv-prg .kw,.nv-src .kw{color:var(--brand);font-weight:600}.nv-prg .st,.nv-src .st{color:var(--ok)}.nv-prg .cm{color:var(--fg-2)}
 .nv-prg .now{background:var(--nv-mark);border-left-color:var(--nv-red)}
 .nv-prg select{min-height:38px;max-width:100%;margin:2px 0;padding:0 6px;border:1.5px solid var(--fg-2);border-radius:8px;background:var(--surface);color:var(--fg);font:600 16px var(--f-mono)}
-.nv-sld{display:block;font-size:15.5px;color:var(--fg-2)}.nv-sld>span{display:flex;justify-content:space-between;gap:12px;margin-bottom:4px}.nv-sld b{color:var(--fg);font-weight:600}.nv-sld input{width:100%}
+.nv-rng{display:block;font-size:15.5px;color:var(--fg-2)}.nv-rng>span{display:flex;justify-content:space-between;gap:12px;margin-bottom:4px}.nv-rng b{color:var(--fg);font-weight:600}.nv-rng input{width:100%}
 .nv-ops3.two{display:grid;grid-template-columns:1fr 1fr}.nv-ops3.two code{font-size:18px;background:none;padding:0}
 .nv-bar[hidden]{display:none}.nv-bar .sr .nv-ser{margin:0}.nv-bar .sr:empty{display:none}
 /* чому 2 + 2 = 22 */
@@ -1550,13 +1550,12 @@ button.nv-msg{min-height:40px;border:1.5px solid var(--fg-2);cursor:pointer;touc
 .nv-kub .col{fill:var(--brand)}.nv-kub .col.hi{fill:var(--nv-red)}.nv-kub .ax{stroke:var(--fg);stroke-width:2;stroke-linecap:round}.nv-kub .ct{font:500 13px var(--f-mono);fill:var(--fg-2)}
 .nv-kub .lb text{font:600 16px var(--f-mono);paint-order:normal;stroke:none}.nv-kub .lb rect{fill:none;stroke:var(--nv-red);stroke-width:2.2}.nv-kub .cp{font:500 15px var(--f-body);fill:var(--fg-2)}
 .nv-kub .rl{font:600 16px var(--f-body)}.nv-kub .rl.hi{fill:var(--nv-red)}.nv-kub .tr0{fill:var(--surface);stroke:var(--fg-2);stroke-width:1.4}
-.nv-kub .kid circle:first-child,.nv-kub .kid>circle:not(.dt){fill:var(--surface);stroke:var(--fg);stroke-width:2}
 .nv-kub .nv-gs{line-height:1.5}.nv-kub .nv-gs select{min-height:44px;padding:0 8px;border:1.5px solid var(--fg-2);border-radius:9px;background:var(--surface);color:var(--fg);font:600 18px var(--f-mono)}
 .nv-kub .thr{display:flex;flex-wrap:wrap;gap:7px;margin-top:-6px}.nv-kub .thr .nvb{padding:0 13px}
 /* функція-штамп */
 .nv-sht .k0{fill:#FFD84D}.nv-sht .k1{fill:#7FA8F5}.nv-sht .k2{fill:#F28E84}.nv-sht .k3{fill:#7CCB97}
 .nv-sht .hs>*{stroke:#1B1D22;stroke-width:1.8;stroke-linejoin:round}.nv-sht .rf{fill:#8A5A3B}.nv-sht .wd{fill:#fff}.nv-sht .dr{fill:#5A3A26}
-.nv-sht .gr{stroke:var(--fg);stroke-width:2.4;stroke-linecap:round}.nv-sht .pn{font:500 13px var(--f-mono);fill:var(--fg-2)}.nv-sht .cp{font:500 15px var(--f-body);fill:var(--fg-2)}
+.nv-sht .grd{stroke:var(--fg);stroke-width:2.4;stroke-linecap:round}.nv-sht .pn{font:500 13px var(--f-mono);fill:var(--fg-2)}.nv-sht .cp{font:500 15px var(--f-body);fill:var(--fg-2)}
 .nv-sht .mn{font:600 17px var(--f-mono)}.nv-sht .mn.b{fill:var(--brand)}.nv-sht .mn.big{font-size:26px}.nv-sht .op{font:600 30px var(--f-mono)}
 .nv-sht .vl1{fill:var(--surface);stroke:var(--fg-2);stroke-width:1.8}.nv-sht .vl1.no{stroke-dasharray:5 5}.nv-sht .vl1.fin{stroke:var(--brand);stroke-width:3}.nv-sht .mc{fill:var(--nv-mark);stroke:var(--fg);stroke-width:2.2}
 .nv-sht .ln0{fill:none;stroke:var(--fg-2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.nv-sht .ar0.er .vl1{stroke:var(--nv-red);stroke-width:3}.nv-sht .ar0.er text{fill:var(--nv-red)}.nv-sht .et{font:600 20px var(--f-mono);fill:var(--nv-red)}
@@ -1578,6 +1577,62 @@ button.nv-msg{min-height:40px;border:1.5px solid var(--fg-2);cursor:pointer;touc
 .nv-pol .xys{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}.nv-pol .xy{display:flex;align-items:center;gap:8px;font:600 16px var(--f-mono)}.nv-pol .xy .nv-num button{width:38px}.nv-pol .xy output{width:52px;font-size:17px}
 .nv-chn .no0{font:13px var(--f-body);color:var(--fg-2);text-align:center}.nv-chn small{font-size:13px;color:var(--fg-2);overflow-wrap:anywhere}
 @media (max-width:400px){.nv-pol .xys{gap:8px}.nv-pol .xy{gap:4px;font-size:15px}.nv-pol .xy .nv-num button{width:34px}.nv-pol .xy output{width:42px;font-size:15.5px}}
+/* ключові кадри */
+.nv-kdr .grd{stroke:var(--fg);stroke-width:2.4;stroke-linecap:round;fill:none}.nv-kdr .wl0{fill:var(--surface-2);stroke:var(--fg);stroke-width:2.2}.nv-kdr .brk{fill:none;stroke:var(--fg-2);stroke-width:1.3}
+.nv-kdr .pth{fill:none;stroke:var(--fg-2);stroke-width:1.5;stroke-dasharray:3 5}.nv-kdr .bl0 circle{fill:var(--surface);stroke:var(--fg-2);stroke-width:1.5}.nv-kdr .bl0 text{font:500 13px var(--f-mono);fill:var(--fg-2)}
+.nv-kdr .bl0.key circle{stroke:var(--brand);stroke-width:3.4}.nv-kdr .bl0.key text{fill:var(--fg);font-weight:700}.nv-kdr .bl0.bad circle{stroke:var(--nv-red);stroke-width:2.6}.nv-kdr .bl0.bad text{fill:var(--nv-red)}
+.nv-kdr .bl0.cur circle{fill:var(--nv-mark);stroke:var(--fg);stroke-width:2.6}.nv-kdr .bl0.cur text{fill:var(--fg);font-weight:700}.nv-kdr .bl0.cur.bad circle{stroke:var(--nv-red);stroke-width:4}
+.nv-kdr [data-ball]{cursor:grab;outline:0;touch-action:none}.nv-kdr [data-ball]:focus-visible circle{stroke:var(--brand);stroke-width:5}
+.nv-kdr .sr0{fill:var(--surface);stroke:var(--fg-2);stroke-width:1.8;stroke-linejoin:round}.nv-kdr .sr0.on{fill:var(--nv-mark);stroke:var(--nv-red);stroke-width:3}.nv-kdr .sn0{font:600 14px var(--f-mono);fill:var(--fg-2)}
+.nv-kdr .ab{font:700 21px var(--f-body)}.nv-kdr .gh{fill:var(--surface);stroke:var(--fg-2);stroke-width:1.5;fill-opacity:.6}.nv-kdr .now{fill:var(--nv-mark);stroke:var(--fg);stroke-width:2.6}.nv-kdr .okr{fill:none;stroke:var(--ok);stroke-width:3}
+.nv-kdr .dt0{fill:var(--brand)}.nv-kdr .sec{stroke:var(--fg-2);stroke-width:2}.nv-kdr .cp{font:500 14px var(--f-body);fill:var(--fg-2)}
+.nv-kdr .tl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border:1.5px solid var(--fg-2);border-radius:9px;overflow:hidden}.nv-kdr .tl button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:52px;padding:0;border:0;border-left:1px solid var(--line);background:var(--surface);color:var(--fg);font:500 14px var(--f-mono);cursor:pointer;touch-action:manipulation}.nv-kdr .tl button:first-child{border-left:0}
+.nv-kdr .tl button:hover{background:var(--surface-2)}.nv-kdr .tl button[aria-pressed="true"]{background:var(--nv-mark);font-weight:700}
+.nv-kdr .tl i,.nv-kdr .lgd i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fg-2);margin:3px}.nv-kdr .tl i.k,.nv-kdr .lgd i.k{width:11px;height:11px;border-radius:1px;margin:0;background:var(--brand);transform:rotate(45deg)}
+.nv-kdr .lgd{display:flex;align-items:center;gap:9px;margin:-4px 0 0;font-size:15px;color:var(--fg-2)}.nv-kdr .lgd i:nth-of-type(2){margin-left:14px}
+.nv-kdr .hx{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;align-items:center;font-size:17px}.nv-kdr .hx .nv-num{justify-self:start}.nv-kdr .hx output{width:60px}
+/* чи встигне команда */
+.nv-kom .gl{stroke:var(--line);stroke-width:1;fill:none}.nv-kom .tk{font:500 13px var(--f-mono);fill:var(--fg-2)}.nv-kom .lim{stroke:var(--nv-red);stroke-width:3;stroke-linecap:round}.nv-kom .rw0{stroke:var(--fg-2);stroke-width:1}
+.nv-kom .jb rect{stroke:#1B1D22;stroke-width:1.8}.nv-kom .jt{font:600 15px var(--f-body);fill:#1B1D22}.nv-kom .j0 rect{fill:#FFD84D}.nv-kom .j1 rect{fill:#A9D6F5}.nv-kom .j2 rect{fill:#F7B0A8}.nv-kom .j3 rect{fill:#B6E3C3}.nv-kom .j4 rect{fill:#D5C3F2}.nv-kom .j5 rect{fill:#F5CFA0}
+.nv-kom .jb.ov rect{stroke:var(--nv-red);stroke-width:3}.nv-kom .jb.pk rect{stroke:var(--nv-red);stroke-width:3.4}.nv-kom .jb.mvd rect{stroke:var(--nv-red);stroke-width:3;stroke-dasharray:6 4}.nv-kom .was{fill:none;stroke:var(--fg-2);stroke-width:1.4;stroke-dasharray:3 4}
+.nv-kom .kid.off{opacity:.5}.nv-kom .nm0{font:600 14px var(--f-body)}.nv-kom .cp{font:500 15px var(--f-body);fill:var(--fg-2)}
+.nv-kom .ar{fill:none;stroke:var(--fg-2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.nv-kom .ar.hi{stroke:var(--nv-red);stroke-width:4}.nv-kom .nd rect{fill:var(--surface);stroke:var(--fg);stroke-width:2}.nv-kom .nd.hi rect{fill:var(--nv-mark);stroke:var(--nv-red);stroke-width:3}
+.nv-kom .n1{font:600 15px var(--f-body)}.nv-kom .n2{font:500 14px var(--f-body);fill:var(--fg-2)}.nv-kom .nd.hi .n2{fill:var(--fg)}
+.nv-kom .tks{display:grid;gap:4px}.nv-kom .tks>div{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:44px;border-bottom:1px solid var(--line);padding-bottom:4px}.nv-kom .tks>div:last-child{border-bottom:0}
+.nv-kom .tks i{font:600 16px var(--f-body);color:var(--fg-2);text-align:center}.nv-kom .tks span{font-weight:600;font-size:16px;line-height:1.25}.nv-kom .tks small{display:block;font-weight:400;font-size:14px;color:var(--fg-2)}
+.nv-kom .tks select{min-height:40px;min-width:112px;padding:0 6px;border:1.5px solid var(--fg-2);border-radius:9px;background:var(--surface);color:var(--fg);font:600 16px var(--f-body)}
+/* запитання з підказкою */
+.nv-opy .pp>*{fill:var(--surface);stroke:var(--fg-2);stroke-width:1.6}.nv-opy .pp.a>*{fill:var(--brand);stroke:var(--fg)}.nv-opy .pp.c>*{fill:var(--fg-2);stroke:var(--fg)}.nv-opy .pp.b>*{fill:var(--surface);stroke:var(--fg)}
+.nv-opy .pp.mv0>*{stroke:var(--nv-red);stroke-width:2.8}.nv-opy .pp.lst>*{fill:var(--surface);stroke:var(--nv-red);stroke-width:2;stroke-dasharray:3 2.5}.nv-opy .pp.dbl>*{fill:var(--nv-mark);stroke:var(--nv-red);stroke-width:2.2}
+.nv-opy .tr0{fill:var(--surface);stroke:var(--line);stroke-width:1}.nv-opy .ba0{fill:var(--brand)}.nv-opy .ba1{fill:var(--line)}.nv-opy .ba2{fill:var(--fg-2)}.nv-opy .tru{fill:var(--nv-red);fill-opacity:.75}
+.nv-opy .cp{font:500 15px var(--f-body);fill:var(--fg-2)}.nv-opy .nb{font:600 17px var(--f-mono)}.nv-opy .ns{font:500 14px var(--f-mono);fill:var(--nv-red)}.nv-opy .nr{font:600 15px var(--f-body);fill:var(--nv-red)}.nv-opy .grd{stroke:var(--fg-2);stroke-width:1.6}
+.nv-opy .nb0{fill:var(--surface);stroke:var(--fg);stroke-width:1.6}.nv-opy .nb0.er{stroke:var(--nv-red);stroke-width:3}.nv-opy .nm1{font:600 17px var(--f-mono)}.nv-opy .nm1.er{fill:var(--nv-red)}
+.nv-opy .rg{stroke:#1B1D22;stroke-width:1.6}.nv-opy .r0{fill:#FFD84D}.nv-opy .r1{fill:#A9D6F5}.nv-opy .r2{fill:#B6E3C3}.nv-opy .rt{font:600 15px var(--f-mono);fill:#1B1D22}
+.nv-opy .crd{fill:var(--surface);stroke:var(--fg-2);stroke-width:1.6}.nv-opy .top{fill:var(--brand)}.nv-opy .qt{font:600 20px var(--f-body)}.nv-opy .qt.sm{font-size:18px}.nv-opy .ot{font:500 17px var(--f-body)}.nv-opy .fc{fill:var(--surface);stroke:var(--fg-2);stroke-width:2}.nv-opy .fd{fill:var(--brand)}.nv-opy .fk{fill:none;stroke:var(--brand);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.nv-opy .fl0{stroke:var(--fg-2);stroke-width:1.4}.nv-opy .hd{font:600 25px var(--f-hand);fill:var(--brand)}
+.nv-opy .ads{display:grid;grid-template-columns:1fr 1fr;gap:9px}.nv-opy .ads .nv-opt[aria-pressed="true"]{border-color:var(--brand);background:var(--brand);color:var(--brand-fg);font-weight:600}
+.nv-opy .rgs{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;font-size:17px}.nv-opy .rgs .nv-num{justify-self:start}.nv-opy .rgs .tw{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.nv-opy .rgs .nv-num button{width:38px}.nv-opy .rgs output{width:36px}
+@media (max-width:420px){.nv-opy .rgs{gap:9px 7px;font-size:16px}.nv-opy .rgs .tw{gap:6px}.nv-opy .rgs .nv-num button{width:34px}.nv-opy .rgs output{width:30px}}
+/* кому, копія, прихована копія */
+.nv-kpi .mb rect{fill:var(--surface);stroke:var(--fg-2);stroke-width:1.8}.nv-kpi .mb.leak rect{stroke:var(--nv-red);stroke-width:2.6}.nv-kpi .mb.off{opacity:.5}.nv-kpi .nm{font:600 16px var(--f-body)}.nv-kpi .ad{font:500 14px var(--f-body);fill:var(--fg)}.nv-kpi .ad.b{font-size:17px}
+.nv-kpi .cp{font:500 14px var(--f-body);fill:var(--fg-2)}.nv-kpi .cp.rd{fill:var(--nv-red);font-weight:600}.nv-kpi .lett{fill:var(--surface);stroke:var(--fg);stroke-width:2}.nv-kpi .rg0{fill:var(--nv-mark);stroke:var(--nv-red);stroke-width:3}
+.nv-kpi .fl{fill:none;stroke:var(--nv-red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.nv-kpi .ch{cursor:pointer;outline:0}.nv-kpi .ch rect{fill:var(--surface);stroke:var(--fg-2);stroke-width:1.4}.nv-kpi .ch:hover rect{fill:var(--surface-2)}.nv-kpi .ch:focus-visible rect{stroke:var(--brand);stroke-width:3.4}.nv-kpi .cc{font:600 21px var(--f-mono)}.nv-kpi .sp{fill:none;stroke:var(--fg);stroke-width:2.4}
+.nv-kpi .ch.ok rect{stroke:var(--nv-red);stroke-width:3.4;fill:var(--nv-mark)}.nv-kpi .ch.no rect{stroke-dasharray:4 3;stroke:var(--bad);stroke-width:2.4}
+.nv-kpi .adr{display:grid;gap:9px}.nv-kpi .adr label{display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:center;gap:10px;font-weight:600;font-size:17px}.nv-kpi .adr select{min-height:44px;padding:0 8px;border:1.5px solid var(--fg-2);border-radius:9px;background:var(--surface);color:var(--fg);font:500 16px var(--f-body)}
+.nv-kpi .who4{display:grid;grid-template-columns:1fr 1fr;gap:9px}.nv-kpi .who4 .nv-opt{text-align:center;font-size:17px}.nv-kpi .who4 .nv-opt[aria-pressed="true"]:not([disabled]){background:var(--brand);border-color:var(--brand);color:var(--brand-fg)}.nv-kpi .who4 .ok{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}.nv-kpi .who4 .no{border-color:var(--bad);text-decoration:line-through}
+/* спільний документ */
+.nv-spl .cd{fill:var(--surface);stroke:var(--fg-2);stroke-width:1.6}.nv-spl .cd.low{stroke:var(--nv-red);stroke-width:2.8}.nv-spl .nm{font:600 16px var(--f-body)}.nv-spl .jb0{font:500 14.5px var(--f-body);fill:var(--fg-2)}.nv-spl .rd{font:600 15px var(--f-body);fill:var(--nv-red)}.nv-spl .cn{font:600 15px var(--f-body)}.nv-spl .cn.s,.nv-spl .rd.s{font-size:13.5px}
+.nv-spl .chn1{fill:none;stroke:var(--fg-2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nv-spl .pg{fill:var(--surface);stroke:var(--fg);stroke-width:2}.nv-spl .tt{font:600 15.5px var(--f-body);fill:var(--fg-2)}.nv-spl .tt.s{font-size:15px}.nv-spl .hh{font:600 15px var(--f-body)}.nv-spl .ln1{stroke:var(--line);stroke-width:4;stroke-linecap:round}.nv-spl .nw{fill:var(--nv-mark)}
+.nv-spl .adr{display:grid;gap:9px}.nv-spl .adr label{display:grid;grid-template-columns:minmax(0,1fr) 170px;align-items:center;gap:10px;font-weight:600;font-size:17px}.nv-spl .nv-pan select{min-height:44px;padding:0 8px;border:1.5px solid var(--fg-2);border-radius:9px;background:var(--surface);color:var(--fg);font:500 16px var(--f-body);width:100%}
+.nv-spl .vrs{display:grid;grid-template-columns:1fr 1fr;gap:7px}.nv-spl .vrs button{min-height:44px;padding:4px 11px;border:1.5px solid var(--fg-2);border-radius:9px;background:var(--surface);color:var(--fg);font:500 16px var(--f-body);text-align:left;cursor:pointer;touch-action:manipulation}.nv-spl .vrs b{font-weight:600;font-family:var(--f-mono);margin-right:4px}.nv-spl .vrs button:hover{background:var(--surface-2)}.nv-spl .vrs button[aria-pressed="true"]{background:var(--nv-mark);border-color:var(--fg);font-weight:600}
+/* що лишилося за кадром */
+.nv-kad .o{stroke:#1B1D22;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}.nv-kad .fc0{fill:none;stroke:#1B1D22;stroke-width:1.5;stroke-linecap:round}.nv-kad .net{fill:none;stroke:#8792A2;stroke-width:1.4}.nv-kad .post{fill:none;stroke:#fff;stroke-width:6;stroke-linejoin:round}
+.nv-kad .shd{fill:#0F1115;fill-opacity:.5;fill-rule:evenodd}.nv-kad .fr0{fill:none;stroke:#fff;stroke-width:4}.nv-kad .fr0.st0{stroke:var(--fg);stroke-width:2}.nv-kad .grb{fill:transparent;outline:0}.nv-kad [data-fr]{cursor:grab;touch-action:none}.nv-kad .grb:focus-visible{stroke:#FFD31A;stroke-width:5}
+.nv-kad .zn{font:600 21px var(--f-body);fill:#1B1D22}.nv-kad .tk0{stroke:#1B1D22;stroke-width:2}.nv-kad .hnd{stroke:#1B1D22;stroke-width:3;stroke-linecap:round}.nv-kad .hnd.h{stroke-width:5}.nv-kad .hot{cursor:pointer;outline:0}.nv-kad .hot:hover .o,.nv-kad .hot:focus-visible .o{stroke-width:3.4}.nv-kad .hot:focus-visible .o{stroke:#134EDB}.nv-kad .fnd{fill:none;stroke:#C22A1E;stroke-width:4.5}
+.nv-kad .news{border:1.5px solid var(--fg-2);border-radius:10px;overflow:hidden;background:var(--surface)}.nv-kad .ph{display:block;width:100%;height:auto;max-height:200px;background:#CDE7F7}.nv-kad .news p{margin:0;padding:9px 13px 11px;font:700 18px/1.3 var(--f-body)}
+.nv-kad .evs{display:grid;grid-template-columns:1fr 1fr;gap:9px}.nv-kad .evs button{padding:0;border:2px solid var(--fg-2);border-radius:9px;overflow:hidden;background:none;cursor:pointer;touch-action:manipulation}.nv-kad .evs svg{display:block;width:100%;height:auto}.nv-kad .evs button:hover{border-color:var(--brand)}.nv-kad .evs .ok{border-color:var(--ok);box-shadow:0 0 0 2.5px var(--ok)}.nv-kad .evs .no{border-color:var(--bad);opacity:.6}.nv-kad .evs button[disabled]{cursor:default}
+.nv-kad .post{padding:12px 15px;border:1.5px solid var(--fg-2);border-radius:12px;font-size:17px;line-height:1.45}.nv-kad .post p{margin:0}.nv-kad .post p+p{margin-top:5px}
 
 /* ---------- Інтерактив ----------
    Той самий зошит: синє — те, що є, червоне — щойно змінилося, жовте — на що дивимося. */
@@ -93136,7 +93191,7 @@ K.seg = (id, a, x, w) => '<div class="nv-sgm" role="group" aria-label="' + esc(w
 // число з кнопками − і +
 K.step = (id, x, lo, hi, w, t) => '<span class="nv-num">' + [-1, 1].map(d => '<button type="button" data-st="' + id + '" data-d="' + d + '" data-q="' + id + (d < 0 ? 'm' : 'p') + '" aria-label="' + esc(w) + (d < 0 ? ': менше' : ': більше') + '"' + ((d < 0 ? x <= lo : x >= hi) ? ' disabled' : '') + '>' + (d < 0 ? '−' : '+') + '</button>').join('<output>' + (t === undefined ? x : t) + '</output>') + '</span>';
 // повзунок із підписом і значенням
-K.slide = (id, x, lo, hi, st, w, t) => '<label class="nv-sld"><span>' + w + ' <b>' + t + '</b></span><input type="range" class="nv-time" data-sl="' + id + '" min="' + lo + '" max="' + hi + '" step="' + st + '" value="' + x + '" style="--p:' + ((x - lo) / (hi - lo) * 100).toFixed(1) + '%"></label>';
+K.slide = (id, x, lo, hi, st, w, t) => '<label class="nv-rng"><span>' + w + ' <b>' + t + '</b></span><input type="range" class="nv-time" data-sl="' + id + '" min="' + lo + '" max="' + hi + '" step="' + st + '" value="' + x + '" style="--p:' + ((x - lo) / (hi - lo) * 100).toFixed(1) + '%"></label>';
 // усі ці елементи повідомляють про зміну однією функцією: fn(назва, значення, вид)
 K.wire = (root, fn) => {
   root.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-sg],[data-st]'); if (!b || b.disabled || !root.contains(b)) return; if (b.dataset.sg) fn(b.dataset.sg, b.dataset.v, 'seg'); else fn(b.dataset.st, +b.dataset.d, 'step'); });
@@ -93255,6 +93310,190 @@ function dvadviidva(host) {
 Object.assign(M, { dvadviidva: dvadviidva });
 })(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
 
+/* ---------- Наочно, 7 клас: що лишилося за кадром (кадр під заголовок, з якої події фото, що видно напевно, старе фото як нове) ---------- */
+(function (U, R, M, K) {
+'use strict';
+const T = K.T, FW = 160, FH = 104, WW = 560, WH = 240, SH = ['#3F7BE0', '#E5574B', '#F2B632', '#3DA56A', '#9A6BD0', '#F08A3C', '#4BB4C4', '#E27BA6'], SK = ['#F7D7B8', '#EBBB93', '#C98E63'], HR = ['#3B2A1E', '#8A5A33', '#D9A84E', '#1F1F24'];
+// людина: точка біля ніг, кольори, настрій (h — радіє, s — сумує), сидить
+const man = p => '<g transform="translate(' + p.x + ' ' + p.y + ')"><path class="o" d="M-10 0V-11Q-10-19 0-19T10-11V0Z" style="fill:' + p.c + '"/>' + (p.m === 'h' ? '<path class="o" d="M-9-13L-15-25M9-13L15-25"/>' : '') + '<circle class="o" cy="-26" r="8.500" style="fill:' + p.k + '"/><path d="M-8.500-27A8.500 8.500 0 0 1 8.500-27Q0-32-8.500-27Z" style="fill:' + p.r + '"/><path class="fc0" d="M-3-25.500v1.200M3-25.500v1.200M' + (p.m === 's' ? '-3-19.500Q0-22.500 3-19.500' : '-3.500-22Q0-18.500 3.500-22') + '"/></g>';
+const kid = (x, y, m) => ({ x: x, y: y, m: m, c: R.of(SH), k: R.of(SK), r: R.of(HR) });
+const tree = (x, y, c) => '<path d="M' + (x - 4) + ' ' + y + 'v-34h8v34z" style="fill:#7B5233"/><circle class="o" cx="' + x + '" cy="' + (y - 52) + '" r="27" style="fill:' + (c || '#5DAA5A') + '"/>', fir = (x, y) => '<path d="M' + (x - 4) + ' ' + y + 'v-14h8v14z" style="fill:#7B5233"/><path class="o" d="M' + (x - 26) + ' ' + (y - 12) + 'L' + x + ' ' + (y - 78) + 'L' + (x + 26) + ' ' + (y - 12) + 'Z" style="fill:#3E8656"/>';
+// головний предмет події; x — середина, y — низ
+const BIG = {
+  concert: (x, y) => '<rect class="o" x="' + (x - 62) + '" y="' + (y - 94) + '" width="124" height="76" style="fill:#C9413B"/><path class="o" d="M' + (x - 70) + ' ' + (y - 96) + 'h140l-12-18h-116z" style="fill:#F2B632"/><rect class="o" x="' + (x - 70) + '" y="' + (y - 18) + '" width="140" height="18" style="fill:#9A6A45"/><path class="o" d="M' + x + ' ' + (y - 18) + 'v-34" /><circle class="o" cx="' + x + '" cy="' + (y - 56) + '" r="5" style="fill:#1B1D22"/>',
+  fair: (x, y) => { let h = '<rect class="o" x="' + (x - 58) + '" y="' + (y - 34) + '" width="116" height="34" style="fill:#B07C4F"/><path class="o" d="M' + (x - 54) + ' ' + (y - 34) + 'v-42M' + (x + 54) + ' ' + (y - 34) + 'v-42"/>'; for (let i = 0; i < 6; i++) h += '<path class="o" d="M' + (x - 66 + i * 22) + ' ' + (y - 72) + 'h22l' + (i < 3 ? 6 - i * 2 : 4 - i * 2) + '-26h-' + 22 + 'z" style="fill:' + (i % 2 ? '#fff' : '#3DA56A') + '"/>'; return h + [-36, -12, 12, 36].map((d, i) => '<circle class="o" cx="' + (x + d) + '" cy="' + (y - 41) + '" r="7" style="fill:' + ['#E5574B', '#F2B632', '#E5574B', '#8ED6A0'][i] + '"/>').join(''); },
+  sport: (x, y) => { let g = ''; for (let i = 1; i < 8; i++) g += 'M' + (x - 64 + i * 16) + ' ' + (y - 76) + 'V' + y; for (let i = 1; i < 5; i++) g += 'M' + (x - 64) + ' ' + (y - 76 + i * 16) + 'h128'; return '<path class="net" d="' + g + '"/><path class="post" d="M' + (x - 64) + ' ' + y + 'v-76h128v76"/>'; },
+  garden: (x, y) => [-46, 0, 46].map(d => '<path d="M' + (x + d - 20) + ' ' + y + 'q20-14 40 0z" style="fill:#7B5233"/><path class="o" d="M' + (x + d) + ' ' + (y - 6) + 'v-52"/><circle class="o" cx="' + (x + d - 8) + '" cy="' + (y - 56) + '" r="10" style="fill:#8ED6A0"/><circle class="o" cx="' + (x + d + 8) + '" cy="' + (y - 62) + '" r="10" style="fill:#5DAA5A"/>').join('')
+};
+const EV = { concert: ['концерт', 'сцену'], fair: ['ярмарок', 'прилавок'], sport: ['матч', 'ворота'], garden: ['посадка дерев', 'саджанці'] };
+const sky = '<rect width="560" height="240" style="fill:#CDE7F7"/><rect y="146" width="560" height="94" style="fill:#A8D08D"/>', trash = (x, y) => '<path class="o" d="M' + (x - 13) + ' ' + (y - 34) + 'h26l-4 34h-18z" style="fill:#7D8794"/><path class="o" d="M' + (x - 34) + ' ' + y + 'l6-10 9 4-3 8zM' + (x + 18) + ' ' + (y + 3) + 'l4-11 12 3-4 9zM' + (x - 9) + ' ' + (y - 36) + 'l5-9 11 2-2 8zM' + (x - 22) + ' ' + (y + 10) + 'h11v-7h-11zM' + (x + 4) + ' ' + (y + 12) + 'l10-6 6 7z" style="fill:#F4F1E4"/>';
+const art = w => sky + w.t.map(t => tree(t[0], t[1])).join('') + BIG[w.e](w.x, 156) + (w.b ? trash(w.b[0], w.b[1]) : '') + (w.s ? '<path class="o" d="M' + (w.s.x - 26) + ' ' + (w.s.y - 5) + 'h52M' + (w.s.x - 18) + ' ' + (w.s.y - 5) + 'v14M' + (w.s.x + 18) + ' ' + (w.s.y - 5) + 'v14" style="stroke-width:5;stroke:#7B5233"/>' : '') + w.p.slice().sort((a, b) => a.y - b.y).map(man).join('');
+function spread(n, x0, x1, y0, y1, m) { const L = []; for (let g = 0; g < 900 && L.length < n; g++) { const x = R.int(x0, x1), y = R.int(y0, y1); if (L.every(q => Math.abs(q.x - x) > 19 || Math.abs(q.y - y) > 26)) L.push(kid(x, y, m || (R.int(0, 2) ? 'h' : ''))); } return L; }
+const inF = (p, f) => p.x > f[0] + 3 && p.x < f[0] + FW - 3 && p.y - 26 > f[1] + 4 && p.y - 26 < f[1] + FH - 4;
+
+const SEAS = [['зима', ['5 січня', '18 січня', '9 лютого', '20 грудня']], ['весна', ['12 квітня', '28 квітня', '10 травня']], ['літо', ['14 липня', '3 серпня', '25 червня']], ['осінь', ['9 жовтня', '21 жовтня', '4 листопада']]], VIL = ['Вишневе', 'Калинівка', 'Дубове', 'Яблунівка', 'Травневе'];
+const SEA = [(x, y) => '<circle class="o" cx="' + x + '" cy="' + (y - 20) + '" r="22" style="fill:#fff"/><circle class="o" cx="' + x + '" cy="' + (y - 52) + '" r="15" style="fill:#fff"/><circle class="o" cx="' + x + '" cy="' + (y - 75) + '" r="10" style="fill:#fff"/><path d="M' + x + ' ' + (y - 75) + 'l14 3-14 3z" style="fill:#F08A3C"/>', (x, y) => [-30, -10, 10, 30].map((d, i) => '<path class="o" d="M' + (x + d) + ' ' + y + 'v-34"/><path class="o" d="M' + (x + d - 9) + ' ' + (y - 52) + 'l5 6 4-8 4 8 5-6v12q-9 10-18 0z" style="fill:' + ['#E5574B', '#F2B632', '#E27BA6', '#E5574B'][i] + '"/>').join(''), (x, y) => [-26, 0, 26].map((d, i) => '<path class="o" d="M' + (x + d) + ' ' + y + 'v-' + (46 + i % 2 * 14) + '"/><circle class="o" cx="' + (x + d) + '" cy="' + (y - 52 - i % 2 * 14) + '" r="14" style="fill:#F2B632"/><circle cx="' + (x + d) + '" cy="' + (y - 52 - i % 2 * 14) + '" r="7" style="fill:#5A3A26"/>').join(''), (x, y) => '<path class="o" d="M' + (x - 44) + ' ' + y + 'q10-34 44-36t44 36z" style="fill:#E58A2F"/><path d="M' + (x - 22) + ' ' + (y - 12) + 'l8-9 8 9-8 6zM' + (x + 6) + ' ' + (y - 20) + 'l8-9 8 9-8 6zM' + (x + 2) + ' ' + (y - 4) + 'l8-7 8 7-8 4z" style="fill:#C9413B"/>'];
+const SEAN = ['Сніговик', 'Тюльпани', 'Соняхи', 'Купа опалого листя'], SEAY = ['взимку', 'навесні', 'влітку', 'восени'];
+
+function kadr(host) {
+  let tab = 'crop', v, f = [200, 70], S, nar = false, q = {}, a = { run: 0 }, o = { run: 0 };
+  const F = U.frame(host, { title: 'Що лишилося за кадром', cls: 'nv-duo nv-kad', lead: 'Фото показує лише те, на що навели камеру.', tabs: [['crop', 'Кадр і заголовок'], ['which', 'З якої події'], ['sure', 'Що видно напевно'], ['old', 'Старе фото']], onTab: id => { tab = id; open(); } });
+  // подія: натовп з одного боку, порожньо з другого, збоку сумна дитина й сміття; половина малюнків — дзеркально
+  function world(e) { const fl = R.int(0, 1), X = x => (fl ? WW - x : x), bx = R.int(385, 420), P = spread(13, 96, 292, 184, 228), s = kid(X(R.int(30, 42)), 196, 's'); P.forEach(p => { p.x = X(p.x); }); return { e: e, x: X(bx), t: R.mix([X(R.int(60, 110)), X(R.int(200, 260))]).slice(0, R.int(1, 2)).map(x => [x, 152]), p: P.concat([s]), s: s, b: [X(R.int(500, 520)), 214], n: 13 }; }
+  const cnt = (w, g) => w.p.filter(p => inF(p, g)).length, cutP = (w, g) => w.p.some(p => p.x > g[0] - 14 && p.x < g[0] + FW + 14 && p.y > g[1] - 4 && p.y - 38 < g[1] + FH && !(p.x > g[0] + 13 && p.x < g[0] + FW - 13 && p.y - 36 > g[1] && p.y - 14 < g[1] + FH));
+  const HD = { few: ['На свято майже ніхто не прийшов', w => 'У кадрі має бути головне місце події (' + EV[w.e][1] + ') і не більше однієї людини.', (w, g) => mid(w, g) && cnt(w, g) <= 1], many: ['На святі ніде яблуку впасти', () => 'У кадрі має бути щонайменше вісім людей.', (w, g) => cnt(w, g) >= 8], sad: ['Дітям на святі сумно', () => 'У кадрі має бути сумна дитина й більше нікого.', (w, g) => inF(w.s, g) && cnt(w, g) === 1], mess: ['Після свята лишилося саме сміття', () => 'У кадрі має бути смітник і жодної людини.', (w, g) => w.b[0] > g[0] + 22 && w.b[0] < g[0] + FW - 22 && w.b[1] - 34 > g[1] && w.b[1] < g[1] + FH && cnt(w, g) === 0] };
+  const mid = (w, g) => w.x > g[0] + 20 && w.x < g[0] + FW - 20 && g[1] < 110;
+  function some(test) { for (let x = 0; x <= WW - FW; x += 10) for (let y = 0; y <= WH - FH; y += 8) if (test([x, y])) return true; return false; }
+  function vary() {
+    const h = R.of(Object.keys(HD)), w = R.till(() => world(R.of(['concert', 'fair', 'sport'])), x => Object.keys(HD).every(k => some(g => HD[k][2](x, g)))); f = R.till(() => [R.int(0, 40) * 10, R.int(2, 15) * 8], g => !HD[h][2](w, g)); v = { w: w, h: h }; q = { run: 0 }; a = { run: 0 }; o = { run: 0 }; askW(); askS(); askO();
+    return { goals: [{ k: 'crop', p: h, t: 'Зробіть фото під заголовок «<b>' + HD[h][0] + '</b>»', ok: s => s.tab === 'crop' && s.good }, { k: 'which', t: 'Двічі поспіль упізнайте, на якій події зроблено фото', ok: s => s.tab === 'which' && s.run >= 2 }, { k: 'sure', t: 'Тричі поспіль виберіть те, що фото справді доводить', ok: s => s.tab === 'sure' && s.run >= 3 }, { k: 'old', t: 'Двічі поспіль знайдіть деталь, яка видає старе фото', ok: s => s.tab === 'old' && s.run >= 2 }] };
+  }
+  function askW() { // кадр зачіпає лише край головного предмета
+    const E = R.some(Object.keys(EV), 3), W = E.map(world), r = R.till(() => R.int(0, 2), x => E[x] !== q.e || R.int(0, 2) === 0), w = W[r], left = w.x > WW / 2, d = R.int(14, 34), x = left ? w.x - 66 + d - FW : w.x + 66 - d; q = { run: q.run || 0, e: E[r], W: W, right: r, f: [Math.max(0, Math.min(WW - FW, x)), R.int(9, 12) * 8], pick: null };
+  }
+  function askS() {
+    const w = R.till(() => { const w = world(R.of(Object.keys(EV))); w.g = null; for (let i = 0; i < 40; i++) { const g = [R.int(0, 40) * 10, R.int(6, 17) * 8], n = cnt(w, g); if (n >= 2 && n <= 6 && !cutP(w, g)) { w.g = g; break; } } return w; }, x => x.g), n = cnt(w, w.g), one = n + ' ' + R.pl(n, 'людина', 'людини', 'людей');
+    const T1 = 'У кадрі ' + one, F0 = ['На подію прийшло лише ' + one, 'Більше там нікого не було', 'Подія всім сподобалася', 'Подія тривала цілий день', 'Людей запросили заздалегідь', 'Організатори погано підготувалися', 'Це найкраще свято року', 'Усі ці люди знайомі між собою'], L = R.mix([T1].concat(R.some(F0.slice(0, 2), 1), R.some(F0.slice(2), 1))); a = { run: a.run || 0, w: w, L: L, right: L.indexOf(T1), pick: null, n: n };
+  }
+  function askO() {
+    const s = R.int(0, 3), h = R.int(9, 18), y = R.int(2024, 2026), z = R.of(VIL), t = R.till(() => R.int(0, 3), x => x !== o.t); o = { run: o.run || 0, t: t, s: s, h: h, y: y, z: z, d: R.of(SEAS[s][1]), pick: null };
+    o.S = t === 0 ? R.till(() => R.int(0, 3), x => x !== s) : s; o.H = t === 1 ? R.till(() => R.int(9, 18), x => x % 12 !== h % 12) : h; o.Y = t === 2 ? y - R.int(3, 7) : y; o.Z = t === 3 ? R.till(() => R.of(VIL), x => x !== z) : z; o.x = R.mix([0, 1, 2]);
+  }
+  F.body.innerHTML = '<div class="nv-pan"></div>'; const pan = F.body.querySelector('.nv-pan'), first = vary(), bar = K.bar(F, K.btn('next', 'Інше фото') + '<span class="sr"></span>');
+  const shot = (w, g, k) => '<svg class="ph" viewBox="' + g[0] + ' ' + g[1] + ' ' + FW + ' ' + FH + '"' + (k ? ' ' + k : ' aria-hidden="true"') + '>' + art(w) + '</svg>', frm = (g, c) => '<path class="shd" d="M0 0H560V240H0ZM' + g[0] + ' ' + g[1] + 'v' + FH + 'h' + FW + 'v-' + FH + 'z"/><rect class="fr0 ' + (c || '') + '" x="' + g[0] + '" y="' + g[1] + '" width="' + FW + '" height="' + FH + '"/>';
+  function old() { // чотири деталі, які можна перевірити
+    const X = [92, 280, 470], hh = (o.H % 12) * 30 * Math.PI / 180, B = [[X[o.x[0]], 'sea', SEAN[o.S], SEA[o.S](X[o.x[0]], 222)]], cx = X[o.x[1]], zx = X[o.x[2]]; B.push([cx, 'clock', 'Годинник', '<path class="o" d="M' + (cx - 5) + ' 160V84h10v76z" style="fill:#7D8794"/><circle class="o" cx="' + cx + '" cy="78" r="32" style="fill:#fff"/>' + [...Array(12).keys()].map(i => { const n = i * Math.PI / 6; return '<path class="tk0" d="M' + (cx + 26 * Math.sin(n)).toFixed(1) + ' ' + (78 - 26 * Math.cos(n)).toFixed(1) + 'L' + (cx + (i % 3 ? 29 : 22) * Math.sin(n)).toFixed(1) + ' ' + (78 - (i % 3 ? 29 : 22) * Math.cos(n)).toFixed(1) + '"/>'; }).join('') + '<path class="hnd" d="M' + cx + ' 78V56"/><path class="hnd h" d="M' + cx + ' 78L' + (cx + 15 * Math.sin(hh)).toFixed(1) + ' ' + (78 - 15 * Math.cos(hh)).toFixed(1) + '"/>'], [zx, 'sign', 'Вказівник', '<path class="o" d="M' + (zx - 4) + ' 170v-60h8v60z" style="fill:#7B5233"/><rect class="o" x="' + (zx - 66) + '" y="74" width="132" height="40" rx="5" style="fill:#fff"/>' + T(zx, 101, o.Z, 'zn')]);
+    return sky + (o.S === 0 ? '<rect y="146" width="560" height="94" style="fill:#EEF4F8"/>' : '') + fir(186, 156) + fir(382, 156) + '<g class="hot" data-d="ban" data-q="ban" tabindex="0" role="button" aria-label="Плакат: Свято ' + o.Y + '"><rect class="o" x="186" y="6" width="188" height="40" rx="4" style="fill:#F2B632"/>' + T(280, 34, 'Свято ' + o.Y, 'zn') + '</g>' + B.map(b => '<g class="hot" data-d="' + b[1] + '" data-q="' + b[1] + '" tabindex="0" role="button" aria-label="' + b[2] + (b[1] === 'clock' ? ' показує ' + (o.H % 12 || 12) + ' годину' : b[1] === 'sign' ? ': ' + o.Z : '') + '">' + (b[1] === 'sea' ? '<rect class="grb" x="' + (b[0] - 52) + '" y="130" width="104" height="104"/>' : '') + b[3] + '</g>').join('') + (o.pick !== null ? (() => { const g = ['sea', 'clock', 'ban', 'sign'][o.t], i = { sea: o.x[0], clock: o.x[1], sign: o.x[2] }[g], x = g === 'ban' ? 280 : X[i], R0 = { sea: [x - 52, 128, 104, 104], clock: [x - 40, 38, 80, 126], sign: [x - 74, 66, 148, 56], ban: [178, 2, 204, 50] }[g]; return '<rect class="fnd" x="' + R0[0] + '" y="' + R0[1] + '" width="' + R0[2] + '" height="' + R0[3] + '" rx="14"/>'; })() : '');
+  }
+  function scene() {
+    const k = nar ? 0.7143 : 1, big = (w, g) => '<svg x="' + (WW - 368) / 2 + '" y="0" width="368" height="239" viewBox="' + g[0] + ' ' + g[1] + ' ' + FW + ' ' + FH + '">' + art(w) + '</svg><rect class="fr0 st0" x="' + (WW - 368) / 2 + '" y="1" width="368" height="238"/>', z = tab === 'crop' ? art(v.w) + frm(f, 'mv1') : tab === 'which' ? (q.pick === null ? big(q.W[q.right], q.f) : art(q.W[q.right]) + frm(q.f)) : tab === 'sure' ? (a.pick === null ? big(a.w, a.w.g) : art(a.w) + frm(a.w.g)) : old();
+    return '<g transform="scale(' + k + ')">' + z + (tab === 'crop' ? '<rect class="grb" data-fr="1" data-q="fr" tabindex="0" role="button" aria-label="Рамка камери: рухайте стрілками" x="' + f[0] + '" y="' + f[1] + '" width="' + FW + '" height="' + FH + '"/>' : '') + '</g>';
+  }
+  S = K.stage(F, { W: [560, 240], N: [400, 172], label: 'Малюнок події', svg: n => { nar = n; return scene(); }, paint: () => paint() }); F.body.insertBefore(S.box, pan);
+  const paint = () => K.keep(S.box, 'q', () => { S.q('svg').innerHTML = scene(); });
+  function draw() {
+    paint(); K.keep(pan, 'q', () => {
+      if (tab === 'crop') pan.innerHTML = '<div class="news">' + shot(v.w, f) + '<p>' + HD[v.h][0] + '</p></div><p class="nv-ppr">' + HD[v.h][1](v.w) + '</p>';
+      else if (tab === 'which') pan.innerHTML = '<p class="nv-qst">На якій події зроблено це фото?</p><div class="evs">' + q.W.map((w, i) => '<button type="button" data-k="' + i + '" data-q="k' + i + '" class="' + (q.pick !== null && i === q.right ? 'ok' : q.pick === i ? 'no' : '') + '"' + (q.pick !== null ? ' disabled' : '') + ' aria-label="Подія ' + (i + 1) + ': ' + EV[w.e][0] + '"><svg viewBox="0 0 560 240" aria-hidden="true">' + art(w) + '</svg></button>').join('') + '</div>';
+      else if (tab === 'sure') pan.innerHTML = '<p class="nv-qst">Що це фото доводить напевно?</p>' + K.opts(a.L, a.pick, a.right);
+      else pan.innerHTML = '<div class="post"><p><b>' + o.z + '</b>, ' + o.d + ' ' + o.y + ' року, ' + o.h + ':00</p><p>Дивіться, яке свято просто зараз!</p></div><p class="nv-ppr">Торкніться деталі, яка суперечить допису.</p>';
+    });
+    const z = tab === 'which' ? q : tab === 'sure' ? a : o; bar.hidden = tab === 'crop'; bar.querySelector('[data-b=next]').disabled = z.pick === null; bar.querySelector('.sr').innerHTML = tab === 'sure' ? K.mark(Math.min(3, a.run), 3) : K.mark(Math.min(2, z.run), 2);
+  }
+  function tell() {
+    if (tab === 'crop') { const good = HD[v.h][2](v.w, f), n = cnt(v.w, f); F.say(good ? '<b>Фото справжнє, а враження хибне.</b> Насправді на святі було ' + v.w.p.length + ' людей, і майже всі раділи.' : 'Пересувайте рамку камери. Зараз у кадрі людей: ' + n + '.'); F.goal.check({ tab: tab, good: good }); return; }
+    if (tab === 'which') { F.say(q.pick === null ? 'Шукайте, що видно на самому краю фото.' : (q.pick === q.right ? '<b>Правильно!</b> ' : 'Ні. ') + 'Це ' + EV[q.e][0] + ': на краю фото видно ' + EV[q.e][1] + '. За кадром лишилося майже все.'); return; }
+    if (tab === 'sure') { F.say(a.pick === null ? 'Фото доводить лише те, що на ньому видно. Решта — здогадки.' : (a.pick === a.right ? '<b>Так.</b> ' : 'Ні, це здогадка. ') + 'У кадрі ' + a.n + ', а на події було ' + a.w.p.length + ' людей. Решту камера не показала.'); return; }
+    const y = ['На фото ' + SEAN[o.S].toLowerCase() + ', тож його зроблено ' + SEAY[o.S] + ', а в дописі ' + o.d + '.', 'Годинник показує ' + (o.H % 12 || 12) + ', а в дописі ' + o.h + ':00.', 'На плакаті ' + o.Y + ' рік, а в дописі ' + o.y + '.', 'На вказівнику ' + o.Z + ', а в дописі ' + o.z + '.'][o.t]; F.say(o.pick === null ? 'Порівняйте допис із кожною деталлю: місце, пора року, час, рік.' : (o.pick === ['sea', 'clock', 'ban', 'sign'][o.t] ? '<b>Знайдено!</b> ' : 'Ця деталь не суперечить допису. ') + y);
+  }
+  function open() { draw(); tell(); }
+  const put = (x, y) => { const g = [Math.max(0, Math.min(WW - FW, x)), Math.max(0, Math.min(WH - FH, y))]; if (g[0] === f[0] && g[1] === f[1]) return; f = g; open(); };
+  U.goals(F, 'kadr', () => { F.goal.set(vary()); open(); }).set(first);
+  K.press(pan, '[data-k]', b => { const z = tab === 'which' ? q : a; if (z.pick !== null) return; z.pick = +b.dataset.k; z.run = z.pick === z.right ? z.run + 1 : 0; open(); F.goal.check({ tab: tab, run: z.run }); K.focus(bar, '[data-b=next]'); });
+  K.press(S.box, '[data-d]', g => { if (o.pick !== null) return; o.pick = g.dataset.d; o.run = o.pick === ['sea', 'clock', 'ban', 'sign'][o.t] ? o.run + 1 : 0; open(); F.goal.check({ tab: tab, run: o.run }); K.focus(bar, '[data-b=next]'); });
+  S.box.addEventListener('keydown', e => { const d = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key]; if (!d || tab !== 'crop' || !e.target.closest('[data-fr]')) return; e.preventDefault(); put(f[0] + d[0], f[1] + d[1]); });
+  let off = [0, 0]; const pt = e => { const p = K.spot(S.q('svg'), e), k = nar ? 0.7143 : 1; return [p[0] / k, p[1] / k]; }, hitF = p => tab === 'crop' && p[0] >= 0 && p[1] >= 0;
+  K.drag(S.box, { pt: pt, dead: 2, grab: true, down: p => { if (!hitF(p)) return false; const inn = p[0] > f[0] && p[0] < f[0] + FW && p[1] > f[1] && p[1] < f[1] + FH; if (!inn) put(p[0] - FW / 2, p[1] - FH / 2); off = [p[0] - f[0], p[1] - f[1]]; }, move: p => put(Math.round(p[0] - off[0]), Math.round(p[1] - off[1])), up: () => { } });
+  S.box.addEventListener('touchstart', e => { if (hitF(pt(e.touches[0])) && e.target.closest('[data-fr]')) e.preventDefault(); }, { passive: false });
+  K.on(F, { next: () => { if (tab === 'which') askW(); else if (tab === 'sure') askS(); else askO(); open(); } });
+  F.main = () => F.body.getBoundingClientRect(); F.tab('crop'); open(); F.V = () => { let g = null; for (let x = 0; x <= WW - FW && !g; x += 10) for (let y = 0; y <= WH - FH && !g; y += 8) if (HD[v.h][2](v.w, [x, y])) g = [x, y]; return { tab: tab, f: f, ok: g, which: q.right, sure: a.right, old: ['sea', 'clock', 'ban', 'sign'][o.t] }; }; return F;
+}
+Object.assign(M, { kadr: kadr });
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
+
+/* ---------- Наочно, 7 клас: ключові кадри (м’яч і стіна, зірка в потрібному кадрі, який це рух, кадри за секунду) ---------- */
+(function (U, R, M, K) {
+'use strict';
+const T = K.T, N = 12, GY = 226, num = K.num, KD = ['кадр', 'кадри', 'кадрів'];
+// рух словами: acc — розганяється, dec — гальмує, uni — рівномірно
+const MV = [['Потяг рушає зі станції', 'acc'], ['Літак розганяється перед злетом', 'acc'], ['Спортсмен стартує на дистанції', 'acc'], ['Санчата з’їжджають із крутої гірки', 'acc'], ['Автобус під’їжджає до зупинки', 'dec'], ['М’яч котиться травою і зупиняється', 'dec'], ['Машина гальмує перед переходом', 'dec'], ['Шайба ковзає льодом і зупиняється', 'dec'], ['Стрічка в магазині везе покупки', 'uni'], ['Вагончик їде дорогою з незмінною швидкістю', 'uni'], ['Хмара пливе за рівного вітру', 'uni'], ['Іграшковий робот їде з незмінною швидкістю', 'uni']];
+const WHY = { acc: 'рух <b>швидшає</b>, тому відстань між сусідніми кадрами щоразу більша', dec: 'рух <b>сповільнюється</b>, тому кадри стоять дедалі щільніше', uni: 'швидкість <b>не змінюється</b>, тому відстані між кадрами однакові' }, WAY = { acc: k => k * k, dec: k => 1 - (1 - k) * (1 - k), uni: k => k };
+
+function kadry(host) {
+  let tab = 'wall', v, st, S, nar = false, pf = null, quiz = { run: 0 }, ans = { x: '', ok: null };
+  const F = U.frame(host, { title: 'Ключові кадри', cls: 'nv-duo nv-kdr', lead: 'Людина малює ключові кадри, а проміжні додає комп’ютер.', tabs: [['wall', 'М’яч і стіна'], ['star', 'Зірка в кадрі'], ['move', 'Який це рух'], ['fps', 'Кадри за секунду']], onTab: id => { tab = id; stop(); open(); } });
+  function vary() {
+    const wx = R.int(8, 12) * 5, wh = R.int(8, 12) * 10, n = R.int(4, 9), lin = 5 + 90 * (n - 1) / (N - 1), sx = R.till(() => R.int(4, 16) * 5, x => Math.abs(x - lin) > 12), sh = R.int(6, 16) * 10, f = R.of([8, 10, 12, 15, 20, 24, 25]), s = R.int(3, 9);
+    v = { wx: wx, wh: wh, n: n, sx: sx, sh: sh, f: f, s: s }; const ends = () => ({ 1: [5, 0], 12: [95, 0] });
+    st = { wall: { k: ends(), c: R.of([5, 6, 7, 8]) }, star: { k: ends(), c: R.till(() => R.int(3, 10), c => c !== n) }, fps: R.of([4, 6]) }; quiz = { run: 0 }; ask(); ans = { x: '', ok: null };
+    return { goals: [{ k: 'wall', p: [wx, wh], t: 'Проведіть м’яч над стіною. Ключових кадрів має бути не більше трьох', ok: s => s.tab === 'wall' && s.clear && s.keys <= 3 }, { k: 'star', p: [n, sx, sh], t: 'Зірка спалахне лише в <b>' + n + '</b>-му кадрі. Нехай м’яч саме тоді її торкнеться', ok: s => s.tab === 'star' && s.hit },
+      { k: 'move', t: 'Тричі поспіль упізнайте рух за його кадрами', ok: s => s.tab === 'move' && s.run >= 3 }, { k: 'fps', p: [f, s], t: 'Порахуйте, скільки кадрів у мультфільмі на <b>' + s + ' с</b>, якщо за секунду показують <b>' + f + '</b>', ok: s => s.tab === 'fps' && s.good }] };
+  }
+  function ask() { const w = quiz.m; quiz.m = R.till(() => R.of(MV), m => !w || (m[0] !== w[0] && (m[1] !== w[1] || R.int(0, 2) === 0))); quiz.o = R.mix(['acc', 'dec', 'uni']); quiz.pick = null; }
+  F.body.innerHTML = '<div class="nv-pan"></div>'; const pan = F.body.querySelector('.nv-pan'), first = vary(), bar = K.bar(F, K.btn('play', 'Показати рух', 'go', U.ICO.play) + K.btn('del', 'Зробити проміжним') + K.btn('chk', 'Перевірити') + K.btn('next', 'Інший рух') + '<span class="sr"></span>');
+  // місце м’яча в кадрі f (і між кадрами): по прямій між сусідніми ключовими
+  function pos(k, f) { const L = Object.keys(k).map(Number).sort((a, b) => a - b); let a = L[0], b = L[L.length - 1]; L.forEach(x => { if (x <= f && x > a) a = x; if (x >= f && x < b) b = x; }); if (a === b) return k[a].slice(); const t = (f - a) / (b - a); return [k[a][0] + (k[b][0] - k[a][0]) * t, k[a][1] + (k[b][1] - k[a][1]) * t]; }
+  const inW = p => Math.abs(p[0] - v.wx) < 6 && p[1] < v.wh, X = x => (nar ? 25 : 30) + x * (nar ? 3.5 : 5), Y = h => GY - (nar ? 12 : 15) - h, cur = () => st[tab];
+  function look() { const k = st.wall.k, bad = [], jump = []; for (let f = 1; f <= N; f++) if (inW(pos(k, f))) bad.push(f); for (let i = 10; i < N * 10; i++) if (inW(pos(k, i / 10))) { const a = Math.floor(i / 10); if (jump.indexOf(a) < 0) jump.push(a); } return { bad: bad, jump: jump }; }
+  const ball = (p, c, n, r) => '<g class="bl0 ' + (c || '') + '" transform="translate(' + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1) + ')"><circle r="' + (r || (nar ? 11 : 15)) + '"/>' + (n ? T(0, 5, n, '') : '') + '</g>';
+  const star = (x, y, c) => { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 9 : 21; d += (i ? 'L' : 'M') + (x + r * Math.cos(a)).toFixed(1) + ' ' + (y + r * Math.sin(a)).toFixed(1); } return '<path class="sr0 ' + c + '" d="' + d + 'Z"/>'; };
+  function strips(t) { // три записи руху, один під одним
+    const w = nar ? 400 : 560, x0 = 44, L = w - x0 - 28; return quiz.o.map((m, i) => { const y = 46 + i * 82, D = Array.from({ length: 8 }, (_, j) => WAY[m](j / 7)); return T(18, y + 6, 'АБВ'[i], 'ab') + '<path class="grd" d="M' + (x0 - 16) + ' ' + (y + 17) + 'H' + (w - 12) + '"/>' + D.map(d => '<circle class="gh" cx="' + (x0 + d * L).toFixed(1) + '" cy="' + y + '" r="13"/>').join('') + (t === undefined ? '' : '<circle class="now" cx="' + (x0 + D[Math.min(7, Math.floor(t * 8))] * L).toFixed(1) + '" cy="' + y + '" r="13"/>') + (quiz.pick !== null && m === quiz.m[1] ? '<rect class="okr" x="2" y="' + (y - 27) + '" width="' + (w - 4) + '" height="56" rx="10"/>' : ''); }).join('');
+  }
+  function film(t) { // м’яч стрибає; видно лише ті місця, які потрапили в кадр
+    const w = nar ? 400 : 560, n = st.fps, T0 = 3, L = w - 60, at = q => [30 + q * L, 178 - Math.abs(Math.sin(q * Math.PI * 3)) * 118]; let h = '<path class="grd" d="M12 194H' + (w - 12) + '"/>';
+    for (let i = 0; i <= n * T0; i++) { const p = at(i / (n * T0)); h += '<circle class="dt0" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3"/>'; }
+    const p = at(t === undefined ? 0 : Math.floor(t * n * T0) / (n * T0)); h += '<circle class="now" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="15"/>';
+    for (let s = 0; s < T0; s++) { const a = 30 + s * L / T0, d = L / T0; h += '<path class="sec" d="M' + (a + 3) + ' 212h' + (d - 6).toFixed(1) + '"/>' + T(a + d / 2, 234, (s + 1) + '-а секунда', 'cp'); }
+    return h;
+  }
+  function scene() {
+    const w = nar ? 400 : 560; if (tab === 'move') return strips(pf === null ? undefined : pf); if (tab === 'fps') return film(pf === null ? undefined : pf);
+    const c = cur(), k = c.k, now = pf === null ? c.c : pf, bw = nar ? 10 : 15; let h = '<path class="grd" d="M8 ' + GY + 'H' + (w - 8) + '"/>', br = '';
+    if (tab === 'wall') { for (let y = GY - v.wh + 15, i = 0; y < GY; y += 15, i++) br += 'M' + (X(v.wx) - bw) + ' ' + y + 'h' + bw * 2 + (i % 2 ? 'M' + X(v.wx) + ' ' + y + 'v-15' : ''); h += '<rect class="wl0" x="' + (X(v.wx) - bw) + '" y="' + (GY - v.wh) + '" width="' + bw * 2 + '" height="' + v.wh + '"/><path class="brk" d="' + br + '"/>'; }
+    else h += star(X(v.sx), Y(v.sh), now === v.n ? 'on' : '') + (now === v.n ? '' : T(X(v.sx), Y(v.sh) + 6, v.n, 'sn0'));
+    const P = Array.from({ length: N }, (_, i) => pos(k, i + 1)); h += '<path class="pth" d="' + P.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('') + '"/>';
+    P.forEach((p, i) => { if (i + 1 !== now) h += ball(p, (k[i + 1] ? 'key' : 'mid') + (tab === 'wall' && inW(p) ? ' bad' : ''), i + 1); });
+    return h + '<g data-ball="1" data-q="ball" tabindex="0" role="button" aria-label="М’яч у кадрі ' + now + ': рухайте стрілками">' + ball(P[now - 1], 'cur' + (tab === 'wall' && inW(P[now - 1]) ? ' bad' : ''), now) + '</g>';
+  }
+  S = K.stage(F, { W: [560, 262], N: [400, 262], label: 'М’яч у кожному кадрі мультфільму', svg: n => { nar = n; return scene(); }, paint: () => paint() }); F.body.insertBefore(S.box, pan);
+  const paint = () => K.keep(S.box, 'q', () => { S.q('svg').innerHTML = scene(); });
+  function draw() {
+    paint(); K.keep(pan, 'q', () => {
+      if (tab === 'wall' || tab === 'star') {
+        const c = cur(), p = pos(c.k, c.c).map(Math.round), end = c.c === 1 || c.c === N; pan.innerHTML = '<div class="tl" role="group" aria-label="Кадри">' + Array.from({ length: N }, (_, i) => '<button type="button" data-f="' + (i + 1) + '" data-q="f' + (i + 1) + '" aria-pressed="' + (c.c === i + 1) + '" aria-label="Кадр ' + (i + 1) + (c.k[i + 1] ? ', ключовий' : ', проміжний') + '">' + (i + 1) + '<i class="' + (c.k[i + 1] ? 'k' : '') + '"></i></button>').join('') + '</div><p class="lgd"><i class="k"></i> ключовий <i></i> проміжний</p><p class="nv-qst">Кадр ' + c.c + '</p><div class="hx"><span>Висота</span>' + K.step('h', p[1], end ? 999 : 0, end ? -999 : 180, 'Висота') + '<span>Відстань</span>' + K.step('x', p[0], end ? 999 : 0, end ? -999 : 100, 'Відстань') + '</div>';
+      } else if (tab === 'move') pan.innerHTML = '<p class="nv-qst">' + quiz.m[0] + '. Який це запис?</p>' + K.opts(['А', 'Б', 'В'].map(x => 'Запис ' + x), quiz.pick, quiz.o.indexOf(quiz.m[1]));
+      else pan.innerHTML = K.slide('fps', st.fps, 2, 24, 1, 'Кадрів за секунду', st.fps) + '<p class="nv-ppr">Мультфільм триває <b>' + v.s + '</b> с, за секунду показують <b>' + v.f + '</b> ' + R.pl(v.f, KD[0], KD[1], KD[2]) + '.</p><div class="nv-gs"><label>Усього кадрів: <input class="nv-gin" data-q="ans" type="text" inputmode="numeric" maxlength="4" autocomplete="off" value="' + ans.x + '"></label></div>';
+    });
+    const show = (b, x) => { bar.querySelector('[data-b=' + b + ']').hidden = !x; }, c = tab === 'wall' || tab === 'star' ? cur() : null; show('del', !!c); show('chk', tab === 'fps'); show('next', tab === 'move'); if (c) bar.querySelector('[data-b=del]').disabled = !c.k[c.c] || c.c === 1 || c.c === N; bar.querySelector('[data-b=next]').disabled = quiz.pick === null; bar.querySelector('.sr').innerHTML = tab === 'move' ? K.mark(Math.min(3, quiz.run), 3) : '';
+  }
+  function tell() {
+    if (tab === 'move') { F.say(quiz.pick === null ? 'Кадри зроблено через однаковий час. Дивіться на відстані між ними.' : (quiz.pick === quiz.o.indexOf(quiz.m[1]) ? '<b>Правильно!</b> ' : 'Ні, це запис ' + 'АБВ'[quiz.o.indexOf(quiz.m[1])] + ': ') + (quiz.pick === quiz.o.indexOf(quiz.m[1]) ? K.cap(WHY[quiz.m[1]]) : WHY[quiz.m[1]]) + '.'); return; }
+    if (tab === 'fps') { const r = v.f * v.s, x = +ans.x; F.say(ans.ok === null ? 'Крапки показують, де м’яч потрапляє в кадр. Що менше кадрів за секунду, то помітніші стрибки.' : ans.ok ? '<b>Так, ' + num(r, KD[0], KD[1], KD[2]) + '.</b> Щосекунди ' + v.f + ', і так ' + num(v.s, 'раз', 'рази', 'разів') + '.' : x === v.f + v.s ? 'Ви додали числа. А ' + num(v.f, KD[0], KD[1], KD[2]) + ' показують <b>щосекунди</b>.' : 'Ні. За одну секунду показують ' + num(v.f, KD[0], KD[1], KD[2]) + ', а скільки за ' + v.s + '?'); return; }
+    const c = cur(), n = Object.keys(c.k).length;
+    if (tab === 'wall') {
+      const l = look(), ok = !l.jump.length; F.say(ok ? (n <= 3 ? '<b>М’яч перелетів!</b> Вистачило одного нового ключового кадру, решту комп’ютер порахував сам.' : 'М’яч перелетів, але ключових кадрів ' + n + '. Спробуйте обійтися трьома.') : n === 2 ? 'Ключових кадрів лише два. Проміжні комп’ютер поставив <b>по прямій</b>, і м’яч іде крізь стіну. Підніміть його в якомусь із кадрів.' : l.bad.length ? (l.bad.length > 1 ? 'У кадрах ' + K.list(l.bad.map(String)) : 'У кадрі ' + l.bad[0]) + ' м’яч ще зачіпає стіну.' : 'У самих кадрах стіни не видно, але між ' + l.jump[0] + '-м і ' + (l.jump[0] + 1) + '-м м’яч проскочив крізь неї.');
+      F.goal.check({ tab: tab, clear: ok, keys: n }); return;
+    }
+    const p = pos(c.k, v.n), hit = Math.abs(p[0] - v.sx) <= 3 && Math.abs(p[1] - v.sh) <= 12; F.say(hit ? '<b>Є!</b> У ' + v.n + '-му кадрі м’яч саме біля зірки.' : c.c !== v.n ? 'Зірка спалахує в ' + v.n + '-му кадрі. Виберіть цей кадр і подивіться, де м’яч.' : 'Це ' + v.n + '-й кадр. Пересуньте м’яч до зірки, і кадр стане ключовим.'); F.goal.check({ tab: tab, hit: hit });
+  }
+  function open() { draw(); tell(); }
+  function stop() { if (S) S.halt(); pf = null; }
+  const fixed = () => { const c = cur(); if (c.c !== 1 && c.c !== N) return false; F.say('Перший і останній кадри вже на місці. Виберіть якийсь кадр посередині.'); return true; };
+  function put(x, h) { const c = cur(); if (fixed()) return; c.k[c.c] = [Math.max(0, Math.min(100, x)), Math.max(0, Math.min(180, h))]; open(); }
+  function play() {
+    stop(); if (U.calm()) { pf = tab === 'move' ? 1 : tab === 'fps' ? 1 : N; paint(); pf = null; return; }
+    if (tab === 'move') { S.run(2600, k => { pf = k >= 1 ? 0.999 : k; paint(); }); return; } if (tab === 'fps') { S.run(3000, k => { pf = k; paint(); }); return; }
+    S.run(N * 260, k => { pf = k >= 1 ? null : Math.min(N, Math.floor(k * N) + 1); paint(); });
+  }
+  function check() { const i = pan.querySelector('[data-q=ans]'); ans.x = i.value; if (ans.x === '') { F.say('Впишіть, скільки всього кадрів.'); K.focus(pan, '[data-q=ans]'); return; } ans.ok = +ans.x === v.f * v.s; tell(); F.goal.check({ tab: tab, good: ans.ok }); }
+  U.goals(F, 'kadry', () => { stop(); F.goal.set(vary()); open(); }).set(first);
+  K.wire(pan, (id, d) => { stop(); if (id === 'fps') { st.fps = d; pan.querySelector('.nv-rng b').textContent = d; paint(); return; } const c = cur(), p = pos(c.k, c.c); if (id === 'h') put(p[0], Math.round(p[1] / 10) * 10 + d * 10); else put(Math.round(p[0] / 5) * 5 + d * 5, p[1]); });
+  K.press(pan, '[data-f]', b => { stop(); cur().c = +b.dataset.f; open(); });
+  K.press(pan, '[data-k]', b => { if (quiz.pick !== null) return; quiz.pick = +b.dataset.k; quiz.run = quiz.o[quiz.pick] === quiz.m[1] ? quiz.run + 1 : 0; open(); F.goal.check({ tab: tab, run: quiz.run }); K.focus(bar, '[data-b=next]'); });
+  pan.addEventListener('input', e => { const t = e.target; if (t.dataset.q !== 'ans') return; const x = t.value.replace(/\D/g, ''); if (x !== t.value) t.value = x; ans.x = x; });
+  pan.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.q === 'ans') { e.preventDefault(); check(); } });
+  S.box.addEventListener('keydown', e => { const d = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, 10], ArrowDown: [0, -10] }[e.key]; if (!d || !e.target.closest('[data-ball]')) return; e.preventDefault(); stop(); const c = cur(), p = pos(c.k, c.c); put(Math.round((p[0] + d[0]) / 5) * 5, Math.round((p[1] + d[1]) / 10) * 10); });
+  // тягнути можна будь-який м’яч: він стає поточним кадром
+  const near = p => { if (tab !== 'wall' && tab !== 'star') return 0; const c = cur(); let b = 0, m = 30; for (let f = 1; f <= N; f++) { const q = pos(c.k, f), d = Math.hypot(X(q[0]) - p[0], Y(q[1]) - p[1]) - (f === c.c ? 8 : 0); if (d < m) { m = d; b = f; } } return b; };
+  K.drag(S.box, { pt: e => K.spot(S.q('svg'), e), dead: 3, grab: true, down: p => { const f = near(p); if (!f) return false; stop(); cur().c = f; open(); if (fixed()) return false; }, move: p => put(Math.round((p[0] - X(0)) / (nar ? 3.5 : 5)), Math.round((GY - (nar ? 12 : 15) - p[1]) / 5) * 5), up: () => { } });
+  S.box.addEventListener('touchstart', e => { if (near(K.spot(S.q('svg'), e.touches[0]))) e.preventDefault(); }, { passive: false });
+  K.on(F, { play: play, chk: check, next: () => { stop(); ask(); open(); }, del: () => { stop(); const c = cur(); delete c.k[c.c]; open(); } });
+  F.main = () => F.body.getBoundingClientRect(); F.tab('wall'); open(); F.V = () => ({ tab: tab, v: v, right: quiz.o.indexOf(quiz.m[1]), keys: cur() && cur().k, c: cur() && cur().c }); return F;
+}
+Object.assign(M, { kadry: kadry });
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
+
 /* ---------- Наочно, 7 клас: кнопка, яка нічого не робить (вікно tkinter, command, виклик і назва функції, лічильник, властивості) ---------- */
 (function (U, R, M, K) {
 'use strict';
@@ -93326,6 +93565,153 @@ function knopka(host) {
   K.on(F, { go: start }); F.main = () => F.body.getBoundingClientRect(); F.tab('wire'); open(); F.V = () => ({ tab: tab, A: v.A.map(a => a[1]), W: v.W, step: v.step, k: v.k, st: st }); return F;
 }
 Object.assign(M, { knopka: knopka });
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
+
+/* ---------- Наочно, 7 клас: чи встигне команда (розподіл робіт, хтось захворів, запас часу, найкоротший термін) ---------- */
+(function (U, R, M, K) {
+'use strict';
+const T = K.T, num = K.num, DN = ['день', 'дні', 'днів'], dn = n => num(n, DN[0], DN[1], DN[2]);
+// роботи: назва, після яких робіт її можна почати, скільки днів (від, до)
+const PR = [
+  { n: 'Відео про клас', t: [['сценарій', [], 1, 3], ['музика', [], 2, 4], ['зйомка', [0], 2, 4], ['титри', [0], 1, 3], ['монтаж', [1, 2], 2, 4], ['перегляд', [3, 4], 1, 1]] },
+  { n: 'Шкільна газета', t: [['теми', [], 1, 2], ['малюнки', [], 2, 5], ['статті', [0], 2, 4], ['фото', [0], 1, 3], ['верстка', [1, 2, 3], 2, 3], ['друк', [4], 1, 2]] },
+  { n: 'Вистава', t: [['п’єса', [], 1, 3], ['афіша', [], 1, 3], ['костюми', [0], 2, 4], ['репетиції', [0], 3, 5], ['декорації', [0], 2, 4], ['показ', [1, 2, 3, 4], 1, 1]] },
+  { n: 'Проєкт про річку', t: [['план', [], 1, 2], ['мапа', [], 2, 4], ['тексти', [0], 2, 4], ['фото', [0], 1, 3], ['слайди', [1, 2, 3], 2, 3], ['репетиція', [4], 1, 1]] },
+  { n: 'Настільна гра', t: [['правила', [], 1, 3], ['коробка', [], 2, 4], ['поле', [0], 1, 3], ['картки', [0], 2, 4], ['проба', [2, 3], 1, 2], ['друк', [1, 4], 1, 2]] }
+];
+// розклад: кожен робить свої роботи по черзі, а кожна робота чекає на попередні; w — хто робить (null — кожна робота має свого виконавця)
+function plan(P, D, w, add) { const free = {}, E = [], S = []; P.t.forEach((t, i) => { let s = 0; t[1].forEach(j => { s = Math.max(s, E[j]); }); if (w) s = Math.max(s, free[w[i]] || 0); const d = D[i] + (add && add[0] === i ? add[1] : 0); S[i] = s; E[i] = s + d; if (w) free[w[i]] = E[i]; }); return { s: S, e: E, end: Math.max.apply(null, E) }; }
+function best(P, D, n) { let b = 99, k = 0; for (let c = 0; c < Math.pow(n, 6); c++) { let x = c; const w = P.t.map(() => { const r = x % n; x = Math.floor(x / n); return r; }), e = plan(P, D, w).end; if (e < b) { b = e; k = 1; } else if (e === b) k++; } return [b, k]; }
+// найдовший ланцюжок робіт
+function chain(P, D) { const q = plan(P, D, null), L = []; let i = q.e.indexOf(q.end); while (i >= 0) { L.unshift(i); const s = q.s[i], p = P.t[i][1].filter(j => q.e[j] === s); i = p.length ? p[0] : -1; } return L; }
+
+function komanda(host) {
+  let tab = 'plan', v, st, S, nar = false, quiz = { run: 0 }, ans = { x: 0, ok: null };
+  const F = U.frame(host, { title: 'Чи встигне команда', cls: 'nv-duo nv-kom', lead: 'Одні роботи можна робити одночасно, а інші чекають своєї черги.', tabs: [['plan', 'Розподіл робіт'], ['ill', 'Хтось захворів'], ['late', 'Чи є запас'], ['min', 'Найкоротший термін']], onTab: id => { tab = id; open(); } });
+  function vary() {
+    const w0 = v && v.P, r = R.till(() => { const P = R.of(PR), D = P.t.map(t => R.int(t[2], t[3])), b3 = best(P, D, 3), b2 = best(P, D, 2), sum = D.reduce((a, b) => a + b, 0); return { P: P, D: D, b3: b3, b2: b2, sum: sum }; }, x => x.P !== w0 && x.sum >= x.b3[0] + 3 && x.b2[0] > x.b3[0] && x.sum >= x.b2[0] + 2 && x.sum <= 17);
+    const kids = R.some(K.KIDS, 3), ill = R.int(0, 2), cr = chain(r.P, r.D).length; v = { P: r.P, D: r.D, W: kids, T3: r.b3[0] + (r.b3[1] < 4 ? 1 : 0), T2: r.b2[0], ill: ill, min: plan(r.P, r.D, null).end, cr: cr };
+    st = { plan: v.P.t.map(() => 0), ill: v.P.t.map(() => (ill === 0 ? 1 : 0)) }; quiz = { run: 0 }; ask(); ans = { x: Math.max.apply(null, v.D), ok: null };
+    return { goals: [{ k: 'plan', p: v.T3, t: '«' + v.P.n + '»: розподіліть роботи так, щоб закінчити за <b>' + dn(v.T3).replace(' ', '&nbsp;') + '</b>', ok: s => s.tab === 'plan' && s.end <= v.T3 }, { k: 'ill', p: v.T2, t: kids[ill][0] + ' хворіє. Тепер удвох треба вкластися у <b>' + dn(v.T2).replace(' ', '&nbsp;') + '</b>', ok: s => s.tab === 'ill' && s.end <= v.T2 },
+      { k: 'late', t: 'Тричі поспіль передбачте, чи зсунеться кінець через затримку', ok: s => s.tab === 'late' && s.run >= 3 }, { k: 'min', p: v.min, t: 'Порахуйте найкоротший термін, якщо помічників скільки завгодно', ok: s => s.tab === 'min' && s.good }] };
+  }
+  function ask() { const w = quiz.i, base = plan(v.P, v.D, null).end, yes = R.int(0, 1); let q = null; for (let k = 0; k < 60 && !q; k++) { const i = R.int(0, 5), d = R.int(1, 2), r = plan(v.P, v.D, null, [i, d]).end > base ? 1 : 0; if (i !== w && (r === yes || k > 40)) q = { i: i, d: d, right: r ? 0 : 1 }; } quiz = Object.assign({ run: quiz.run, pick: null }, q); }
+  F.body.innerHTML = '<div class="nv-pan"></div>'; const pan = F.body.querySelector('.nv-pan'), first = vary(), bar = K.bar(F, K.btn('go', 'Перевірити', 'go') + K.btn('next', 'Інша затримка') + '<span class="sr"></span>');
+  const team = () => (tab === 'ill' ? [0, 1, 2].filter(i => i !== v.ill) : [0, 1, 2]);
+  // шкала днів угорі, термін — червона лінія
+  function days(x0, dx, n, y0, y1, lim) { let g = '', h = ''; for (let i = 0; i <= n; i++) g += 'M' + (x0 + i * dx).toFixed(1) + ' ' + y0 + 'V' + y1; for (let i = 1; i <= n; i++) if (dx > 17 || i % 2) h += T(x0 + (i - 0.5) * dx, y0 - 6, i, 'tk'); return '<path class="gl" d="' + g + '"/>' + h + (lim ? '<path class="lim" d="M' + (x0 + lim * dx).toFixed(1) + ' ' + (y0 - 18) + 'V' + (y1 + 8) + '"/>' : ''); }
+  function bar1(i, x, y, w, h, c) { const t = v.P.t[i][0], full = w > t.length * 8.6 + 26; return '<g class="jb j' + i + (c ? ' ' + c : '') + '"><rect x="' + (x + 1).toFixed(1) + '" y="' + y + '" width="' + (w - 2).toFixed(1) + '" height="' + h + '" rx="5"/>' + T(full ? x + 9 : x + w / 2, y + h / 2 + 6, (i + 1) + (full ? ' ' + t : ''), 'jt', full ? 'start' : 'middle') + '</g>'; }
+  function team0() { // рядок — одна людина
+    const w = nar ? 400 : 560, L = team(), A = st[tab], q = plan(v.P, v.D, A), lim = tab === 'ill' ? v.T2 : v.T3, n = Math.max(q.end, lim), x0 = nar ? 66 : 84, dx = (w - x0 - 12) / n, rh = 62, y0 = 36; let h = days(x0, dx, n, y0, y0 + 3 * rh, lim);
+    [0, 1, 2].forEach(k => { const y = y0 + k * rh, off = L.indexOf(k) < 0; h += '<g class="dev kid' + (off ? ' off' : '') + '" transform="translate(' + (x0 / 2 - 2) + ' ' + (y + 26) + ') scale(.72)">' + K.face(v.W[k][3], off ? 'sad' : '') + '</g>' + T(x0 / 2 - 2, y + 56, v.W[k][0], 'nm0') + (off ? T(x0 + 10, y + 36, 'хворіє', 'cp', 'start') : '') + '<path class="rw0" d="M6 ' + (y + rh) + 'H' + (w - 8) + '"/>'; });
+    v.P.t.forEach((t, i) => { h += bar1(i, x0 + q.s[i] * dx, y0 + A[i] * rh + 10, (q.e[i] - q.s[i]) * dx, 42, q.e[i] > lim ? 'ov' : ''); }); return h;
+  }
+  function late() { // рядок — одна робота; після відповіді видно, що зсунулося
+    const w = nar ? 400 : 560, a = plan(v.P, v.D, null), b = quiz.pick === null ? a : plan(v.P, v.D, null, [quiz.i, quiz.d]), n = Math.max(a.end, b.end) + 1, x0 = 10, dx = (w - x0 - 12) / n, rh = 36, y0 = 26; let h = days(x0, dx, n, y0, y0 + 6 * rh, a.end);
+    v.P.t.forEach((t, i) => { const y = y0 + i * rh + 4, mv = b.s[i] !== a.s[i] || b.e[i] !== a.e[i], c = i === quiz.i ? 'pk' : mv ? 'mvd' : ''; if (mv) h += '<rect class="was" x="' + (x0 + a.s[i] * dx + 1).toFixed(1) + '" y="' + y + '" width="' + (v.D[i] * dx - 2).toFixed(1) + '" height="28" rx="5"/>'; h += bar1(i, x0 + b.s[i] * dx, y, (b.e[i] - b.s[i]) * dx, 28, c); const W = (b.e[i] - b.s[i]) * dx; if (W <= t[0].length * 8.6 + 26) h += T(x0 + b.e[i] * dx + 7, y + 20, t[0], 'cp', 'start'); }); return h;
+  }
+  function graph() { // що після чого: стовпчик — крок ланцюжка
+    const w = nar ? 400 : 560, P = v.P.t, lv = []; P.forEach((t, i) => { lv[i] = t[1].length ? Math.max.apply(null, t[1].map(j => lv[j])) + 1 : 0; }); const m = Math.max.apply(null, lv), C = []; lv.forEach((l, i) => { (C[l] = C[l] || []).push(i); }); const bw = nar ? 84 : 106, X = l => 8 + bw / 2 + l * (w - 16 - bw) / m, XY = [], on = ans.ok ? chain(v.P, v.D) : []; let far = 0;
+    C.forEach((c, l) => c.forEach((i, k) => { XY[i] = [X(l), 131 + (k - (c.length - 1) / 2) * 78]; })); let h = '';
+    P.forEach((t, i) => t[1].forEach(j => { const a = XY[j], b = XY[i], hi = on.indexOf(i) > 0 && on[on.indexOf(i) - 1] === j; if (lv[i] - lv[j] > 1) { const yb = Math.max.apply(null, XY.map(q => q[1])) + 40 + 13 * far++; h += '<path class="ar' + (hi ? ' hi' : '') + '" d="M' + a[0] + ' ' + (a[1] + 26) + 'Q' + a[0] + ' ' + yb + ' ' + (a[0] + 22) + ' ' + yb + 'H' + (b[0] - 22) + 'Q' + b[0] + ' ' + yb + ' ' + b[0] + ' ' + (b[1] + 30) + 'm-4.500 6l4.500-6 4.500 6"/>'; return; } const x1 = a[0] + bw / 2, x2 = b[0] - bw / 2 - 3, mx = (x1 + x2) / 2; h += '<path class="ar' + (hi ? ' hi' : '') + '" d="M' + x1 + ' ' + a[1] + 'C' + mx + ' ' + a[1] + ' ' + mx + ' ' + b[1] + ' ' + x2 + ' ' + b[1] + 'm-6-4.500l6 4.500-6 4.500"/>'; }));
+    P.forEach((t, i) => { h += '<g class="nd' + (on.indexOf(i) >= 0 ? ' hi' : '') + '"><rect x="' + (XY[i][0] - bw / 2) + '" y="' + (XY[i][1] - 26) + '" width="' + bw + '" height="52" rx="9"/>' + T(XY[i][0], XY[i][1] - 4, t[0], 'n1') + T(XY[i][0], XY[i][1] + 16, dn(v.D[i]), 'n2') + '</g>'; }); return h;
+  }
+  const scene = () => (tab === 'late' ? late() : tab === 'min' ? graph() : team0());
+  S = K.stage(F, { W: [560, 262], N: [400, 262], label: 'Графік робіт за днями', svg: n => { nar = n; return scene(); }, paint: () => { S.q('svg').innerHTML = scene(); } }); F.body.insertBefore(S.box, pan);
+  function draw() {
+    S.q('svg').innerHTML = scene(); K.keep(pan, 'q', () => {
+      if (tab === 'plan' || tab === 'ill') pan.innerHTML = '<div class="tks">' + v.P.t.map((t, i) => '<div><i>' + (i + 1) + '</i><span>' + t[0] + '<small>' + dn(v.D[i]) + (t[1].length ? ', після ' + K.list(t[1].map(j => String(j + 1))) : '') + '</small></span>' + K.sel('w' + i, team().map(k => [k, v.W[k][0]]), st[tab][i], 'Хто робить: ' + t[0]) + '</div>').join('') + '</div>';
+      else if (tab === 'late') pan.innerHTML = '<p class="nv-qst">«' + K.cap(v.P.t[quiz.i][0]) + '» триватиме на ' + dn(quiz.d) + ' довше. Чи закінчить команда пізніше?</p>' + K.opts(['Так, кінець зсунеться', 'Ні, запасу вистачить'], quiz.pick, quiz.right);
+      else pan.innerHTML = '<p class="nv-qst">Уявіть, що помічників скільки завгодно. За скільки днів можна впоратися?</p><div class="nv-gs">' + K.step('x', ans.x, 1, 30, 'Скільки днів', ans.x) + '<span>' + R.pl(ans.x, DN[0], DN[1], DN[2]) + '</span></div>';
+    });
+    const show = (b, x) => { bar.querySelector('[data-b=' + b + ']').hidden = !x; }; bar.hidden = tab === 'plan' || tab === 'ill'; show('go', tab === 'min'); show('next', tab === 'late'); bar.querySelector('[data-b=next]').disabled = quiz.pick === null; bar.querySelector('.sr').innerHTML = tab === 'late' ? K.mark(Math.min(3, quiz.run), 3) : '';
+  }
+  function tell() {
+    if (tab === 'plan' || tab === 'ill') {
+      const A = st[tab], q = plan(v.P, v.D, A), lim = tab === 'ill' ? v.T2 : v.T3, L = team(), load = L.map(k => A.reduce((a, w, i) => a + (w === k ? v.D[i] : 0), 0)), one = load.filter(x => x).length === 1, idle = L.filter((k, i) => !load[i]).map(k => v.W[k][0]);
+      F.say(q.end <= lim ? '<b>Встигли: ' + dn(q.end) + '!</b> ' + (tab === 'ill' && lim > v.T3 ? 'Утрьох було б ' + dn(v.T3) + ', тож термін довелося зсунути.' : 'Окремі роботи йдуть одночасно, тому часу вистачило.') : one ? 'Усе робить одна людина, тож роботи йдуть одна за одною: ' + dn(q.end) + '. А є лише ' + lim + '.' : 'Закінчать за ' + dn(q.end) + ', а є лише ' + lim + '. ' + (idle.length ? 'Хтось досі без роботи: ' + K.list(idle) + '.' : 'Шукайте порожні місця на графіку: там хтось чекає.')); F.goal.check({ tab: tab, end: q.end }); return;
+    }
+    if (tab === 'late') { const a = plan(v.P, v.D, null), b = plan(v.P, v.D, null, [quiz.i, quiz.d]), n = v.P.t[quiz.i][0], ok = quiz.pick === quiz.right; F.say(quiz.pick === null ? 'Кожну роботу робить хтось окремий, і вона починається, щойно готове потрібне для неї.' : (ok ? '<b>Правильно!</b> ' : 'Ні. ') + (b.end > a.end ? 'На роботу «' + n + '» чекають інші, тому все зсунулося: було ' + dn(a.end) + ', стало ' + b.end + '.' : 'Після роботи «' + n + '» було вільне місце, і затримка в ньому сховалася. Кінець той самий: ' + dn(a.end) + '.')); return; }
+    const L = chain(v.P, v.D); F.say(ans.ok === null ? 'Стрілка означає «спершу одне, потім інше». Такі роботи не зробити одночасно.' : ans.ok ? '<b>Так, ' + dn(v.min) + '.</b> Найдовший ланцюжок: ' + L.map(i => v.D[i]).join(' + ') + ' = ' + v.min + '. Нові помічники його вже не скоротять.' : ans.x < v.min ? 'Замало. Пройдіть за стрілками й додайте дні в кожному ланцюжку.' : ans.x === v.D.reduce((a, b) => a + b, 0) ? 'Стільки вийде, якщо все робить одна людина. А тут роботи з різних ланцюжків ідуть одночасно.' : 'Можна швидше. Знайдіть найдовший ланцюжок за стрілками.');
+  }
+  function open() { draw(); tell(); }
+  U.goals(F, 'komanda', () => { F.goal.set(vary()); open(); }).set(first);
+  K.wire(pan, (id, x) => { if (id === 'x') { ans.x = Math.max(1, ans.x + x); ans.ok = null; open(); return; } st[tab][+id[1]] = +x; open(); });
+  K.press(pan, '[data-k]', b => { if (quiz.pick !== null) return; quiz.pick = +b.dataset.k; quiz.run = quiz.pick === quiz.right ? quiz.run + 1 : 0; open(); F.goal.check({ tab: tab, run: quiz.run }); K.focus(bar, '[data-b=next]'); });
+  K.on(F, { go: () => { ans.ok = ans.x === v.min; open(); F.goal.check({ tab: tab, good: ans.ok }); }, next: () => { ask(); open(); } });
+  F.main = () => F.body.getBoundingClientRect(); F.tab('plan'); open(); F.V = () => ({ tab: tab, P: v.P.t, D: v.D, T3: v.T3, T2: v.T2, team: team(), min: v.min, right: quiz.right, x: ans.x }); return F;
+}
+Object.assign(M, { komanda: komanda });
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
+
+/* ---------- Наочно, 7 клас: кому, копія, прихована копія (хто кого бачить, кому прийде відповідь, чому лист не дійшов) ---------- */
+(function (U, R, M, K) {
+'use strict';
+const T = K.T, FLD = [['to', 'Кому'], ['cc', 'Копія'], ['bcc', 'Прихована копія'], ['no', 'не надсилати']];
+const PAR = [['Ірина', 'bun'], ['Олег', 'short'], ['Галина', 'long'], ['Юрій', 'curly'], ['Наталя', 'tails'], ['Богдан', 'cap'], ['Лариса', 'long'], ['Степан', 'short']];
+const WHY = ['збори о 18:00', 'шкільний ярмарок у суботу', 'екскурсію до музею', 'концерт у п’ятницю', 'день відкритих дверей'];
+const LOG = ['olia', 'marko', 'sofiia', 'nazar', 'matvii', 'taras', 'katria', 'zlata', 'ostap', 'denys'], DOM = ['poshta', 'lystok', 'shkola', 'konvert'];
+
+function kopiia(host) {
+  let tab = 'hide', v, st, S, nar = false, q = { run: 0 }, a = { run: 0 };
+  const F = U.frame(host, { title: 'Кому, копія, прихована копія', cls: 'nv-duo nv-kpi', lead: 'Поле, у яке вписано адресу, вирішує, хто її побачить.', tabs: [['hide', 'Лист батькам'], ['roles', 'Три поля'], ['reply', 'Відповісти всім'], ['addr', 'Лист не дійшов']], onTab: id => { tab = id; open(); } });
+  function vary() {
+    const P = R.some(PAR, 4), Q = R.some(K.KIDS, 4), w = R.mix([0, 1, 2, 3]); v = { P: P, Q: Q.map(k => [k[0], k[3], k[2]]), w: w, why: R.of(WHY) }; st = { hide: ['to', 'to', 'to', 'to'], roles: ['to', 'to', 'to', 'to'] }; q = { run: 0 }; a = { run: 0 }; askQ(); askA(); const N = i => v.Q[w[i]][2];
+    return { goals: [{ k: 'hide', t: 'Запросіть на ' + v.why + ' чотирьох батьків так, щоб ніхто не бачив чужих адрес', ok: s => s.tab === 'hide' && s.all && !s.leak }, { k: 'roles', p: w, t: 'Напишіть <b>' + N(0) + '</b>, відкриту копію дайте <b>' + N(1) + '</b>, а приховану <b>' + N(2) + '</b>. Іншим листа не треба', ok: s => s.tab === 'roles' && s.good },
+      { k: 'reply', t: 'Двічі поспіль передбачте, хто отримає відповідь', ok: s => s.tab === 'reply' && s.run >= 2 }, { k: 'addr', t: 'Тричі поспіль знайдіть символ, через який лист не дійде', ok: s => s.tab === 'addr' && s.run >= 3 }] };
+  }
+  // п’ятеро людей: автор, двоє в «Кому», один у «Копії», один у «Прихованій»; хтось відповідає
+  function askQ() { const L = R.some(K.KIDS, 5).map((k, i) => ({ n: k[0], h: k[3], f: ['from', 'to', 'to', 'cc', 'bcc'][i] })), who = R.till(() => R.int(1, 4), x => x !== q.who || R.int(0, 2) === 0), all = R.int(0, 3) > 0; q = { run: q.run, L: L, who: who, all: all, sel: [], done: false, ok: null }; q.right = L.map((p, i) => i).filter(i => i !== who && (i === 0 || (all && (L[i].f === 'to' || L[i].f === 'cc')))); }
+  function askA() { // адреса з одним зайвим символом
+    const t = R.till(() => R.int(0, 4), x => x !== a.t), n = R.of(LOG), d = R.of(DOM), s = n + '.' + R.int(5, 9) + 'b@' + d + '.example'; let L = s.split(''), at = 0, y = '';
+    if (t === 0) { at = s.lastIndexOf('.'); L[at] = ','; y = 'Замість крапки стоїть <b>кома</b>.'; } else if (t === 1) { at = n.length; L[at] = ' '; y = 'В адресі не буває <b>пропусків</b>.'; } else if (t === 2) { at = s.indexOf('@'); L[at] = '2'; y = 'Замість <b>@</b> набрано 2: забуто клавішу Shift.'; } else if (t === 3) { at = s.lastIndexOf('.'); L[at] = '/'; y = 'Частини назви сайту розділяє крапка, а не <b>скісна риска</b>.'; } else { at = R.int(1, n.length - 1); L[at] = R.of(['й', 'ж', 'ш', 'ф']); y = 'Це <b>українська літера</b>: забуто перемкнути розкладку.'; }
+    a = { run: a.run, t: t, L: L, at: at, why: y, pick: null };
+  }
+  F.body.innerHTML = '<div class="nv-pan"></div>'; const pan = F.body.querySelector('.nv-pan'), first = vary(), bar = K.bar(F, K.btn('go', 'Перевірити', 'go') + K.btn('next', 'Інший лист') + '<span class="sr"></span>');
+  const mans = () => (tab === 'hide' ? v.P : v.Q), names = f => mans().filter((p, i) => st[tab][i] === f).map(p => p[0]);
+  // рядки підпису, що вміщаються в ширину
+  const wrap = (t, n) => { const L = ['']; t.split(' ').forEach(x => { if ((L[L.length - 1] + ' ' + x).length > n && L[L.length - 1]) L.push(x); else L[L.length - 1] += (L[L.length - 1] ? ' ' : '') + x; }); return L; };
+  function boxes() { // чотири скриньки: що бачить кожен одержувач
+    const w = nar ? 400 : 560, bw = w / 2 - 12, to = names('to'), cc = names('cc'); return mans().map((p, i) => {
+      const x = 8 + (i % 2) * (bw + 8), y = 8 + Math.floor(i / 2) * 126, f = st[tab][i], on = f !== 'no', other = to.concat(cc).filter(n => n !== p[0]).length, leak = tab === 'hide' && on && other, L = !on ? ['Листа немає'] : wrap('Кому: ' + (to.join(', ') || '(порожньо)'), nar ? 23 : 32).concat(cc.length ? wrap('Копія: ' + cc.join(', '), nar ? 23 : 32) : []).concat(f === 'bcc' ? ['(вас тут не видно)'] : []);
+      return '<g class="mb' + (on ? '' : ' off') + (leak ? ' leak' : '') + '"><rect x="' + x + '" y="' + y + '" width="' + bw + '" height="118" rx="10"/>' + K.at([x + 26, y + 29], '<g transform="scale(.82)" class="dev">' + K.face(p[1], on ? '' : 'o') + '</g>', '') + T(x + 52, y + 27, p[0], 'nm', 'start') + T(x + 52, y + 44, on ? (leak ? 'бачить чужі адреси' : 'лист надійшов') : '', 'cp' + (leak ? ' rd' : ''), 'start') + L.slice(0, 4).map((t, k) => T(x + 12, y + 66 + k * 17, t, 'ad', 'start')).join('') + '</g>';
+    }).join('');
+  }
+  function talk() { // хто кому відповідає
+    const w = nar ? 400 : 560, L = q.L, d = w / 5, X = i => d * (i + 0.5), y = 190, tag = { from: 'автор', to: 'кому', cc: 'копія', bcc: nar ? 'прихов.' : 'прихована' }; let h = '<rect class="lett" x="' + (nar ? 20 : 90) + '" y="8" width="' + (nar ? 360 : 380) + '" height="62" rx="8"/>' + T(nar ? 34 : 106, 33, 'Кому: ' + L[1].n + ', ' + L[2].n, 'ad b', 'start') + T(nar ? 34 : 106, 56, 'Копія: ' + L[3].n, 'ad b', 'start');
+    if (q.done) q.right.forEach(i => { const a = X(q.who), b = X(i), m = (a + b) / 2, t = y - 48 - Math.abs(a - b) * 0.12; h += '<path class="fl" d="M' + a.toFixed(0) + ' ' + (y - 26) + 'Q' + m.toFixed(0) + ' ' + t.toFixed(0) + ' ' + b.toFixed(0) + ' ' + (y - 28) + '"/><path class="fl hd" d="M' + (b - 6).toFixed(0) + ' ' + (y - 36) + 'L' + b.toFixed(0) + ' ' + (y - 27) + 'L' + (b + 6).toFixed(0) + ' ' + (y - 36) + '"/>'; });
+    return h + L.map((p, i) => '<g class="who' + (i === q.who ? ' me' : '') + '">' + (i === q.who ? '<circle class="rg0" cx="' + X(i) + '" cy="' + y + '" r="25"/>' : '') + '<g class="dev" transform="translate(' + X(i) + ' ' + y + ')">' + K.face(p.h, '') + '</g>' + T(X(i), y + 38, p.n, 'nm') + T(X(i), y + 56, tag[p.f], 'cp' + (p.f === 'bcc' ? ' rd' : '')) + '</g>').join('');
+  }
+  function tiles() { // адреса по одному символу
+    const w = nar ? 400 : 560, cut = a.L.length, rows = nar ? [a.L.slice(0, a.L.length - 8), a.L.slice(a.L.length - 8)] : [a.L], tw = nar ? Math.min(24, 392 / rows[0].length) : Math.min(24, 552 / cut); let k = 0;
+    return T(w / 2, 44, 'Лист повернувся: такої адреси немає', 'cp') + rows.map((r, j) => { const x0 = (w - r.length * tw) / 2, y = (nar ? 78 : 104) + j * 64; return r.map((c, i) => { const n = k++, x = x0 + i * tw, ok = a.pick !== null && n === a.at, no = a.pick === n && n !== a.at; return '<g class="ch' + (ok ? ' ok' : no ? ' no' : '') + '" data-c="' + n + '" data-q="c' + n + '" tabindex="0" role="button" aria-label="' + (c === ' ' ? 'пропуск' : c) + ', символ ' + (n + 1) + '"><rect x="' + (x + 1).toFixed(1) + '" y="' + y + '" width="' + (tw - 2).toFixed(1) + '" height="50" rx="5"/>' + (c === ' ' ? '<path class="sp" d="M' + (x + 6).toFixed(1) + ' ' + (y + 30) + 'v5h' + (tw - 12).toFixed(1) + 'v-5"/>' : T(x + tw / 2, y + 32, c, 'cc')) + '</g>'; }).join(''); }).join('');
+  }
+  const scene = () => (tab === 'reply' ? talk() : tab === 'addr' ? tiles() : boxes());
+  S = K.stage(F, { W: [560, 262], N: [400, 262], label: 'Скриньки одержувачів листа', svg: n => { nar = n; return scene(); }, paint: () => paint() }); F.body.insertBefore(S.box, pan);
+  const paint = () => K.keep(S.box, 'q', () => { S.q('svg').innerHTML = scene(); });
+  function draw() {
+    paint(); K.keep(pan, 'q', () => {
+      if (tab === 'hide' || tab === 'roles') pan.innerHTML = '<div class="adr">' + mans().map((p, i) => '<label><span>' + p[0] + '</span>' + K.sel('f' + i, FLD, st[tab][i], 'Поле для: ' + p[0]) + '</label>').join('') + '</div>';
+      else if (tab === 'reply') pan.innerHTML = '<p class="nv-qst">' + q.L[q.who].n + ' натискає «' + (q.all ? 'Відповісти всім' : 'Відповісти') + '». Хто отримає відповідь?</p><div class="who4">' + q.L.map((p, i) => (i === q.who ? '' : '<button type="button" class="nv-opt' + (q.done ? (q.right.indexOf(i) >= 0 ? ' ok' : q.sel.indexOf(i) >= 0 ? ' no' : '') : '') + '" data-w="' + i + '" data-q="w' + i + '" aria-pressed="' + (q.sel.indexOf(i) >= 0) + '"' + (q.done ? ' disabled' : '') + '>' + p.n + '</button>')).join('') + '</div>';
+      else pan.innerHTML = '<p class="nv-qst">Який символ зіпсував адресу?</p><p class="nv-ppr">Торкніться його на малюнку.</p>';
+    });
+    const show = (b, x) => { bar.querySelector('[data-b=' + b + ']').hidden = !x; }, quiz = tab === 'reply' || tab === 'addr', done = tab === 'reply' ? q.done : a.pick !== null; bar.hidden = !quiz; show('go', tab === 'reply'); show('next', quiz); bar.querySelector('[data-b=next]').disabled = !done; bar.querySelector('[data-b=go]').disabled = q.done; bar.querySelector('.sr').innerHTML = quiz ? (tab === 'reply' ? K.mark(Math.min(2, q.run), 2) : K.mark(Math.min(3, a.run), 3)) : '';
+  }
+  function tell() {
+    if (tab === 'hide') { const L = st.hide, all = L.every(f => f !== 'no'), vis = L.filter(f => f === 'to' || f === 'cc').length, leak = vis > 0 && L.some((f, i) => f !== 'no' && L.some((g, j) => j !== i && (g === 'to' || g === 'cc'))); F.say(!all ? 'Хтось із батьків лишився без запрошення.' : !leak ? '<b>Кожен отримав запрошення, а чужих адрес не видно.</b>' : vis === 4 ? 'Зараз кожен бачить адреси всіх інших. Це чужі особисті дані, і поширювати їх не можна.' : 'Адреси з полів «Кому» та «Копія» видно всім, хто отримав лист.'); F.goal.check({ tab: tab, all: all, leak: leak }); return; }
+    if (tab === 'roles') { const L = st.roles, w = v.w, good = L[w[0]] === 'to' && L[w[1]] === 'cc' && L[w[2]] === 'bcc' && L[w[3]] === 'no', hid = L.map((f, i) => (f === 'bcc' ? v.Q[i][0] : '')).filter(x => x); F.say(good ? '<b>Саме так.</b> Про приховану копію не знає ніхто, крім вас і її одержувача.' : hid.length ? 'Приховану копію отримає ' + K.list(hid) + ', але інші про це не дізнаються.' : '«Кому» — для того, кому пишуть. «Копія» — щоб людина знала про лист. «Прихована копія» — те саме, але непомітно для інших.'); F.goal.check({ tab: tab, good: good }); return; }
+    if (tab === 'addr') { F.say(a.pick === null ? 'В адресі дозволені латинські літери, цифри, крапка, дефіс і один знак @.' : (a.pick === a.at ? '<b>Знайдено!</b> ' : 'Ні, проблема в іншому місці. ') + a.why); return; }
+    const me = q.L[q.who], hid = q.L[4].n; F.say(!q.done ? (q.sel.length ? 'Позначте всіх, кому прийде відповідь, і натисніть «Перевірити».' : 'Дивіться, хто в якому полі. Одного з одержувачів інші не бачать.') : (q.ok ? '<b>Правильно!</b> ' : 'Не зовсім. ') + (!q.all ? '«Відповісти» пише лише авторові листа.' : q.who === 4 ? 'Відповідь побачать усі з полів «Кому» та «Копія». Тепер вони знають, що ' + me.n + ' теж має цей лист.' : 'Відповідь іде авторові та всім із полів «Кому» й «Копія». ' + hid + ' її не отримає: прихованих адрес ' + me.n + ' не бачить.'));
+  }
+  function open() { draw(); tell(); }
+  U.goals(F, 'kopiia', () => { F.goal.set(vary()); open(); }).set(first);
+  K.wire(pan, (id, x) => { st[tab][+id[1]] = x; open(); });
+  K.press(pan, '[data-w]', b => { if (q.done) return; const i = +b.dataset.w, k = q.sel.indexOf(i); if (k >= 0) q.sel.splice(k, 1); else q.sel.push(i); open(); });
+  K.press(S.box, '[data-c]', g => { if (a.pick !== null) return; a.pick = +g.dataset.c; a.run = a.pick === a.at ? a.run + 1 : 0; open(); F.goal.check({ tab: tab, run: a.run }); K.focus(bar, '[data-b=next]'); });
+  K.on(F, { go: () => { if (q.done) return; if (!q.sel.length) { F.say('Спершу позначте, хто отримає відповідь.'); return; } q.done = true; q.ok = q.sel.slice().sort().join() === q.right.join(); q.run = q.ok ? q.run + 1 : 0; open(); F.goal.check({ tab: tab, run: q.run }); K.focus(bar, '[data-b=next]'); }, next: () => { if (tab === 'reply') askQ(); else askA(); open(); } });
+  F.main = () => F.body.getBoundingClientRect(); F.tab('hide'); open(); F.V = () => ({ tab: tab, right: q.right, at: a.at, L: a.L.join('') }); return F;
+}
+Object.assign(M, { kopiia: kopiia });
 })(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
 
 /* ---------- Наочно, 7 клас: що випаде частіше (комп'ютерний експеримент із двома кубиками, перевірка гіпотез) ---------- */
@@ -93405,6 +93791,92 @@ function kubyky(host) {
   F.main = () => F.body.getBoundingClientRect(); F.stop.push(() => { run = null; }); F.tab('sum'); draw(); F.V = () => ({ tab: tab, D: D, fair: v.fair, bad: v.bad, g: v.g.slice(0, 2) }); return F;
 }
 Object.assign(M, { kubyky: kubyky });
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
+
+/* ---------- Наочно, 7 клас: запитання з підказкою (нейтральне формулювання, забутий варіант, проміжки, тип запитання) ---------- */
+(function (U, R, M, K) {
+'use strict';
+const T = K.T, num = K.num, PU = ['учень', 'учні', 'учнів'], ALL = 24;
+// тема: нейтральне запитання, підказка «за», підказка «проти»
+const TP = [['Чи потрібно подовжити велику перерву?', 'Чи згодні ви, що втомленим учням потрібна довша перерва?', 'Чи варто подовжувати перерву, якщо додому доведеться йти пізніше?'], ['Чи потрібна в нашій школі форма?', 'Чи згодні ви, що форма робить школу охайнішою?', 'Невже ви хочете щодня ходити в однаковому одязі?'], ['Чи можна користуватися телефоном на уроці?', 'Телефон допомагає вчитися. Чи можна користуватися ним на уроці?', 'Чи можна дозволяти телефони, які заважають зосередитися?'],
+  ['Чи потрібно задавати домашнє завдання на вихідні?', 'Чи згодні ви, що без вправ за вихідні все забувається?', 'Чи справедливо забирати вихідні домашнім завданням?'], ['Чи потрібен біля школи сад?', 'Усі люблять свіжі яблука. Чи потрібен біля школи сад?', 'Чи потрібен сад, за яким комусь доведеться доглядати все літо?'], ['Чи поїхати класом до музею?', 'Хіба вам не цікаво поїхати до чудового музею?', 'Чи варто витрачати на музей цілий день?'],
+  ['Чи вмикати на перервах музику?', 'Музика піднімає настрій. Чи вмикати її на перервах?', 'Чи вмикати на перервах музику, від якої болить голова?'], ['Чи потрібна класові своя газета?', 'Чи згодні ви, що кожному сучасному класові потрібна газета?', 'Чи потрібна газета, якої ніхто не читатиме?']];
+const YN = ['Так', 'Важко сказати', 'Ні'];
+// запитання, готові варіанти, забутий великий, забутий малий, зайвий
+const OP = [['Як ви дістаєтеся до школи?', ['пішки', 'автобусом', 'велосипедом'], 'автомобілем', 'самокатом', 'літаком'], ['Яка пора року вам подобається найбільше?', ['літо', 'весна', 'осінь'], 'зима', 'усі однаково', 'понеділок'], ['Що ви найчастіше читаєте?', ['фантастику', 'детективи', 'комікси'], 'пригоди', 'вірші', 'розклад руху потягів'], ['Який гурток ви вибрали б?', ['футбол', 'шахи', 'танці'], 'малювання', 'гончарство', 'домашнє завдання'], ['Що ви п’єте на сніданок?', ['чай', 'какао', 'воду'], 'сік', 'нічого', 'суп'], ['Яка тварина живе у вас удома?', ['кіт', 'собака', 'рибки'], 'жодної', 'хом’як', 'слон']];
+const RQ = [['Скільки книжок ви прочитали за канікули?', 'книжок'], ['Скільки годин на тиждень ви займаєтеся спортом?', 'годин'], ['Скільки разів на місяць ви ходите до бібліотеки?', 'разів'], ['Скільки хвилин ви йдете до найближчої зупинки?', 'хвилин']];
+const KIND = [['one', 'Один варіант зі списку'], ['many', 'Кілька варіантів зі списку'], ['scale', 'Оцінка від 1 до 5'], ['text', 'Відповідь своїми словами']];
+const TY = [['Які гуртки ви відвідуєте?', 'many', ['спорт', 'музика', 'шахи', 'танці']], ['Якими мовами ви можете поговорити?', 'many', ['українською', 'англійською', 'польською', 'німецькою']], ['Які фрукти ви любите?', 'many', ['яблука', 'груші', 'сливи', 'банани']], ['У якому ви класі?', 'one', ['7-А', '7-Б', '7-В', '7-Г']], ['Чи прийдете ви на виставу?', 'one', ['так', 'ні', 'ще не знаю']], ['Який предмет ваш улюблений?', 'one', ['математика', 'історія', 'музика', 'інший']],
+  ['Наскільки вам сподобалася екскурсія?', 'scale', ['сподобалася', 'не сподобалася']], ['Наскільки зрозумілим був урок?', 'scale', ['зрозумілий', 'незрозумілий']], ['Наскільки зручний новий розклад?', 'scale', ['зручний', 'незручний']], ['Що варто змінити в нашій школі?', 'text', ['їдальню', 'подвір’я']], ['Опишіть свій ідеальний вихідний', 'text', ['удома', 'на природі']], ['Що вам запам’яталося з вистави?', 'text', ['костюми', 'музика']]];
+const WRONG = { 'many>one': 'Хто мав би кілька відповідей, зможе позначити лише одну.', 'many>scale': 'Цифра від 1 до 5 не скаже, <b>що саме</b> вибрали.', 'many>text': 'Кожен напише по-своєму, і двадцять чотири відповіді доведеться рахувати вручну.', 'one>many': 'Тут правильна відповідь у кожного лише одна, а можна буде позначити все підряд.', 'one>scale': 'Цифра від 1 до 5 на таке запитання не відповідає.', 'one>text': 'Хтось напише інакше, хтось із помилкою, і порахувати буде важко.', 'scale>one': 'Відповіді «так» і «ні» не покажуть, наскільки саме.', 'scale>many': 'Позначити можна буде й «так», і «ні» водночас.', 'scale>text': 'Слова «непогано» та «нормально» важко порівняти й порахувати.', 'text>one': 'Готовий список не вгадає всіх думок, і нових ідей ви не почуєте.', 'text>many': 'Готовий список не вгадає всіх думок, і нових ідей ви не почуєте.', 'text>scale': 'Цифра не розкаже, що саме людина думає.' };
+
+function opyt(host) {
+  let tab = 'tone', v, st, S, nar = false, q = { run: 0 }, ty = { run: 0 };
+  const F = U.frame(host, { title: 'Запитання з підказкою', cls: 'nv-duo nv-opy', lead: 'Відповіді залежать не лише від думки людей, а й від самого запитання.', tabs: [['tone', 'Без підказки'], ['opts', 'Забутий варіант'], ['over', 'Проміжки'], ['type', 'Тип запитання']], onTab: id => { tab = id; open(); } });
+  function vary() {
+    const o = R.of(OP), big = R.int(5, 7), sm = R.int(1, 2), rest = ALL - big - sm, a = R.int(6, 8), b = R.int(3, rest - a - 2), rq = R.of(RQ), nm = R.till(() => Array.from({ length: ALL }, (_, i) => (i < 10 ? i : R.int(0, 9))), a => a.every(x => a.filter(y => y === x).length <= 4));
+    const b1 = R.int(1, 3), gap = R.int(0, 1);
+    v = { o: o, c: [a, b, rest - a - b, big, sm], add: R.mix([o[2], o[3], o[4], 'інше']), rq: rq, nm: nm.sort((x, y) => x - y) };
+    // межі: перший до h1, другий від l2 до h2, третій від l3; спершу є і накладання, і пропуск
+    const r = gap ? [b1, b1, b1 + R.int(2, 3)] : [b1, b1 + 2, b1 + 4]; st = { add: [], ran: false, r: gap ? [r[0], r[1], r[2], r[2] + 2] : [r[0], r[1], r[2], r[2]] }; q = { run: 0 }; ty = { run: 0 }; ask(); askT();
+    return { goals: [{ k: 'tone', t: 'Тричі поспіль виберіть запитання без підказки', ok: s => s.tab === 'tone' && s.run >= 3 }, { k: 'opts', p: [o[2], o[3]], t: '«' + o[0] + '»: додайте два варіанти, щоб кожен знайшов свій', ok: s => s.tab === 'opts' && s.good }, { k: 'over', p: v.rq[0], t: 'Виправте проміжки, щоб кожне число потрапляло рівно в один', ok: s => s.tab === 'over' && s.good }, { k: 'type', t: 'Тричі поспіль доберіть тип запитання', ok: s => s.tab === 'type' && s.run >= 3 }] };
+  }
+  function ask() { const w = q.t, t = R.till(() => R.of(TP), x => x !== w), c = R.int(7, 10), a = R.int(4, ALL - c - 4); q = { run: q.run, t: t, o: R.mix([0, 1, 2]), n: [a, c, ALL - a - c], pick: null }; }
+  function askT() { const w = ty.t; ty = { run: ty.run, t: R.till(() => R.of(TY), x => !w || (x !== w && x[1] !== w[1])), pick: null }; }
+  F.body.innerHTML = '<div class="nv-pan"></div>'; const pan = F.body.querySelector('.nv-pan'), first = vary(), bar = K.bar(F, K.btn('go', 'Опитати клас', 'go') + K.btn('next', 'Інше запитання') + '<span class="sr"></span>');
+  const man = (x, y, c) => '<g class="pp ' + c + '" transform="translate(' + x + ' ' + y + ')"><path d="M-10 13Q-10 0 0 0 10 0 10 13Z"/><circle cx="0" cy="-7" r="6.500"/></g>', got = () => (q.pick === null ? null : q.o[q.pick] === 0 ? q.n : q.o[q.pick] === 1 ? [q.n[0] + q.n[1], 0, q.n[2]] : [q.n[0], 0, q.n[2] + q.n[1]]);
+  function crowd(x0, y0, cols, dx, dy, f) { return Array.from({ length: ALL }, (_, i) => man(x0 + (i % cols) * dx, y0 + Math.floor(i / cols) * dy, f(i))).join(''); }
+  const HB = (x, y, w, h, a, max, c) => '<rect class="tr0" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3"/><rect class="' + c + '" x="' + x + '" y="' + y + '" width="' + (w * a / max).toFixed(1) + '" height="' + h + '" rx="3"/>';
+  function tone() { // клас ліворуч, праворуч відповіді поруч із тим, що думають насправді
+    const g = got(), w = nar ? 400 : 560, x0 = nar ? 20 : 28, gx = nar ? 150 : 250, bw = w - gx - 46, cnt = g || q.n, cls = i => (!g ? 'u' : i < cnt[0] ? 'a' + (i >= q.n[0] ? ' mv0' : '') : i < cnt[0] + cnt[1] ? 'b' : 'c' + (i < q.n[0] + q.n[1] ? ' mv0' : ''));
+    return crowd(x0 + 4, 40, nar ? 4 : 6, nar ? 31 : 34, nar ? 38 : 54, cls) + (g ? YN.map((t, i) => { const y = 22 + i * 80; return T(gx, y + 6, t, 'cp', 'start') + HB(gx, y + 13, bw, 19, g[i], ALL, 'ba' + i) + T(gx + bw + 8, y + 28, g[i], 'nb', 'start') + HB(gx, y + 37, bw, 11, q.n[i], ALL, 'tru') + T(gx + bw + 8, y + 48, q.n[i], 'ns', 'start'); }).join('') + '<rect class="tru" x="' + gx + '" y="245" width="22" height="11" rx="3"/>' + T(gx + 30, 256, nar ? 'думають насправді' : 'що клас думає насправді', 'cp', 'start') : T(gx + bw / 2, 118, 'Виберіть запитання,', 'cp') + T(gx + bw / 2, 140, 'і клас відповість', 'cp'));
+  }
+  function opts() { // стовпчики за варіантами; хто не знайшов свого, стоїть осторонь
+    const w = nar ? 400 : 560, L = v.o[1].concat(st.add), have = [v.o[1][0], v.o[1][1], v.o[1][2], v.o[2], v.o[3]], C = L.map(t => { const i = have.indexOf(t); return t === 'інше' ? 0 : i < 0 ? 0 : v.c[i]; }); let lost = 0; [3, 4].forEach(i => { if (st.add.indexOf(have[i]) < 0) lost += v.c[i]; }); const oth = st.add.indexOf('інше'); if (oth >= 0) { C[3 + oth] = lost; lost = 0; }
+    const x0 = nar ? 118 : 150, bw = w - x0 - 46; let h = L.map((t, i) => { const y = 10 + i * 31; return T(x0 - 9, y + 17, t, 'cp', 'end') + (st.ran ? HB(x0, y, bw, 23, C[i], 10, 'ba0') + T(x0 + bw + 8, y + 18, C[i], 'nb', 'start') : '<rect class="tr0" x="' + x0 + '" y="' + y + '" width="' + bw + '" height="23" rx="3"/>'); }).join('');
+    h += '<path class="grd" d="M8 172H' + (w - 8) + '"/>' + (st.ran ? (lost ? Array.from({ length: lost }, (_, i) => man(26 + i * 30, 208, 'lst')).join('') + T(12, 247, 'Не знайшли свого варіанта: ' + lost, 'nr', 'start') : T(w / 2, 216, 'Кожен знайшов свій варіант', 'cp')) : T(w / 2, 216, 'Клас ще не опитано', 'cp')); return h;
+  }
+  const inR = x => { const r = st.r; return [x <= r[0], x >= r[1] && x <= r[2], x >= r[3]].map((k, i) => (k ? i : -1)).filter(k => k >= 0); };
+  function over() { // числа 0–9: скільки проміжків їх накриває
+    const w = nar ? 400 : 560, d = (w - 30) / 10, X = x => 15 + (x + 0.5) * d, r = st.r, B = [[0, r[0]], [r[1], r[2]], [r[3], 9]]; let h = '';
+    for (let x = 0; x < 10; x++) { const k = inR(x).length, p = v.nm.filter(n => n === x).length; for (let i = 0; i < p; i++) h += man(X(x), 100 - i * 25, k === 1 ? 'a' : k ? 'dbl' : 'lst'); h += '<rect class="nb0' + (k === 1 ? '' : ' er') + '" x="' + (X(x) - d / 2 + 2) + '" y="118" width="' + (d - 4) + '" height="30" rx="5"/>' + T(X(x), 139, x + (x === 9 ? '+' : ''), 'nm1' + (k === 1 ? '' : ' er')); }
+    B.forEach((b, i) => { const y = 160 + i * 31; if (b[1] >= b[0]) h += '<rect class="rg r' + i + '" x="' + (X(b[0]) - d / 2 + 2) + '" y="' + y + '" width="' + ((b[1] - b[0] + 1) * d - 4) + '" height="24" rx="5"/>' + T((X(b[0]) + X(b[1])) / 2, y + 17, i === 2 ? 'від ' + b[0] : b[0] === b[1] ? b[0] : b[0] + '–' + b[1], 'rt'); }); return h;
+  }
+  function form() { // як запитання виглядає у формі
+    const w = nar ? 400 : 560, k = ty.pick === null ? '' : KIND[ty.pick][0], O = ty.t[2], x = 30; let h = '<rect class="crd" x="10" y="14" width="' + (w - 20) + '" height="234" rx="12"/><path class="top" d="M10 26q0-12 12-12h' + (w - 44) + 'q12 0 12 12z"/>' + T(x, 62, ty.t[0], 'qt' + (nar ? ' sm' : ''), 'start');
+    if (!k) h += T(x, 118, 'Який тип тут потрібен?', 'cp', 'start'); else if (k === 'one' || k === 'many') h += O.map((o, i) => (k === 'one' ? '<circle class="fc" cx="' + (x + 10) + '" cy="' + (98 + i * 36) + '" r="9"/>' + (i ? '' : '<circle class="fd" cx="' + (x + 10) + '" cy="98" r="4.500"/>') : '<rect class="fc" x="' + (x + 1) + '" y="' + (89 + i * 36) + '" width="18" height="18" rx="3"/>' + (i % 2 ? '' : '<path class="fk" d="M' + (x + 5) + ' ' + (98 + i * 36) + 'l4 5 7-10"/>')) + T(x + 32, 104 + i * 36, o, 'ot', 'start')).join('');
+    else if (k === 'scale') h += [1, 2, 3, 4, 5].map((n, i) => '<circle class="fc" cx="' + (x + 24 + i * 58) + '" cy="142" r="12"/>' + T(x + 24 + i * 58, 118, n, 'ot')).join('') + '<circle class="fd" cx="' + (x + 24 + 3 * 58) + '" cy="142" r="6"/>'; else h += [122, 160, 198].map(y => '<path class="fl0" d="M' + x + ' ' + y + 'H' + (w - 34) + '"/>').join('') + T(x + 6, 115, 'Мені здається…', 'hd', 'start');
+    return h;
+  }
+  const scene = () => ({ tone: tone, opts: opts, over: over, type: form })[tab]();
+  S = K.stage(F, { W: [560, 262], N: [400, 262], label: 'Клас відповідає на запитання', svg: n => { nar = n; return scene(); }, paint: () => { S.q('svg').innerHTML = scene(); } }); F.body.insertBefore(S.box, pan);
+  function draw() {
+    S.q('svg').innerHTML = scene(); K.keep(pan, 'q', () => {
+      if (tab === 'tone') pan.innerHTML = '<p class="nv-qst">Яке запитання поставити класу?</p>' + K.opts(q.o.map(i => q.t[i]), q.pick, q.o.indexOf(0));
+      else if (tab === 'opts') pan.innerHTML = '<p class="nv-qst">' + v.o[0] + '</p><p class="nv-ppr">Ще два варіанти:</p><div class="ads">' + v.add.map(t => '<button type="button" class="nv-opt" data-a="' + t + '" data-q="a' + t + '" aria-pressed="' + (st.add.indexOf(t) >= 0) + '">' + t + '</button>').join('') + '</div>';
+      else if (tab === 'over') { const r = st.r; pan.innerHTML = '<p class="nv-qst">' + v.rq[0] + '</p><div class="rgs"><span>від 0 до</span>' + K.step('0', r[0], 0, 9, 'Кінець першого проміжку') + '<span>від</span><span class="tw">' + K.step('1', r[1], 0, r[2], 'Початок другого проміжку') + ' до ' + K.step('2', r[2], r[1], 9, 'Кінець другого проміжку') + '</span><span>від</span><span class="tw">' + K.step('3', r[3], 1, 9, 'Початок третього проміжку') + ' і більше</span></div>'; }
+      else pan.innerHTML = K.opts(KIND.map(k => k[1]), ty.pick, KIND.findIndex(k => k[0] === ty.t[1]));
+    });
+    const show = (b, x) => { bar.querySelector('[data-b=' + b + ']').hidden = !x; }, qz = tab === 'tone' || tab === 'type', a = tab === 'tone' ? q : ty; bar.hidden = tab === 'over'; show('go', tab === 'opts'); show('next', qz); bar.querySelector('[data-b=next]').disabled = a.pick === null; bar.querySelector('.sr').innerHTML = qz ? K.mark(Math.min(3, a.run), 3) : '';
+  }
+  function tell() {
+    if (tab === 'tone') { const i = q.pick === null ? -1 : q.o[q.pick]; F.say(i < 0 ? 'У класі ' + ALL + ' ' + R.pl(ALL, PU[0], PU[1], PU[2]) + ', і хтось іще вагається. Запитання не має підштовхувати їх до відповіді.' : i === 0 ? '<b>Без підказки.</b> Відповіді збіглися з тим, що клас думає насправді.' : 'Підказка спрацювала: ' + num(q.n[1], PU[0], PU[1], PU[2]) + ', які вагалися, відповіли «' + (i === 1 ? 'так' : 'ні') + '». Тонша смужка показує, що клас думає насправді.'); return; }
+    if (tab === 'opts') {
+      const big = st.add.indexOf(v.o[2]) >= 0, sm = st.add.indexOf(v.o[3]) >= 0, ot = st.add.indexOf('інше') >= 0, good = big && (sm || ot); F.say(!st.ran ? (st.add.length ? 'Опитайте клас і дивіться, чи хтось лишився без варіанта.' : 'Чого бракує серед варіантів? Можна спершу опитати клас і побачити.') : good ? '<b>Кожен знайшов свій варіант.</b>' + (ot ? (v.c[4] === 1 ? ' «Інше» вибрав лише один учень.' : ' «Інше» вибрали лише ' + num(v.c[4], PU[0], PU[1], PU[2]) + '.') : '') : ot && !big ? '«Інше» вибрали аж ' + num(v.c[3] + (sm ? 0 : v.c[4]), PU[0], PU[1], PU[2]) + '. Отже, забуто щось популярне. Додайте його окремо.' : (big ? v.c[4] : v.c[3] + (sm ? 0 : v.c[4])) + ' ' + R.pl(big ? v.c[4] : v.c[3] + (sm ? 0 : v.c[4]), 'учень не має', 'учні не мають', 'учнів не мають') + ' що позначити. Вони пропустять запитання або відповідять навмання.');
+      if (st.ran) F.goal.check({ tab: tab, good: good }); return;
+    }
+    if (tab === 'over') { const two = [], no = []; for (let x = 0; x < 10; x++) { const k = inR(x).length; if (k > 1) two.push(x); if (!k) no.push(x); } const good = !two.length && !no.length; F.say(good ? '<b>Тепер кожен має рівно один варіант.</b> Наступний проміжок починається з числа, яке йде одразу за кінцем попереднього.' : (two.length ? (two.length > 1 ? 'Числа ' : 'Число ') + K.list(two.map(String)) + ' є одразу у двох проміжках: що позначати? ' : '') + (no.length ? 'А для ' + K.list(no.map(String)) + ' проміжку немає взагалі.' : '')); F.goal.check({ tab: tab, good: good }); return; }
+    const k = ty.pick === null ? '' : KIND[ty.pick][0]; F.say(!k ? 'Подумайте, яка відповідь вам потрібна: одна, кілька, оцінка чи розповідь.' : k === ty.t[1] ? '<b>Саме так.</b> ' + ({ one: 'Відповідь у кожного одна, і порахувати її легко.', many: 'Можна позначити все, що підходить.', scale: 'Оцінки легко порівняти й знайти середню.', text: 'Так ви почуєте те, чого самі не передбачили.' })[k] : 'Не дуже зручно. ' + WRONG[ty.t[1] + '>' + k]);
+  }
+  function open() { draw(); tell(); }
+  U.goals(F, 'opyt', () => { F.goal.set(vary()); open(); }).set(first);
+  K.wire(pan, (id, d) => { st.r[+id] += d; open(); });
+  K.press(pan, '[data-k]', b => { const a = tab === 'tone' ? q : ty; if (a.pick !== null) return; a.pick = +b.dataset.k; const ok = tab === 'tone' ? q.o[a.pick] === 0 : KIND[a.pick][0] === ty.t[1]; a.run = ok ? a.run + 1 : 0; open(); F.goal.check({ tab: tab, run: a.run }); K.focus(bar, '[data-b=next]'); });
+  K.press(pan, '[data-a]', b => { const t = b.dataset.a, i = st.add.indexOf(t); if (i >= 0) st.add.splice(i, 1); else { if (st.add.length > 1) st.add.shift(); st.add.push(t); } st.ran = false; open(); });
+  K.on(F, { go: () => { st.ran = true; open(); }, next: () => { if (tab === 'tone') ask(); else askT(); open(); } });
+  F.main = () => F.body.getBoundingClientRect(); F.tab('tone'); open(); F.V = () => ({ tab: tab, q: q.o.indexOf(0), ty: KIND.findIndex(k => k[0] === ty.t[1]), r: st.r, o: v.o }); return F;
+}
+Object.assign(M, { opyt: opyt });
 })(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
 
 /* ---------- Наочно, 7 клас: повні коробки й остача (// і %), хвилини в години, день тижня, цифри числа ---------- */
@@ -93744,7 +94216,7 @@ function house(q, x0, g, h, y, c) {
   for (let i = 0; i < q.f; i++) { const wy = y - i * h - h * 0.72, d = s.door === 'ліворуч' ? 0 : 1; [0, 1].forEach(j => { const wx = x + w * (j ? 0.7 : 0.3); t += i === 0 && j === d ? '<path class="dr" d="M' + (wx - ww * 0.62).toFixed(1) + ' ' + y + 'v' + (-h * 0.74).toFixed(1) + 'h' + (ww * 1.24).toFixed(1) + 'v' + (h * 0.74).toFixed(1) + 'z"/>' : s.win === 'круглі' ? '<circle class="wd" cx="' + wx.toFixed(1) + '" cy="' + (wy + h * 0.24).toFixed(1) + '" r="' + (ww * 0.6).toFixed(1) + '"/>' : '<rect class="wd" x="' + (wx - ww / 2).toFixed(1) + '" y="' + wy.toFixed(1) + '" width="' + ww.toFixed(1) + '" height="' + (h * 0.46).toFixed(1) + '"/>'; }); }
   return '<g class="hs ' + (c || '') + '"><rect class="k' + COL.indexOf(q.c) + '" x="' + x.toFixed(1) + '" y="' + (y - H) + '" width="' + w.toFixed(1) + '" height="' + H + '"/>' + t + (s.roof === 'плаский' ? '<rect class="rf" x="' + (x - 4).toFixed(1) + '" y="' + (y - H - 8) + '" width="' + (w + 8).toFixed(1) + '" height="8"/>' : '<path class="rf" d="M' + (x - 5).toFixed(1) + ' ' + (y - H) + 'L' + (x + w / 2).toFixed(1) + ' ' + (y - H - r).toFixed(1) + ' ' + (x + w + 5).toFixed(1) + ' ' + (y - H) + 'Z"/>') + '</g>';
 }
-const row = (L, x0, g, h, y, t, c) => '<path class="gr" d="M' + (x0 - 6) + ' ' + y + 'H' + (x0 + g * 6 + 6) + '"/>' + PLOTS.map(i => T(x0 + (i - 0.5) * g, y + 17, i, 'pn')).join('') + L.map(q => house(q, x0, g, h, y, c)).join('') + (t ? T(x0 - 4, y - h * 4 - 16, t, 'cp', 'start') : '');
+const row = (L, x0, g, h, y, t, c) => '<path class="grd" d="M' + (x0 - 6) + ' ' + y + 'H' + (x0 + g * 6 + 6) + '"/>' + PLOTS.map(i => T(x0 + (i - 0.5) * g, y + 17, i, 'pn')).join('') + L.map(q => house(q, x0, g, h, y, c)).join('') + (t ? T(x0 - 4, y - h * 4 - 16, t, 'cp', 'start') : '');
 
 function shtamp(host) {
   let tab = 'call', v, st, S, nar = false, ran = false;
@@ -93807,6 +94279,69 @@ function shtamp(host) {
 Object.assign(M, { shtamp: shtamp });
 })(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
 
+/* ---------- Наочно, 7 клас: спільний документ (права, доступ за посиланням, хто стер абзац, як повернути текст) ---------- */
+(function (U, R, M, K) {
+'use strict';
+const T = K.T, RG = [['r', 'читати'], ['c', 'коментувати'], ['e', 'редагувати']], RN = { r: 0, c: 1, e: 2 };
+// хто що робить із документом і яке право для цього потрібне
+const JOB = [['дописує свій розділ', 'e'], ['виправляє помилки в тексті', 'e'], ['додає фотографії', 'e'], ['лишає зауваження на полях', 'c'], ['ставить запитання до тексту, але нічого не змінює', 'c'], ['пропонує кращий заголовок у коментарі', 'c'], ['лише дивиться, що вийшло', 'r'], ['показує готову роботу батькам', 'r'], ['переглядає розклад виступів', 'r']];
+const DOC = [['Наш край', ['Вступ', 'Мапа', 'Річки', 'Гори', 'Легенди', 'Висновки']], ['Шкільний сад', ['Мета', 'План', 'Дерева', 'Квіти', 'Догляд', 'Підсумок']], ['Історія школи', ['Початок', 'Будівля', 'Учителі', 'Випускники', 'Музей', 'Сьогодні']], ['Космос', ['Вступ', 'Сонце', 'Планети', 'Супутники', 'Комети', 'Джерела']]];
+const LINK = [{ t: 'клас <b>редагує</b>, а сторонні навіть не відкриють', s: 0, k: 'e', g: 'no' }, { t: 'клас <b>коментує</b>, а сторонні навіть не відкриють', s: 0, k: 'c', g: 'no' }, { t: 'прочитати може <b>будь-хто з посиланням</b>, а редагує лише клас', s: 1, k: 'e', g: 'r' }, { t: 'коментує <b>будь-хто з посиланням</b>, а редагує лише клас', s: 1, k: 'e', g: 'c' }];
+const GEN = [['no', 'Лише додані люди'], ['r', 'Усі з посиланням: читати'], ['c', 'Усі з посиланням: коментувати'], ['e', 'Усі з посиланням: редагувати']], CAN = { no: 'не відкриває', r: 'читає', c: 'коментує', e: 'редагує' };
+
+function spilnyi(host) {
+  let tab = 'rights', v, st, S, nar = false;
+  const F = U.frame(host, { title: 'Спільний документ', cls: 'nv-duo nv-spl', lead: 'У кожного автора своє право, і кожна зміна лишає слід.', tabs: [['rights', 'Права'], ['link', 'Посилання'], ['who', 'Хто стер абзац'], ['back', 'Повернути текст']], onTab: id => { tab = id; open(); } });
+  function vary() {
+    const W = R.some(K.KIDS, 4), J = R.till(() => R.some(JOB, 4), a => a.some(j => j[1] === 'r') && a.some(j => j[1] === 'c') && a.some(j => j[1] === 'e')), D = R.of(DOC), q = R.of(LINK), S0 = D[1];
+    // історія: хто що додав, у якій версії зник абзац
+    const del = R.int(1, 3), at = R.till(() => R.int(4, 5), x => x > del + 1), H = [], A = R.till(() => Array.from({ length: 7 }, () => R.int(0, 3)), a => a.every((x, i) => !i || x !== a[i - 1])); let t = R.int(8, 11) * 60 + R.int(5, 25), n = 0, cur = [];
+    for (let k = 1; k <= 7; k++) { if (k === at) cur = cur.filter(x => x !== del); else cur = cur.concat([n++]); H.push({ n: k, a: W[A[k - 1]], t: Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'), c: cur.slice(), add: k === at ? null : n - 1 }); t += R.int(4, 17); }
+    v = { W: W, J: J, D: D[0], P: S0, q: q, H: H, del: del, at: at }; st = { rights: ['e', 'e', 'e', 'e'], g: 'e', k: 'e', sel: 7, hit: null, bs: 7, buf: false, cur: H[6].c.slice(), old: false };
+    return { goals: [{ k: 'rights', p: J.map(j => j[1]), t: 'Дайте кожному найменше право, якого вистачить для роботи', ok: s => s.tab === 'rights' && s.good }, { k: 'link', p: [q.g, q.k], t: 'Налаштуйте доступ так: ' + q.t, ok: s => s.tab === 'link' && s.good }, { k: 'who', p: at, t: 'Знайдіть версію, у якій стерли розділ «<b>' + S0[del] + '</b>»', ok: s => s.tab === 'who' && s.good }, { k: 'back', p: [at, del], t: 'Поверніть розділ «<b>' + S0[del] + '</b>» так, щоб не зникли пізніші зміни', ok: s => s.tab === 'back' && s.good }] };
+  }
+  F.body.innerHTML = '<div class="nv-pan"></div>'; const pan = F.body.querySelector('.nv-pan'), first = vary(), bar = K.bar(F, K.btn('hit', 'Стерто саме тут', 'go') + K.btn('copy', 'Скопіювати розділ', 'go') + K.btn('paste', 'Вставити в останню версію') + K.btn('old', 'Відновити всю цю версію') + K.btn('zero', 'Спочатку', 'ghost'));
+  // аркуш документа: розділи з рядками тексту
+  function page(x, y, w, h, L, nw, tt, miss) { const rh = Math.min(38, (h - 40) / 7); return '<rect class="pg" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5"/>' + T(x + 16, y + 27, tt, 'tt', 'start') + L.map((p, i) => { const Y = y + 42 + i * rh; return (nw === p ? '<rect class="nw" x="' + (x + 8) + '" y="' + (Y - 2) + '" width="' + (w - 16) + '" height="' + (rh - 3) + '" rx="4"/>' : '') + T(x + 16, Y + rh * 0.55, v.P[p] || v.P[0], 'hh', 'start') + '<path class="ln1" d="M' + (x + 118) + ' ' + (Y + rh * 0.3) + 'H' + (x + w - 18) + 'M' + (x + 118) + ' ' + (Y + rh * 0.62) + 'H' + (x + w - 18 - (p * 37) % 60) + '"/>'; }).join('') + (miss || ''); }
+  function rights() { // хто біля документа і чим ризикує
+    const w = nar ? 400 : 560; return v.W.map((k, i) => { const y = 8 + i * 62, need = RN[v.J[i][1]], has = RN[st.rights[i]], c = has < need ? 'low' : has > need ? 'big' : 'ok', L = nar && v.J[i][0].length > 34 ? [v.J[i][0].slice(0, v.J[i][0].lastIndexOf(' ', 34)), v.J[i][0].slice(v.J[i][0].lastIndexOf(' ', 34) + 1)] : [v.J[i][0]]; return '<rect class="cd ' + (c === 'low' ? 'low' : '') + '" x="6" y="' + y + '" width="' + (w - 12) + '" height="56" rx="9"/><g class="dev" transform="translate(34 ' + (y + 30) + ') scale(.82)">' + K.face(k[3], has < need ? 'sad' : '') + '</g>' + T(64, y + (L[1] ? 19 : 25), k[0], 'nm', 'start') + L.map((t, j) => T(64, y + (L[1] ? 35 : 43) + j * 15, t, 'jb0', 'start')).join('') + (c === 'low' ? T(w - 18, y + 25, 'не може', 'rd', 'end') : ''); }).join('');
+  }
+  const can = who => { const o = { no: -1, r: 0, c: 1, e: 2 }, a = o[st.g], b = who === 'own' ? 2 : who === 'k' ? Math.max(o[st.k], a) : a; return ['no', 'r', 'c', 'e'][b + 1]; };
+  function link() { // посилання потрапило далі, ніж хотіли
+    const w = nar ? 400 : 560, P = [['own', 'ви', 'власник'], ['k', '7-Б', 'додані'], ['s', 'знайомий', 'переслали'], ['s', 'сторонній', 'знайшов у чаті']], d = w / 4; let h = '';
+    P.forEach((p, i) => { const x = d * (i + 0.5), c = can(p[0]), bad = p[0] === 's' && c !== v.q.g; h += (i ? '<path class="chn1" d="M' + (x - d + 34) + ' 82H' + (x - 36) + 'm-7-5l7 5-7 5"/>' : '') + '<g class="dev" transform="translate(' + x + ' 82) scale(1.15)">' + K.face(['cap', 'curly', 'short', 'bun'][i], '') + '</g>' + T(x, 128, p[1], 'nm') + T(x, 146, p[2], 'jb0') + '<rect class="cd' + (bad ? ' low' : '') + '" x="' + (x - d / 2 + 5) + '" y="164" width="' + (d - 10) + '" height="40" rx="8"/>' + T(x, 189, CAN[c], (bad ? 'rd' : 'cn') + (nar ? ' s' : '')); });
+    return T(w / 2, 34, 'Посилання пішло далі', 'jb0') + h;
+  }
+  function hist() { const w = nar ? 400 : 560, h = v.H[st.sel - 1], pw = nar ? 340 : 400; return page((w - pw) / 2, 6, pw, 250, h.c, h.add, '«' + v.D + '», ' + h.t + ', ' + h.a[0]); }
+  function back() { const w = nar ? 400 : 560, h = v.H[st.bs - 1], pw = nar ? 194 : 268, L = st.cur.slice().sort((a, b) => a - b), sh = q => page2(q[0], q[1], pw, q[2], q[3], q[4]); function page2(x, L2, W, tt, nw, dm) { return '<g class="' + (dm ? 'dm' : '') + '"><rect class="pg" x="' + x + '" y="6" width="' + W + '" height="250" rx="5"/>' + T(x + 14, 30, tt, 'tt s', 'start') + L2.map((p, i) => { const Y = 44 + i * 30; return (nw === p ? '<rect class="nw" x="' + (x + 7) + '" y="' + Y + '" width="' + (W - 14) + '" height="26" rx="4"/>' : '') + T(x + 14, Y + 18, v.P[p], 'hh', 'start') + '<path class="ln1" d="M' + (x + 112) + ' ' + (Y + 9) + 'H' + (x + W - 14) + 'M' + (x + 112) + ' ' + (Y + 18) + 'H' + (x + W - 14 - (p * 17) % 30) + '"/>'; }).join('') + '</g>'; } return sh([4, h.c, 'Версія ' + h.n + ', ' + h.t, h.c.indexOf(v.del) >= 0 ? v.del : -1]) + sh([w - pw - 4, L, 'Остання версія', st.cur.indexOf(v.del) >= 0 ? v.del : -1]); }
+  const scene = () => ({ rights: rights, link: link, who: hist, back: back })[tab]();
+  S = K.stage(F, { W: [560, 262], N: [400, 262], label: 'Спільний документ і його автори', svg: n => { nar = n; return scene(); }, paint: () => { S.q('svg').innerHTML = scene(); } }); F.body.insertBefore(S.box, pan);
+  const vers = x => '<div class="vrs" role="group" aria-label="Версії документа">' + v.H.map(h => '<button type="button" data-h="' + h.n + '" data-q="h' + h.n + '" aria-pressed="' + (h.n === x) + '"><b>' + h.t + '</b> ' + h.a[0] + '</button>').join('') + '</div>';
+  function draw() {
+    S.q('svg').innerHTML = scene(); K.keep(pan, 'q', () => {
+      if (tab === 'rights') pan.innerHTML = '<div class="adr">' + v.W.map((k, i) => '<label><span>' + k[0] + '</span>' + K.sel('r' + i, RG, st.rights[i], 'Право для: ' + k[0]) + '</label>').join('') + '</div>';
+      else if (tab === 'link') pan.innerHTML = '<p class="nv-qst">Хто відкриє документ</p>' + K.sel('g', GEN, st.g, 'Загальний доступ') + '<div class="adr"><label><span>Додано: 7-Б</span>' + K.sel('k', RG, st.k, 'Право для 7-Б') + '</label></div>';
+      else pan.innerHTML = '<p class="nv-qst">Історія версій</p>' + vers(tab === 'who' ? st.sel : st.bs) + (tab === 'back' ? '<p class="nv-ppr">' + (st.buf ? 'Розділ «' + v.P[v.del] + '» скопійовано.' : 'Нічого не скопійовано.') + '</p>' : '');
+    });
+    const show = (b, x) => { bar.querySelector('[data-b=' + b + ']').hidden = !x; }, bk = tab === 'back', has = v.H[st.bs - 1].c.indexOf(v.del) >= 0; bar.hidden = tab === 'rights' || tab === 'link'; show('hit', tab === 'who'); show('copy', bk && !st.buf); show('paste', bk && st.buf); show('old', bk); show('zero', bk); bar.querySelector('[data-b=copy]').disabled = !has; bar.querySelector('[data-b=old]').disabled = st.bs === 7; bar.querySelector('[data-b=paste]').disabled = st.cur.indexOf(v.del) >= 0;
+  }
+  function tell() {
+    if (tab === 'rights') { const c = v.J.map((j, i) => RN[st.rights[i]] - RN[j[1]]), low = c.filter(x => x < 0).length, big = c.filter(x => x > 0).length, i = c.findIndex(x => x > 0), l = c.findIndex(x => x < 0); F.say(!low && !big ? '<b>Кожен може зробити свою роботу, і зайвого права немає ні в кого.</b>' : low ? v.W[l][0] + ' не може виконати свою роботу: права замало.' : 'Усі можуть працювати, але зайві права небезпечні: ' + v.W[i][0] + ' може випадково стерти чужий текст.'); F.goal.check({ tab: tab, good: !low && !big }); return; }
+    if (tab === 'link') { const good = st.g === v.q.g && st.k === v.q.k, s = can('s'); F.say(good ? '<b>Готово.</b> ' + (v.q.g === 'no' ? 'Посилання можна переслати кому завгодно, але документ відкриють лише додані люди.' : 'Посилання працює для всіх, а змінювати текст можуть лише додані люди.') : s === 'e' ? 'Зараз документ може змінити <b>будь-хто</b>, до кого дійшло посилання. Навіть незнайома людина.' : 'Сторонній ' + CAN[s] + ' документ, а клас ' + CAN[can('k')] + '. Порівняйте із завданням.'); F.goal.check({ tab: tab, good: good }); return; }
+    const h = v.H[(tab === 'who' ? st.sel : st.bs) - 1], n = '«' + v.P[v.del] + '»';
+    if (tab === 'who') { F.say(st.hit === null ? 'Відкривайте версії й порівнюйте сусідні. Підсвічено те, що додали.' : st.hit === v.at ? '<b>Знайдено.</b> Версію зберіг цей автор: ' + v.H[v.at - 1].a[0] + ', ' + v.H[v.at - 1].t + '. Історія пам’ятає всіх.' : st.hit < v.at ? 'У цій версії розділ ' + n + (v.H[st.hit - 1].c.indexOf(v.del) >= 0 ? ' ще є.' : ' ще не написано.') : 'Тут розділу ' + n + ' уже немає, але й у попередній версії теж.'); return; }
+    const all = v.H[6].c.every(p => st.cur.indexOf(p) >= 0), has = st.cur.indexOf(v.del) >= 0, lost = v.H[6].c.filter(p => st.cur.indexOf(p) < 0).map(p => '«' + v.P[p] + '»'); F.say(has && all ? '<b>Розділ повернувся, і пізніші зміни на місці.</b>' : has ? 'Розділ повернувся, але зникло написане пізніше: ' + K.list(lost) + '. Натисніть «Спочатку» й спробуйте інакше.' : !all ? 'Стара версія стерла пізніші зміни. Натисніть «Спочатку».' : st.buf ? 'Розділ скопійовано. Вставте його в останню версію.' : h.c.indexOf(v.del) >= 0 ? 'У цій версії розділ ' + n + ' є. Що з ним зробити?' : 'Відкрийте версію, у якій розділ ' + n + ' ще був.'); F.goal.check({ tab: tab, good: has && all });
+  }
+  function open() { draw(); tell(); }
+  U.goals(F, 'spilnyi', () => { F.goal.set(vary()); open(); }).set(first);
+  K.wire(pan, (id, x) => { if (id[0] === 'r') st.rights[+id[1]] = x; else st[id] = x; open(); });
+  K.press(pan, '[data-h]', b => { if (tab === 'who') { st.sel = +b.dataset.h; st.hit = null; } else st.bs = +b.dataset.h; open(); });
+  K.on(F, { hit: () => { st.hit = st.sel; tell(); F.goal.check({ tab: tab, good: st.hit === v.at }); }, copy: () => { st.buf = true; open(); }, paste: () => { st.cur = st.cur.concat([v.del]); open(); }, old: () => { st.cur = v.H[st.bs - 1].c.slice(); st.buf = false; open(); }, zero: () => { st.cur = v.H[6].c.slice(); st.buf = false; st.bs = 7; open(); } });
+  F.main = () => F.body.getBoundingClientRect(); F.tab('rights'); open(); F.V = () => ({ tab: tab, at: v.at, del: v.del, H: v.H.map(h => h.c), cur: st.cur }); return F;
+}
+Object.assign(M, { spilnyi: spilnyi });
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
+
 /* ---------- Наочно: добірка моделей, місця в темах і кнопка «Покроково» ----------
    Щоб показати модель на початку конспекту іншої теми, додайте рядок у TOP. Тема може мати й дві моделі: тоді над ними буде перемикач. */
 window.NAOCHNO = (function (U, M, G, K) {
@@ -93863,6 +94398,12 @@ const LIST = [
   { id: 'shtamp', t: 'Функція-штамп', d: 'Опишіть будинок один раз, а потім ставте цілу вулицю.', g: [7] },
   { id: 'knopka', t: 'Кнопка, яка нічого не робить', d: 'Вікно, кнопки та функції: що спрацює після натискання.', g: [7] },
   { id: 'polotno', t: 'Малюнок за координатами', d: 'На полотні y росте вниз. Складіть малюнок командами.', g: [7] },
+  { id: 'kadry', t: 'Ключові кадри', d: 'М’яч летить крізь стіну. Де поставити ще один ключовий кадр?', g: [7] },
+  { id: 'komanda', t: 'Чи встигне команда', d: 'Розкладіть справи між учасниками, щоб устигнути до терміну.', g: [7] },
+  { id: 'opyt', t: 'Запитання з підказкою', d: 'Як формулювання запитання змінює результати опитування.', g: [7] },
+  { id: 'kopiia', t: 'Кому, копія, прихована копія', d: 'Хто бачить чужі адреси й кому прийде відповідь.', g: [7] },
+  { id: 'spilnyi', t: 'Спільний документ', d: 'Права, посилання та історія версій: хто стер абзац?', g: [7] },
+  { id: 'kadr', t: 'Що лишилося за кадром', d: 'Одна подія, різні кадри й різні заголовки.', g: [7] },
   { id: 'rastr', t: 'Малюнок під лупою', d: 'Пікселі та вузли: дві різні будови малюнка.', g: [6, 7] },
   { id: 'python', t: 'Програма крок за кроком', d: 'Python: що змінює кожен рядок. Тут же можна написати свою програму.', g: [6, 7, 8, 9, 10, 11] },
   { id: 'formuly', t: 'Формула, яку копіюють', d: 'Одну формулу протягують на всю таблицю. Що стається з адресами?', g: [6, 7, 8] },
