@@ -1979,6 +1979,19 @@ button.nv-msg{min-height:40px;border:1.5px solid var(--fg-2);cursor:pointer;touc
 .nv-p9 .cb9{width:42px;height:42px;border:1.6px solid var(--fg-2);border-radius:9px;background:var(--surface);cursor:pointer;padding:0;display:grid;place-items:center;touch-action:manipulation}.nv-p9 .cb9 svg{width:26px;height:26px;fill:none;stroke:var(--nv-red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}.nv-p9 .cb9[aria-checked=true] svg{visibility:visible}.nv-p9 .cb9:hover{border-color:var(--brand)}
 .nv-p9 .rs9{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 22px;min-height:52px;line-height:1.35}.nv-p9 .rs9 em{font-style:normal;color:var(--fg-2);grid-column:1/-1}
 @media (max-width:360px){.nv-p9 .vs9{gap:8px 10px}.nv-p9 .vs9 select{padding:0 4px;font-size:15px}}
+/* середнє й медіана */
+.nv-p9 .pt9{fill:var(--brand);stroke:var(--surface);stroke-width:2}.nv-p9 .pt9.r{fill:var(--nv-red)}.nv-p9 [data-h]{cursor:grab;outline:none}.nv-p9 [data-h]:focus-visible .pt9{stroke:var(--fg);stroke-width:3}.nv-p9 .mn9{fill:var(--nv-red)}
+.nv-p9 .rl9{fill:#FFE27A;stroke:#1B1D22;stroke-width:1.5}.nv-p9 .rt9{stroke:#1B1D22;stroke-width:1.2;fill:none}.nv-p9 text.rn9{font:600 13px var(--f-body);fill:#1B1D22}.nv-p9 .co9{fill:#B9C2D3;stroke:#1B1D22;stroke-width:1.5}.nv-p9 .fi9{fill:#F2C49B;stroke:#1B1D22;stroke-width:1.6}.nv-p9 .fn0{fill:#FBE3CF;stroke:#1B1D22;stroke-width:1.1}.nv-p9 [data-h]:focus-visible .fi9{stroke:var(--brand);stroke-width:3}
+.nv-p9 text.nu9{font:600 22px var(--f-body);fill:var(--fg)}.nv-p9 text.w0{fill:var(--fg-2);opacity:.45}
+/* текстовий файл і таблиця */
+.nv-p9 .rs0{fill:var(--nv-mark)}.nv-p9 text.m8.s0{fill:var(--fg-2)}.nv-p9 .fl9{fill:#8CCB7A;stroke:#1B1D22;stroke-width:1}.nv-p9 text.k9k{fill:#1B1D22}.nv-p9 .br9{fill:var(--brand)}
+.nv-p9 .li9{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:16px}.nv-p9 .li9 .x{color:var(--nv-red);text-decoration:line-through}
+/* копія чи зв’язок */
+.nv-p9 .bq9{fill:#B9C2D3}.nv-p9 .bq9.h{stroke:#1B1D22;stroke-width:1.2}.nv-p9 .br9.r{fill:var(--nv-red)}.nv-p9 text.bn9{font:700 15px var(--f-body);fill:var(--fg)}.nv-p9 text.bn9.r{fill:var(--nv-red)}
+.nv-p9 .ch9{fill:none;stroke:var(--nv-red);stroke-width:3.2}.nv-p9 .sg9{fill:var(--surface);stroke:var(--fg);stroke-width:1.5}.nv-p9 text.mk9{font:700 22px var(--f-body)}.nv-p9 text.mk9.r{fill:var(--nv-red)}.nv-p9 text.mk9.g{fill:var(--ok)}
+.nv-p9 .fr9{fill:none;stroke:var(--fg);stroke-width:1.5;stroke-dasharray:4 3}.nv-p9 .hn9{fill:var(--surface);stroke:var(--fg);stroke-width:1.5}.nv-p9 .dm9{opacity:.5}
+/* спека й морозиво */
+.nv-p9 .l8.w{stroke-width:3.4}.nv-p9 .l8.t9{stroke-width:1.6}.nv-p9 .hn9.z{stroke:var(--brand);stroke-width:3.4}.nv-p9 [data-h]:focus-visible .hn9{stroke:var(--fg);stroke-width:4}.nv-p9 .pt9.o{fill:var(--surface);stroke:var(--fg-2);stroke-dasharray:3 3}.nv-p9 .pk9:hover .pt9,.nv-p9 .pk9:focus-visible .pt9{stroke:var(--nv-red);stroke-width:3}
 
 /* ---------- Інтерактив ----------
    Той самий зошит: синє — те, що є, червоне — щойно змінилося, жовте — на що дивимося. */
@@ -98447,7 +98460,7 @@ K.sw9 = (id, t, on) => K.sw(id, t).replace('aria-checked="true"', 'aria-checked=
 K.chk9 = (id, x, on) => '<button type="button" class="cb9" role="checkbox" data-s="' + id + '" data-q="s-' + id + '" aria-checked="' + !!on + '" aria-label="' + U.esc(x) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-12"/></svg></button>';
 // довгий текст на малюнку: рядки щонайбільше по n знаків; tx9 малює їх одне під одним
 K.wr9 = (t, n) => { const L = ['']; String(t).split(' ').forEach(w => { const l = L[L.length - 1]; if (l && (l + ' ' + w).length > n) L.push(w); else L[L.length - 1] = l ? l + ' ' + w : w; }); return L; };
-K.tx9 = (x, y, L, c, a, h) => L.map((t, i) => T(x, +(y + i * (h || 19)).toFixed(1), U.esc(t), c, a || 'start')).join('');
+K.tx9 = (x, y, L, c, a, h) => L.map((t, i) => T(x, +(y + i * (h || 19)).toFixed(1), t, c, a || 'start')).join('');
 // предмет, якого можна торкнутися: h — малюнок, p — назва для tap, x — підпис для читача екрана, o: ch (вибрано), off, c (клас), role
 K.tap9 = (p, x, h, o) => { o = o || {}; const r = o.role || (o.ch === undefined ? 'button' : 'checkbox'); return '<g class="tap8' + (o.c ? ' ' + o.c : '') + '" data-p="' + p + '" data-q="p' + p + '" tabindex="' + (o.off ? -1 : 0) + '" role="' + r + '"' + (o.ch === undefined ? '' : r === 'button' ? ' aria-pressed="' + !!o.ch + '"' : ' aria-checked="' + !!o.ch + '"') + (o.off ? ' aria-disabled="true"' : '') + ' aria-label="' + U.esc(x) + '">' + h + '</g>'; };
 // рядки «напис — перемикач»: items [[ключ, напис, вибране]], a — варіанти K.seg
@@ -99326,6 +99339,67 @@ M.render = K.nine('render', {
 });
 })(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
 
+/* ---------- Наочно, 9 клас: середнє, яке обманює ---------- */
+(function (U, R, M, K) {
+'use strict';
+const T = K.T, num = K.num, sum = L => L.reduce((a, b) => a + b, 0), avg = L => sum(L) / L.length, srt = L => L.slice().sort((a, b) => a - b), med = L => { const s = srt(L), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; }, u1 = x => K.uk(Math.round(x * 10) / 10), f1 = x => +x.toFixed(1);
+const mode = L => { const k = {}; L.forEach(x => { k[x] = (k[x] || 0) + 1; }); const m = Math.max.apply(null, L.map(x => k[x])), a = Object.keys(k).filter(x => k[x] === m); return a.length === 1 && m > 1 ? +a[0] : null; };
+const TALE = ['Скільки хвилин п’ятеро друзів ідуть до школи', 'Скільки гривень витратили на обід п’ятеро друзів', 'Скільки хвилин за день грають у м’яч п’ятеро друзів', 'Скільки сторінок прочитали за вихідні п’ятеро друзів'];
+/* шкала lo…hi; точки стають одна над одною, якщо не вміщаються поруч */
+const span = (c, lo, hi) => v => 32 + (v - lo) / (hi - lo) * (c.w - 64);
+const axis = (X, lo, hi, st, y) => { let h = '<path class="l8" d="M' + f1(X(lo) - 14) + ' ' + y + 'H' + f1(X(hi) + 14) + '"/>'; for (let v = lo; v <= hi; v += st) h += '<path class="l8 t" d="M' + f1(X(v)) + ' ' + (y - 5) + 'v10"/>' + T(f1(X(v)), y + 21, K.big(v), 'tk9'); return h; };
+const place = (L, X, r) => { const P = []; L.forEach((v, i) => { const x = X(v); let l = 0; while (P.some(p => p[1] === l && Math.abs(p[0] - x) < 2 * r + 1)) l++; P.push([x, l]); }); return P; };
+const marks = (c, L, X, y, top) => { const a = avg(L), m = med(L), xa = X(a), xm = X(m), an = x => (x < 60 ? 'start' : x > c.w - 60 ? 'end' : 'middle'); return '<path class="l8 b d" d="M' + f1(xm) + ' ' + top + 'V' + y + '"/>' + T(f1(xm), top - 8, 'медіана ' + u1(m), 'c8 b', an(xm)) + '<path class="mn9" d="M' + f1(xa) + ' ' + (y + 28) + 'l-9 15h18z"/>' + T(f1(xa), y + 65, 'середнє ' + u1(a), 'h8', an(xa)); };
+const nice = m => { let s = 1; const S = [1, 2, 5]; for (let i = 0; m / s > 8; i++) s = S[i % 3] * Math.pow(10, Math.floor(i / 3)); return s; };
+/* що взяти: k — правильна міра, g — дані */
+const near = (m, s, n) => Array.from({ length: n }, () => m + s * R.int(-2, 2)), NM = { avg: 'середнє', med: 'медіана', mod: 'найчастіше', max: 'найбільше', min: 'найменше' }, FN = { avg: avg, med: med, mod: mode, max: L => Math.max.apply(null, L), min: L => Math.min.apply(null, L) };
+const SIT = [
+  { k: 'med', u: 'грн', q: 'Друзі назвали свої кишенькові гроші. Яким числом описати звичайного з них?', g: () => near(R.int(5, 9) * 10, 10, 4).concat([R.int(5, 9) * 100]), w: q => 'Одне велике число потягло середнє до ' + u1(avg(q.L)) + ', а стільки грошей не має ніхто. Медіана його не помітила.' },
+  { k: 'med', u: 'грн', q: 'За такий самий рюкзак просять різні ціни. Скільки він коштує зазвичай?', g: () => near(R.int(6, 9) * 100, 50, 4).concat([R.int(6, 9) * 1000]), w: q => 'Хтось поставив зайвий нуль, і середнє стрибнуло до ' + u1(avg(q.L)) + '. Медіана стійка до таких викидів.' },
+  { k: 'avg', u: 'л', q: 'Стільки води клас випивав щодня. На яке число множити, щоб замовити на місяць?', g: () => near(R.int(8, 12), 1, 4).concat([R.int(25, 40)]), w: q => 'Середнє враховує все випите: ' + u1(avg(q.L)) + ' · ' + q.L.length + ' = ' + sum(q.L) + '. За медіаною води бракувало б.' },
+  { k: 'avg', u: 'грн', q: 'На подарунок кожен дав, скільки мав. По скільки вийшло б, якби платили порівну?', g: () => near(R.int(4, 7) * 10, 10, 4).concat([R.int(20, 30) * 10]), w: q => 'Порівну — це вся сума, поділена на всіх: ' + sum(q.L) + ' : ' + q.L.length + ' = ' + u1(avg(q.L)) + '.' },
+  { k: 'mod', u: '', q: 'Кросівки якого розміру привезти найбільше?', g: () => { const m = R.int(36, 39); return [m, m, m, m - 1, m + 1, m + 2, m + 3, m + 4, m + 5].slice(0, R.int(8, 9)); }, w: q => 'Середнього розміру ' + u1(avg(q.L)) + ' може й не бути, а ' + mode(q.L) + ' питають найчастіше.' },
+  { k: 'max', u: 'см', q: 'У намет мають заходити не нахиляючись усі. Який зріст узяти?', g: () => Array.from({ length: 5 }, () => R.int(28, 37) * 5), w: () => 'Якщо взяти середнє, вищі за нього вдарятимуться головою.' },
+  { k: 'min', u: 'грн', q: 'Стільки грошей узяли на екскурсію. Який квиток точно зможе купити кожен?', g: () => Array.from({ length: 5 }, () => R.int(6, 24) * 10), w: () => 'Хто має менше за середнє, лишився б без квитка.' }
+];
+M.serednie = K.nine('serednie', {
+  t: 'Середнє, яке обманює', lead: 'Одне велике число змінює середнє, а медіани може й не зачепити.', label: 'Дані на числовій прямій',
+  tabs: [['mv', 'Пересуньте точку'], ['bal', 'Лінійка на пальці'], ['best', 'Яке число взяти'], ['odd', 'Де медіана']],
+  bar: [['rel', 'Відпустити лінійку', 'go'], ['rst', 'Спочатку', '']],
+  vary: c => {
+    const A = R.till(() => { const L = srt(Array.from({ length: 5 }, () => R.int(2, 13) * 5)), to = R.int(14, 20) * 5; return { L: L, i: 4, to: to, m: med(L), a: avg(L.slice(0, 4).concat([to])) }; }, q => new Set(q.L).size >= 4 && q.to - q.L[4] >= 25 && q.L[4] > q.L[2] && q.L[3] > q.L[2]);
+    const B = R.till(() => { const n = R.of([4, 5]), L = srt(R.some(Array.from({ length: 15 }, (_, i) => 1 + i * 2), n)); return { L: L, a: avg(L) }; }, q => q.a % 1 === 0 && q.a !== 15 && Math.abs(q.a - med(q.L)) >= 2 && q.L.indexOf(q.a) < 0 && q.L[q.L.length - 1] - q.L[0] > 14);
+    c.v = { A: A, B: B, tale: R.of(TALE) }; c.st = { L: R.mix(A.L), f: 15, rel: false, n: 0 }; c.v.L0 = c.st.L.slice();
+    c.quiz('best', old => { const i = R.till(() => R.int(0, SIT.length - 1), x => !old || old.seen.indexOf(x) < 0), s = SIT[i], L = R.till(s.g, L => { const v = FN[s.k](L); return v !== null && ['avg', 'med', 'mod', 'max', 'min'].filter(k => k !== s.k).every(k => FN[k](L) !== v) && avg(L) * 10 % 1 === 0; }), nm = k => K.cap(NM[k]) + ': ' + u1(FN[k](L)) + (s.u ? ' ' + s.u : ''), wr = ['avg', 'med', 'max', 'min'].concat(mode(L) !== null ? ['mod'] : []).filter(k => k !== s.k), must = s.k === 'avg' ? 'med' : 'avg', al = [must].concat(R.mix(wr.filter(k => k !== must))).slice(0, 3), M2 = K.mixr(nm(s.k), al.map(nm)); return { i: i, seen: (old && old.seen.length < 5 ? old.seen : []).concat([i]), L: L, k: s.k, t: s.q, a: M2[0], r: M2[1], cls: 'two', h: 'Подумайте, що станеться, якщо взяти це число.', w: s.w({ L: L }) }; });
+    c.quiz('odd', old => { const n = old ? (old.L.length % 2 ? R.of([4, 6]) : R.of([5, 7])) : R.of([5, 7]), L = R.till(() => Array.from({ length: n }, () => R.int(2, 40)), L => new Set(L).size === n && med(L) !== avg(L) && (n % 2 ? L[(n - 1) / 2] !== med(L) : (L[n / 2 - 1] + L[n / 2]) / 2 !== med(L))), s = srt(L), h = Math.floor(n / 2), wr = (n % 2 ? [L[h], u1(avg(L)), s[h - 1], s[h + 1]] : [u1((L[h - 1] + L[h]) / 2), s[h - 1], s[h], u1(avg(L))]).map(String), rt = String(u1(med(L))), A2 = K.mixr(rt, wr.filter((x, i, a) => x !== rt && a.indexOf(x) === i).slice(0, 3)); return { L: L, s: s, t: 'Яка тут медіана?', a: A2[0], r: A2[1], cls: 'two', h: 'Скільки чисел у ряді? І чи стоять вони за порядком?', w: n % 2 ? 'Спершу впорядкували: ' + s.join(', ') + '. Посередині стоїть ' + rt + '.' : 'Чисел парна кількість, посередині двоє: ' + s[h - 1] + ' і ' + s[h] + '. Медіана — їхнє середнє, ' + rt + '.' }; });
+    return [['mv', 'Зробіть середнє рівним ' + A.a + ', а медіану ' + A.m + ' не зачепіть', { i: c.st.L.indexOf(A.L[4]), to: A.to }], ['bal', 'Знайдіть точку, у якій лінійка врівноважиться', B.a], ['best', 'Тричі поспіль оберіть число, яке справді допоможе'], ['odd', 'Тричі поспіль знайдіть медіану']];
+  },
+  scene: c => {
+    const n = c.nar, s = c.st, v = c.v, z = c.z(), w = c.w;
+    if (c.tab === 'mv') { const X = span(c, 0, 100), y = 172, r = 12, P = place(s.L, X, r); return axis(X, 0, 100, n ? 20 : 10, y) + marks(c, s.L, X, y, 34) + s.L.map((q, i) => '<g data-h="' + i + '" data-q="d' + i + '" tabindex="0" role="slider" aria-label="Точка ' + (i + 1) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + q + '"><circle class="pt9" cx="' + f1(P[i][0]) + '" cy="' + (y - r - 2 - P[i][1] * 25) + '" r="' + r + '"/><circle class="hit8" cx="' + f1(P[i][0]) + '" cy="' + (y - r - 2 - P[i][1] * 25) + '" r="21"/></g>').join(''); }
+    if (c.tab === 'bal') { const X = span(c, 0, 30), y = 118, B = v.B, d = B.a - s.f, a = s.rel ? (d > 0 ? 1 : d < 0 ? -1 : 0) * Math.min(9, 4 + Math.abs(d)) * c.k : 0, px = X(s.f), u = (X(30) - X(0)) / 30; let h = '<g transform="rotate(' + a.toFixed(2) + ' ' + f1(px) + ' ' + (y + 24) + ')"><rect class="rl9" x="' + (X(0) - 12) + '" y="' + y + '" width="' + (X(30) - X(0) + 24) + '" height="24" rx="3"/>'; for (let i = 0; i <= 30; i++) h += '<path class="rt9" d="M' + f1(X(i)) + ' ' + y + 'v' + (i % 5 ? 6 : 10) + '"/>' + (i % 5 ? '' : T(f1(X(i)), y + 21, i, 'rn9')); h += B.L.map(q => '<circle class="co9" cx="' + f1(X(q)) + '" cy="' + (y - u + 0.5) + '" r="' + f1(u * 0.92) + '"/><path class="l8 t" d="M' + f1(X(q)) + ' ' + (y - 2) + 'v4"/>').join('') + '</g>'; return h + '<g data-h="f" data-q="fin" tabindex="0" role="slider" aria-label="Палець" aria-valuemin="0" aria-valuemax="30" aria-valuenow="' + s.f + '"><path class="fi9" d="M' + (px - 15) + ' 262V' + (y + 50) + 'q0 -25 15 -25t15 25V262z"/><path class="fn0" d="M' + (px - 8) + ' ' + (y + 44) + 'q0 -13 8 -13t8 13q0 4 -8 4t-8 -4z"/><rect class="hit8" x="' + (px - 26) + '" y="' + (y + 18) + '" width="52" height="126"/></g>' + T(px + 24, 236, s.f + ' см', 'h8', px > w - 90 ? 'end' : 'start').replace(px > w - 90 ? 'x="' + (px + 24) : '\u0001', px > w - 90 ? 'x="' + (px - 24) : ''); }
+    if (c.tab === 'best') { const q = z.q, lo = q.k === 'mod' ? Math.min.apply(null, q.L) - 1 : 0, mx = Math.max.apply(null, q.L), st = q.k === 'mod' ? 1 : nice(mx), hi = q.k === 'mod' ? mx + 1 : Math.ceil(mx / st) * st, X = span(c, lo, hi), y = 172, r = 9, L = srt(q.L), P = place(L, X, r), on = z.pick !== null, V = FN[q.k](L); return axis(X, lo, hi, st, y) + (on ? marks(c, L, X, y, 34) : T(w / 2, 26, L.map(x => K.big(x)).join(', '), 'c8 k9')) + L.map((a, i) => '<circle class="pt9' + (on && (q.k === 'mod' || q.k === 'max' || q.k === 'min') && a === V ? ' r' : '') + '" cx="' + f1(P[i][0]) + '" cy="' + (y - r - 2 - P[i][1] * (2 * r + 1)) + '" r="' + r + '"/>').join(''); }
+    const q = z.q, m = q.L.length, W = n ? 46 : 58, g = n ? 6 : 10, x0 = (w - m * W - (m - 1) * g) / 2, on = z.pick !== null, h2 = Math.floor(m / 2), row = (L, y, f) => L.map((a, i) => '<rect class="b8' + (f && f(i) ? ' m' : '') + '" x="' + (x0 + i * (W + g)) + '" y="' + y + '" width="' + W + '" height="54" rx="7"/>' + T(x0 + i * (W + g) + W / 2, y + 36, a, 'nu9')).join(''); return row(q.L, on ? 30 : 88) + (on ? K.arr(w / 2, 94, w / 2, 124, 'k') + row(q.s, 136, i => (m % 2 ? i === h2 : i === h2 || i === h2 - 1)) + T(x0 + h2 * (W + g) + (m % 2 ? W / 2 : -g / 2), 226, m % 2 ? 'посередині' : '(' + q.s[h2 - 1] + ' + ' + q.s[h2] + ') : 2 = ' + u1(med(q.L)), 'h8') : '');
+  },
+  pan: c => {
+    const s = c.st, v = c.v;
+    if (c.tab === 'mv') return '<p class="nv-qst">' + v.tale + '</p><div class="gr8"><span>Середнє</span><b class="hd9 q1">' + u1(avg(s.L)) + '</b><span>Медіана</span><b class="hd9 q2">' + u1(med(s.L)) + '</b></div><p class="nv-ppr">Перетягуйте точки. Треба: середнє <em>' + v.A.a + '</em>, медіана <em>' + v.A.m + '</em>.</p>';
+    return '<p class="nv-qst">Де підперти лінійку?</p><p class="nv-ppr">Монети однакові, а сама лінійка майже нічого не важить. Перетягніть палець і відпустіть лінійку.</p><div class="gr8"><span>Спроб</span><b class="hd9">' + s.n + '</b></div>';
+  },
+  slid: c => { const a = c.pan.querySelector('.q1'), b = c.pan.querySelector('.q2'); if (a) { a.textContent = u1(avg(c.st.L)); b.textContent = u1(med(c.st.L)); } },
+  tell: c => {
+    const s = c.st, v = c.v;
+    if (c.tab === 'mv') { const a = avg(s.L), m = med(s.L), a0 = avg(v.L0), g = Math.abs(a - v.A.a) < 1e-9 && m === v.A.m; if (s.L.join() === v.L0.join()) return ['Середнє відчуває кожну точку, а медіана — лише ту, що посередині.', false]; return [g ? '<b>Є.</b> Середнє зрушило на ' + u1(Math.abs(a - a0)) + ', а медіана й не помітила: посередині стоїть та сама точка.' : m !== v.A.m ? 'Медіана змінилася: посередині тепер інше число. Рухайте крайню точку.' : 'Медіана на місці. Середнє ' + (a < v.A.a ? 'ще замале.' : 'вже завелике.'), g]; }
+    const B = v.B, l = sum(B.L.filter(x => x < s.f).map(x => s.f - x)), r = sum(B.L.filter(x => x > s.f).map(x => x - s.f)); if (!s.rel) return [s.n ? 'Відпустіть лінійку ще раз.' : 'Де, на вашу думку, вона не впаде?', false]; return [l === r ? '<b>Рівновага.</b> Відстані до монет по обидва боки однакові: ' + l + ' і ' + r + '. Це середнє: (' + B.L.join(' + ') + ') : ' + B.L.length + ' = ' + B.a + '.' : 'Переважив ' + (r > l ? 'правий' : 'лівий') + ' бік. Відстані до монет: ліворуч разом ' + l + ', праворуч ' + r + '.', l === r];
+  },
+  btn: (c, id) => { const s = c.st; return id === 'rel' ? (c.tab === 'bal' ? (s.rel ? 'off' : true) : false) : c.tab === 'mv' ? (s.L.join() === c.v.L0.join() ? 'off' : true) : false; },
+  act: { rel: c => { const s = c.st; s.rel = true; s.n++; if (U.calm() || s.f === c.v.B.a) return; c.k = 0; c.draw(); c.run(500); return false; }, rst: c => { c.st.L = c.v.L0.slice(); } },
+  grab: c => { c.halt(); c.st.rel = false; },
+  move: (c, h, p) => { if (h === 'f') { const X = span(c, 0, 30); c.st.f = Math.max(0, Math.min(30, Math.round((p[0] - X(0)) / (X(30) - X(0)) * 30))); } else { const X = span(c, 0, 100); c.st.L[+h] = Math.max(0, Math.min(100, Math.round((p[0] - X(0)) / (X(100) - X(0)) * 20) * 5)); } },
+  nudge: (c, h, x, y) => { const d = x || -y; if (h === 'f') { c.halt(); c.st.rel = false; c.st.f = Math.max(0, Math.min(30, c.st.f + d)); } else c.st.L[+h] = Math.max(0, Math.min(100, c.st.L[+h] + 5 * d)); }
+});
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
+
 /* ---------- Наочно, 9 клас: хто йде слідом ---------- */
 (function (U, R, M, K) {
 'use strict';
@@ -99385,6 +99459,175 @@ M.slid = K.nine('slid', {
   act: { go: c => { if (c.tab === 'clean') c.st.chk = true; else c.st.chk2 = true; } },
   tap: (c, p) => { const s = c.st; if (c.tab === 'clean') { s.eye[p] = !s.eye[p]; s.chk = false; } else { s.foot[+p] = !s.foot[+p]; s.chk2 = false; } }
 });
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
+
+/* ---------- Наочно, 9 клас: спека й морозиво ---------- */
+(function (U, R, M, K) {
+'use strict';
+const T = K.T, sum = L => L.reduce((a, b) => a + b, 0), u1 = x => K.uk(Math.round(x * 10) / 10), f1 = x => +x.toFixed(1), clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+/* що від чого: x — [назва, від, до, крок], y — [назва, до, крок], a і b — пряма y = a + b·x, d — розкид; q, far — запитання всередині даних і далеко за ними */
+const DOM = [
+  { x: ['Температура, °C', 14, 34, 4], y: ['Морозиво, шт.', 100, 20], a: [-42, -34], b: [35, 39], d: 9, q: v => 'Скільки морозива продадуть за ' + v + ' °C?', far: [[-10, 'Скільки морозива продадуть за −10 °C?'], [60, 'Скільки морозива продадуть за 60 °C?']] },
+  { x: ['Температура, °C', 0, 20, 4], y: ['Какао, чашок', 100, 20], a: [88, 94], b: [-37, -32], d: 8, q: v => 'Скільки чашок какао куплять за ' + v + ' °C?', far: [[45, 'Скільки чашок какао куплять за 45 °C?'], [38, 'Скільки чашок какао куплять за 38 °C?']] },
+  { x: ['Шлях, км', 0, 8, 2], y: ['Пішки, хв', 100, 20], a: [4, 9], b: [98, 108], d: 8, q: v => 'Скільки хвилин іти пішки ' + K.uk(v) + ' км?', far: [[90, 'Скільки хвилин іти пішки 90 км?'], [60, 'Скільки хвилин іти пішки 60 км?']] },
+  { x: ['Тренування, год', 0, 20, 4], y: ['Влучання зі 100', 100, 20], a: [14, 22], b: [28, 34], d: 8, q: v => 'Скільки разів зі 100 влучить той, хто тренувався ' + v + ' год?', far: [[90, 'Скільки разів зі 100 влучить той, хто тренувався 90 год?'], [70, 'Скільки разів зі 100 влучить той, хто тренувався 70 год?']] }
+];
+const real = D => ({ a: R.int(D.a[0], D.a[1]), b: R.int(D.b[0], D.b[1]) / 10 });
+const fit = P => { const n = P.length, mx = sum(P.map(p => p[0])) / n, my = sum(P.map(p => p[1])) / n, b = sum(P.map(p => (p[0] - mx) * (p[1] - my))) / sum(P.map(p => (p[0] - mx) * (p[0] - mx))); return { a: my - b * mx, b: b }; };
+const err = (P, L) => sum(P.map(p => Math.abs(p[1] - L.a - L.b * p[0]))) / P.length;
+/* точки навколо прямої: x різні, y у межах шкали */
+const dots = (D, n) => R.till(() => { const L = real(D), s = (D.x[2] - D.x[1]) / 20, X = R.some(Array.from({ length: 19 }, (_, i) => D.x[1] + (i + 1) * s), n).sort((a, b) => a - b); return X.map(x => [f1(x), Math.round(L.a + L.b * x + R.int(-D.d, D.d))]); }, P => P.every(p => p[1] >= 5 && p[1] <= 95) && P[P.length - 1][0] - P[0][0] > (D.x[2] - D.x[1]) * 0.7 && err(P, fit(P)) > 2.4);
+/* поле точкової діаграми */
+const field = c => ({ x0: c.nar ? 44 : 52, x1: c.w - 18, y0: 212, y1: 34 });
+const px = (c, D) => { const f = field(c); return { X: v => f1(f.x0 + (v - D.x[1]) / (D.x[2] - D.x[1]) * (f.x1 - f.x0)), Y: v => f1(f.y0 - v / D.y[1] * (f.y0 - f.y1)), f: f }; };
+const axes = (c, D) => { const q = px(c, D), f = q.f; let h = '<path class="l8" d="M' + f.x0 + ' ' + (f.y1 - 8) + 'V' + f.y0 + 'H' + f.x1 + '"/>'; for (let v = D.x[1]; v <= D.x[2]; v += D.x[3]) h += '<path class="l8 t" d="M' + q.X(v) + ' ' + f.y0 + 'v5"/>' + T(q.X(v), f.y0 + 19, v, 'tk9'); for (let v = 0; v <= D.y[1]; v += D.y[2]) h += '<path class="l8 t" d="M' + (f.x0 - 5) + ' ' + q.Y(v) + 'h5"/>' + T(f.x0 - 9, q.Y(v) + 5, v, 'tk9', 'end'); return h + T(f.x0 - (c.nar ? 36 : 40), 16, D.y[0], 'c8 k9', 'start') + T(f.x1, f.y0 + 42, D.x[0], 'c8 k9', 'end'); };
+// пряма в межах поля
+const line = (c, D, L, cls) => { const q = px(c, D), y = v => L.a + L.b * v; let a = D.x[1], b = D.x[2]; const at = t => (t - L.a) / L.b; if (L.b) { const lo = Math.min(at(0), at(D.y[1])), hi = Math.max(at(0), at(D.y[1])); a = Math.max(a, lo); b = Math.min(b, hi); } return a >= b ? '' : '<path class="' + cls + '" d="M' + q.X(a) + ' ' + q.Y(y(a)) + 'L' + q.X(b) + ' ' + q.Y(y(b)) + '"/>'; };
+const NO = 'За цими точками не скажеш';
+/* причина чи збіг: [k, [перше, усе речення], друге, пояснення, спільна причина]; k: a — перше спричиняє друге, c — спільна причина, n — збіг */
+const WHY = [
+  ['a', ['полив, л', 'Що більше поливають, то вищі соняхи.'], 'висота соняха', 'Без води рослина не росте. Полив справді впливає на висоту.'],
+  ['a', ['лампа світить, год', 'Що довше світить лампа, то більше накрутить лічильник.'], 'лічильник, кВт·год', 'Лампа забирає енергію, і лічильник це рахує.'],
+  ['a', ['вантаж у возику, кг', 'Що важчий возик, то довше він зупиняється.'], 'гальмівний шлях, м', 'Важчий возик важче зупинити: одне прямо залежить від іншого.'],
+  ['a', ['ввімкнений чайник, хв', 'Що довше ввімкнений чайник, то гарячіша вода.'], 'температура води', 'Чайник нагріває воду. Це і є причина.'],
+  ['c', ['продане морозиво', 'Що більше продають морозива, то більше людей обгорає на сонці.'], 'обгорілі на сонці', 'Морозиво нікого не обпікає. Обидва числа ростуть, коли сонячно.', 'сонячна погода'],
+  ['c', ['розмір взуття учня', 'Що більший розмір взуття в учня, то швидше він читає.'], 'швидкість читання', 'Нога не вміє читати. Просто старші учні мають і більшу ногу, і більше вправляння.', 'вік'],
+  ['c', ['парасольки на вулиці', 'Що більше парасольок на вулиці, то більше калюж.'], 'калюжі', 'Якщо сховати парасольки, калюжі не зникнуть. Обидві з’являються після дощу.', 'дощ'],
+  ['c', ['снігоприбиральні машини', 'Що більше снігоприбиральних машин, то більше запізнень до школи.'], 'запізнення до школи', 'Машини не винні. І вони, і запізнення з’являються через снігопад.', 'снігопад'],
+  ['c', ['продані шапки', 'Що більше продають шапок, то більше платять за опалення.'], 'витрати на опалення', 'Шапка не гріє батареї. Обидва числа ростуть узимку.', 'холод'],
+  ['n', ['літери в назві місяця', 'Що довша назва місяця, то більше в ньому дощів.'], 'дощові дні', 'Назва місяця не впливає на погоду, і спільної причини немає.'],
+  ['n', ['сирники в їдальні', 'Що більше сирників з’їли в їдальні, то більше голів забила збірна школи.'], 'голи збірної школи', 'Жодного зв’язку між кухнею й футболом. За кілька днів числа випадково збіглися.'],
+  ['n', ['номер під’їзду', 'Що більший номер під’їзду, то вищі мешканці.'], 'зріст мешканців', 'Номер нікого не робить вищим. Точок мало, тож вийшов випадковий візерунок.']
+];
+const WT = { a: 'Перше спричиняє друге', c: 'В обох спільна причина', n: 'Просто збіг' };
+M.speka = K.nine('speka', {
+  t: 'Спека й морозиво', lead: 'Точкова діаграма показує, чи пов’язані дві величини.', label: 'Точкова діаграма',
+  tabs: [['line', 'Лінія на око'], ['pred', 'Передбачте'], ['cause', 'Причина чи збіг'], ['odd', 'Дивна точка']],
+  bar: [['rst', 'Повернути всі точки', '']],
+  vary: c => {
+    const D = R.of(DOM), P = dots(D, 10), L = fit(P), best = err(P, L), lim = Math.ceil(best * 1.25 * 2) / 2, xs = [D.x[1] + (D.x[2] - D.x[1]) * 0.1, D.x[2] - (D.x[2] - D.x[1]) * 0.1], to = xs.map(x => clamp(Math.round(L.a + L.b * x), 0, 100)), flat = R.int(35, 65);
+    const E = R.of(DOM.filter(x => x !== D)), O = R.till(() => { const Q = dots(E, 9), i = R.int(1, 7), l = fit(Q), y0 = Q[i][1], y = R.of([y0 + R.int(45, 60), y0 - R.int(45, 60)]); const P2 = Q.map((p, j) => (j === i ? [p[0], y] : p)); return { P: P2, i: i, y: y, y0: y0, l: l }; }, q => q.y >= 4 && q.y <= 96 && q.P.every((p, j) => j === q.i || Math.abs(p[1] - q.y) > 9 || Math.abs(p[0] - q.P[q.i][0]) > (E.x[2] - E.x[1]) * 0.09));
+    c.v = { D: D, P: P, xs: xs, lim: lim, E: E, O: O }; c.st = { y: [flat, flat], off: [] };
+    c.quiz('pred', old => { const G = R.of(DOM), Q = dots(G, 9), l = fit(Q), far = old ? !old.far && R.int(0, 9) < 6 : false, s = (G.x[2] - G.x[1]) / 20; if (far) { const f = R.of(G.far), y = Math.round((l.a + l.b * f[0]) / 5) * 5, A = K.mixr(NO, ['Приблизно ' + (y < 0 ? '−' + -y : y), 'Приблизно ' + (y < 0 ? '−' + (-y + 40) : y + 40), 'Стільки, як у крайньої точки']); return { D: G, P: Q, far: true, x: f[0], t: f[1], a: A[0], r: A[1], h: 'На діаграмі є дані лише від ' + G.x[1] + ' до ' + G.x[2] + '.', w: 'Лінія тренду описує тільки ту ділянку, де є точки. Далеко за нею ' + (y < 0 || y > 100 ? 'вона обіцяє ' + (y < 0 ? '−' + -y : y) + ', а такого не буває.' : 'усе може бути інакше.') }; } const x = R.till(() => f1(G.x[1] + s * R.int(3, 17)), x => { const y = l.a + l.b * x; return y > 12 && y < 88 && Q.every(p => p[0] !== x); }), y = Math.round((l.a + l.b * x) / 5) * 5, nm = v => 'Приблизно ' + v, wr = R.some([y - 30, y + 30, y - 45, y + 45].filter(v => v >= 0 && v <= 110), 2).map(nm).concat([NO]), A = K.mixr(nm(y), wr); return { D: G, P: Q, far: false, x: x, y: l.a + l.b * x, t: G.q(x), a: A[0], r: A[1], h: 'Лінію тренду вже проведено.', w: 'Від позначки ' + K.uk(x) + ' піднялися до лінії, а тоді повернули ліворуч до шкали. Точного числа ніхто не гарантує.' }; });
+    c.quiz('cause', old => { const k = old ? R.till(() => R.of(['a', 'c', 'n']), x => x !== old.k) : R.of(['a', 'c', 'n']), al = WHY.map((_, i) => i).filter(i => WHY[i][0] === k && (!old || old.seen.indexOf(i) < 0)), i = R.of(al.length ? al : WHY.map((_, j) => j).filter(j => WHY[j][0] === k)), q = WHY[i], ks = ['a', 'c', 'n'], dn = R.till(() => Array.from({ length: k === 'n' ? 5 : 9 }, (_, j) => [8 + j * (k === 'n' ? 20 : 10.5), 14 + j * (k === 'n' ? 17 : 8.5) + R.int(-8, 8)]), () => true); return { i: i, k: k, seen: (old && old.seen.length < 8 ? old.seen : []).concat([i]), P: dn, t: q[1][1] + ' Чому?', a: ks.map(x => WT[x]), r: ks.indexOf(k), h: 'Уявіть, що перше прибрали. Чи зникне друге?', w: q[3] }; });
+    return [['line', 'Проведіть лінію так, щоб середній відступ був не більший за ' + u1(lim), to], ['pred', 'Тричі поспіль передбачте за лінією тренду'], ['cause', 'Тричі поспіль поясніть, звідки такий зв’язок'], ['odd', 'Приберіть єдину точку, яку записали з помилкою', O.i]];
+  },
+  scene: c => {
+    const n = c.nar, s = c.st, v = c.v, z = c.z();
+    if (c.tab === 'line') { const D = v.D, q = px(c, D), L = own(c), hd = v.xs.map((x, i) => '<g data-h="' + i + '" data-q="h' + i + '" tabindex="0" role="slider" aria-label="' + (i ? 'Правий' : 'Лівий') + ' кінець лінії" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + s.y[i] + '"><circle class="hn9 z" cx="' + q.X(x) + '" cy="' + q.Y(s.y[i]) + '" r="9"/><circle class="hit8" cx="' + q.X(x) + '" cy="' + q.Y(s.y[i]) + '" r="24"/></g>').join(''); return axes(c, D) + v.P.map(p => '<path class="l8 r t9" d="M' + q.X(p[0]) + ' ' + q.Y(p[1]) + 'V' + q.Y(L.a + L.b * p[0]) + '"/>').join('') + line(c, D, L, 'l8 b w') + v.P.map(p => '<circle class="pt9" cx="' + q.X(p[0]) + '" cy="' + q.Y(p[1]) + '" r="6.500"/>').join('') + hd; }
+    if (c.tab === 'pred') { const g = z.q, D = g.D, q = px(c, D), on = z.pick !== null; return axes(c, D) + line(c, D, fit(g.P), 'l8 b w') + g.P.map(p => '<circle class="pt9" cx="' + q.X(p[0]) + '" cy="' + q.Y(p[1]) + '" r="6.500"/>').join('') + (g.far ? '' : '<path class="l8 r" d="M' + q.X(g.x) + ' ' + (q.f.y0 + 6) + 'v-14"/>' + (on ? '<path class="l8 r d" d="M' + q.X(g.x) + ' ' + q.f.y0 + 'V' + q.Y(g.y) + 'H' + q.f.x0 + '"/>' : '')); }
+    if (c.tab === 'cause') { const g = z.q, q = WHY[g.i], on = z.pick !== null, W = n ? 176 : 236, x0 = 30, y0 = 196, h0 = 150; let h = T(x0 - 14, 26, q[2], 'c8 k9', 'start') + '<path class="l8" d="M' + x0 + ' ' + (y0 - h0) + 'V' + y0 + 'H' + (x0 + W) + '"/>' + T(x0 + W, y0 + 24, q[1][0], 'c8 k9', 'end') + g.P.map(p => '<circle class="pt9" cx="' + f1(x0 + p[0] / 100 * W) + '" cy="' + f1(y0 - p[1] / 100 * h0) + '" r="6.500"/>').join(''); const bx = n ? 226 : 316, bw = n ? 166 : 226, B = (y, t, m) => { const L = K.wr9(t, n ? 19 : 27); return '<rect class="b8' + (m || '') + '" x="' + bx + '" y="' + y + '" width="' + bw + '" height="48" rx="8"/>' + K.tx9(bx + bw / 2, y + (L.length > 1 ? 20 : 29), L, 'c8 k9', 'middle', 18); }; if (!on) return h + B(62, q[1][0]) + B(152, q[2]) + T(bx + bw / 2, 137, '?', 'h8 xx'); const m = bx + bw / 2; return h + (g.k === 'a' ? B(62, q[1][0]) + K.arr(m, 114, m, 146, 'r') + B(152, q[2]) : g.k === 'c' ? B(14, q[4], ' m') + B(104, q[1][0]) + B(176, q[2]) + K.arr(m, 66, m, 99, 'r') + '<path class="l8 r" d="M' + (bx - 2) + ' 38h-10V200h6"/>' + K.tip(bx - 2, 200, 0, 'r') : B(62, q[1][0]) + B(152, q[2]) + '<path class="l8 r" d="M' + (m - 13) + ' 118l26 26M' + (m + 13) + ' 118l-26 26"/>'); }
+    const E = v.E, q = px(c, E), P = v.O.P.filter((_, i) => s.off.indexOf(i) < 0), L = P.length > 1 ? fit(P) : null; return axes(c, E) + (L ? line(c, E, L, 'l8 b w') : '') + v.O.P.map((p, i) => { const off = s.off.indexOf(i) >= 0; return K.tap9(i, E.x[0] + ' ' + p[0] + ', ' + E.y[0] + ' ' + p[1] + (off ? ', прибрано' : ''), '<circle class="pt9' + (off ? ' o' : '') + '" cx="' + q.X(p[0]) + '" cy="' + q.Y(p[1]) + '" r="8"/><circle class="hit8" cx="' + q.X(p[0]) + '" cy="' + q.Y(p[1]) + '" r="' + (n ? 15 : 17) + '"/>', { c: 'pk9', ch: off }); }).join('');
+  },
+  pan: c => {
+    const s = c.st, v = c.v;
+    if (c.tab === 'line') return '<p class="nv-qst">Проведіть лінію якнайближче до всіх точок</p><p class="nv-ppr">Тягніть лінію за кружечки. Червоні відрізки — відступи точок від неї.</p><div class="gr8"><span>Середній відступ</span><b class="hd9 q1">' + u1(err(v.P, own(c))) + '</b><span>Треба не більше</span><b class="hd9">' + u1(v.lim) + '</b></div>';
+    const P = v.O.P.filter((_, i) => s.off.indexOf(i) < 0); return '<p class="nv-qst">В одному записі помилилися цифрою</p><p class="nv-ppr">Торкніться точки, щоб прибрати її, і стежте за лінією тренду. Ще один дотик поверне точку.</p><div class="gr8"><span>Прибрано</span><b class="hd9">' + s.off.length + '</b><span>Середній відступ</span><b class="hd9">' + (P.length > 1 ? u1(err(P, fit(P))) : '—') + '</b></div>';
+  },
+  slid: c => { const e = c.pan.querySelector('.q1'); if (e && c.tab === 'line') e.textContent = u1(err(c.v.P, own(c))); },
+  tell: c => {
+    const s = c.st, v = c.v;
+    if (c.tab === 'line') { const e = err(v.P, own(c)), g = Math.round(e * 10) / 10 <= v.lim, L = own(c); return [g ? '<b>Добра лінія.</b> ' + (L.b > 0 ? 'Вона йде вгору: більше одного — більше й другого.' : 'Вона йде вниз: більше одного — менше другого.') + ' Програма проводить таку саму, лише рахує точніше.' : s.y[0] === s.y[1] ? 'Лінія поки лежить рівно, а точки — ні.' : 'Дивіться, з якого боку відрізки довші, туди й рухайте.', g]; }
+    const O = v.O, on = s.off.indexOf(O.i) >= 0, g = on && s.off.length === 1; if (!s.off.length) return ['Котра точка тягне лінію до себе?', false]; return [g ? '<b>Її й шукали.</b> Записали ' + O.y + ', хоча решта підказує близько ' + O.y0 + '. Такий викид зсуває і середнє, і лінію тренду.' : on ? 'Помилкову точку прибрано, але разом із нею й добрі. Поверніть зайві.' : 'Лінія майже не змінилася: ця точка лежала поруч із рештою.', g];
+  },
+  btn: c => (c.tab === 'odd' ? (c.st.off.length ? true : 'off') : false), act: { rst: c => { c.st.off = []; } },
+  tap: (c, p) => { const o = c.st.off, i = o.indexOf(+p); if (i >= 0) o.splice(i, 1); else o.push(+p); },
+  move: (c, h, p) => { const f = field(c); c.st.y[+h] = clamp(Math.round((f.y0 - p[1]) / (f.y0 - f.y1) * 100), 0, 100); }, nudge: (c, h, x, y) => { c.st.y[+h] = clamp(c.st.y[+h] - (y || -x), 0, 100); }
+});
+// пряма, яку тримають два кружечки
+const own = c => { const X = c.v.xs, y = c.st.y, b = (y[1] - y[0]) / (X[1] - X[0]); return { a: y[0] - b * X[0], b: b }; };
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
+
+/* ---------- Наочно, 9 клас: усе в одному стовпці ---------- */
+(function (U, R, M, K) {
+'use strict';
+const T = K.T, num = K.num, d2 = n => ('0' + n).slice(-2), MON = ['січ', 'лют', 'бер', 'кві', 'тра', 'чер', 'лип', 'сер', 'вер', 'жов', 'лис', 'гру'];
+const SEP = [[',', 'кома'], [';', 'крапка з комою'], ['\t', 'табуляція'], [' ', 'пропуск'], ['|', 'риска |']], SN = k => SEP.filter(s => s[0] === k)[0][1];
+const split = (s, k, many) => { const a = s.split(k); return many ? a.filter((x, i) => x !== '' || i === a.length - 1) : a; };
+/* рядок файлу: пропуски й табуляції видно, роздільник on позначено */
+const raw = (s, x, y, on, W) => { const C = 9.6; let h = ''; s.split('').forEach((ch, i) => { const X = x + i * C; if (on && ch === on) h += '<rect class="rs0" x="' + X.toFixed(1) + '" y="' + (y - 15) + '" width="' + C + '" height="20"/>'; h += T((X + C / 2).toFixed(1), y, ch === ' ' ? '·' : ch === '\t' ? '→' : ch, 'm8' + (ch === ' ' || ch === '\t' ? ' s0' : '')); }); return h; };
+const paper = (x, y, w, h, t) => '<rect class="b8" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4"/>' + (t ? T(x + w - 8, y - 6, t, 'c8', 'end') : '');
+const NAME = ['Оля', 'Марко', 'Софія', 'Назар', 'Катря', 'Іван', 'Леся', 'Тарас', 'Яна'], FAM = ['Бойко', 'Швець', 'Коваль', 'Мороз', 'Гай', 'Лисенко'], GOODS = ['Ручка', 'Зошит', 'Лінійка', 'Олівець', 'Пенал', 'Гумка'];
+const price = () => R.int(9, 98) + ',' + R.of(['25', '50', '75']);
+/* файли: k — роздільник, many — кілька поспіль */
+const FILE = [
+  () => ({ k: ';', L: R.some(FAM, 4).map(f => [f + ' ' + R.of(NAME), '9-' + R.of(['А', 'Б']), R.int(6, 11) + ',5']) }),
+  () => ({ k: '\t', L: R.some(FAM, 4).map(f => [f + ' ' + R.of(NAME), R.int(12, 39) + ',' + R.int(1, 9), R.int(2, 9) + ' км']) }),
+  () => ({ k: ' ', many: true, L: R.some(NAME, 4).map(f => [f, '' + R.int(140, 180), R.int(35, 60) + ',5']) }),
+  () => ({ k: ',', L: R.some(GOODS, 4).map(f => [f + ' ' + R.of(['синя', 'мала', 'нова']), R.int(9, 98) + '.50', '' + R.int(2, 30)]) }),
+  () => ({ k: '|', L: R.some(GOODS, 4).map(f => [f, price(), R.int(2, 30) + ' шт.']) })
+];
+const join = f => f.L.map(r => r.map((x, i) => (i < r.length - 1 ? (f.many ? (x + '       ').slice(0, 7 + (i ? 0 : 1)) : x + f.k) : x)).join(''));
+/* запитання про кому: [рядок, роздільник, правильне, хибні, пояснення] */
+const COMMA = [
+  () => { const g = R.of(GOODS), p = price().split(','), n = R.int(2, 9); return [g + ',' + p.join(',') + ',' + n, ',', p[0], [p.join(','), p[1], '' + n], 'Кома в ціні теж спрацювала як роздільник: число розірвалося навпіл.']; },
+  () => { const g = R.of(GOODS), p = price(), n = R.int(2, 9); return [g + ',"' + p + '",' + n, ',', p, [p.split(',')[0], '"' + p.split(',')[0], '' + n], 'Лапки кажуть: усе між ними — одне значення, кому всередині не чіпати.']; },
+  () => { const g = R.of(GOODS), p = price(), n = R.int(2, 9); return [g + ';' + p + ';' + n, ';', p, [p.split(',')[0], p.split(',')[1], '' + n], 'Роздільник тут — крапка з комою, тож кома в ціні нікому не заважає.']; },
+  () => { const g = R.of(GOODS), p = price().split(','), n = R.int(2, 9); return [g + ';' + p.join(',') + ';' + n, ',', p[1] + ';' + n, [p.join(','), p[0], '' + n], 'Обрали не той роздільник. Рядок розрізало по єдиній комі, а вона стоїть у ціні.']; },
+  () => { const f = R.of(FAM), g = R.of(NAME), k = '9-' + R.of(['А', 'Б']), n = R.int(6, 12); return [f + ', ' + g + ',' + k + ',' + n, ',', g, [k, f + ', ' + g, '' + n], 'Кома після прізвища відрізала ім’я в окремий стовпець, і решта поїхала праворуч.']; },
+  () => { const f = R.of(FAM), g = R.of(NAME), k = '9-' + R.of(['А', 'Б']), n = R.int(6, 12); return ['"' + f + ', ' + g + '",' + k + ',' + n, ',', k, [g, f + ', ' + g, '' + n], 'Прізвище з ім’ям у лапках, тому це один стовпець A.']; }
+];
+const cut = (s, k) => { const o = ['']; let q = false; s.split('').forEach(ch => { if (ch === '"') q = !q; else if (ch === k && !q) o.push(''); else o[o.length - 1] += ch; }); return o.map(x => x.trim()); };
+/* типи стовпців; g — загальний, t — текст, d — дата ДМР, m — дата МДР */
+const TY = [['g', 'Загальний'], ['t', 'Текстовий'], ['d', 'Дата ДМР'], ['m', 'Дата МДР']];
+const auto = s => { let m = /^(\d{1,2})[-\/](\d{1,2})$/.exec(s); if (m && +m[1] <= 31 && +m[2] <= 12) return [d2(m[1]) + '.' + MON[+m[2] - 1], 1]; m = /^(\d\d)[.\/](\d\d)[.\/](\d{4})$/.exec(s); if (m) return +m[2] <= 12 ? [m[1] + '.' + m[2] + '.' + m[3], 1] : [s, 0]; if (/^\d+(,\d+)?$/.test(s)) return [s.replace(/^0+(?=\d)/, '').replace(/(,\d)0$/, '$1'), 1]; return [s, 0]; };
+const conv = (k, s) => { if (k === 'g') return auto(s); if (k === 't') return [s, 0]; const m = /^(\d\d)[.\/](\d\d)[.\/](\d{4})$/.exec(s); if (!m) return auto(s); const a = k === 'd' ? [m[1], m[2]] : [m[2], m[1]]; return +a[1] <= 12 ? [a[0] + '.' + a[1] + '.' + m[3], 1] : [s, 0]; };
+const TAB = [
+  { hd: ['Матч', 'Рахунок', 'Квиток', 'Дата'], a: () => R.some(['Вітер', 'Грім', 'Берег', 'Маяк', 'Зоря'], 2).join('–'), b: () => R.int(1, 5) + '-' + R.int(1, 5), bw: 'Рахунок матчу став датою' },
+  { hd: ['Товар', 'Код', 'Ціна', 'Завезли'], a: () => R.of(GOODS), b: () => '00' + R.int(12, 98), bw: 'Код товару втратив нулі' },
+  { hd: ['Продукт', 'Частка', 'Ціна', 'Купили'], a: () => R.of(['Сир', 'Масло', 'Гарбуз', 'Диня', 'Хліб']), b: () => R.of(['1/2', '1/4', '3/4', '1/3', '2/3']), bw: 'Частка стала датою' }
+];
+const LS = [['fill', 'Заливка й жирний шрифт'], ['val', 'Слова та числа'], ['sum', 'Формула'], ['ch', 'Діаграма'], ['sh', 'Другий аркуш']];
+M.stovpets = K.nine('stovpets', {
+  t: 'Усе в одному стовпці', lead: 'Текстовий файл не знає про стовпці. Їх показує роздільник.', label: 'Текстовий файл і таблиця', h: 262, hn: 300,
+  tabs: [['sep', 'Роздільник'], ['comma', 'Кома в числі'], ['type', 'Тип стовпця'], ['loss', 'Що втратить експорт']],
+  bar: [['exp', 'Експортувати', 'go']],
+  vary: c => {
+    const F = R.of(FILE)(), B = R.of(TAB), us = R.int(0, 1) === 1, rows = R.till(() => Array.from({ length: 3 }, () => { const d = d2(R.int(13, 28)), d1 = d2(R.int(1, 12)), m = d2(R.int(1, 12)), y = '2026'; return [B.a(), B.b(), R.int(20, 95) + ',50', (us ? [m, d] : [d, m]).join(us ? '/' : '.') + (us ? '/' : '.') + y, [m, d1]]; }), L => new Set(L.map(r => r[0])).size === 3); rows[1][3] = us ? rows[1][4].join('/') + '/2026' : rows[1][4].slice().reverse().join('.') + '.2026';
+    const ex = R.of(['csv', 'pdf']), lost = ex === 'csv' ? ['fill', 'sum', 'ch', 'sh'] : ['sum'];
+    c.v = { F: F, raw: join(F), B: B, us: us, rows: rows, ex: ex, lost: lost, val: Array.from({ length: 3 }, () => R.int(2, 9) * 10), nm: R.some(GOODS, 3) }; c.st = { k: '', many: false, t: ['g', 'g', 'g', 'g'], p: {}, done: false };
+    c.quiz('comma', old => { const i = R.till(() => R.int(0, COMMA.length - 1), x => !old || old.seen.indexOf(x) < 0), q = COMMA[i](), A = K.mixr(q[2], q[3]); return { i: i, seen: (old && old.seen.length < 4 ? old.seen : []).concat([i]), s: q[0], k: q[1], cut: cut(q[0], q[1]), t: 'Що стане у стовпці B?', a: A[0], r: A[1], cls: 'two', h: 'Роздільник: ' + SN(q[1]) + '.', w: q[4] }; });
+    return [['sep', 'Розкладіть рядки файлу рівно на три стовпці', [F.k, !!F.many]], ['comma', 'Тричі поспіль скажіть, що стане у стовпці B'], ['type', 'Доберіть типи так, щоб жодне значення не зіпсувалося', ['g', 't', 'g', us ? 'm' : 'd']], ['loss', 'Позначте все, що зникне у файлі .' + ex, lost]];
+  },
+  scene: c => {
+    const n = c.nar, s = c.st, v = c.v, w = c.w, z = c.z(), TB = (R0, x, y, W, h, o) => K.tb9(Object.assign({ x: x, y: y, w: R0[0].map((_, i) => W[Math.min(i, W.length - 1)]), h: h, rows: R0, tx: () => 'm9' }, o));
+    if (c.tab === 'sep') { const x = n ? 14 : 60, W0 = w - 2 * x, P = v.raw.map(r => (s.k === '' ? [r] : split(r, s.k, s.many))), m = Math.max.apply(null, P.map(p => p.length)), W = Math.min(m === 1 ? 300 : 130, W0 / m), cl = W < 60 ? 9 : 99, Y = n ? 160 : 140; return paper(x, 24, W0, 102, 'файл.txt') + v.raw.map((r, i) => raw(r, x + 12, 46 + i * 23, s.k)).join('') + TB(P.map(p => Array.from({ length: m }, (_, i) => (p[i] || '').replace(/\t/g, '→').slice(0, m === 1 ? 32 : cl))), x, Y, [W], 23, { hd: Array.from({ length: m }, (_, i) => 'ABCDEFGHIJKLMNOPQ'[i]) }); }
+    if (c.tab === 'comma') { const q = z.q, on = z.pick !== null, L = q.s.length * 9.6, W = n ? 88 : 116, m = q.cut.length; return paper((w - L) / 2 - 16, 34, L + 32, 40, '') + raw(q.s, (w - L) / 2, 60, on ? q.k : '') + K.arr(w / 2, 84, w / 2, 118, 'k') + TB([Array.from({ length: Math.max(3, m) }, (_, i) => (on ? q.cut[i] || '' : i === 1 ? '?' : ''))], (w - Math.max(3, m) * W) / 2, 130, [W], 34, { hd: 'ABCD'.slice(0, Math.max(3, m)).split(''), cls: (r, k) => (k === 1 && r >= 0 ? 'm' : ''), tx: (r, k) => (r < 0 ? '' : k === 1 ? 'm9 r' : 'm9') }) + (on ? T(w / 2, 232, 'вийшло ' + num(m, 'стовпець', 'стовпці', 'стовпців'), 'h8') : ''); }
+    if (c.tab === 'type') { const x = n ? 8 : 60, W0 = w - 2 * x, W = n ? [116, 74, 74, 112] : [136, 90, 90, 124], bad = isBad(c), cv = v.rows.map(r => r.slice(0, 4).map((a, i) => conv(s.t[i], a))); return paper(x, 24, W0, 80, 'файл.csv') + v.rows.map((r, i) => raw(r.slice(0, 4).join(';'), x + 10, 47 + i * 23, ';')).join('') + K.tb9({ x: n ? 12 : 60, y: n ? 142 : 126, w: W, h: 31, hd: v.B.hd, rows: cv.map(r => r.map(a => a[0])), end: k => cv.every(r => r[k][1]), cls: (r, k) => (bad[k] ? 'm' : ''), tx: (r, k) => (r >= 0 ? 'm9' + (bad[k] ? ' r' : '') : '') }); }
+    return sheet(c);
+  },
+  pan: c => {
+    const s = c.st, v = c.v;
+    if (c.tab === 'sep') return '<p class="nv-qst">Чим розділено стовпці?</p><div class="gr8"><span>Роздільник</span>' + K.sel('k', [['', 'оберіть…']].concat(SEP), s.k, 'Роздільник') + '</div>' + K.sw9('many', 'Кілька поспіль — як один', s.many) + '<p class="nv-ppr">Знак · на малюнку — це пропуск, знак → — табуляція.</p>';
+    if (c.tab === 'type') return '<p class="nv-qst">Що зробить таблиця з цими значеннями?</p><div class="gr8">' + [1, 2, 3].map(i => '<span>' + v.B.hd[i] + '</span>' + K.sel('t' + i, TY, s.t[i], 'Тип стовпця ' + v.B.hd[i])).join('') + '</div><p class="nv-ppr">' + (v.us ? 'Файл з американського сайту: у датах спершу місяць.' : 'ДМР — день, місяць, рік.') + '</p>';
+    return '<p class="nv-qst">Зберігаємо як .' + v.ex + '. Що зникне?</p><p class="nv-ppr">Торкніться на аркуші всього, чого в новому файлі не буде.</p><div class="li9">' + LS.filter(l => v.ex === 'csv' || l[0] !== 'sh').map(l => '<span class="' + (s.p[l[0]] ? 'x' : '') + '">' + l[1] + '</span>').join('') + '</div>';
+  },
+  tell: c => {
+    const s = c.st, v = c.v, F = v.F;
+    if (c.tab === 'sep') { if (s.k === '') return ['Знайдіть знак, який стоїть між усіма значеннями.', false]; const P = v.raw.map(r => split(r, s.k, s.many)), ok = P.every((p, i) => p.length === 3 && p.every((x, j) => x === F.L[i][j])); return [ok ? '<b>Три рівні стовпці.</b> Тепер дані можна сортувати й рахувати.' : P.every(p => p.length === 1) ? 'Усе лишилося в одному стовпці: такого знака у файлі немає.' : F.many && s.k === ' ' ? 'З’явилися порожні стовпці: між значеннями по кілька пропусків.' : s.k === ',' ? 'Кома стоїть усередині чисел, їх розрізало навпіл.' : 'Розрізало не там: цей знак стоїть усередині значень.', ok]; }
+    if (c.tab === 'type') { const b = isBad(c), k = b.indexOf(true); return [k < 0 ? '<b>Усе збереглося.</b> «Загальний» вгадує сам, і саме тому інколи помиляється.' : k === 1 ? v.B.bw + '. Тут потрібне точно те, що написано.' : k === 2 ? 'Ціни стали текстом: їх уже не додати.' : s.t[3] === 't' ? 'Дати стали текстом: за часом їх не впорядкувати.' : v.us ? 'День і місяць переплуталися: ' + v.rows[1][3] + ' — це ' + v.rows[1][4][1] + ' число місяця ' + v.rows[1][4][0] + '.' : 'Перевірте порядок у датах: спершу день.', k < 0]; }
+    if (!s.done) return ['Уявіть, що файл відкрили на іншому комп’ютері.', false]; const P = LS.map(l => l[0]).filter(k => s.p[k]), ms = v.lost.filter(k => P.indexOf(k) < 0), ex = P.filter(k => v.lost.indexOf(k) < 0), g = !ms.length && !ex.length, nm = L => L.map(k => LS.filter(l => l[0] === k)[0][1].toLowerCase()).join(', '); return [g ? (v.ex === 'csv' ? '<b>Правильно.</b> У .csv лишаються тільки значення одного аркуша. Тому спершу зберігають звичайну таблицю, а потім експортують.' : '<b>Правильно.</b> У .pdf вигляд той самий, але замість формули там лише її результат.') : (ms.length ? 'Зникне ще: ' + nm(ms) + '. ' : '') + (ex.length ? 'А це лишиться: ' + nm(ex) + '.' : ''), g];
+  },
+  btn: c => (c.tab === 'loss' ? (c.st.done || !Object.keys(c.st.p).some(k => c.st.p[k]) ? 'off' : true) : false), act: { exp: c => { c.st.done = true; } },
+  tap: (c, p) => { c.st.p[p] = !c.st.p[p]; c.st.done = false; }, set: (c, id, x) => { if (id[0] === 't') c.st.t[+id[1]] = x; else c.st[id] = x; }
+});
+// які стовпці зіпсовано: код чи рахунок не текстом, ціна не числом, дата не датою або з переплутаним порядком
+const isBad = c => { const s = c.st, v = c.v; return [0, 1, 2, 3].map(i => (i === 1 ? v.rows.some(r => conv(s.t[1], r[1])[0] !== r[1]) : i === 2 ? s.t[2] === 't' : i === 3 ? v.rows.some(r => { const q = conv(s.t[3], r[3]), p = r[3].split(/[.\/]/), t = (v.us ? [p[1], p[0]] : [p[0], p[1]]).join('.') + '.' + p[2]; return !q[1] || q[0] !== t; }) : false)); };
+function sheet(c) {
+  const n = c.nar, s = c.st, v = c.v, csv = v.ex === 'csv', X = 8, Y = n ? 6 : 10, W = [82, 52], H = 27, sm = v.val.reduce((a, b) => a + b, 0), hit = (k, x, y, w, h, g) => K.tap9(k, LS.filter(l => l[0] === k)[0][1], g + '<rect class="ot9 hit8' + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3"/>', { ch: !!s.p[k], c: 'hv9 tb9' + (s.p[k] ? ' on' : '') });
+  const row = (a, y, cls, tx) => '<rect class="td9 ' + cls + '" x="' + X + '" y="' + y + '" width="' + W[0] + '" height="' + H + '"/><rect class="td9 ' + cls + '" x="' + (X + W[0]) + '" y="' + y + '" width="' + W[1] + '" height="' + H + '"/>' + T(X + 6, y + 19, a[0], 'tt9 ' + tx, 'start') + T(X + W[0] + W[1] - 6, y + 19, a[1], 'tt9 ' + tx, 'end'), WW = W[0] + W[1], hS = n ? 196 : 226, bx = X + WW + 14, bw = n ? 70 : 92, b0 = n ? 9 : 13, b1 = n ? 19 : 24, b2 = n ? 14 : 17, mx = Math.max.apply(null, v.val);
+  let h = '<rect class="b8" x="' + (X - 4) + '" y="' + (Y - 4) + '" width="' + (WW + bw + 28) + '" height="' + hS + '" rx="6"/>';
+  h += hit('fill', X, Y, WW, H, '<rect class="fl9" x="' + X + '" y="' + Y + '" width="' + WW + '" height="' + H + '"/>' + T(X + 6, Y + 19, 'Товар', 'tt9 b9 k9k', 'start') + T(X + WW - 6, Y + 19, 'Шт.', 'tt9 b9 k9k', 'end'));
+  h += hit('val', X, Y + H, WW, 3 * H, v.nm.map((a, i) => row([a, v.val[i]], Y + H * (i + 1), '', '')).join(''));
+  h += hit('sum', X, Y + 4 * H, WW, H, row(['Разом', sm], Y + 4 * H, '', 'b9')) + T(X, Y + 5 * H + 18, '=SUM(B2:B4)', 'm8', 'start');
+  h += hit('ch', bx, Y + 8, bw, 118, '<rect class="b8 s" x="' + bx + '" y="' + (Y + 8) + '" width="' + bw + '" height="118" rx="4"/>' + v.val.map((a, i) => '<rect class="br9" x="' + (bx + b0 + i * b1) + '" y="' + (Y + 116 - a / mx * 92).toFixed(1) + '" width="' + b2 + '" height="' + (a / mx * 92).toFixed(1) + '"/>').join('') + '<path class="l8" d="M' + (bx + 8) + ' ' + (Y + 116) + 'h' + (bw - 16) + '"/>');
+  const ty = Y + hS - 38; h += '<rect class="b8 m" x="' + X + '" y="' + ty + '" width="78" height="26" rx="4"/>' + T(X + 39, ty + 18, 'Аркуш1', 'c8 k9') + (csv ? hit('sh', X + 82, ty, 78, 26, '<rect class="b8" x="' + (X + 82) + '" y="' + ty + '" width="78" height="26" rx="4"/>' + T(X + 121, ty + 18, 'Аркуш2', 'c8 k9')) : '');
+  // новий файл
+  const fx = n ? 262 : 330, fw = n ? 132 : 216, fy = 34, fh = n ? 178 : 190; h += K.arr(fx - (n ? 14 : 40), fy + 84, fx - (n ? 3 : 8), fy + 84, 'k', 6) + paper(fx, fy, fw, fh, 'файл.' + v.ex);
+  if (!s.done) return h + T(fx + fw / 2, fy + fh / 2 + 10, '?', 'h8 xx');
+  if (csv) return h + [['Товар', 'Шт.']].concat(v.nm.map((a, i) => [a, v.val[i]]), [['Разом', sm]]).map((r, i) => raw(r.join(';'), fx + 8, fy + 28 + i * 24, '')).join('');
+  const k = n ? 0.62 : 0.92, gx = fx + (n ? 6 : 10), gy = fy + 14; return h + '<g transform="translate(' + (gx - X * k) + ' ' + (gy - Y * k) + ') scale(' + k + ')"><rect class="fl9" x="' + X + '" y="' + Y + '" width="' + WW + '" height="' + H + '"/>' + T(X + 6, Y + 19, 'Товар', 'tt9 b9 k9k', 'start') + T(X + WW - 6, Y + 19, 'Шт.', 'tt9 b9 k9k', 'end') + v.nm.map((a, i) => row([a, v.val[i]], Y + H * (i + 1), '', '')).join('') + row(['Разом', sm], Y + 4 * H, '', 'b9') + v.val.map((a, i) => '<rect class="br9" x="' + (bx - 4 + i * (n ? 16 : 20)) + '" y="' + (Y + 116 - a / mx * 92).toFixed(1) + '" width="' + (n ? 12 : 14) + '" height="' + (a / mx * 92).toFixed(1) + '"/>').join('') + '</g>';
+}
 })(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
 
 /* ---------- Наочно, 9 клас: чому кадр чорний ---------- */
@@ -99588,6 +99831,137 @@ M.zapyt = K.nine('zapyt', {
 const qa = c => { const s = c.st; return [[s.a[0], s.a[2] === '' ? null : { f: c.v.A.f, o: s.a[1], v: s.a[2] }]]; }, qb = c => c.st.b.map(b => [b[0], c.v.B.O[b[1]]]);
 })(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
 
+/* ---------- Наочно, 9 клас: сорок рядків у маленькій табличці ---------- */
+(function (U, R, M, K) {
+'use strict';
+const T = K.T, num = K.num, sum = L => L.reduce((a, b) => a + b, 0), CL = ['9-А', '9-Б', '9-В'];
+/* d — ознаки [поле, значення], v — числове поле, n — що таке один рядок, q — питання: [рядки, стовпці, s сума або n кількість, текст] */
+const DOM = [
+  { t: 'Ярмарок', d: [['Клас', CL], ['Товар', ['пиріг', 'компот', 'значок']], ['День', ['пт', 'сб']]], v: 'Гривні', n: ['продаж', 'продажі', 'продажів'], q: [[0, -1, 's', 'Який клас заробив найбільше?'], [1, -1, 'n', 'Який товар купували найчастіше?'], [0, 2, 's', 'Скільки гривень заробив кожен клас щодня?'], [1, 2, 's', 'Скільки гривень приніс кожен товар щодня?'], [2, -1, 'n', 'Якого дня було найбільше покупок?'], [0, 1, 'n', 'Скільки разів у кожного класу брали кожен товар?']] },
+  { t: 'Бібліотека', d: [['Клас', CL], ['Жанр', ['казка', 'повість', 'комікс']], ['Місяць', ['вер', 'жов']]], v: 'Сторінки', n: ['видача', 'видачі', 'видач'], q: [[0, -1, 's', 'Який клас прочитав найбільше сторінок?'], [1, -1, 'n', 'Який жанр беруть найчастіше?'], [0, 2, 's', 'Скільки сторінок прочитав кожен клас щомісяця?'], [1, 2, 's', 'Скільки сторінок кожного жанру прочитали щомісяця?'], [2, -1, 'n', 'У якому місяці взяли більше книжок?'], [0, 1, 'n', 'Скільки книжок кожного жанру взяв кожен клас?']] },
+  { t: 'Макулатура', d: [['Клас', CL], ['Вид', ['газети', 'картон', 'зошити']], ['Тиждень', ['1-й', '2-й']]], v: 'Кілограми', n: ['запис', 'записи', 'записів'], q: [[0, -1, 's', 'Який клас зібрав найбільше кілограмів?'], [1, -1, 'n', 'Що приносили найчастіше?'], [0, 2, 's', 'Скільки кілограмів зібрав кожен клас щотижня?'], [1, 2, 's', 'Скільки кілограмів кожного виду зібрали щотижня?'], [2, -1, 'n', 'Якого тижня приносили частіше?'], [0, 1, 'n', 'Скільки разів кожен клас приносив кожен вид?']] }
+];
+const list = (D, n) => Array.from({ length: n }, () => D.d.map(d => R.of(d[1])).concat([R.int(1, 10) * 5]));
+const FN = { s: ['Сума', L => sum(L)], n: ['Кількість', L => L.length], a: ['Середнє', L => sum(L) / L.length], x: ['Максимум', L => Math.max.apply(null, L)] };
+/* зведена таблиця: r, c — номери ознак (c = −1 — без стовпців), f — функція */
+const cell = (L, r, a, c, b, f) => { const q = L.filter(x => (r < 0 || a === null || x[r] === a) && (c < 0 || b === null || x[c] === b)).map(x => x[3]); return q.length ? FN[f][1](q) : ''; };
+const pivot = (D, L, r, c, f, tot) => { const A = D.d[r][1], B = c < 0 ? [] : D.d[c][1], end = tot === false ? [] : [null]; return { hd: [D.d[r][0]].concat(B, end.length || c < 0 ? [c < 0 ? FN[f][0] : 'Разом'] : []), rows: A.concat(end).map(a => [a === null ? 'Разом' : a].concat(B.map(b => cell(L, r, a, c, b, f)), end.length || c < 0 ? [cell(L, r, a, c, null, f)] : [])) }; };
+const opt = (D, x) => 'Рядки: ' + D.d[x[0]][0].toLowerCase() + '. ' + (x[1] < 0 ? '' : 'Стовпці: ' + D.d[x[1]][0].toLowerCase() + '. ') + (x[2] === 's' ? 'Сума.' : 'Кількість.');
+/* малюнок зведеної таблиці; W — ширини першого й решти стовпців */
+const draw = (P, x, y, W, h, t, cls, tx) => K.tb9({ x: x, y: y, w: P.hd.map((_, i) => (i ? W[1] : W[0])), h: h, t: t, hd: P.hd, rows: P.rows, end: c => c > 0, cls: (r, c) => (r >= 0 && !c ? 'hd' : (cls && cls(r, c)) || ''), tx: (r, c) => (r >= 0 && !c ? 'b9' : (tx && tx(r, c)) || '') });
+const src = (c, D, L, o) => { const n = c.nar, ix = o.ix, W = ix.map(i => (i === 3 ? 86 : i ? 70 : 50)); return K.tb9({ x: o.x, y: o.y, w: W, h: o.h, hd: ix.map(i => (i === 3 ? D.v : D.d[i][0])), rows: L.map(r => ix.map(i => r[i])), end: k => ix[k] === 3, cls: (r, k) => (r >= 0 && o.on && o.on[r] ? 'm' : ''), row: o.tap ? r => ({ p: r, x: ix.map(i => L[r][i]).join(', '), ch: !!o.pick[r] }) : null }); };
+M.zvedena = K.nine('zvedena', {
+  t: 'Сорок рядків у маленькій табличці', lead: 'Зведена таблиця групує рядки й рахує за вас.', label: 'Список і зведена таблиця', h: 262, hn: 350,
+  tabs: [['fld', 'Рядки й стовпці'], ['src', 'Звідки число'], ['agg', 'Сума чи кількість'], ['which', 'Котра відповість']],
+  bar: [['chk', 'Перевірити', 'go']],
+  vary: c => {
+    const D = R.of(DOM), L = list(D, 40), r = R.int(0, 2), cc = R.of([0, 1, 2].filter(x => x !== r)), f = R.of(['s', 'n']);
+    const E = R.of(DOM.filter(x => x !== D)), S = R.till(() => { const Q = list(E, 10), a = R.of(CL), b = R.of(E.d[1][1]), ix = Q.map((q, i) => (q[0] === a && q[1] === b ? i : -1)).filter(i => i >= 0), s = sum(ix.map(i => Q[i][3])); return { L: Q, a: a, b: b, ix: ix, s: s }; }, q => q.ix.length === 3 && new Set(q.ix.map(i => q.L[i][3])).size > 1);
+    c.v = { D: D, L: L, r: r, c: cc, f: f, E: E, S: S }; c.st = { r: '', c: '', f: '', p: {}, chk: false };
+    c.quiz('agg', old => { const G = R.of(DOM), k = R.till(() => R.of(['s', 'n', 'a', 'x']), x => !old || x !== old.k), Q = R.till(() => { const L = list(G, 9), a = R.of(CL), v = L.filter(x => x[0] === a).map(x => x[3]); return { L: L, a: a, v: v }; }, q => q.v.length >= 3 && q.v.length <= 4 && sum(q.v) % q.v.length === 0 && new Set([sum(q.v), q.v.length, sum(q.v) / q.v.length, Math.max.apply(null, q.v)]).size === 4), val = ['s', 'n', 'a', 'x'].map(z => FN[z][1](Q.v)), right = FN[k][1](Q.v), A = K.mixr(right, val.filter(x => x !== right)); return { k: k, D: G, L: Q.L, x: Q.a, right: right, t: 'Що стане в рядку «' + Q.a + '»?', a: A[0], r: A[1], cls: 'two', h: 'Значення: ' + FN[k][0].toLowerCase() + ' за полем «' + G.v + '».', w: { s: 'Додаємо: ' + Q.v.join(' + ') + ' = ' + right + '.', n: 'Кількість рахує рядки, а не гривні чи кілограми. Рядків «' + Q.a + '» — ' + Q.v.length + '.', a: '(' + Q.v.join(' + ') + ') : ' + Q.v.length + ' = ' + right + '.', x: 'Найбільше з чисел ' + Q.v.join(', ') + '.' }[k] }; });
+    c.quiz('which', old => { const G = R.of(DOM), i = R.till(() => R.int(0, 5), x => !old || old.seen.indexOf(x) < 0), x = G.q[i], al = [[x[0], x[1], x[2] === 's' ? 'n' : 's']]; R.mix([0, 1, 2]).forEach(a => { [-1, 0, 1, 2].forEach(b => { if (b === a) return; if (a === x[0] && b === x[1]) return; if (b >= 0 && a === x[1] && b === x[0]) return; if (x[1] < 0 && (a === x[0] || b === x[0])) return; al.push([a, b, x[2]]); }); }); const wr = [al[0]].concat(R.some(al.slice(1), 2)), A = K.mixr(opt(G, x), wr.map(w => opt(G, w))), cf = A[0].map(s => [x].concat(wr).filter(w => opt(G, w) === s)[0]); return { i: i, seen: (old && old.seen.length < 4 ? old.seen : []).concat([i]), D: G, L: list(G, 40), cf: cf, t: x[3], a: A[0], r: A[1], h: 'Один рядок списку — це один ' + (G.t === 'Бібліотека' ? 'запис про взяту книжку' : G.t === 'Ярмарок' ? 'продаж' : 'запис про здану паку') + '.', w: x[2] === 'n' ? '«Скільки разів» і «найчастіше» означають кількість рядків.' : 'Питають про ' + G.v.toLowerCase() + ', тож потрібна сума' + (x[1] < 0 ? '.' : ', окремо для кожного стовпця.') }; });
+    return [['fld', 'Складіть таку саму зведену таблицю, як на зразку', [r, cc, f]], ['src', 'Позначте рядки, з яких вийшло ' + S.s, S.ix], ['agg', 'Тричі поспіль скажіть, що стане у клітинці'], ['which', 'Тричі поспіль доберіть таблицю до питання']];
+  },
+  scene: c => {
+    const n = c.nar, s = c.st, v = c.v, z = c.z(), W = n ? [84, 62] : [62, 50];
+    if (c.tab === 'fld') { const P = pivot(v.D, v.L, v.r, v.c, v.f), y2 = n ? 180 : 40, x2 = n ? 20 : 290, q = s.r === '' ? null : pivot(v.D, v.L, +s.r, s.c === '' ? -1 : +s.c, s.f || 'n'), wide = P => { const m = Math.max.apply(null, P.hd.slice(1).concat(P.rows.map(r => r[0])).map(t => String(t).length)); return n ? [84, 64] : [m > 6 ? 68 : 62, P.hd.length > 4 ? 50 : 56]; }; return draw(P, n ? 20 : 8, n ? 6 : 40, wide(P), n ? 26 : 32, 'зразок') + (q ? draw(q, x2, y2, wide(q), n ? 26 : 32, 'ваша таблиця', null, s.f ? null : () => 'w0') : '<rect class="b8 t n d" x="' + x2 + '" y="' + y2 + '" width="' + (n ? 200 : 250) + '" height="' + (n ? 130 : 150) + '" rx="8"/>' + T(x2 + (n ? 100 : 125), y2 + (n ? 70 : 80), 'оберіть поля', 'c8')); }
+    if (c.tab === 'src') { const S = v.S, P = pivot(v.E, S.L, 0, 1, 's'), hit = (r, k) => r === CL.indexOf(S.a) && k === 1 + v.E.d[1][1].indexOf(S.b), on = {}; if (s.chk) S.ix.forEach(i => { on[i] = 1; }); return src(c, v.E, S.L, { ix: [0, 1, 3], x: n ? 98 : 6, y: 4, h: n ? 20 : 23, tap: true, pick: s.p, on: on }) + draw(P, n ? 20 : 234, n ? 232 : 66, n ? [84, 62] : [66, 64], n ? 21 : 32, n ? '' : 'зведена таблиця', (r, k) => (hit(r, k) ? 'm' : ''), (r, k) => (hit(r, k) ? 'r b9' : '')); }
+    if (c.tab === 'agg') { const q = z.q, on = {}; if (z.pick !== null) q.L.forEach((r, i) => { if (r[0] === q.x) on[i] = 1; }); const X = n ? 20 : 312, Y = n ? 222 : 74; return src(c, q.D, q.L, { ix: [0, 1, 3], x: n ? 98 : 24, y: 6, h: n ? 21 : 25, on: on }) + K.tb9({ x: X, y: Y, w: n ? [110, 170] : [80, 140], h: n ? 25 : 30, hd: [q.D.d[0][0], FN[q.k][0]], rows: CL.map(a => [a, a === q.x ? (z.pick === null ? '?' : q.right) : '…']), end: k => k > 0, cls: (r, k) => (r >= 0 && CL[r] === q.x ? 'm' : ''), tx: (r, k) => (r >= 0 && k && CL[r] === q.x ? 'r b9' : '') }); }
+    const q = z.q; if (z.pick === null) { const w = [52, 74, 74, 86], x = (c.w - 286) / 2, rows = q.L.slice(0, n ? 9 : 8), h = n ? 30 : 25; return K.tb9({ x: x, y: 6, w: w, h: h, hd: q.D.d.map(d => d[0]).concat([q.D.v]), rows: rows, end: k => k === 3 }) + T(c.w / 2, 6 + h * (rows.length + 1) + 22, 'і ще ' + num(40 - rows.length, 'рядок', 'рядки', 'рядків'), 'c8'); }
+    const x = q.cf[z.pick], P = pivot(q.D, q.L, x[0], x[1], x[2]), w1 = n ? 62 : 74, all = 84 + (P.hd.length - 1) * (x[1] < 0 ? 100 : w1), ok = z.pick === q.r, best = x[1] < 0 ? P.rows.slice(0, -1).map(r => r[1]).reduce((a, b) => Math.max(a, b), 0) : null; return draw(P, (c.w - all) / 2, n ? 70 : 46, [84, x[1] < 0 ? 100 : w1], 34, opt(q.D, x).replace(/\. /g, ', ').replace('.', '').replace(/, (.)/g, (m, a) => ', ' + a.toLowerCase()).slice(0, n ? 34 : 60), (r, k) => (ok && r >= 0 && r < P.rows.length - 1 && k && (best === null ? k < P.hd.length - 1 : P.rows[r][k] === best) ? 'm' : ''));
+  },
+  pan: c => {
+    const s = c.st, v = c.v, D = v.D;
+    if (c.tab === 'src') { const P = Object.keys(s.p).filter(i => s.p[i]); return '<p class="nv-qst">З яких рядків вийшло ' + v.S.s + '?</p><p class="nv-ppr">Торкніться рядків списку, які потрапили у виділену клітинку.</p><div class="gr8"><span>Сума позначених</span><b class="hd9">' + sum(P.map(i => v.S.L[i][3])) + '</b></div>'; }
+    const F = D.d.map((d, i) => [i, d[0]]); return '<p class="nv-qst">Складіть таку саму таблицю</p><div class="gr8"><span>Рядки</span>' + K.sel('r', [['', 'оберіть…']].concat(F), s.r, 'Поле для рядків') + '<span>Стовпці</span>' + K.sel('c', [['', 'немає']].concat(F), s.c, 'Поле для стовпців') + '<span>Значення</span>' + K.sel('f', [['', 'оберіть…'], ['s', 'Сума: ' + D.v.toLowerCase()], ['n', 'Кількість рядків']], s.f, 'Що рахувати') + '</div><p class="nv-ppr">Список на 40 рядків: ' + D.d.map(d => d[0].toLowerCase()).join(', ') + ', ' + D.v.toLowerCase() + '.</p>';
+  },
+  tell: c => {
+    const s = c.st, v = c.v;
+    if (c.tab === 'src') { if (!s.chk) return ['Клітинка стоїть на перетині рядка «' + v.S.a + '» і стовпця «' + v.S.b + '».', false]; const P = v.S.L.map((_, i) => i).filter(i => s.p[i]), ex = P.filter(i => v.S.ix.indexOf(i) < 0).length, ms = v.S.ix.filter(i => !s.p[i]).length, g = !ex && !ms; return [g ? '<b>Правильно.</b> ' + v.S.ix.map(i => v.S.L[i][3]).join(' + ') + ' = ' + v.S.s + '. Кожен рядок списку потрапляє рівно в одну клітинку.' : (ms ? 'Пропущено рядків: ' + ms + '. ' : '') + (ex ? 'Зайвих: ' + ex + '. Мають збігатися обидві ознаки.' : ''), g]; }
+    if (s.r === '') return ['Почніть із рядків: що написано ліворуч на зразку?', false]; if (+s.r !== v.r) return ['Порівняйте підписи рядків.', false]; if (s.c === '' || +s.c !== v.c) return ['Рядки збігаються. Порівняйте підписи стовпців.', false]; if (s.f === '') return ['Тепер оберіть, що рахувати.', false]; if (s.f !== v.f) return ['Підписи ті самі, а числа інші. ' + (v.f === 'n' ? 'На зразку вони малі: там рахували рядки.' : 'На зразку вони більші: там додавали ' + v.D.v.toLowerCase() + '.'), false]; return ['<b>Таблиці однакові.</b> Сорок рядків згорнулися в ' + num(v.D.d[v.r][1].length * v.D.d[v.c][1].length, 'число', 'числа', 'чисел') + ' і підсумки.', true];
+  },
+  btn: c => (c.tab === 'src' ? (c.st.chk || !Object.keys(c.st.p).some(i => c.st.p[i]) ? 'off' : true) : false),
+  act: { chk: c => { c.st.chk = true; } }, tap: (c, p) => { c.st.p[p] = !c.st.p[p]; c.st.chk = false; },
+  set: (c, id, x) => { const s = c.st; s[id] = x; if (s.r !== '' && s.r === s.c) s[id === 'r' ? 'c' : 'r'] = ''; }
+});
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
+
+/* ---------- Наочно, 9 клас: копія чи зв'язок ---------- */
+(function (U, R, M, K) {
+'use strict';
+const T = K.T, num = K.num, WAY = { p: 'малюнок', e: 'копія', l: 'зв’язок' }, WN = { p: 'Вставити малюнком', e: 'Вставити копію', l: 'Вставити зі зв’язком' };
+/* аркуш документа з об’єктом: діаграма з одним числом */
+const doc = (x, y, w, h, t) => '<path class="b8" d="M' + x + ' ' + y + 'h' + (w - 18) + 'l18 18v' + (h - 18) + 'h' + -w + 'z"/><path class="l8 t" d="M' + (x + w - 18) + ' ' + y + 'v18h18"/>' + (t ? T(x + 10, y + 21, t, 'c8 k9', 'start') : '');
+const bars = (x, y, w, h, v, cls) => { const k = (h - 30) / 60, bw = w / 6; return '<rect class="b8 s" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3"/><rect class="bq9" x="' + (x + bw * 0.8) + '" y="' + (y + h - 8 - 26 * k) + '" width="' + bw + '" height="' + 26 * k + '"/><rect class="bq9" x="' + (x + bw * 2.5) + '" y="' + (y + h - 8 - 40 * k) + '" width="' + bw + '" height="' + 40 * k + '"/><rect class="br9' + (cls ? ' ' + cls : '') + '" x="' + (x + bw * 4.2) + '" y="' + (y + h - 8 - v * k).toFixed(1) + '" width="' + bw + '" height="' + (v * k).toFixed(1) + '"/>' + T((x + bw * 4.7).toFixed(1), (y + h - 13 - v * k).toFixed(1), v, 'bn9' + (cls ? ' ' + cls : '')); };
+const lines = (x, y, w, n) => Array.from({ length: n }, (_, i) => '<path class="l8 t" d="M' + x + ' ' + (y + i * 11) + 'h' + (i === n - 1 ? w * 0.6 : w) + '"/>').join('');
+/* ланцюжок між файлом і документом */
+const link = (x1, x2, y) => { let h = ''; for (let x = x1 + 9; x < x2 - 5; x += 17) h += '<ellipse class="ch9" cx="' + x + '" cy="' + y + '" rx="10" ry="5.500"/>'; return h; };
+const SAY = [
+  ['l', 'Щотижневий звіт: числа в таблиці весь час міняються, і в документі мають бути свіжі.', 'Зв’язаний об’єкт бере числа з файлу щоразу, коли документ відкривають.'],
+  ['l', 'Та сама таблиця цін потрібна у двадцяти документах. Правити її хочуть один раз.', 'Досить змінити один файл, і всі документи оновляться.'],
+  ['l', 'Таблиця важить 30 МБ, а документ має лишитися легким. Обидва файли лежать на спільному диску.', 'У документі зберігається лише адреса файлу, а не вся таблиця.'],
+  ['e', 'Документ надсилають поштою одним файлом. Отримувач ще правитиме числа в таблиці.', 'Копія їде всередині документа, і її можна відкрити подвійним клацанням.'],
+  ['e', 'Таблицю-зразок скоро видалять, але рахувати в документі ще доведеться.', 'Копія не залежить від файлу, з якого її взяли.'],
+  ['e', 'Учні отримають документ і кожен впише у таблицю свої числа. Зразок має лишитися цілим.', 'Кожен править копію у своєму документі, а зразка ніхто не чіпає.'],
+  ['p', 'Діаграму поставлять на плакат. Ніхто не має випадково її змінити.', 'Малюнок не відкривається як таблиця, тож і чисел у ньому не зміниш.'],
+  ['p', 'Підсумок за минулий рік: він уже не зміниться, а документ має відкриватися будь-де.', 'Малюнок видно скрізь, навіть там, де немає програми для таблиць.'],
+  ['p', 'Діаграму побачать усі, але таблицю з даними за нею показувати не можна.', 'У копії всередині документа лежала б уся таблиця разом із даними.']
+];
+const FILES = ['ціни', 'бали', 'гості', 'спорт', 'погода', 'книжки'], OBJ = ['Діаграма', 'Таблиця', 'Графік', 'Список'];
+M.zviazok = K.nine('zviazok', {
+  t: 'Копія чи зв’язок', lead: 'Діаграма в документі однакова на вигляд, а поводиться по-різному.', label: 'Файл таблиці та документ',
+  tabs: [['chg', 'Змінили число'], ['mv', 'Що взяти з собою'], ['way', 'Який спосіб узяти'], ['test', 'Хто є хто']],
+  bar: [['go', 'Відкрити на іншому комп’ютері', 'go'], ['src', 'Змінити число у файлі', ''], ['chk', 'Перевірити', 'go']],
+  vary: c => {
+    const F = R.some(FILES, 4), O = R.till(() => R.some(OBJ, 4).map(o => ({ o: o, w: R.of(['l', 'l', 'e', 'p']), f: R.of(F) })), L => { const l = L.filter(x => x.w === 'l').map(x => x.f), n = new Set(l).size; return n >= 1 && n <= 2 && L.some(x => x.w !== 'l' && l.indexOf(x.f) < 0) && new Set(L.map(x => x.f)).size === 3 && l.length >= 2; }), fs = R.mix(O.map(x => x.f).filter((f, i, a) => a.indexOf(f) === i)), need = O.filter(x => x.w === 'l').map(x => x.f).filter((f, i, a) => a.indexOf(f) === i);
+    const W = R.mix(['p', 'e', 'l']), a = R.int(12, 24), b = R.int(38, 56);
+    c.v = { O: O, fs: fs, need: need, W: W, a: a, b: b }; c.st = { p: {}, go: false, g: ['', '', ''], ev: '', seen: [], chk: false };
+    c.quiz('chg', old => { const w = R.till(() => R.of(['p', 'e', 'l']) + R.of(['f', 'd']), x => !old || old.seen.indexOf(x) < 0), x = R.int(12, 24), y = R.int(38, 56), res = { pf: [y, x], ef: [y, x], lf: [y, y], pd: [x, x], ed: [x, y], ld: [y, y] }[w], S = p => 'Файл: ' + p[0] + ', документ: ' + p[1], al = [[x, x], [y, x], [x, y], [y, y]].filter(p => S(p) !== S(res)), A = K.mixr(S(res), al.map(S)); return { way: w[0], ev: w[1], seen: (old && old.seen.length < 4 ? old.seen : []).concat([w]), x: x, y: y, res: res, t: w[1] === 'f' ? 'У файлі таблиці замість ' + x + ' написали ' + y + '. Що далі?' : 'У документі двічі клацнули по діаграмі й хочуть змінити ' + x + ' на ' + y + '. Що вийде?', a: A[0], r: A[1], cls: 'two', h: w[0] === 'l' ? 'Діаграму вставлено зі зв’язком.' : w[0] === 'e' ? 'У документі лежить копія таблиці.' : 'Діаграму вставлено як малюнок.', w: { pf: 'Малюнок — це знімок. Він назавжди показує те, що було.', ef: 'Копія живе окремо від файлу, з якого її взяли.', lf: 'Коли документ відкриють, він прочитає файл і оновить діаграму.', pd: 'Малюнок не можна відкрити як таблицю, тож усе лишилося як було.', ed: 'Змінилася тільки копія всередині документа.', ld: 'Подвійне клацання відкрило сам файл, тому змінилося в обох місцях.' }[w] }; });
+    c.quiz('way', old => { const i = R.till(() => R.int(0, SAY.length - 1), x => !old || (old.seen.indexOf(x) < 0 && SAY[x][0] !== SAY[old.i][0])), q = SAY[i], L = ['p', 'e', 'l']; return { i: i, seen: (old && old.seen.length < 5 ? old.seen : []).concat([i]), t: 'Як вставити діаграму?', a: L.map(k => WN[k]), r: L.indexOf(q[0]), h: 'Чи зміняться числа? Хто їх правитиме? Де лежатиме файл?', w: q[2] }; });
+    return [['chg', 'Тричі поспіль передбачте, які будуть числа'], ['mv', 'Візьміть із собою лише ті файли, без яких документ не оновиться', need], ['way', 'Тричі поспіль доберіть спосіб'], ['test', 'З’ясуйте, де малюнок, де копія, а де зв’язок', W]];
+  },
+  scene: c => {
+    const n = c.nar, s = c.st, v = c.v, w = c.w, z = c.z();
+    if (c.tab === 'chg') { const q = z.q, on = z.pick !== null, fw = n ? 128 : 170, dw = n ? 160 : 210, X = n ? 8 : 26, D = w - dw - (n ? 8 : 26), a = on ? q.res : [q.ev === 'f' ? q.y : q.x, q.x]; return '<rect class="b8" x="' + X + '" y="46" width="' + fw + '" height="150" rx="6"/><rect class="bq9 h" x="' + X + '" y="46" width="' + fw + '" height="26" rx="5"/>' + T(X + 9, 64, 'таблиця', 'c8 k', 'start') + bars(X + 10, 82, fw - 20, 104, a[0], a[0] === q.y ? 'r' : '') + doc(D, 18, dw, 226, 'документ') + lines(D + 12, 54, dw - 24, 3) + bars(D + 16, 92, dw - 32, 104, on ? a[1] : q.x, on && a[1] === q.y ? 'r' : '') + lines(D + 12, 212, dw - 24, 2) + (q.way === 'l' ? link(X + fw, D + 2, 130) + (n ? '' : T((X + fw + D) / 2, 114, 'зв’язок', 'c8')) : sign(D + dw - 38, 78, q.way) + (n ? '' : T((X + fw + D) / 2, 126, q.way === 'e' ? 'копія' : 'малюнок', 'c8')) + K.arr(X + fw + 10, 138, D - 10, 138, 't')); }
+    if (c.tab === 'mv') return carry(c);
+    if (c.tab === 'way') { const z0 = z.q, q = SAY[z0.i], L = K.wr9(q[1], n ? 36 : 40), on = z.pick !== null, h = L.length * 24 + 34, y = 14; return '<path class="b8 s" d="M' + (n ? 14 : 70) + ' ' + y + 'h' + (n ? 372 : 420) + 'v' + h + 'h' + -(n ? 372 : 420) + 'z"/>' + K.tx9(n ? 28 : 88, y + 34, L, 'sp9', 'start', 24) + (on ? way(w / 2, h + 34, q[0], n) : ''); }
+    return trial(c);
+  },
+  pan: c => {
+    const s = c.st, v = c.v;
+    if (c.tab === 'mv') return '<p class="nv-qst">Документ переносять на інший комп’ютер</p><p class="nv-ppr">Числа в таблицях щойно змінили. Торкніться файлів, які треба взяти разом із документом.</p><div class="gr8"><span>Взято файлів</span><b class="hd9">' + v.fs.filter(f => s.p[f]).length + '</b></div>';
+    return '<p class="nv-qst">Три діаграми на вигляд однакові</p>' + K.rows9([0, 1, 2].map(i => ['g' + i, 'АБВ'[i], s.g[i]]), [['p', 'Малюнок'], ['e', 'Копія'], ['l', 'Зв’язок']]) + '<p class="nv-ppr">Двічі клацніть по діаграмі або змініть число у файлі й дивіться, що станеться.</p>';
+  },
+  tell: c => {
+    const s = c.st, v = c.v;
+    if (c.tab === 'mv') { if (!s.go) return ['Дивіться, як вставлено кожен об’єкт і з якого файлу він узятий.', false]; const P = v.fs.filter(f => s.p[f]), ms = v.need.filter(f => P.indexOf(f) < 0), ex = P.filter(f => v.need.indexOf(f) < 0), g = !ms.length && !ex.length; return [g ? '<b>Усе оновилося.</b> Копії та малюнки їдуть усередині документа, а зв’язаним потрібен їхній файл.' : (ms.length ? 'Не знайдено: ' + ms.map(f => f + '.xlsx').join(', ') + '. Зв’язаний об’єкт показує старі числа. ' : '') + (ex.length ? 'Зайве: ' + ex.map(f => f + '.xlsx').join(', ') + '. Документ до ' + (ex.length > 1 ? 'них' : 'нього') + ' не звертається.' : ''), g]; }
+    if (s.chk) { const ok = v.W.filter((k, i) => s.g[i] === k).length, g = ok === 3; return [g ? '<b>Розпізнано всіх трьох.</b> Зовні вони однакові, видає їх лише поведінка.' : 'Правильно: ' + ok + ' із 3. Спробуйте ще раз двічі клацнути по кожній.', g]; }
+    return [s.ev === 'f' ? 'У файлі було ' + v.a + ', стало ' + v.b + '. Одна діаграма змінилася.' : s.ev ? { p: 'Двічі клацнули по ' + 'АБВ'[+s.ev] + ': з’явилася лише рамка з маркерами розміру.', e: 'Двічі клацнули по ' + 'АБВ'[+s.ev] + ': просто в документі відкрилася сітка таблиці.', l: 'Двічі клацнули по ' + 'АБВ'[+s.ev] + ': відкрилося окреме вікно з файлом.' }[v.W[+s.ev]] : 'Спершу випробуйте, а тоді робіть висновок.', false];
+  },
+  btn: (c, id) => { const s = c.st; return id === 'go' ? (c.tab === 'mv' ? (s.go ? 'off' : true) : false) : c.tab !== 'test' ? false : id === 'src' ? (s.ev === 'f' ? 'off' : true) : s.chk || s.g.some(x => !x) ? 'off' : true; },
+  act: { go: c => { c.st.go = true; }, src: c => { c.st.ev = 'f'; c.st.chk = false; }, chk: c => { c.st.chk = true; } },
+  set: (c, id, x) => { c.st.g[+id[1]] = x; c.st.chk = false; }, tap: (c, p) => { const s = c.st; if (c.tab === 'mv') { s.p[p] = !s.p[p]; s.go = false; } else { s.ev = p; s.chk = false; } }
+});
+/* документ із чотирма об’єктами та файли поруч */
+function carry(c) {
+  const n = c.nar, s = c.st, v = c.v, dw = n ? 226 : 300, dx = n ? 6 : 24, fx = n ? 246 : 372, fw = n ? 146 : 160;
+  let h = doc(dx, 6, dw, 250, 'звіт.docx'); v.O.forEach((o, i) => { const y = 38 + i * 53, bad = s.go && o.w === 'l' && !s.p[o.f], ok = s.go && o.w === 'l' && s.p[o.f]; h += '<rect class="b8' + (bad ? ' r' : ' s') + '" x="' + (dx + 10) + '" y="' + y + '" width="' + (dw - 20) + '" height="46" rx="5"/>' + sign(dx + 34, y + 23, o.w) + T(dx + 60, y + 20, o.o + (n ? '' : ', ') + (n ? '' : WAY[o.w]), 'c8 k9', 'start') + T(dx + 60, y + 38, (n ? WAY[o.w] + ', ' : 'з файлу ') + o.f + (n ? '' : '.xlsx'), 'c8', 'start') + (bad || ok ? T(dx + dw - 26, y + 31, bad ? '✕' : '✓', 'mk9 ' + (bad ? 'r' : 'g')) : ''); });
+  h += T(fx, 30, 'взяти з собою:', 'c8', 'start'); v.fs.forEach((f, i) => { const y = 44 + i * 62, on = !!s.p[f]; h += K.tap9(f, 'Файл ' + f + '.xlsx', '<rect class="b8' + (on ? ' m' : '') + '" x="' + fx + '" y="' + y + '" width="' + fw + '" height="50" rx="7"/>' + K.fic9('xls', fx + 25, y + 25, 0.8) + T(fx + 46, y + 31, f + '.xlsx', 'c8 k9', 'start') + '<rect class="hit8 ot9" x="' + fx + '" y="' + y + '" width="' + fw + '" height="50" rx="7"/>', { ch: on, c: 'hv9 tb9' + (on ? ' on' : '') }); }); return h;
+}
+// значки способів: рамка малюнка, сітка таблиці, ланцюжок
+function sign(x, y, k) { return k === 'p' ? '<rect class="sg9" x="' + (x - 14) + '" y="' + (y - 11) + '" width="28" height="22" rx="2"/><path class="l8 t" d="M' + (x - 12) + ' ' + (y + 8) + 'l8 -10l6 6l5 -5l5 9"/>' : k === 'e' ? '<rect class="sg9" x="' + (x - 14) + '" y="' + (y - 11) + '" width="28" height="22"/><path class="l8 t" d="M' + (x - 14) + ' ' + (y - 4) + 'h28M' + (x - 14) + ' ' + (y + 3) + 'h28M' + (x - 5) + ' ' + (y - 11) + 'v22M' + (x + 5) + ' ' + (y - 11) + 'v22"/>' : '<ellipse class="ch9" cx="' + (x - 7) + '" cy="' + y + '" rx="10" ry="6"/><ellipse class="ch9" cx="' + (x + 7) + '" cy="' + y + '" rx="10" ry="6"/>'; }
+function way(x, y, k, n) { const a = x - 130, b = x + 60; return '<rect class="b8" x="' + a + '" y="' + y + '" width="70" height="70" rx="5"/>' + K.fic9('xls', a + 35, y + 35, 1.1) + doc(b, y - 4, 74, 80, '') + (k === 'l' ? link(a + 70, b + 2, y + 34) + sign(b + 37, y + 40, 'l') : K.arr(a + 78, y + 34, b - 8, y + 34, 'k') + sign(b + 37, y + 40, k)) + T(x, y + 98, { p: 'знімок, без чисел', e: 'таблиця всередині', l: 'лише адреса файлу' }[k], 'h8'); }
+/* три однакові діаграми */
+function trial(c) {
+  const n = c.nar, s = c.st, v = c.v, W = n ? 118 : 150, g = n ? 10 : 24, x0 = (c.w - 3 * W - 2 * g) / 2, y = 40, H = 118; let h = '';
+  v.W.forEach((k, i) => { const x = x0 + i * (W + g), val = s.ev === 'f' && k === 'l' ? v.b : v.a, me = s.ev === String(i); h += T(x + W / 2, y - 12, 'АБВ'[i], 'nu9') + K.tap9(i, 'Двічі клацнути по діаграмі ' + 'АБВ'[i], bars(x, y, W, H, val, val === v.b ? 'r' : '') + '<rect class="hit8 ot9" x="' + x + '" y="' + y + '" width="' + W + '" height="' + H + '" rx="3"/>', { c: 'hv9' });
+    if (me && k === 'p') h += '<rect class="fr9" x="' + (x - 5) + '" y="' + (y - 5) + '" width="' + (W + 10) + '" height="' + (H + 10) + '"/>' + [[0, 0], [1, 0], [0, 1], [1, 1], [0.5, 0], [0.5, 1], [0, 0.5], [1, 0.5]].map(p => '<circle class="hn9" cx="' + (x - 5 + p[0] * (W + 10)) + '" cy="' + (y - 5 + p[1] * (H + 10)) + '" r="4.500"/>').join('');
+    if (me && k === 'e') { h += '<rect class="b8 g" x="' + (x - 5) + '" y="' + (y - 5) + '" width="' + (W + 10) + '" height="' + (H + 10) + '"/><g>'; const rw = [['', 'A', 'B'], ['1', 'пт', 26], ['2', 'сб', 40], ['3', 'нд', v.a]], cw = [24, (W - 24) / 2, (W - 24) / 2]; rw.forEach((r, j) => { let X = x; r.forEach((t, q) => { h += '<rect class="td9' + (!j || !q ? ' hd' : '') + '" x="' + X + '" y="' + (y + j * 29.5) + '" width="' + cw[q] + '" height="29.500"/>' + T(X + cw[q] / 2, y + j * 29.5 + 20, t, 'tt9' + (!j || !q ? ' b9' : '')); X += cw[q]; }); }); h += '</g>'; }
+  });
+  const fk = s.ev !== '' && s.ev !== 'f' && v.W[+s.ev] === 'l', fx = c.w / 2 - 105; h += '<g' + (fk || s.ev === 'f' ? '' : ' class="dm9"') + '><rect class="b8" x="' + fx + '" y="182" width="210" height="66" rx="6"/><rect class="bq9 h" x="' + fx + '" y="182" width="210" height="24" rx="5"/>' + T(fx + 9, 199, 'таблиця.xlsx', 'c8 k', 'start') + T(fx + 16, 233, 'нд', 'tt9 b9', 'start') + T(fx + 190, 233, s.ev === 'f' ? v.b : v.a, 'tt9 b9' + (s.ev === 'f' ? ' r' : ''), 'end') + '</g>'; return h + (fk ? K.arr(x0 + (+s.ev) * (W + g) + W / 2, y + H + 4, c.w / 2 + ((+s.ev) - 1) * 40, 178, 'r') : '');
+}
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
+
 /* ---------- Наочно: добірка моделей, місця в темах і кнопка «Покроково» ----------
    Щоб показати модель на початку конспекту іншої теми, додайте рядок у TOP. Тема може мати й кілька моделей: тоді над ними буде перемикач. */
 window.NAOCHNO = (function (U, M, G, K) {
@@ -99716,6 +100090,11 @@ const LIST = [
   { id: 'nul', t: 'Куди зник нуль', d: 'Який тип дати кожному полю, щоб дані не зіпсувалися.', g: [9] },
   { id: 'zapyt', t: 'Запит у конструкторі', d: 'Критерій, «або», сортування й видимі поля.', g: [9] },
   { id: 'knyzhka', t: 'Хто не повернув книжку', d: 'Три таблиці, з’єднані за ключами.', g: [9] },
+  { id: 'zvedena', t: 'Сорок рядків у маленькій табличці', d: 'Зведена таблиця: що в рядки, що в стовпці, що порахувати.', g: [9] },
+  { id: 'serednie', t: 'Середнє, яке обманює', d: 'Одне велике число тягне середнє, а медіана стоїть.', g: [9] },
+  { id: 'stovpets', t: 'Усе в одному стовпці', d: 'Як відкрити текстовий файл так, щоб таблиця не зламалася.', g: [9] },
+  { id: 'zviazok', t: 'Копія чи зв’язок', d: 'Діаграма в рефераті після того, як таблицю змінили.', g: [9] },
+  { id: 'speka', t: 'Спека й морозиво', d: 'Точкова діаграма, лінія тренду й хибні висновки.', g: [9] },
   { id: 'rastr', t: 'Малюнок під лупою', d: 'Пікселі та вузли: дві різні будови малюнка.', g: [6] },
   { id: 'python', t: 'Програма крок за кроком', d: 'Python: що змінює кожен рядок. Тут же можна написати свою програму.', g: [6, 7, 8, 9, 10, 11] },
   { id: 'formuly', t: 'Формула, яку копіюють', d: 'Одну формулу протягують на всю таблицю. Що стається з адресами?', g: [6, 7, 8] },
