@@ -1918,6 +1918,7 @@ button.nv-msg{min-height:40px;border:1.5px solid var(--fg-2);cursor:pointer;touc
 .nv-p9 [data-h]{cursor:grab;outline:0;touch-action:none}.nv-p9 [data-h]:focus-visible .fo9{stroke:var(--brand);stroke-width:4}
 .nv-p9 .rw9{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;font-size:16px;line-height:1.3}.nv-p9 .rw9 .nv-sgm{justify-self:end;flex-wrap:nowrap}.nv-p9 .rw9 .nv-sgm button{min-height:42px;padding:0 11px;font-size:15px}
 .nv-p9 .ty9{border:1.5px solid var(--line);border-radius:10px;background:var(--surface);padding:8px 12px;font-size:16px;line-height:1.45}.nv-p9 .ty9 b{color:var(--nv-red)}
+.nv-p9 .gr8 .nv-sgm{flex-wrap:nowrap}
 .nv-p9 .nv-opt code{background:none;padding:0;font:600 15.5px var(--f-mono);overflow-wrap:anywhere;color:inherit}
 @media (max-width:520px){.nv-p9 .rw9{gap:6px 8px;font-size:15.5px}.nv-p9 .rw9 .nv-sgm button{padding:0 8px;font-size:14.5px}}
 /* три види однієї фігури */
@@ -1938,6 +1939,26 @@ button.nv-msg{min-height:40px;border:1.5px solid var(--fg-2);cursor:pointer;touc
 .nv-p9 .sh9{fill:#1B1D22;opacity:.42}.nv-p9 .lb9{fill:#C9CDD6;stroke:#1B1D22;stroke-width:1.8}.nv-p9 .lb9.on{fill:#FFD84A}.nv-p9 .lc9{fill:none;stroke:var(--fg);stroke-width:2.4;stroke-linecap:round}.nv-p9 .ry9{fill:none;stroke:#E8A400;stroke-width:2.6;stroke-linecap:round}
 .nv-p9 .fr9{fill:#E4E8EF}.nv-p9 .dk9{fill:#000}.nv-p9 .tl9{fill:#fff}.nv-p9 .tk0{fill:#C6CCD8}.nv-p9 .hi9{fill:#fff;opacity:.95}
 .nv-p9 .nv-switch{justify-self:start;align-self:flex-start}
+/* рендеринг до ранку */
+.nv-p9 .st9{fill:#23262E}.nv-p9 .so9{fill:#F4F6FA}.nv-p9 .sf9{fill:#EAF1FA}.nv-p9 .sg9{fill:none;stroke:#8E95A5;stroke-width:1.6}.nv-p9 .sb9{fill:#F2A65A;stroke:#1B1D22;stroke-width:1.5}
+.nv-p9 .ns9{fill:#1D2747}.nv-p9 .ds9{fill:#9CC8F2}.nv-p9 .nt9{fill:none;stroke:#F4F6FA;stroke-width:2.6;stroke-linecap:round}.nv-p9 .mo9{fill:#FFE27A}.nv-p9 .ck9{fill:#0E1220;stroke:#F4F6FA;stroke-width:1.6}.nv-p9 text.cl9{font:700 38px var(--f-mono);fill:#FFD84A}
+.nv-p9 .px9{image-rendering:pixelated}.nv-p9 .hd9{font:700 28px/1 var(--f-hand);color:var(--nv-red);padding-left:12px}
+/* брелок, який не розсиплеться */
+.nv-p9 .bz9{fill:#7FB0EE;stroke:#1B1D22;stroke-width:1}.nv-p9 .bz9.fall{fill:#FF9F1C}.nv-p9 .gp9{fill:transparent;stroke:var(--fg-2);stroke-opacity:.35;stroke-width:.8}.nv-p9 .gp9:hover{fill:var(--nv-mark)}.nv-p9 .gp9.on{fill:#9BD18C;stroke:#1B1D22;stroke-opacity:1}.nv-p9 .gp9.on.fall{fill:#FF9F1C}.nv-p9 .gp9:focus-visible{stroke:var(--brand);stroke-width:3.4;stroke-opacity:1}
+.nv-p9 .pl9{fill:none;stroke:#3F7FD6;stroke-linecap:round;stroke-linejoin:round}.nv-p9 .pl9.no{stroke:var(--nv-red);stroke-dasharray:3 5}:root[data-theme="dark"] .nv-p9 .pl9:not(.no){stroke:#7FB0EE}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nv-p9 .pl9:not(.no){stroke:#7FB0EE}}
+.nv-p9 .hl9{fill:var(--surface)}.nv-p9 .lt9.on{stroke:var(--nv-red);stroke-width:3.4}.nv-p9 .tap8:hover .lt9{stroke:var(--nv-red);stroke-width:2}
+/* один пароль на всі двері */
+.nv-p9 .do9{fill:#2A2F3A;stroke:#1B1D22;stroke-width:2}.nv-p9 .dl9{fill:#D9A066;stroke:#1B1D22;stroke-width:1.8;stroke-linejoin:round}.nv-p9 .dl9.ml{fill:#F4F6FA}.nv-p9 .en9{fill:none;stroke:#1B1D22;stroke-width:2.4;stroke-linejoin:round}.nv-p9 .kn9{fill:#FFD84A;stroke:#1B1D22;stroke-width:1.4}
+.nv-p9 .kc9 *{stroke:#1B1D22;stroke-width:1.7;stroke-linejoin:round}.nv-p9 .kc9 text.kl9{font:700 16px var(--f-body);fill:#1B1D22;stroke:none}.nv-p9 .kc9.k0{fill:#8DB8F5}.nv-p9 .kc9.k1{fill:#F7BE75}.nv-p9 .kc9.k2{fill:#9BD18C}.nv-p9 .kc9.k3{fill:#CBB0F2}.nv-p9 .kc9.k4{fill:#F2A3A3}.nv-p9 .kc9.k5{fill:#8FD3D6}.nv-p9 .kc9.k6{fill:#E5D98A}.nv-p9 .kc9.k7{fill:#D5D9E2}
+.nv-p9 .ph9{fill:var(--surface);stroke:var(--fg);stroke-width:2}.nv-p9 .ph8{fill:none;stroke:var(--fg);stroke-width:1.8;stroke-linecap:round}.nv-p9 .tap8[aria-disabled=true]{cursor:default}.nv-p9 .tap8[aria-disabled=true]:hover .lt9{stroke:none}
+/* хто йде слідом */
+.nv-p9 .sy9{stroke:#1B1D22;stroke-width:1.7;stroke-linejoin:round}.nv-p9 .sy9.k0{fill:#8DB8F5}.nv-p9 .sy9.k1{fill:#F7BE75}.nv-p9 .sy9.k2{fill:#9BD18C}.nv-p9 .sy9.k3{fill:#FFE27A}.nv-p9 .sy9.on{stroke:#D02F22;stroke-width:2.2}.nv-p9 .ln9{fill:none;stroke:#C6CCD8;stroke-width:6;stroke-linecap:round}
+.nv-p9 .tap8:hover .hv9{stroke:var(--brand);stroke-width:2.4}.nv-p9 .tap8:focus-visible .hv9{stroke:var(--brand);stroke-width:4}
+.nv-p9 .ey0{fill:none;stroke:var(--fg-2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.nv-p9 .ey0.on{fill:var(--surface);stroke:var(--fg)}.nv-p9 .ft9{fill:none;stroke:var(--fg-2);stroke-width:1.6;stroke-dasharray:3 3}.nv-p9 .ft9.on{fill:var(--fg);stroke:var(--fg);stroke-dasharray:none}
+/* дзвінок від «служби безпеки» */
+.nv-p9 .pb9{fill:#23262E}.nv-p9 .ps9{fill:#2F6B5B}.nv-p9 .pa9{fill:#D5D9E2}.nv-p9 .pq9{fill:none;stroke:#1B1D22;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.nv-p9 text.pw9{font:600 14px var(--f-body);fill:#fff}.nv-p9 .pr9{fill:#E5533F}.nv-p9 .pg9{fill:#54B765}
+.nv-p9 text.sp9{font:600 17px var(--f-body);fill:var(--fg)}.nv-p9 text.xs9{font-size:22px}
+@media (max-width:640px){.nv-p9 text.sp9{font-size:16px}}
 
 /* ---------- Інтерактив ----------
    Той самий зошит: синє — те, що є, червоне — щойно змінилося, жовте — на що дивимося. */
@@ -98402,6 +98423,9 @@ K.nine = (id, D) => host => {
 };
 // перемикач із потрібним станом
 K.sw9 = (id, t, on) => K.sw(id, t).replace('aria-checked="true"', 'aria-checked="' + !!on + '"').replace('data-s=', 'data-q="s-' + id + '" data-s=');
+// довгий текст на малюнку: рядки щонайбільше по n знаків; tx9 малює їх одне під одним
+K.wr9 = (t, n) => { const L = ['']; String(t).split(' ').forEach(w => { const l = L[L.length - 1]; if (l && (l + ' ' + w).length > n) L.push(w); else L[L.length - 1] = l ? l + ' ' + w : w; }); return L; };
+K.tx9 = (x, y, L, c, a, h) => L.map((t, i) => T(x, +(y + i * (h || 19)).toFixed(1), U.esc(t), c, a || 'start')).join('');
 // предмет, якого можна торкнутися: h — малюнок, p — назва для tap, x — підпис для читача екрана, o: ch (вибрано), off, c (клас), role
 K.tap9 = (p, x, h, o) => { o = o || {}; const r = o.role || (o.ch === undefined ? 'button' : 'checkbox'); return '<g class="tap8' + (o.c ? ' ' + o.c : '') + '" data-p="' + p + '" data-q="p' + p + '" tabindex="' + (o.off ? -1 : 0) + '" role="' + r + '"' + (o.ch === undefined ? '' : r === 'button' ? ' aria-pressed="' + !!o.ch + '"' : ' aria-checked="' + !!o.ch + '"') + (o.off ? ' aria-disabled="true"' : '') + ' aria-label="' + U.esc(x) + '">' + h + '</g>'; };
 // рядки «напис — перемикач»: items [[ключ, напис, вибране]], a — варіанти K.seg
@@ -98458,6 +98482,220 @@ K.tb9at = (o, r, c) => { let x = o.x; for (let i = 0; i < c; i++) x += o.w[i]; r
 // запитання: правильна відповідь і хибні; решта полів — у q
 K.ask9 = (q, right, wrong, n) => { const m = K.mixr(right, wrong, n); return Object.assign({ a: m[0], r: m[1] }, q); };
 })(window.NVUI, window.NVRND, window.NVKIT);
+
+/* ---------- Наочно, 9 клас: брелок, який не розсиплеться ---------- */
+(function (U, R, M, K) {
+'use strict';
+const T = K.T, num = K.num, mm = x => K.uk(+(+x).toFixed(2)) + ' мм';
+/* літери з клітинок 5 × 7: частини, що торкаються боками, тримаються разом */
+const LT = {
+  'А': '#####|#...#|#...#|#####|#...#|#...#|#...#', 'Б': '#####|#....|#....|#####|#...#|#...#|#####', 'В': '####.|#..#.|#..#.|#####|#...#|#...#|#####', 'Г': '#####|#....|#....|#....|#....|#....|#....', 'Д': '.###.|.#.#.|.#.#.|.#.#.|.#.#.|#####|#...#', 'Е': '#####|#....|#....|####.|#....|#....|#####',
+  'Ж': '#.#.#|#.#.#|#####|..#..|#####|#.#.#|#.#.#', 'З': '#####|....#|....#|.####|....#|....#|#####', 'И': '#...#|#..##|#.###|###.#|##..#|#...#|#...#', 'І': '###|.#.|.#.|.#.|.#.|.#.|###', 'К': '#...#|#..##|#.##.|###..|#.##.|#..##|#...#', 'Л': '.####|.#..#|.#..#|.#..#|.#..#|##..#|#...#', 'М': '#...#|##.##|#####|#.#.#|#...#|#...#|#...#',
+  'Н': '#...#|#...#|#...#|#####|#...#|#...#|#...#', 'О': '#####|#...#|#...#|#...#|#...#|#...#|#####', 'П': '#####|#...#|#...#|#...#|#...#|#...#|#...#', 'Р': '#####|#...#|#...#|#####|#....|#....|#....', 'С': '#####|#....|#....|#....|#....|#....|#####', 'Т': '#####|..#..|..#..|..#..|..#..|..#..|..#..', 'У': '#...#|#...#|#...#|#####|....#|....#|#####', 'Ф': '#####|#.#.#|#.#.#|#####|..#..|..#..|..#..', 'Ч': '#...#|#...#|#...#|#####|....#|....#|....#', 'Ш': '#.#.#|#.#.#|#.#.#|#.#.#|#.#.#|#.#.#|#####', 'Ь': '#....|#....|#....|#####|#...#|#...#|#####', 'Ю': '#.###|#.#.#|#.#.#|###.#|#.#.#|#.#.#|#.###', 'Я': '#####|#...#|#...#|#####|.#..#|.#..#|##..#'
+};
+const TOPS = { 'Й': ['И', '.###.'], 'Ї': ['І', '#.#'] };
+// слово → клітинки: {w, h, on: {'x,y': 1}, at: [[x, ширина] кожної літери]}; рядки 0–1 лишено під крапки й дужку
+function word(s) { const on = {}, at = []; let x = 0; s.split('').forEach(ch => { const t = TOPS[ch], g = LT[t ? t[0] : ch].split('|'); g.forEach((r, y) => r.split('').forEach((c, i) => { if (c === '#') on[(x + i) + ',' + (y + 2)] = 1; })); if (t) t[1].split('').forEach((c, i) => { if (c === '#') on[(x + i) + ',0'] = 1; }); at.push([x, g[0].length]); x += g[0].length + 1; }); return { w: x - 1, h: 9, on: on, at: at }; }
+const near = k => { const p = k.split(',').map(Number); return [[1, 0], [-1, 0], [0, 1], [0, -1]].map(d => (p[0] + d[0]) + ',' + (p[1] + d[1])); };
+// частини, які не торкаються одна одної: від найбільшої
+function parts(on) { const seen = {}, L = []; Object.keys(on).forEach(k => { if (!on[k] || seen[k]) return; const q = [k], p = []; seen[k] = 1; while (q.length) { const a = q.pop(); p.push(a); near(a).forEach(b => { if (on[b] && !seen[b]) { seen[b] = 1; q.push(b); } }); } L.push(p); }); return L.sort((a, b) => b.length - a.length); }
+// найкоротші перемички: приєднуємо по одній найближчій частині
+function join(W) {
+  const on = Object.assign({}, W.on), add = []; let P = parts(on);
+  while (P.length > 1) { const main = P[0], from = {}, q = main.slice(), to = {}; P.slice(1).forEach(p => p.forEach(k => { to[k] = 1; })); main.forEach(k => { from[k] = ''; }); let end = null; while (q.length && !end) { const a = q.shift(); near(a).some(b => { const p = b.split(',').map(Number); if (from[b] !== undefined || p[0] < 0 || p[1] < 0 || p[0] >= W.w || p[1] >= W.h) return false; from[b] = a; if (to[b]) { end = b; return true; } q.push(b); return false; }); } let k = from[end]; while (k && !on[k]) { on[k] = 1; add.push(k); k = from[k]; } P = parts(on); }
+  return add;
+}
+// острівці всередині літер трафарету: порожні клітинки, до яких не дістатися ззовні
+function holes(ch) { const g = LT[ch].split('|'), w = g[0].length, out = {}, q = []; for (let y = -1; y <= 7; y++) for (let x = -1; x <= w; x++) if (y < 0 || y > 6 || x < 0 || x >= w) { out[x + ',' + y] = 1; q.push(x + ',' + y); } while (q.length) near(q.pop()).forEach(b => { const p = b.split(',').map(Number); if (p[0] < 0 || p[1] < 0 || p[0] >= w || p[1] > 6 || out[b] || g[p[1]][p[0]] === '#') return; out[b] = 1; q.push(b); }); const L = []; g.forEach((r, y) => r.split('').forEach((c, x) => { if (c !== '#' && !out[x + ',' + y]) L.push([x, y]); })); return L; }
+const W1 = ['ЧАЙ', 'ГАЙ', 'РАЙ', 'РІЙ', 'МІЙ', 'ЇЖА', 'МОЇ', 'ТВОЇ', 'СВІЙ'].filter(s => s.length < 4 || /І/.test(s)), W2 = ['РОБОТ', 'ВОДА', 'ДРУК', 'ШКОЛА', 'ПАРТА', 'НЕБО', 'КАВУН', 'РЯДОК', 'ЮРТА', 'ФАРБА', 'ЗОРЯ', 'БАТУТ', 'ГОРА', 'ЯБЛУКО', 'МОРЕ', 'СОВА', 'ОСІНЬ', 'ЗИМА', 'ЧАШКА', 'ПТАХ'].filter(s => s.split('').every(c => LT[c]));
+/* брелок-кіт: товщина деталей у міліметрах за масштабу 100 % */
+function cat(x, y, k, th, noz) { const s = k * 1.05, st = i => { const t = th[i] * k, on = t >= noz - 1e-9; return 'class="' + (on ? 'pl9' : 'pl9 no') + '" style="stroke-width:' + Math.max(1.1, th[i] * 3.4).toFixed(1) + 'px"'; }; return '<g transform="translate(' + x + ' ' + y + ') scale(' + s.toFixed(3) + ')"><g class="ks9"><path ' + st(1) + ' d="M-34-14L-32-46-14-32Q0-36 14-32L32-46 34-14Q40 26 0 32-40 26-34-14Z"/><circle ' + st(0) + ' cx="0" cy="-46" r="10"/><path ' + st(2) + ' d="M-14-8V-2M14-8V-2M-7 12Q0 19 7 12"/><path ' + st(3) + ' d="M-24 4L-52-2M-24 10L-52 14M24 4L52-2M24 10L52 14"/></g></g>'; }
+const DET = ['Кільце', 'Контур', 'Очі й рот', 'Вусики'];
+/* картка моделі й принтера: одна пара не сходиться */
+const PAIRS = [
+  ['size', 'Розмір', 'Стіл', () => { const t = R.of([180, 200, 220]); return { ok: [R.int(5, 15) * 10 + ' мм', t + ' мм'], bad: [(t + R.of([20, 30, 50])) / 10 + ' см', t + ' мм'] }; }, 'не вміститься на стіл', p => 'Переведіть у ті самі одиниці: ' + p[0] + ' — це ' + parseFloat(p[0]) * 10 + ' мм, а стіл має ' + p[1] + '.'],
+  ['wall', 'Найтонша стінка', 'Сопло', () => { const n = R.of([0.4, 0.6]); return { ok: [mm(R.of([0.8, 1, 1.2])), mm(n)], bad: [mm(n - R.of([0.1, 0.2])), mm(n)] }; }, 'стінка не надрукується', p => 'Стінка ' + p[0] + ' тонша за сопло ' + p[1] + '.'],
+  ['ring', 'Отвір', 'Дріт кільця', () => { const d = R.of([1.5, 2]); return { ok: [mm(R.of([3, 4, 5])), mm(d)], bad: [mm(d - 0.5), mm(d)] }; }, 'кільце не пролізе', p => 'Отвір ' + p[0] + ' вужчий за дріт ' + p[1] + '.'],
+  ['mass', 'Треба пластику', 'На котушці', () => { const n = R.of([20, 30, 40]); return { ok: [R.int(8, 18) + ' г', n + ' г'], bad: ['0,0' + (n + R.of([10, 20])) + ' кг', n + ' г'] }; }, 'не вистачить пластику', p => p[0] + ' — це ' + Math.round(parseFloat(p[0].replace(',', '.')) * 1000) + ' г, а на котушці ' + p[1] + '.'],
+  ['file', 'Файл', 'Принтер читає', () => ({ ok: ['brelok.gcode', '.gcode'], bad: [R.of(['brelok.blend', 'brelok.stl']), '.gcode'] }), 'принтер не прочитає файл', p => (/blend/.test(p[0]) ? 'Файл .blend відкриває лише Blender. Треба експортувати STL, а слайсер зробить G-code.' : 'STL — це форма без шарів. Слайсер поріже її на шари й зробить G-code.')],
+  ['time', 'Час друку', 'Принтер вільний', () => { const n = R.of([60, 90, 120]); return { ok: [R.int(4, 9) * 5 + ' хв', n + ' хв'], bad: [(n / 60 + 0.5 + '').replace('.', ',') + ' год', n + ' хв'] }; }, 'не встигне додрукувати', p => p[0] + ' — це ' + parseFloat(p[0].replace(',', '.')) * 60 + ' хв, а принтер вільний ' + p[1] + '.']
+];
+M.brelok = K.nine('brelok', {
+  t: 'Брелок, який не розсиплеться', lead: 'Принтер друкує все окремими шматками, якщо їх нічим не з’єднати.', label: 'Модель брелока перед друком',
+  tabs: [['bridge', 'Перемички'], ['thin', 'Тонкі стінки'], ['sten', 'Трафарет'], ['check', 'Перед друком']],
+  bar: [['go', 'Надрукувати', 'go'], ['clr', 'Прибрати перемички']],
+  vary: c => {
+    const w = R.of(W1), W = word(w), add = join(W), noz = R.of([0.2, 0.4, 0.4, 0.6]), th = R.till(() => [R.of([1.6, 2, 2.4]), R.of([1, 1.2, 1.5]), R.of([0.6, 0.7, 0.8, 0.9]), R.of([0.3, 0.4, 0.5, 0.6])], t => t[3] < t[2]), best = Math.ceil(noz / th[3] * 10 - 1e-9) / 10, s0 = R.till(() => R.int(3, 20) / 10, x => Math.abs(x - best) >= 0.4 && x !== best), S = R.till(() => { const s = R.of(W2), h = s.split('').map(ch => holes(ch).length > 0); return { s: s, h: h }; }, q => { const n = q.h.filter(Boolean).length; return n >= 2 && n < q.h.length; });
+    c.v = { w: w, W: W, add: add, noz: noz, th: th, best: best, s: S.s, h: S.h }; c.st = { on: {}, done: false, k: s0, pick: S.h.map(() => false), cut: false };
+    c.quiz('check', old => { const i = R.till(() => R.int(0, PAIRS.length - 1), x => !old || x !== old.i), L = PAIRS.map((p, j) => { const v = p[3](); return j === i ? v.bad : v.ok; }), A = K.mixr(K.cap(PAIRS[i][4]), R.mix(PAIRS.filter((_, j) => j !== i).map(p => K.cap(p[4])))); return { i: i, L: L, t: 'Що завадить друку?', a: A[0], r: A[1], h: 'Порівнюйте ліве з правим. Стежте за одиницями.', w: PAIRS[i][5](L[i]) }; });
+    const n = add.length; return [['bridge', 'З’єднайте всі частини слова «' + w + '», додавши не більше ніж ' + num(n, 'клітинку', 'клітинки', 'клітинок'), add], ['thin', 'Сопло ' + mm(noz) + '. Зробіть брелок якнайменшим, щоб надрукувалися всі деталі', best], ['sten', 'Позначте в трафареті «' + S.s + '» усі літери, з яких випаде середина', S.h.map((x, i) => (x ? i : -1)).filter(i => i >= 0)], ['check', 'Тричі поспіль знайдіть, що завадить друку']];
+  },
+  scene: c => {
+    const n = c.nar, s = c.st, v = c.v, w = c.w;
+    if (c.tab === 'bridge') {
+      const W = v.W, C = Math.min(n ? 22 : 25, Math.floor((w - 20) / W.w)), x0 = (w - W.w * C) / 2, y0 = (262 - W.h * C) / 2, on = Object.assign({}, W.on, s.on), P = s.done ? parts(on) : [], fall = {}; P.slice(1).forEach(p => p.forEach(k => { fall[k] = 1; })); let h = '';
+      for (let y = 0; y < W.h; y++) for (let x = 0; x < W.w; x++) { const k = x + ',' + y, X = (x0 + x * C).toFixed(1), Y = y0 + y * C, own = W.on[k]; if (own) { h += '<rect class="' + (fall[k] ? 'bz9 fall' : 'bz9') + '"' + (fall[k] ? ' transform="translate(0 ' + (c.k * 16).toFixed(1) + ')"' : '') + ' x="' + X + '" y="' + Y + '" width="' + C + '" height="' + C + '"/>'; continue; } const g = [[1, 0], [0, 1]].some(d => W.on[(x + d[0]) + ',' + (y + d[1])] && W.on[(x - d[0]) + ',' + (y - d[1])]) || y === 1 || W.at.some(a => a[0] + a[1] === x); h += '<rect class="gp9 tap8' + (s.on[k] ? ' on' : '') + (fall[k] ? ' fall' : '') + '" data-p="' + k + '" data-q="c' + k + '" tabindex="' + (g ? 0 : -1) + '" role="button" aria-pressed="' + !!s.on[k] + '" aria-label="Клітинка ' + (x + 1) + ', ряд ' + (y + 1) + '" x="' + X + '" y="' + Y + '" width="' + C + '" height="' + C + '"/>'; }
+      return h;
+    }
+    if (c.tab === 'thin') { const x = n ? 122 : 170; return '<path class="l8 t" d="M' + (x - 108) + ' 232h216"/>' + cat(x, 142 - 8 * s.k, s.k, v.th, v.noz) + T(x, 252, 'ширина ' + Math.round(60 * s.k) + ' мм', 'c8') + DET.map((d, i) => { const t = v.th[i] * s.k, ok = t >= v.noz - 1e-9, X = n ? 252 : 350, Y = 44 + i * 50; return T(X, Y, d, 'c8', 'start') + T(X, Y + 22, mm(t), 'm8 ' + (ok ? 'k9' : 'r'), 'start') + (ok ? '' : '<path class="l8 r" d="M' + (X + (n ? 84 : 100)) + ' ' + (Y + 10) + 'l10 10m0 -10l-10 10"/>'); }).join(''); }
+    if (c.tab === 'sten') {
+      const L = v.s.split(''), W = L.reduce((a, ch) => a + LT[ch].split('|')[0].length + 1, 1), C = Math.min(n ? 14 : 18, Math.floor((w - 24) / W)), x0 = (w - W * C) / 2, y0 = 131 - 5.5 * C; let x = x0 + C, h = '<rect class="bz9" x="' + x0.toFixed(1) + '" y="' + y0 + '" width="' + W * C + '" height="' + 11 * C + '" rx="6"/>';
+      L.forEach((ch, i) => { const g = LT[ch].split('|'), lw = g[0].length, H = holes(ch); let d = ''; g.forEach((r, y) => r.split('').forEach((q, j) => { if (q === '#') d += 'M' + (x + j * C).toFixed(1) + ' ' + (y0 + (y + 2) * C).toFixed(1) + 'h' + C + 'v' + C + 'h-' + C + 'z'; })); const isl = H.map(p => 'M' + (x + p[0] * C).toFixed(1) + ' ' + (y0 + (p[1] + 2) * C).toFixed(1) + 'h' + C + 'v' + C + 'h-' + C + 'z').join(''); h += '<path class="hl9" d="' + d + (s.cut ? isl : '') + '"/>' + (s.cut && isl ? '<path class="bz9 fall" transform="translate(0 ' + (c.k * (84 + C * 2)).toFixed(1) + ')" d="' + isl + '"/>' : '') + K.tap9(i, 'Літера ' + ch, '<rect class="hit8 lt9' + (s.pick[i] ? ' on' : '') + '" x="' + (x - C / 2 + 1).toFixed(1) + '" y="' + (y0 + C * 1.2) + '" width="' + ((lw + 1) * C - 2) + '" height="' + C * 8.6 + '" rx="5"/>', { ch: s.pick[i] }); x += (lw + 1) * C; }); return h;
+    }
+    const q = c.z().q, on = c.z().pick !== null, X = n ? 8 : 20, W = w - 2 * X; return '<rect class="b8" x="' + X + '" y="8" width="' + W + '" height="246" rx="10"/>' + T(X + W * 0.27, 32, 'модель', 'c8') + T(X + W * 0.76, 32, 'принтер', 'c8') + PAIRS.map((p, i) => { const y = 42 + i * 34; return (on && i === q.i ? '<rect class="f8m" x="' + (X + 3) + '" y="' + y + '" width="' + (W - 6) + '" height="34"/>' : '') + '<path class="l8 t" d="M' + X + ' ' + y + 'h' + W + '"/>' + T(X + 10, y + 22, n ? p[1].replace('Найтонша стінка', 'Стінка').replace('Треба пластику', 'Пластик') : p[1], 'c8', 'start') + T(X + W * 0.54 - 8, y + 22, q.L[i][0].replace(n ? 'brelok' : '\n', ''), 'm8 k9', 'end') + T(X + W * 0.54 + 8, y + 22, n ? p[2].replace('Принтер читає', 'Читає').replace('Принтер вільний', 'Вільний').replace('Дріт кільця', 'Кільце').replace('На котушці', 'Є') : p[2], 'c8', 'start') + T(X + W - 10, y + 22, q.L[i][1], 'm8 k9', 'end'); }).join('') + '<path class="l8 t" d="M' + (X + W * 0.54) + ' 16V246"/>';
+  },
+  pan: c => {
+    const s = c.st, v = c.v, k = Object.keys(s.on).filter(x => s.on[x]).length;
+    if (c.tab === 'bridge') return '<p class="nv-qst">Що відпаде від слова?</p><p class="nv-ppr">Частини тримаються разом, якщо їхні клітинки торкаються боками. Торкніться порожньої клітинки, щоб додати пластик.</p><div class="gr8"><span>Додано клітинок</span><b class="hd9">' + k + ' з ' + v.add.length + '</b></div>';
+    if (c.tab === 'thin') return '<p class="nv-qst">Наскільки можна зменшити?</p>' + K.slide('k', s.k, 0.2, 2, 0.1, 'Масштаб', Math.round(s.k * 100) + ' %') + '<p class="nv-ppr">Сопло має отвір <em>' + mm(v.noz) + '</em>. Лінію, тоншу за нього, принтер провести не може, тож ця деталь зникне.</p>';
+    return '<p class="nv-qst">З яких літер випаде середина?</p><p class="nv-ppr">У трафареті літери вирізано. Шматок, який літера оточила з усіх боків, ні за що не тримається. Торкніться таких літер.</p>';
+  },
+  tell: c => {
+    const s = c.st, v = c.v;
+    if (c.tab === 'bridge') { const on = Object.assign({}, v.W.on, s.on), P = parts(on.constructor === Object ? on : {}), k = Object.keys(s.on).filter(x => s.on[x]).length; if (!s.done) return [k ? 'Друкуємо?' : 'Полічіть окремі частини: літери, крапки, дужка над «й».', false]; if (P.length > 1) return [K.cap(num(P.length - 1, 'частина відпала', 'частини відпали', 'частин відпало')) + '. Її нічим не з’єднано.'.replace('Її', P.length > 2 ? 'Їх' : 'Її'), false]; return [k <= v.add.length ? '<b>Слово ціле.</b> Менше пластику не вистачило б.' : 'Слово ціле, але перемичок забагато: вистачить і ' + num(v.add.length, 'клітинки', 'клітинок', 'клітинок') + '.', k <= v.add.length]; }
+    if (c.tab === 'thin') { const bad = DET.filter((_, i) => v.th[i] * s.k < v.noz - 1e-9), g = !bad.length && Math.abs(s.k - v.best) < 1e-9; return [bad.length ? 'Не ' + (bad.length > 1 || bad[0] !== 'Контур' ? 'надрукуються' : 'надрукується') + ': ' + bad.join(', ').toLowerCase() + '.' : g ? '<b>Менше вже не можна.</b> Вусики мають ' + mm(v.th[3] * s.k) + ', а сопло ' + mm(v.noz) + '.' : 'Усе надрукується, але брелок може бути ще меншим.', g]; }
+    if (!s.cut) return [s.pick.some(Boolean) ? 'Позначено літер: ' + s.pick.filter(Boolean).length + '.' : 'Обведіть подумки кожну літеру: чи є в ній замкнений шматок?', false]; const miss = v.h.filter((x, i) => x && !s.pick[i]).length, ex = v.h.filter((x, i) => !x && s.pick[i]).length, g = !miss && !ex; return [g ? '<b>Саме ці.</b> Щоб середина не випала, до неї ведуть тонкі перемички, тому трафаретні літери ніби розрізано.' : (miss ? 'Не помічено літер із замкненою серединою: ' + miss + '. ' : '') + (ex ? 'Зайвих: ' + ex + '.' : ''), g];
+  },
+  btn: (c, id) => (c.tab === 'bridge' ? (id === 'go' ? (c.st.done ? 'off' : true) : Object.keys(c.st.on).some(x => c.st.on[x]) || 'off') : c.tab === 'sten' && id === 'go' ? (c.st.cut || !c.st.pick.some(Boolean) ? 'off' : true) : false),
+  act: { go: c => { if (c.tab === 'bridge') c.st.done = true; else c.st.cut = true; if (U.calm()) return; c.draw(); c.run(700); return false; }, clr: c => { c.st.on = {}; c.st.done = false; } },
+  set: (c, id, x) => { c.st.k = Math.round(x * 10) / 10; }, slid: c => { const e = c.pan.querySelector('.nv-rng b'); if (e) e.textContent = Math.round(c.st.k * 100) + ' %'; },
+  tap: (c, p) => { c.halt(); const s = c.st; if (c.tab === 'bridge') { s.on[p] = !s.on[p]; s.done = false; } else { s.pick[+p] = !s.pick[+p]; s.cut = false; } }
+});
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
+
+/* ---------- Наочно, 9 клас: один пароль на всі двері ---------- */
+(function (U, R, M, K) {
+'use strict';
+const T = K.T, KEY = ['А', 'Б', 'В', 'Г', 'Д', 'Е', 'Є', 'Ж', 'З', 'И'], NM = ['Гра', 'Чат', 'Форум', 'Магазин', 'Музика', 'Кіно', 'Фото', 'Книжки', 'Карти', 'Гурток'], GEN = { 'Гра': 'Гри', 'Чат': 'Чату', 'Форум': 'Форуму', 'Магазин': 'Магазину', 'Музика': 'Музики', 'Кіно': 'Кіно', 'Фото': 'Фото', 'Книжки': 'Книжок', 'Карти': 'Карт', 'Гурток': 'Гуртка', 'Пошта': 'Пошти' };
+const dv = n => ['жодних дверей', 'одні двері', 'двоє дверей', 'троє дверей', 'четверо дверей', 'п’ятеро дверей', 'шестеро дверей'][n];
+/* двері: n — сайт, k — ключ, two — ще й код із телефону, mail — пошта. Хто відчиняється, коли відомий ключ key */
+const opens = (D, key, leak) => { const f = D.map((d, i) => i === leak || (!d.two && d.k === key)), m = f[D.findIndex(d => d.mail)]; return D.map((d, i) => f[i] || (m && !d.two)); };
+const cnt = a => a.filter(Boolean).length;
+// місце дверей: два ряди по троє
+const at = (i, n) => [(i % 3) * (n ? 133 : 186) + (n ? 3 : 8), Math.floor(i / 3) * 129 + 3];
+const keyPic = (x, y, k) => '<g class="kc9 k' + k + '" transform="translate(' + x + ' ' + y + ')"><path d="M12-4H38V4H33V10H27V4H12Z"/><circle r="14"/>' + T(0, 6, KEY[k], 'kl9') + '</g>';
+// o: k — наскільки відчинено, p — чого торкнулися, ch — позначено, t — підпис червоним, off
+function door(d, i, n, o) {
+  const p = at(i, n), W = n ? 50 : 66, H = 100, k = o.k || 0, w = W * (1 - 0.7 * k), x = p[0] + (n ? 4 : 10), y = p[1] + 16, tx = x + W + (n ? 9 : 16);
+  const g = '<rect class="do9" x="' + x + '" y="' + y + '" width="' + W + '" height="' + H + '"/><path class="dl9' + (d.mail ? ' ml' : '') + '" d="M' + x + ' ' + y + 'L' + (x + w).toFixed(1) + ' ' + (y + 9 * k).toFixed(1) + 'V' + (y + H - 9 * k).toFixed(1) + 'L' + x + ' ' + (y + H) + 'Z"/>' + (d.mail ? '<path class="en9" transform="translate(' + (x + w / 2).toFixed(1) + ' ' + (y + 34) + ') scale(' + (w / W * (n ? 0.62 : 0.8)).toFixed(3) + ' ' + (n ? 0.62 : 0.8) + ')" d="M-24-16H24V16H-24ZM-23-15L0 4 23-15"/>' : '') + '<circle class="kn9" cx="' + (x + w - 8 * (1 - 0.6 * k)).toFixed(1) + '" cy="' + (y + H / 2 + 8) + '" r="3.600"/>' +
+    T(tx, y + 14, d.n, 'c8 k9', 'start') + keyPic(tx + 14, y + 38, d.k) + (d.two ? '<g transform="translate(' + (tx + 8) + ' ' + (y + 74) + ')"><rect class="ph9" x="-7" y="-12" width="14" height="24" rx="3"/><path class="ph8" d="M-3 8H3"/></g>' + T(tx + 20, y + 79, '+ код', 'c8 k9', 'start') : '') + (o.t ? T(tx, y + 98, o.t, 'c8 r', 'start') : '');
+  return o.p ? K.tap9(i, d.n + ', ключ ' + KEY[d.k] + (d.two ? ', ще й код із телефону' : '') + (k ? ', відчинено' : ''), '<rect class="hit8 lt9' + (o.ch ? ' on' : '') + '" x="' + p[0] + '" y="' + (p[1] + 8) + '" width="' + (n ? 128 : 178) + '" height="118" rx="9"/>' + g, { ch: o.ch, off: o.off }) : g;
+}
+// шість сайтів: пошта і п’ять інших; keys — ключі, mk — ключ пошти
+const site = (keys, mk) => { const N = R.some(NM, 5), D = N.map((n, i) => ({ n: n, k: keys[i], two: false, mail: false })); D.splice(R.int(0, 5), 0, { n: 'Пошта', k: mk, two: false, mail: true }); return D; };
+const names = a => a.map(d => '«' + d.n + '»').join(', ');
+// найгірший витік: скільки дверей пропаде, якщо зламають один малий сайт
+const worst = K9 => { let b = 0, w = -1; K9.forEach((d, i) => { if (d.mail) return; const c = cnt(opens(K9, d.k, i)); if (c > b) { b = c; w = i; } }); return [b, w]; };
+M.dveri = K.nine('dveri', {
+  t: 'Один пароль на всі двері', lead: 'Один сайт зламали. Скільки дверей відчинить той самий ключ?', label: 'Двері з ключами',
+  tabs: [['open', 'Що відчиниться'], ['race', 'Що змінити першим'], ['two', 'Другий ключ'], ['cnt', 'Скільки паролів']],
+  bar: [['go', 'Перевірити', 'go'], ['rst', 'Спочатку', 'ghost']],
+  vary: c => {
+    const A = R.till(() => { const D = site(R.mix([0, 0, R.int(0, 2), 1, 2]), R.of([0, 0, 1])), leak = R.of(D.map((d, i) => i).filter(i => !D[i].mail && D[i].k === 0)); R.some(D.map((d, i) => i).filter(i => i !== leak), R.int(1, 2)).forEach(i => { D[i].two = true; }); return { D: D, leak: leak, o: opens(D, 0, leak) }; }, q => { const n = cnt(q.o); return n >= 3 && n <= 5 && q.D.some((d, i) => d.two && d.k === 0 && !q.o[i]); });
+    const B = R.till(() => { const D = site(R.mix([0, 0, 0, R.int(0, 1), 1]), 0), a = D.map((d, i) => i).filter(i => D[i].k === 0), leak = R.of(a.filter(i => !D[i].mail)), q = a.filter(i => i !== leak); return { D: D, leak: leak, n: q.length, m: q.indexOf(D.findIndex(d => d.mail)) }; }, q => q.m >= 1 && q.m <= 2);
+    const C = R.till(() => { const D = site(R.mix([0, 0, 0, 1, R.int(1, 2)]), R.of([0, 0, 1])), leak = R.of(D.map((d, i) => i).filter(i => !D[i].mail && D[i].k === 0)); let best = 9, all = []; for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) { if (i === leak || j === leak) continue; const n = cnt(opens(D.map((d, x) => Object.assign({}, d, { two: x === i || x === j })), 0, leak)); if (n < best) { best = n; all = []; } if (n === best) all.push([i, j]); } return { D: D, leak: leak, best: best, all: all }; }, q => q.all.length <= 3);
+    const nk = R.of([3, 4]), E = site([0, 0, 0, 0, 0], 0), fix = R.of(E.map((d, i) => i).filter(i => !E[i].mail)), fk = R.int(0, nk - 1); E[fix].k = fk; const best = nk === 3 ? 3 : 2;
+    c.v = { A: A, B: B, C: C, E: E, nk: nk, fix: fix, best: best, save: 5 - Math.floor(B.n / 2) }; c.st = { pick: A.D.map(() => false), chk: false, ch: {}, op: [], log: '', two: [], chk2: false, k: E.map(d => d.k) };
+    const order = B.D.map((d, i) => i).filter(i => i !== B.leak && B.D[i].k === 0), mail = B.D.findIndex(d => d.mail), sol = [mail].concat(order.filter(i => i !== mail).reverse()), dist = []; { let x = 0; const load = Array(nk).fill(0); E.forEach((d, i) => { if (i === fix) load[fk]++; }); const mk = fk === 0 ? 1 : 0; E.forEach((d, i) => { if (d.mail) dist.push(mk); else if (i === fix) dist.push(fk); else { let b = -1; for (x = 0; x < nk; x++) if (x !== mk && (b < 0 || load[x] < load[b])) b = x; load[b]++; dist.push(b); } }); }
+    return [['open', 'Позначте всі двері, які ще відчинить злодій із ключем А', A.o.map((x, i) => (x && i !== A.leak ? i : -1)).filter(i => i >= 0)], ['race', 'Міняйте по одному паролю за хід і збережіть ' + dv(c.v.save) + ' з п’яти', sol], ['two', 'Додайте код із телефону двом сайтам, щоб відчинилося якнайменше', C.all[0]], ['cnt', 'Роздайте ' + (nk === 3 ? 'три ключі' : 'чотири ключі') + ' так, щоб найгірший витік відчинив ' + dv(best), dist]];
+  },
+  scene: c => {
+    const n = c.nar, s = c.st, v = c.v, q = { open: v.A, race: v.B, two: v.C, cnt: { D: v.E, leak: -1 } }[c.tab];
+    return q.D.map((d, i) => {
+      if (c.tab === 'open') { const o = i === q.leak ? 1 : s.chk && q.o[i] ? c.k : 0; return door(d, i, n, { k: o, p: true, off: i === q.leak, ch: i === q.leak ? undefined : s.pick[i], t: i === q.leak ? 'зламали' : s.chk && q.o[i] !== s.pick[i] ? (q.o[i] ? 'пропущено' : 'зайве') : '' }); }
+      if (c.tab === 'race') { const x = s.op.indexOf(i), last = s.last && s.last.indexOf(i) >= 0; return door(Object.assign({}, d, { k: s.ch[i] || d.k }), i, n, { k: i === q.leak ? 1 : x < 0 ? 0 : last ? c.k : 1, p: true, off: i === q.leak || x >= 0 || !!s.ch[i] || s.end, t: i === q.leak ? 'зламали' : x >= 0 ? 'відчинено' : '' }); }
+      if (c.tab === 'two') { const T2 = s.two.indexOf(i) >= 0; return door(Object.assign({}, d, { two: T2 }), i, n, { k: i === q.leak ? 1 : s.chk2 && s.o2[i] ? c.k : 0, p: true, off: i === q.leak, ch: i === q.leak ? undefined : T2, t: i === q.leak ? 'зламали' : '' }); }
+      const E = v.E.map((e, j) => Object.assign({}, e, { k: s.k[j] })), l = d.mail ? 0 : cnt(opens(E, s.k[i], i)); return door(E[i], i, n, { p: true, off: i === v.fix, t: d.mail ? '' : 'витік: ' + l }) + (i === v.fix ? '<g transform="translate(' + (at(i, n)[0] + (n ? 119 : 160)) + ' ' + (at(i, n)[1] + 76) + ')"><path class="l8 k" d="M-5-2V-7A5 5 0 0 1 5-7V-2"/><rect class="f8k" x="-8" y="-2" width="16" height="12" rx="2"/></g>' : '');
+    }).join('');
+  },
+  pan: c => {
+    const s = c.st, v = c.v;
+    if (c.tab === 'open') return '<p class="nv-qst">Що ще відчинить злодій?</p><p class="nv-ppr">' + 'Сайт «' + v.A.D[v.A.leak].n + '» зламали, і ключ А тепер у злодія. Позначка «+ код» означає, що після пароля сайт просить іще й код із телефону.</p><p class="nv-ppr">На кожному сайті є посилання «Забули пароль?». Лист із новим паролем приходить на пошту.</p>';
+    if (c.tab === 'race') return '<p class="nv-qst">Встигніть змінити паролі</p><p class="nv-ppr">За хід ви міняєте один пароль: торкніться дверей. Після цього злодій пробує ключ А на наступних дверях, зліва направо, ряд за рядом.</p><div class="gr8"><span>Зачинено</span><b class="hd9">' + (5 - s.op.length) + ' з 5</b></div>';
+    if (c.tab === 'two') return '<p class="nv-qst">Кому дати другий ключ?</p><p class="nv-ppr">Код із телефону спиняє злодія, навіть якщо пароль правильний. Його можна ввімкнути лише на двох сайтах: торкніться їх.</p><p class="nv-ppr">Лист «Забули пароль?» приходить на пошту.</p><div class="gr8"><span>Увімкнено</span><b class="hd9">' + s.two.length + ' з 2</b></div>';
+    return '<p class="nv-qst">Паролів, які ви запам’ятаєте: ' + v.nk + '</p><p class="nv-ppr">Торкніться дверей, щоб змінити ключ. Число під ключем показує, скільки дверей відчиниться, якщо зламають цей сайт.</p><p class="nv-ppr">У сайта «' + v.E[v.fix].n + '» пароль спільний для всієї групи, його не змінити.</p>';
+  },
+  tell: c => {
+    const s = c.st, v = c.v;
+    if (c.tab === 'open') { const A = v.A, m = A.D.findIndex(d => d.mail); if (!s.chk) return [s.pick.some(Boolean) ? 'Позначено дверей: ' + cnt(s.pick) + '.' : 'Шукайте двері з ключем А. А що дасть злодієві пошта?', false]; const g = A.o.every((x, i) => i === A.leak || x === s.pick[i]), saf = A.D.filter((d, i) => d.two && d.k === 0 && i !== A.leak); return [(g ? '<b>Саме ці.</b> ' : '') + (A.o[m] ? 'Ключ А підійшов до пошти, а через «Забули пароль?» відчинилося й решта. ' : A.D[m].two && A.D[m].k === 0 ? 'Пошту врятував код із телефону. ' : 'Пошта має інший ключ, тому відчинилися лише двері з ключем А. ') + (saf.length ? 'Код із телефону втримав: ' + names(saf) + '.' : ''), g]; }
+    if (c.tab === 'race') { const lost = s.op.length, m = v.B.D.findIndex(d => d.mail); if (!s.log) return ['Які двері найцінніші для злодія?', false]; if (!s.end) return [s.log, false]; const g = 5 - lost >= v.save; return [g ? '<b>Збережено ' + dv(5 - lost) + '.</b> Пошта має новий пароль, тож решту паролів злодій не скине.' : s.op.indexOf(m) >= 0 ? 'Злодій дістався пошти й на кожному сайті натиснув «Забули пароль?». Нові паролі вже в нього.' : 'Можна було зберегти більше.', g]; }
+    if (c.tab === 'two') { const C = v.C, m = C.D.findIndex(d => d.mail); if (!s.chk2) return [s.two.length < 2 ? 'Оберіть два сайти.' : 'Перевіримо?', false]; const n = cnt(s.o2), g = n === C.best; return [g ? '<b>Краще не вийде.</b> ' + (C.D[m].k === 0 ? 'Пошта мала ключ А, тому її треба було захистити першою.' : 'Пошта має інший ключ, тому обидва коди пішли на двері з ключем А.') : s.o2[m] ? 'Відчинилося все без коду: злодій зайшов у пошту.' : 'Відчинилося дверей: ' + n + '. Можна менше.', g]; }
+    const E = v.E.map((e, j) => Object.assign({}, e, { k: s.k[j] })), w = worst(E), m = E.findIndex(d => d.mail), dup = E.some((d, i) => i !== m && d.k === E[m].k), g = w[0] === v.best; return [g ? '<b>З ' + (v.nk === 3 ? 'трьома' : 'чотирма') + ' ключами краще не вийде.</b> Менеджер паролів запам’ятає різні паролі для всіх сайтів, і тоді пропаде лише один.' : (dup ? 'Пошта має такий самий ключ, як інший сайт. Один витік відчинить усе.' : 'Найгірший витік: ' + GEN[E[w[1]].n] + '. Відчиняться ' + dv(w[0]) + '.'), g];
+  },
+  btn: (c, id) => { const s = c.st; if (id === 'go') return c.tab === 'open' ? (s.chk || !s.pick.some(Boolean) ? 'off' : true) : c.tab === 'two' ? (s.chk2 || s.two.length < 2 ? 'off' : true) : false; return c.tab === 'race' ? (s.log ? true : 'off') : false; },
+  act: {
+    go: c => { const s = c.st; if (c.tab === 'open') s.chk = true; else { s.chk2 = true; s.o2 = opens(c.v.C.D.map((d, i) => Object.assign({}, d, { two: s.two.indexOf(i) >= 0 })), 0, c.v.C.leak); } if (U.calm()) return; c.open(); c.run(900); return false; },
+    rst: c => { c.halt(); Object.assign(c.st, { ch: {}, op: [], last: null, end: false, log: '' }); }
+  },
+  tap: (c, p) => {
+    const i = +p, s = c.st, v = c.v; c.halt();
+    if (c.tab === 'open') { s.pick[i] = !s.pick[i]; s.chk = false; }
+    else if (c.tab === 'two') { const x = s.two.indexOf(i); if (x >= 0) s.two.splice(x, 1); else { if (s.two.length > 1) s.two.shift(); s.two.push(i); } s.chk2 = false; }
+    else if (c.tab === 'cnt') s.k[i] = (s.k[i] + 1) % v.nk;
+    else {
+      const D = v.B.D, left = () => D.map((d, j) => j).filter(j => j !== v.B.leak && D[j].k === 0 && !s.ch[j] && s.op.indexOf(j) < 0); s.ch[i] = 3 + Object.keys(s.ch).length; let t = 'У ' + GEN[D[i].n] + ' новий ключ. '; const L = left();
+      if (L.length) { const j = L[0]; s.last = [j]; s.op.push(j); t += 'Злодій відчинив ' + (D[j].mail ? 'Пошту!' : '«' + D[j].n + '».'); if (D[j].mail) { D.forEach((d, z) => { if (z !== v.B.leak && s.op.indexOf(z) < 0) { s.op.push(z); s.last.push(z); } }); s.end = true; } } else s.last = null;
+      if (!left().length) s.end = true; s.log = t; if (s.last) c.run(800);
+    }
+  },
+  test: c => ({ save: c.v.save })
+});
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
+
+/* ---------- Наочно, 9 клас: дзвінок від «служби безпеки» ---------- */
+(function (U, R, M, K) {
+'use strict';
+const T = K.T;
+/* репліки: чим тиснуть */
+const PUSH = { 'поспіх': ['Маєте дві хвилини, потім буде пізно.', 'Не кладіть слухавку, час спливає!', 'Вирішувати треба просто зараз.'], 'страх': ['Із картки вже знімають усі гроші!', 'На вас оформлюють чужий борг!', 'Ваш рахунок щойно зламали!'], 'таємниця': ['Батькам поки нічого не кажіть.', 'Перевірка таємна, мовчіть про неї.', 'Про нашу розмову нікому ні слова.'], 'секретні дані': ['Продиктуйте код із СМС.', 'Назвіть три цифри зі звороту картки.', 'Скажіть пароль, і я все виправлю.'] };
+const CALM = ['Доброго дня, це служба безпеки.', 'Чи зручно вам говорити?', 'Як до вас звертатися?', 'Я телефоную щодо вашої картки.', 'Дякую, що відповіли.', 'Мене добре чути?'];
+/* хто пише, що каже, правильна відповідь, хибні, пояснення */
+const SAY = [
+  ['Служба безпеки', 'Назвіть код із СМС, і ми зупинимо списання.', 'Кладу слухавку й дзвоню в банк за номером на картці', ['Код не скажу, лише номер картки', 'Скажу код, якщо назвете моє ім’я', 'Скажу код, а потім зміню пароль'], 'Справжній банк коду не питає. Номер беруть із картки, а не від того, хто подзвонив.'],
+  ['Підтримка гри', 'Щоб не втратити акаунт, надішліть свій пароль.', 'Напишу в підтримку через саму гру', ['Надішлю лише половину пароля', 'Надішлю, а завтра зміню', 'Попрошу спершу їхній пароль'], 'Підтримка ніколи не питає паролів. Перевіряти треба іншим шляхом, а не в цій розмові.'],
+  ['Оля, новий номер', 'Це Оля. Позич 500 грн до вечора, ось номер картки.', 'Подзвоню Олі на старий номер', ['Скину 200, більше немає', 'Напишу: «Оля, це точно ти?»', 'Скину, якщо надішле фото'], 'На запитання й фото відповість той самий шахрай. Перевіряє лише інший канал: дзвінок або зустріч.'],
+  ['Розіграш', 'Ви виграли навушники! Введіть дані картки для доставки.', 'Закрию сторінку: участі в розіграші не було', ['Введу картку, де мало грошей', 'Введу мамину картку', 'Перешлю друзям, хай теж виграють'], 'Щоб отримати приз, дані картки не потрібні. А якщо участі не було, то й виграшу немає.'],
+  ['Майстер із ремонту', 'Встановіть цю програму, і я полагоджу комп’ютер здалеку.', 'Відмовлюся й покличу дорослих', ['Встановлю, але стежитиму за екраном', 'Встановлю, якщо вона безплатна', 'Встановлю лише на п’ять хвилин'], 'Програма віддаленого керування дає чужій людині ваш комп’ютер цілком. Кількох секунд їй вистачить.'],
+  ['Перевірка безпеки', 'Не кладіть слухавку й нікому не кажіть про дзвінок.', 'Кладу слухавку й розповім удома', ['Мовчатиму, поки не скінчиться', 'Скажу лише ім’я та клас', 'Покладу після перевірки'], 'Таємниця потрібна тільки шахраям. Чесну розмову завжди можна перервати й продовжити потім.']
+];
+/* повідомлення: справжні та підробні з прикметою */
+const REAL = ['Код для входу: 5831. Нікому його не кажіть.', 'Посилка у відділенні, зберігаємо її 5 днів.', 'Нагадуємо: лікар чекає у вівторок о 10:40.', 'Гурток перенесено на 16:00, кабінет той самий.', 'Книжку з бібліотеки треба повернути до 12 березня.', 'Тренування в суботу скасовано.'], FAKE = [['Посилку затримано! Доплатіть 3 грн: posylka-oplata.example', 'Просять гроші й дають посилання. Стан посилки дивляться на сайті пошти, який відкрили самі.'], ['Картку заблоковано. Підтвердьте дані: zahyst-kartky.example', 'Лякають блокуванням і ведуть на чужу адресу.'], ['Вам виплата 6500 грн, лише сьогодні: vyplata-24.example', 'Обіцяють гроші й кваплять: «лише сьогодні».'], ['Це ти на цьому відео?? dyvys-video.example', 'Грають на цікавості. За посиланням буде сторінка, що просить пароль.'], ['Проголосуй за мою доньку, увійди: konkurs-golos.example', 'Прохання зворушливе, але «увійди» забирає ваш акаунт.'], ['Акаунт видалять за годину. Увійдіть: dopomoha-akaunt.example', 'Лякають і кваплять, а адреса чужа.']];
+/* що сталося → перша дія */
+const DONE = [
+  ['bnk', 'Ви назвали номер картки й код із СМС.', 'Подзвонити в банк і заблокувати картку', 'Поки картка працює, гроші можна зняти. Усе інше потім.'],
+  ['env', 'Ви сказали код, і хтось увійшов у ваш месенджер.', 'Завершити чужі сеанси в налаштуваннях', 'Чужий пристрій від’єднається одразу. Далі ввімкніть другий ключ і попередьте друзів.'],
+  ['gam', 'Ви ввели пароль від гри на підробленій сторінці.', 'Змінити цей пароль усюди, де він такий самий', 'Шахрай першим ділом спробує цей пароль на пошті та в інших сервісах.'],
+  ['pc', 'Ви встановили програму «для допомоги», і курсор рухається сам.', 'Вимкнути на комп’ютері інтернет', 'Без інтернету чужа людина одразу втратить керування. Тоді програму видаляють.'],
+  ['hom', 'Ви назвали адресу й час, коли вдома нікого немає.', 'Негайно розповісти батькам', 'Пароль тут не допоможе. Дорослі подбають, щоб дім не лишався без нагляду.']
+];
+// слухавка з написом, хто дзвонить
+const phone = (x, y, who, h) => '<rect class="pb9" x="' + x + '" y="' + y + '" width="112" height="' + h + '" rx="16"/><rect class="ps9" x="' + (x + 7) + '" y="' + (y + 14) + '" width="98" height="' + (h - 28) + '" rx="6"/><circle class="pa9" cx="' + (x + 56) + '" cy="' + (y + 62) + '" r="22"/><path class="pq9" d="M' + (x + 49) + ' ' + (y + 57) + 'q0-8 7-8 8 0 8 7 0 5-7 8v4M' + (x + 57) + ' ' + (y + 74) + 'v.1"/>' + K.tx9(x + 56, y + 108, K.wr9(who, 12), 'pw9', 'middle', 18) + '<circle class="pr9" cx="' + (x + 32) + '" cy="' + (y + h - 42) + '" r="14"/><circle class="pg9" cx="' + (x + 80) + '" cy="' + (y + h - 42) + '" r="14"/>';
+const bub = (x, y, w, h, c) => '<path class="b8 ' + (c || '') + '" d="M' + (x + 12) + ' ' + y + 'H' + (x + w - 12) + 'Q' + (x + w) + ' ' + y + ' ' + (x + w) + ' ' + (y + 12) + 'V' + (y + h - 12) + 'Q' + (x + w) + ' ' + (y + h) + ' ' + (x + w - 12) + ' ' + (y + h) + 'H' + (x + 12) + 'Q' + x + ' ' + (y + h) + ' ' + x + ' ' + (y + h - 12) + 'V' + (y + 40) + 'L' + (x - 14) + ' ' + (y + 30) + 'L' + x + ' ' + (y + 24) + 'V' + (y + 12) + 'Q' + x + ' ' + y + ' ' + (x + 12) + ' ' + y + 'Z"/>';
+K.PIC.bnk = '<rect x="-28" y="-18" width="56" height="37" rx="5"/><path class="nf" d="M-28-7H28M-28-3H28M-20 10H-8"/><rect class="sc" x="10" y="6" width="11" height="8" rx="2"/>';
+M.dzvinok = K.nine('dzvinok', {
+  t: 'Дзвінок від «служби безпеки»', lead: 'Шахраї зламують не телефон, а увагу людини.', label: 'Телефонна розмова',
+  tabs: [['tysk', 'Помітьте тиск'], ['say', 'Дайте відповідь'], ['real', 'Справжнє чи ні'], ['dam', 'Код уже сказали']],
+  bar: [['go', 'Перевірити', 'go']],
+  vary: c => {
+    const ks = R.some(Object.keys(PUSH), R.of([3, 3, 4])), L = R.mix(ks.map(k => [R.of(PUSH[k]), k])), calm = R.some(CALM.slice(1), 6 - ks.length - 1).map(t => [t, '']), Q = [[CALM[0], '']]; { const a = L.slice(), b = calm.slice(); if (b.length && R.int(0, 1)) Q.push(b.shift()); while (a.length || b.length) { if (a.length && (!b.length || R.int(0, 2))) Q.push(a.shift()); else Q.push(b.shift()); } }
+    c.v = { L: Q }; c.st = { m: Q.map(() => false), chk: false };
+    c.quiz('say', old => { const i = R.till(() => R.int(0, SAY.length - 1), x => !old || old.seen.indexOf(x) < 0), s = SAY[i], A = K.mixr(s[2], s[3]); return { i: i, seen: (old && old.seen.length < 4 ? old.seen : []).concat([i]), t: 'Що ви зробите?', a: A[0], r: A[1], h: 'Уявіть, що на тому кінці чужа людина.', w: s[4] }; });
+    c.quiz('real', old => { const f = R.int(0, 1), L = f ? R.mix([[R.of(REAL), 1]].concat(R.some(FAKE, 3).map(x => [x[0], 0, x[1]]))) : R.mix(R.some(REAL, 3).map(x => [x, 1]).concat([R.of(FAKE)].map(x => [x[0], 0, x[1]]))), r = L.findIndex(x => (f ? x[1] : !x[1])); return { f: f, L: L, t: f ? 'Яке повідомлення схоже на справжнє?' : 'Яке повідомлення — пастка?', a: L.map((_, i) => 'Повідомлення ' + (i + 1)), r: r, cls: 'two', h: 'Чого від вас хочуть і куди ведуть?', w: f ? 'Воно лише повідомляє: нічого не просить і нікуди не веде.' : L[r][2] }; });
+    c.quiz('dam', old => { const i = R.till(() => R.int(0, DONE.length - 1), x => !old || old.seen.indexOf(x) < 0), A = K.mixr(DONE[i][2], R.some(DONE.filter((_, j) => j !== i).map(d => d[2]), 3)); return { i: i, seen: (old && old.seen.length < 3 ? old.seen : []).concat([i]), t: 'Що зробити найпершим?', a: A[0], r: A[1], h: 'Корисні всі поради, але перша має зупинити шкоду.', w: DONE[i][3] }; });
+    return [['tysk', 'Позначте всі фрази, якими вас підштовхують до помилки', Q.map((x, i) => (x[1] ? i : -1)).filter(i => i >= 0)], ['say', 'Тричі поспіль дайте безпечну відповідь'], ['real', 'Тричі поспіль відрізніть справжнє повідомлення від пастки'], ['dam', 'Тричі поспіль оберіть найпершу дію']];
+  },
+  scene: c => {
+    const n = c.nar, s = c.st, v = c.v, w = c.w;
+    if (c.tab === 'tysk') { const x = n ? 4 : 24, W = w - 2 * x, H = 43; return v.L.map((l, i) => { const y = 3 + i * H, m = s.m[i], bad = s.chk && m !== !!l[1]; return K.tap9(i, l[0], '<rect class="b8 t hv9' + (m ? ' m' : '') + (bad ? ' r' : '') + '" x="' + x + '" y="' + y + '" width="' + W + '" height="' + (H - 6) + '" rx="9"/>' + T(x + 12, y + 24, l[0], 'c8 k9', 'start') + (s.chk && l[1] ? T(x + W - 10, y + 26, l[1], 'h8 xs9', 'end') : ''), { ch: m }); }).join(''); }
+    if (c.tab === 'say') { const q = SAY[c.z().q.i], x = n ? 6 : 40, X = x + (n ? 132 : 146), W = w - X - (n ? 6 : 40), L = K.wr9(q[1], n ? 27 : 30); return phone(x, 14, q[0], 234) + bub(X, 44, W, 36 + L.length * 22) + K.tx9(X + 16, 74, L, 'sp9', 'start', 22); }
+    if (c.tab === 'real') { const z = c.z(), q = z.q, on = z.pick !== null, x = n ? 4 : 24, W = w - 2 * x; return q.L.map((l, i) => { const y = 3 + i * 65, L = K.wr9(l[0], n ? 40 : 50); return '<rect class="b8 t' + (on && i === q.r ? ' m' : '') + '" x="' + x + '" y="' + y + '" width="' + W + '" height="59" rx="10"/><circle class="cn9" cx="' + (x + 24) + '" cy="' + (y + 29) + '" r="13"/>' + T(x + 24, y + 34, i + 1, 'nm9') + K.tx9(x + 48, y + (L.length > 1 ? 25 : 34), L, 'c8 k9', 'start', 20); }).join(''); }
+    const q = DONE[c.z().q.i], x = n ? 14 : 60, X = x + (n ? 112 : 130), L = K.wr9(q[1], n ? 26 : 30); return '<circle class="f8m" cx="' + (x + 50) + '" cy="131" r="54"/>' + K.pic(q[0], x + 50, 131, 1.25) + K.tx9(X, 131 - (L.length - 1) * 12 + 6, L, 'sp9', 'start', 24);
+  },
+  pan: c => '<p class="nv-qst">Якими фразами на вас тиснуть?</p><p class="nv-ppr">Шахрай кваплить, лякає, просить мовчати або випитує секретні дані. Торкніться таких фраз.</p><div class="gr8"><span>Позначено</span><b class="hd9">' + c.st.m.filter(Boolean).length + '</b></div>',
+  tell: c => { const s = c.st, v = c.v; if (!s.chk) return [s.m.some(Boolean) ? 'Перевіримо?' : 'Читайте розмову згори донизу.', false]; const miss = v.L.filter((l, i) => l[1] && !s.m[i]).length, ex = v.L.filter((l, i) => !l[1] && s.m[i]).length, g = !miss && !ex; return [g ? '<b>Помічено все.</b> Одна така фраза — уже причина покласти слухавку.' : (miss ? 'Пропущено фраз: ' + miss + '. ' : '') + (ex ? 'Звичайних фраз позначено: ' + ex + '.' : ''), g]; },
+  btn: c => (c.tab === 'tysk' ? (c.st.chk || !c.st.m.some(Boolean) ? 'off' : true) : false), act: { go: c => { c.st.chk = true; } }, tap: (c, p) => { c.st.m[+p] = !c.st.m[+p]; c.st.chk = false; }
+});
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
 
 /* ---------- Наочно, 9 клас: що бачить камера ---------- */
 (function (U, R, M, K) {
@@ -98689,6 +98927,143 @@ M.kub = K.nine('kub', {
   act: { go: c => { const s = c.st; s.at = I.map(i => c.v.p[i] + s.d[i]); s.done = true; c.draw(); c.F.say('Куб рухається вздовж X, потім вздовж Y, потім угору чи вниз.'); c.run(2700); return false; } },
   set: (c, id, x) => { const s = c.st; if (id[0] === 'd') { c.halt(); s.d[+id[1]] = Math.max(-6, Math.min(6, s.d[+id[1]] + x)); s.at = c.v.p; s.done = false; } else if (id === 'r') s.r = Math.max(0, Math.min(90, s.r + 45 * x)); else s.s[+id[1]] = Math.max(1, Math.min(3, s.s[+id[1]] + x)); },
   picked: c => { if (c.tab === 'ord' && !U.calm()) c.run(c.z().q.L.length * 1100); }
+});
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
+
+/* ---------- Наочно, 9 клас: рендеринг до ранку ---------- */
+(function (U, R, M, K) {
+'use strict';
+const T = K.T, num = K.num, two = n => ('0' + n).slice(-2), clock = m => Math.floor(m / 60) % 24 + ':' + two(Math.floor(m) % 60), long = m => { m = Math.round(m); const h = Math.floor(m / 60); return (h ? h + ' год' : '') + (h && m % 60 ? ' ' : '') + (m % 60 || !h ? m % 60 + ' хв' : ''); };
+const sec = s => num(s, 'секунда', 'секунди', 'секунд'), fr = n => num(n, 'кадр', 'кадри', 'кадрів');
+/* справжній маленький рендеринг: куля на підлозі, w × h точок, шум залежить від кількості семплів */
+const shots = {};
+function picture(w, h, smp) {
+  const k = w + '-' + smp; if (shots[k]) return shots[k]; const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d'), im = g.createImageData(w, h); let q = 7; const rnd = () => { q = (q * 16807) % 2147483647; return q / 2147483647; }, L = [-0.52, 0.72, -0.46], amp = { 128: 5, 64: 26, 32: 62 }[smp];
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const x = (i + 0.5) / w * 2.4 - 1.2, y = 0.8 - (j + 0.5) / h * 1.6, d = [x, y - 0.12, 1.5], l = Math.hypot(d[0], d[1], d[2]), v = d.map(a => a / l), o = [0, 0.55, -3.1], hit = (o, v) => { const c = [o[0], o[1], o[2]], b = c[0] * v[0] + c[1] * v[1] + c[2] * v[2], e = b * b - (c[0] * c[0] + c[1] * c[1] + c[2] * c[2] - 0.81); return e < 0 ? -1 : -b - Math.sqrt(e); }; let c;
+    const t = hit(o, v); if (t > 0) { const p = o.map((a, n) => (a + v[n] * t) / 0.9), s = Math.max(0, p[0] * L[0] + p[1] * L[1] + p[2] * L[2]); c = [242, 150, 70].map(a => a * (0.22 + 0.86 * s) + 200 * Math.pow(s, 40)); }
+    else if (v[1] < -0.03) { const t2 = (-0.9 - o[1]) / v[1], p = [o[0] + v[0] * t2, -0.9, o[2] + v[2] * t2], sh = hit(p, L) > 0 ? 0.42 : 1, ch = (Math.floor(p[0] + 100) + Math.floor(p[2] + 100)) % 2 ? 0.9 : 1; c = [214, 220, 232].map(a => a * sh * ch); } else c = [170 + 60 * (0.8 - y) / 1.6, 200 + 36 * (0.8 - y) / 1.6, 238];
+    const n = (rnd() - 0.5) * 2 * amp, z = (j * w + i) * 4; for (let a = 0; a < 3; a++) im.data[z + a] = c[a] + n; im.data[z + 3] = 255;
+  }
+  g.putImageData(im, 0, 0); return (shots[k] = cv.toDataURL());
+}
+const RES = [[100, 1], [75, 0.5625], [50, 0.25]], SMP = [[128, 1], [64, 0.5], [32, 0.25]];
+const cost = (r, s) => RES.filter(x => x[0] === r)[0][1] * SMP.filter(x => x[0] === s)[0][1];
+/* стрічка з кадрами: номери та секунди під ними */
+function strip(q, n, w) {
+  const N = n ? 4 : 6, C = n ? 92 : 87, x0 = (w - N * C) / 2, y0 = 78; let h = '<rect class="st9" x="' + (x0 - 6) + '" y="' + (y0 - 18) + '" width="' + (N * C + 12) + '" height="112" rx="4"/>', d = '';
+  for (let i = 0; i < N * 6; i++) d += 'M' + (x0 + 4 + i * C / 6).toFixed(1) + ' ' + (y0 - 12) + 'h8v6h-8zM' + (x0 + 4 + i * C / 6).toFixed(1) + ' ' + (y0 + 82) + 'h8v6h-8z'; h += '<path class="so9" d="' + d + '"/>';
+  for (let i = 0; i < N; i++) { const X = x0 + i * C, a = i * 1.15, y = y0 + 54 - Math.abs(Math.sin(a)) * 34; h += '<rect class="sf9" x="' + (X + 3) + '" y="' + y0 + '" width="' + (C - 6) + '" height="76" rx="3"/><path class="sg9" d="M' + (X + 3) + ' ' + (y0 + 64) + 'h' + (C - 6) + '"/><circle class="sb9" cx="' + (X + 14 + (C - 28) * i / (N - 1)).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="9"/>' + T(X + C / 2, 46, i * q.f + 1, 'm8 k9') + T(X + C / 2, 196, i + ' с', 'c8'); }
+  return h + T(x0 - 2, 24, 'номер кадру', 'c8', 'start') + T(w - x0, 24, q.f + ' кадри/с'.replace('кадри', R.pl(q.f, 'кадр', 'кадри', 'кадрів')), 'c8', 'end') + T(w / 2, 238, q.d, 'h8');
+}
+M.render = K.nine('render', {
+  t: 'Рендеринг до ранку', lead: 'Кожен кадр ролика рахується окремо. Скільки це часу?', label: 'Ролик, годинник і кадри',
+  tabs: [['cnt', 'Скільки кадрів'], ['night', 'Чи встигне'], ['set', 'Налаштування'], ['many', 'Кілька комп’ютерів']],
+  bar: [['go', 'Рендерити', 'go']],
+  vary: c => {
+    const A = R.till(() => { const a = R.int(20, 23) * 60, b = R.int(6, 8) * 60 + 1440, t = R.of([20, 30, 40, 45, 50, 60, 75, 90]), n = (b - a) * 60 / t; return { a: a, b: b, t: t, best: Math.floor(n / 24) }; }, q => q.best >= 10 && q.best <= 55), s0 = R.till(() => R.int(5, 60), x => Math.abs(x - A.best) > 5);
+    const B = R.till(() => { const h = R.int(7, 10), d = R.of([10, 12, 15, 20, 24, 30]), t = R.of([80, 96, 120, 128, 160, 192, 240]), full = d * 24 * t / 3600, k = h / full; let best = 0; RES.forEach(r => SMP.forEach(s => { const x = r[1] * s[1]; if (x <= k && x > best) best = x; })); return { h: h, d: d, t: t, full: full, best: best }; }, q => q.full > q.h * 1.15 && q.best <= 0.5625 && q.best >= 0.25), okB = []; RES.forEach(r => SMP.forEach(s => { if (r[1] * s[1] === B.best) okB.push([r[0], s[0]]); }));
+    const D = R.till(() => { const t = R.mix(R.of([[20, 30, 60], [30, 60, 60], [15, 30, 30], [20, 40, 40], [30, 30, 60], [20, 60, 60], [15, 30, 60]])), T0 = R.of([1200, 1800, 2400, 3600]), n = t.map(x => T0 / x); return { t: t, n: n, sum: n[0] + n[1] + n[2], T: T0 }; }, q => q.n.every(x => x % 10 === 0 && x >= 20) && q.sum <= 360 && q.sum >= 120 && q.sum % 30 === 0);
+    c.v = { A: A, B: B, ok: okB, D: D }; c.st = { s: s0, run: false, r: 100, sm: 128, calc: false, n: [D.sum / 3, D.sum / 3] };
+    c.quiz('cnt', old => {
+      const f = R.of([24, 24, 25, 30]), k = R.till(() => R.int(0, 3), x => !old || x !== old.k), s = R.int(3, 12), pf = num(f, 'кадр', 'кадри', 'кадрів') + '/с'; let r, w, t, a, d, u = x => x;
+      if (k === 0) { r = s * f; a = [r + f, r - f, s * (f + 10), r / 2, s + f]; t = 'Ролик триває ' + num(s, 'секунду', 'секунди', 'секунд') + ', ' + pf + '. Скільки кадрів рендерити?'; w = s + ' · ' + f + ' = ' + r + '.'; d = sec(s) + ' = ? кадрів'; }
+      else if (k === 1) { r = s; a = [s + 1, s - 1, s * 2, s + 2]; u = x => x + ' с'; t = 'У ролику ' + fr(s * f) + ', ' + pf + '. Скільки він триває?'; w = s * f + ' : ' + f + ' = ' + s + ' с.'; d = fr(s * f) + ' = ? с'; }
+      else if (k === 2) { const n = s * f + 1; r = s; a = [s + 1, s - 1, s * 2, s + 3]; u = x => x + ' с'; t = 'Ключові кадри стоять у кадрах 1 і ' + n + '. Скільки триває рух, якщо ' + pf + '?'; w = 'Між ними ' + (n - 1) + ' переходів: ' + (n - 1) + ' : ' + f + ' = ' + s + ' с.'; d = 'від кадру 1 до кадру ' + n; }
+      else { r = (s - 1) * f + 1; a = [s * f, s * f + 1, (s - 1) * f, r + f - 2]; t = 'З якого кадру починається ' + s + '-та секунда'.replace('3-та', '3-тя') + ', якщо ' + pf + '?'; w = 'До неї пройшло ' + num(s - 1, 'секунда', 'секунди', 'секунд') + ': ' + (s - 1) + ' · ' + f + ' = ' + (s - 1) * f + '. Наступний кадр ' + r + '.'; d = s + '-та секунда'.replace('3-та', '3-тя') + ': кадр ?'; }
+      const A2 = K.mixr(u(r), R.mix(a.filter(x => x > 0 && x === Math.floor(x))).map(u)); return { k: k, f: f, d: d, t: t, a: A2[0], r: A2[1], cls: 'two', h: 'Перший кадр має номер 1, і це 0 с.', w: w };
+    });
+    const best = []; let mt = 1e9; for (let i = 10; i < D.sum; i += 10) for (let j = 10; i + j < D.sum; j += 10) { const x = Math.max(i * D.t[0], j * D.t[1], (D.sum - i - j) * D.t[2]); if (x < mt) { mt = x; best.length = 0; } if (x === mt) best.push([i, j]); } c.v.mt = mt;
+    return [['cnt', 'Тричі поспіль порахуйте кадри або секунди'], ['night', 'Один кадр рахується ' + A.t + ' с. Зробіть найдовший ролик, який буде готовий до ' + clock(A.b), A.best], ['set', 'Устигніть за ' + B.h + ' год і збережіть якнайкращу якість', okB[0]], ['many', 'Поділіть ' + fr(D.sum) + ' між комп’ютерами так, щоб усе скінчилося якнайшвидше', best[0]]];
+  },
+  scene: c => {
+    const n = c.nar, s = c.st, v = c.v, w = c.w;
+    if (c.tab === 'cnt') return strip(c.z().q, n, w);
+    if (c.tab === 'night') {
+      const A = v.A, N = s.s * 24, all = N * A.t / 60, room = A.b - A.a, k = s.run ? c.k : 0, end = Math.min(room, all), now = A.a + end * k, done = s.run ? Math.min(N, Math.floor(end * k * 60 / A.t + 1e-6)) : 0, p = end * k / room, day = Math.max(0, (p - 0.75) * 4), ax = 40 + (w - 80) * p, ay = 120 - Math.sin(p * Math.PI) * 76, bw = w - (n ? 48 : 120), bx = (w - bw) / 2; let st = ''; for (let i = 0; i < 26; i++) st += 'M' + (20 + (i * 97) % (w - 40)) + ' ' + (16 + (i * 53) % 110) + 'h.1';
+      return '<rect class="ns9" x="2" y="2" width="' + (w - 4) + '" height="172" rx="10"/><rect class="ds9" x="2" y="2" width="' + (w - 4) + '" height="172" rx="10" style="opacity:' + day.toFixed(2) + '"/><path class="nt9" style="opacity:' + (1 - day).toFixed(2) + '" d="' + st + '"/><circle class="mo9" cx="' + ax.toFixed(1) + '" cy="' + ay.toFixed(1) + '" r="13"/><rect class="ck9" x="' + (w / 2 - 74) + '" y="104" width="148" height="54" rx="8"/>' + T(w / 2, 144, clock(now), 'cl9') + T(24, 158, clock(A.a), 'c8 w', 'start') + T(w - 24, 158, clock(A.b), 'c8 w', 'end') +
+        '<rect class="b8 t" x="' + bx + '" y="206" width="' + bw + '" height="20" rx="5"/><rect class="f8b" x="' + bx + '" y="206" width="' + (bw * (N ? done / N : 0)).toFixed(1) + '" height="20" rx="5"/>' + T(bx, 197, 'готово кадрів', 'c8', 'start') + T(bx + bw, 197, K.big(done) + ' з ' + K.big(N), 'm8 k9', 'end') + T(w / 2, 250, sec(s.s) + ' ролика, кадр за ' + A.t + ' с', 'c8');
+    }
+    if (c.tab === 'set') { const B = v.B, pw = { 100: 96, 75: 72, 50: 48 }[s.r], ph = pw * 2 / 3, W = n ? 210 : 300, H = W * 2 / 3, t = B.t * cost(s.r, s.sm), tx = n ? 232 : 336, all = B.full * cost(s.r, s.sm) * 60; return '<image class="px9" href="' + picture(pw, ph, s.sm) + '" x="' + (n ? 8 : 14) + '" y="' + (n ? 54 : 26) + '" width="' + W + '" height="' + H + '" preserveAspectRatio="none"/><rect class="b8 n" x="' + (n ? 8 : 14) + '" y="' + (n ? 54 : 26) + '" width="' + W + '" height="' + H + '"/>' + T((n ? 8 : 14) + W / 2, (n ? 54 : 26) + H + 20, 'один кадр зблизька', 'c8') + [['кадрів', K.big(B.d * 24)], ['один кадр', K.uk(+t.toFixed(1)) + ' с'], ['до ранку', B.h + ' год'], ['разом', s.calc ? long(all) : '?']].map((r, i) => T(tx, 38 + i * 56, r[0], 'c8', 'start') + T(tx, 64 + i * 56, r[1], i === 3 ? 'h8 x' : 'm8 k9', 'start')).join(''); }
+    const D = v.D, N = [s.n[0], s.n[1], D.sum - s.n[0] - s.n[1]], t = N.map((x, i) => x * D.t[i] / 60), mx = Math.max.apply(null, t), sc = (n ? 214 : 330) / Math.max(mx, v.mt / 60 * 1.6), x0 = n ? 92 : 116; return N.map((x, i) => { const y = 24 + i * 72, on = t[i] === mx; return K.pic('sys', n ? 26 : 32, y + 28, n ? 0.72 : 0.82) + T(n ? 50 : 64, y + 18, D.t[i] + ' с', 'm8 k9', 'start') + T(n ? 50 : 64, y + 37, 'кадр', 'c8', 'start') + '<rect class="' + (on ? 'f8r' : 'f8b') + '" x="' + x0 + '" y="' + (y + 6) + '" width="' + Math.max(2, t[i] * sc).toFixed(1) + '" height="26" rx="4"/>' + T(x0, y + 52, fr(x) + ', ' + long(t[i]), 'c8', 'start'); }).join('') + '<path class="l8 r d" d="M' + (x0 + mx * sc).toFixed(1) + ' 18V232"/>' + T(Math.min(w - 8, x0 + mx * sc + 4).toFixed(1), 250, 'готово за ' + long(mx), 'h8', 'end');
+  },
+  pan: c => {
+    const s = c.st, v = c.v;
+    if (c.tab === 'night') return '<p class="nv-qst">Рендеринг почався о ' + clock(v.A.a) + '. Забрати ролик треба о ' + clock(v.A.b) + '.</p>' + K.slide('s', s.s, 1, 60, 1, 'Тривалість ролика', s.s + ' с') + '<p class="nv-ppr">Один кадр рахується ' + v.A.t + ' с, а на секунду ролика треба 24 кадри.</p>';
+    if (c.tab === 'set') return '<p class="nv-qst">Повна якість: ' + long(v.B.full * 60) + '. А до ранку ' + v.B.h + ' год.</p><div class="gr8 lw"><span>Роздільна здатність</span>' + K.seg('r', RES.map(x => [x[0], x[0] + ' %']), s.r, 'Роздільна здатність') + '<span>Семпли</span>' + K.seg('sm', SMP.map(x => [x[0], x[0]]), s.sm, 'Семпли') + '</div><p class="nv-ppr">50 % роздільної здатності — це вдвічі менше точок у ширину і вдвічі менше у висоту. Менше семплів — більше шуму.</p>';
+    return '<p class="nv-qst">Хто рахує скільки кадрів?</p><div class="gr8">' + [0, 1].map(i => '<span>Комп’ютер ' + (i + 1) + '</span>' + K.step('n' + i, s.n[i], 10, v.D.sum - s.n[1 - i] - 10, 'Кадрів для комп’ютера ' + (i + 1))).join('') + '<span>Комп’ютер 3</span><b class="hd9">' + (v.D.sum - s.n[0] - s.n[1]) + '</b></div><p class="nv-ppr">Якщо зберігати не відео, а окремі кадри PNG, їх можна рахувати на різних комп’ютерах.</p>';
+  },
+  tell: c => {
+    const s = c.st, v = c.v;
+    if (c.tab === 'night') { const A = v.A, N = s.s * 24, all = N * A.t / 60, ok = all <= A.b - A.a; if (!s.run) return ['Скільки кадрів устигне порахуватися за ' + num((A.b - A.a) / 60, 'годину', 'години', 'годин') + '?', false]; if (!ok) return ['О ' + clock(A.b) + ' готово лише ' + Math.floor((A.b - A.a) * 60 / A.t) + ' з ' + N + '. Ролик задовгий.', false]; return [s.s === A.best ? '<b>Готово о ' + clock(A.a + all) + ', довше не встигло б.</b> ' + s.s + ' · 24 · ' + A.t + ' с = ' + long(all) + '.' : 'Готово вже о ' + clock(A.a + all) + '. Ніч ще не скінчилася: ролик може бути довшим.', s.s === A.best]; }
+    if (c.tab === 'set') { const k = cost(s.r, s.sm), all = v.B.full * k; if (!s.calc) return ['У скільки разів треба прискорити?', false]; if (all > v.B.h) return ['Не встигне: ' + long(all * 60) + '.', false]; return [k === v.B.best ? '<b>Встигне, і якість найкраща з можливих.</b> Рендеринг триватиме ' + long(all * 60) + '.' : 'Встигне за ' + long(all * 60) + ', але якість можна зберегти кращу.', k === v.B.best]; }
+    const D = v.D, N = [s.n[0], s.n[1], D.sum - s.n[0] - s.n[1]], t = N.map((x, i) => x * D.t[i]), mx = Math.max.apply(null, t), g = mx === v.mt; return [g ? '<b>Швидше не вийде.</b> Усі комп’ютери закінчують разом, ніхто не простоює.' : 'Усі чекають на комп’ютер ' + (t.indexOf(mx) + 1) + '. Віддайте частину його кадрів швидшому.', g];
+  },
+  btn: (c, id) => (c.tab === 'night' ? (c.st.run ? 'off' : true) : c.tab === 'set' ? (c.st.calc ? 'off' : true) : false),
+  act: { go: c => { const s = c.st; if (c.tab === 'set') { s.calc = true; return; } s.run = true; if (U.calm()) return; c.draw(); c.F.say('Кадр за кадром, усю ніч.'); c.run(3600); return false; } },
+  set: (c, id, x, kind) => { const s = c.st; c.halt(); if (id === 's') { s.s = x; s.run = false; } else if (id[0] === 'n') { const i = +id[1]; s.n[i] = Math.max(10, Math.min(c.v.D.sum - s.n[1 - i] - 10, s.n[i] + 10 * x)); } else { s[id] = +x; s.calc = false; } },
+  slid: c => { const e = c.pan.querySelector('.nv-rng b'); if (e) e.textContent = c.st.s + ' с'; const b = c.F.root.querySelector('[data-b=go]'); if (b) b.disabled = false; }
+});
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
+
+/* ---------- Наочно, 9 клас: хто йде слідом ---------- */
+(function (U, R, M, K) {
+'use strict';
+const T = K.T, num = K.num;
+/* лічильники — сторонні значки на сторінках; у кожного своя форма */
+const SY = ['Коло', 'Трикутник', 'Квадрат', 'Зірка'], SG = ['Кола', 'Трикутника', 'Квадрата', 'Зірки'], ST = ['Його', 'Його', 'Його', 'Її'], SH = ['<circle r="10"/>', '<path d="M0-11L11 9H-11Z"/>', '<path d="M-9-9H9V9H-9Z"/>', '<path d="M0-12L3.500-4 12-4 5.500 2 8 11 0 6-8 11-5.500 2-12-4-3.500-4Z"/>'];
+const sym = (k, x, y, z) => '<g class="sy9 k' + k + (z ? ' on' : '') + '" transform="translate(' + x + ' ' + y + ')' + (z ? ' scale(1.35)' : '') + '">' + SH[k] + '</g>';
+const PAGE = ['новини', 'погода', 'рецепти', 'взуття', 'ігри', 'кіно', 'автобуси', 'музика', 'словник'];
+/* портрет: теми, сторінки з кожної теми, реклама */
+const TOP = [['Кросівки для асфальту', 'Розклад забігів', 'Як дихати під час бігу', 'Годинник для бігу'], ['Чим годувати кошеня', 'Чому кіт не спить уночі', 'Як постригти коту кігті', 'Корм для котів'], ['Який велосипед обрати', 'Як накачати колесо', 'Маршрути на велосипеді', 'Ліхтар на велосипед'], ['Як намалювати руку', 'Папір для акварелі', 'Уроки малювання', 'Набір фарб'], ['Акорди для початківців', 'Як настроїти гітару', 'Пісні під гітару', 'Струни для гітари'], ['Рецепт кексів', 'Чому тісто не піднялося', 'Прикраси для торта', 'Форма для кексів'], ['Який акваріум обрати', 'Чим годувати рибок', 'Чому мутніє вода', 'Фільтр для акваріума'], ['Намет на двох', 'Що взяти в похід', 'Стежки в Карпатах', 'Рюкзак для походу']], ANY = ['Погода на завтра', 'Розклад автобусів', 'Переклад слова', 'Котра година в Токіо'];
+/* хто бачить візит: next — людина за цим комп’ютером, net, prov, site, ad */
+const EYE = [['net', 'Шкільна мережа', 'пропускає запит', 'rou'], ['prov', 'Провайдер', 'пропускає запит', 'prov'], ['site', 'Сам сайт', 'бачить IP-адресу', 'srv'], ['next', 'Хто сяде після вас', 'дивиться історію', 'lap'], ['ad', 'Лічильник', 'упізнає за cookie', 'clk']];
+const WHAT = { inc: ['Анонімне вікно', 'Вікно закрили. Історія й cookie з нього не збереглися.', ['net', 'prov', 'site'], 'Анонімний режим прибирає сліди лише на вашому комп’ютері. Дорогою запит бачили всі, хто його пропускав.'], hist: ['Стерто історію', 'Журнал браузера порожній, а cookie лишилися.', ['net', 'prov', 'site', 'ad'], 'Історію бачить лише людина за цим комп’ютером. Cookie лишилися, тож лічильник упізнає вас і завтра.'], cook: ['Стерто cookie', 'Cookie видалено, а історія лишилася.', ['net', 'prov', 'site', 'next'], 'Для лічильника ви тепер новий відвідувач. А в історії візит і далі записано.'], tab: ['Закрито вкладку', 'Вкладку закрили, більше нічого не змінювали.', ['net', 'prov', 'site', 'next', 'ad'], 'Закрита вкладка нічого не стирає: лишилися й історія, і cookie.'] };
+const ACT = ['Залишили коментар', 'Виклали фото з моря', 'Поставили вподобайку', 'Заповнили анкету', 'Написали відгук', 'Поділилися відео', 'Створили профіль', 'Відповіли в чаті'], PAS = ['IP-адреса роутера', 'Час входу на сайт', 'Cookie лічильника', 'Модель телефону', 'Мова браузера', 'Скільки хвилин читали', 'Звідки ви перейшли', 'Розмір екрана'];
+// слід підошви
+const foot = (x, y, on) => '<g class="ft9' + (on ? ' on' : '') + '" transform="translate(' + x + ' ' + y + ') rotate(18)"><path d="M-7-17Q0-23 7-17 11-8 7 0L6 3H-6L-7 0Q-11-8-7-17ZM-6 7H6Q7 16 0 18-7 16-6 7Z"/></g>';
+const join = a => a.map(s => s.toLowerCase()).join(', ');
+M.slid = K.nine('slid', {
+  t: 'Хто йде слідом', lead: 'Сторінки різні, а лічильник на них один. Що він про вас знає?', label: 'Сліди в мережі',
+  tabs: [['who', 'Чий лічильник'], ['port', 'Портрет'], ['clean', 'Що стерти'], ['act', 'Активний чи пасивний']],
+  bar: [['go', 'Перевірити', 'go']],
+  vary: c => {
+    const w = R.of(Object.keys(WHAT)), k = R.of([3, 4]), L = R.mix(R.some(ACT, k).map(t => [t, true]).concat(R.some(PAS, 8 - k - R.int(0, 1)).map(t => [t, false])));
+    c.v = { w: w, L: L }; c.st = { eye: {}, chk: false, foot: L.map(() => false), chk2: false };
+    c.quiz('who', old => {
+      const kind = R.till(() => R.int(0, 3), x => !old || x !== old.kind), q = R.till(() => { const P = R.some(PAGE, 4), S = P.map(() => [0, 1, 2, 3].filter(() => R.int(0, 9) < 5)), n = [0, 1, 2, 3].map(t => S.filter(a => a.indexOf(t) >= 0).length); return { P: P, S: S, n: n, mx: Math.max.apply(null, n) }; }, q => q.S.every(a => a.length < 4) && q.mx >= 3 && q.n.filter(x => x === q.mx).length === 1 && (kind !== 1 || q.S.filter(a => !a.length).length === 1) && (kind === 1 || q.S.every(a => a.length)) && (kind !== 3 || q.n.indexOf(2) >= 0) && q.n.every(x => x > 0));
+      const t = kind === 3 ? R.of([0, 1, 2, 3].filter(x => q.n[x] === 2)) : kind === 2 ? R.int(0, 3) : q.n.indexOf(q.mx); let A, tt, wy;
+      if (kind === 0) { A = K.mixr(SY[t], SY.filter((_, i) => i !== t)); tt = 'Хто бачив вас на найбільшій кількості сайтів?'; wy = SY[t] + ' стоїть на ' + q.mx + ' сайтах. Його cookie всюди однаковий, тому він знає, що це та сама людина.'.replace('Його', ST[t]).replace('він', t === 3 ? 'вона' : t === 0 ? 'воно' : 'він'); }
+      else if (kind === 1) { const i = q.S.findIndex(a => !a.length); A = K.mixr(q.P[i], q.P.filter((_, j) => j !== i)); tt = 'Візит на який сайт не побачив жоден лічильник?'; wy = 'На сторінці «' + q.P[i] + '» немає сторонніх значків.'; }
+      else if (kind === 2) { A = K.mixr(q.n[t], [1, 2, 3, 4].filter(x => x !== q.n[t])); tt = 'На скількох сайтах вас побачив лічильник «' + SY[t] + '»?'; wy = 'Значок стоїть на сторінках: ' + q.P.filter((_, i) => q.S[i].indexOf(t) >= 0).join(', ') + '.'; }
+      else { const a = q.P.filter((_, i) => q.S[i].indexOf(t) >= 0).join(' і '), all = []; q.P.forEach((x, i) => q.P.forEach((y, j) => { if (j > i) all.push(x + ' і ' + y); })); A = K.mixr(a, R.some(all.filter(x => x !== a), 3)); tt = 'Які два візити зв’яже між собою лічильник «' + SY[t] + '»?'; wy = 'На обох сторінках той самий значок, отже, той самий cookie.'; }
+      return { kind: kind, P: q.P, S: q.S, k: kind === 1 ? -1 : t, t: tt, a: A[0], r: A[1], cls: 'two', h: 'Значки внизу сторінок — чужі лічильники.', w: wy };
+    });
+    c.quiz('port', old => { const me = R.int(0, 3), a = R.some(TOP, 4), vis = R.some(a[0].slice(0, 3), 2), hid = R.some(a[1].slice(0, 3), R.int(2, 3)), rows = R.mix(vis.map(t => [t, true]).concat(hid.map(t => [t, false])).concat([[R.of(ANY), R.int(0, 1) === 1]])).map(x => [x[0], R.some([0, 1, 2, 3].filter(i => i !== me), R.int(0, 2)).concat(x[1] ? [me] : []).sort()]), A = K.mixr(a[0][3], [a[1][3], a[2][3], a[3][3]]); return { me: me, rows: rows, t: 'Яку рекламу покаже вам лічильник «' + SY[me] + '»?', a: A[0], r: A[1], cls: 'two', h: 'Він знає лише про сторінки, де стоїть його значок.'.replace('Він', me === 3 ? 'Вона' : 'Він').replace('його', me === 3 ? 'її' : 'його'), w: 'Лічильник бачив: ' + rows.filter(r => r[1].indexOf(me) >= 0).map(r => '«' + r[0] + '»').join(', ') + '.' }; });
+    return [['who', 'Тричі поспіль розберіться, хто за вами стежить'], ['port', 'Тричі поспіль угадайте рекламу за побаченими сторінками'], ['clean', WHAT[w][0].replace(/^./, x => x.toUpperCase()) + ': позначте всіх, хто однаково дізнається про візит', WHAT[w][2]], ['act', 'Позначте сліди, які ви лишили самі', L.map((x, i) => (x[1] ? i : -1)).filter(i => i >= 0)]];
+  },
+  scene: c => {
+    const n = c.nar, s = c.st, v = c.v, w = c.w;
+    if (c.tab === 'who') { const z = c.z(), q = z.q, on = z.pick !== null, W = w / 2 - (n ? 9 : 14); return q.P.map((p, i) => { const x = (i % 2) * (W + 10) + (n ? 4 : 9), y = Math.floor(i / 2) * 131 + 3, hit = on && q.S[i].indexOf(q.k) >= 0; return K.win(x, y, W, 124, p) + '<path class="ln9" d="M' + (x + 14) + ' ' + (y + 44) + 'h' + (W * 0.62) + 'M' + (x + 14) + ' ' + (y + 58) + 'h' + (W * 0.74) + 'M' + (x + 14) + ' ' + (y + 72) + 'h' + (W * 0.44) + '"/>' + q.S[i].map((k, j) => sym(k, x + 24 + j * 38, y + 100, on && k === q.k)).join('') + (hit ? '<rect class="b8 n r" x="' + (x + 1) + '" y="' + (y + 1) + '" width="' + (W - 2) + '" height="122" rx="7"/>' : ''); }).join(''); }
+    if (c.tab === 'port') { const z = c.z(), q = z.q, on = z.pick !== null, H = Math.min(46, 232 / q.rows.length); return T(n ? 12 : 30, 20, 'ви відкривали', 'c8', 'start') + T(w - (n ? 12 : 30), 20, 'лічильники', 'c8', 'end') + q.rows.map((r, i) => { const y = 28 + i * H, hit = on && r[1].indexOf(q.me) >= 0; return '<rect class="b8 t' + (hit ? ' m' : '') + '" x="' + (n ? 4 : 20) + '" y="' + y + '" width="' + (w - (n ? 8 : 40)) + '" height="' + (H - 6) + '" rx="7"/>' + T(n ? 14 : 34, y + H / 2 + 2, r[0], 'c8 k9', 'start') + r[1].map((k, j) => sym(k, w - (n ? 24 : 44) - (r[1].length - 1 - j) * 32, y + H / 2 - 3)).join(''); }).join(''); }
+    if (c.tab === 'clean') {
+      const W = n ? 133 : 186, on = WHAT[v.w][2]; return EYE.map((e, i) => { const x = (i % 3) * W + 3, y = Math.floor(i / 3) * 131 + 3, m = !!s.eye[e[0]], bad = s.chk && m !== (on.indexOf(e[0]) >= 0), L = n && e[1].length > 13 ? K.wr9(e[1], 10) : [e[1]]; return K.tap9(e[0], e[1] + ', ' + e[2], '<rect class="b8 t hv9' + (m ? ' m' : '') + '" x="' + x + '" y="' + y + '" width="' + (W - 7) + '" height="125" rx="9"/>' + K.pic(e[3], x + (n ? 28 : 34), y + 34, n ? 0.7 : 0.86) + '<path class="ey0' + (m ? ' on' : '') + '" transform="translate(' + (x + W - (n ? 36 : 46)) + ' ' + (y + 32) + ')" d="' + (m ? 'M-20 0Q0-22 20 0 0 22-20 0Z' : 'M-20 0Q0 18 20 0M-12 8L-15 14M0 10V17M12 8L15 14') + '"/>' + (m ? '<circle class="f8k" cx="' + (x + W - (n ? 36 : 46)) + '" cy="' + (y + 32) + '" r="6"/>' : '') + K.tx9(x + 9, y + (L.length > 1 ? 76 : 84), L, 'c8 k9', 'start', 17) + T(x + 9, y + 112, n ? { net: 'передає запит', prov: 'передає запит', site: 'бачить адресу', next: 'читає історію', ad: 'читає cookie' }[e[0]] : e[2], 'c8' + (bad ? ' r' : ''), 'start') + (bad ? '<rect class="b8 n r" x="' + x + '" y="' + y + '" width="' + (W - 7) + '" height="125" rx="9"/>' : ''), { ch: m }); }).join('') + K.tx9(2 * W + (n ? 14 : 24), 176, K.wr9(WHAT[v.w][0], n ? 9 : 14), 'h8', 'start', 26);
+    }
+    const W = w / 2 - 6, rows = Math.ceil(v.L.length / 2), H = 256 / rows; return v.L.map((l, i) => { const x = (i % 2) * (W + 6) + 3, y = Math.floor(i / 2) * H + 3, m = s.foot[i], bad = s.chk2 && m !== l[1]; return K.tap9(i, l[0], '<rect class="b8 t hv9' + (m ? ' m' : '') + (bad ? ' r' : '') + '" x="' + x + '" y="' + y + '" width="' + W + '" height="' + (H - 7) + '" rx="9"/>' + foot(x + 24, y + H / 2 - 3, m) + T(x + (n ? 42 : 52), y + H / 2 + 2, l[0], 'c8 k9', 'start'), { ch: m }); }).join('');
+  },
+  pan: c => {
+    const s = c.st, v = c.v;
+    if (c.tab === 'clean') return '<p class="nv-qst">Минув день. Хто дізнається про вчорашній візит?</p><p class="nv-ppr">' + WHAT[v.w][1] + '</p><p class="nv-ppr">Під кожною назвою написано, звідки ця людина чи програма бере відомості. Торкніться всіх, хто їх і досі має.</p>';
+    return '<p class="nv-qst">Які сліди активні?</p><p class="nv-ppr"><em>Активний</em> слід ви лишаєте свідомо: пишете, викладаєте, надсилаєте.</p><p class="nv-ppr"><em>Пасивний</em> слід збирається сам, поки ви просто гортаєте сторінку.</p><div class="gr8"><span>Позначено</span><b class="hd9">' + s.foot.filter(Boolean).length + '</b></div>';
+  },
+  tell: c => {
+    const s = c.st, v = c.v;
+    if (c.tab === 'clean') { const on = WHAT[v.w][2], n = EYE.filter(e => s.eye[e[0]]).length; if (!s.chk) return [n ? 'Позначено: ' + n + '.' : 'Подумайте, де саме лежать історія та cookie.', false]; const miss = EYE.filter(e => on.indexOf(e[0]) >= 0 && !s.eye[e[0]]), ex = EYE.filter(e => on.indexOf(e[0]) < 0 && s.eye[e[0]]), g = !miss.length && !ex.length; return [g ? '<b>Саме вони.</b> ' + WHAT[v.w][3] : (miss.length ? 'Теж бачить: ' + join(miss.map(e => e[1])) + '. ' : '') + (ex.length ? 'Уже не бачить: ' + join(ex.map(e => e[1])) + '.' : ''), g]; }
+    if (!s.chk2) return [s.foot.some(Boolean) ? 'Решта слідів залишиться пасивними.' : 'Що з цього ви зробили самі?', false]; const miss = v.L.filter((l, i) => l[1] && !s.foot[i]).length, ex = v.L.filter((l, i) => !l[1] && s.foot[i]).length, g = !miss && !ex; return [g ? '<b>Правильно.</b> Активним слідом керуєте ви, а пасивного можна хіба що зменшити налаштуваннями.' : (miss ? 'Пропущено активних: ' + miss + '. ' : '') + (ex ? 'Зайвих: ' + ex + '. Це збирає сайт, а не ви.' : ''), g];
+  },
+  btn: c => { const s = c.st; return c.tab === 'clean' ? (s.chk || !EYE.some(e => s.eye[e[0]]) ? 'off' : true) : c.tab === 'act' ? (s.chk2 || !s.foot.some(Boolean) ? 'off' : true) : false; },
+  act: { go: c => { if (c.tab === 'clean') c.st.chk = true; else c.st.chk2 = true; } },
+  tap: (c, p) => { const s = c.st; if (c.tab === 'clean') { s.eye[p] = !s.eye[p]; s.chk = false; } else { s.foot[+p] = !s.foot[+p]; s.chk2 = false; } }
 });
 })(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
 
@@ -98946,6 +99321,11 @@ const LIST = [
   { id: 'kamera', t: 'Що бачить камера', d: 'Поставте й поверніть камеру, щоб кадр вийшов таким, як треба.', g: [9] },
   { id: 'krislo', t: 'Крісло з куба', d: 'Видавлюйте й втискайте грані, доки не вийде потрібна фігура.', g: [9] },
   { id: 'svitlo', t: 'Чому кадр чорний', d: 'Лампа, тінь і матеріал: що видно після рендерингу.', g: [9] },
+  { id: 'render', t: 'Рендеринг до ранку', d: 'Скільки часу треба, щоб порахувати кожен кадр ролика.', g: [9] },
+  { id: 'brelok', t: 'Брелок, який не розсиплеться', d: 'Крапки над «ї», тонкі стінки й трафарет перед 3D-друком.', g: [9] },
+  { id: 'dveri', t: 'Один пароль на всі двері', d: 'Які ще акаунти відчиняться, якщо пароль витік.', g: [9] },
+  { id: 'slid', t: 'Хто йде слідом', d: 'Що знає про вас рекламний лічильник із чужих сайтів.', g: [9] },
+  { id: 'dzvinok', t: 'Дзвінок від «служби безпеки»', d: 'Як тиснуть шахраї і що їм відповісти.', g: [9] },
   { id: 'rastr', t: 'Малюнок під лупою', d: 'Пікселі та вузли: дві різні будови малюнка.', g: [6] },
   { id: 'python', t: 'Програма крок за кроком', d: 'Python: що змінює кожен рядок. Тут же можна написати свою програму.', g: [6, 7, 8, 9, 10, 11] },
   { id: 'formuly', t: 'Формула, яку копіюють', d: 'Одну формулу протягують на всю таблицю. Що стається з адресами?', g: [6, 7, 8] },
