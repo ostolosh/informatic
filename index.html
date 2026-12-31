@@ -2045,6 +2045,13 @@ html[data-theme=dark] .nv-p9 text.au0{fill:#FFB077}html[data-theme=dark] .nv-p9 
 /* коробка з відступами */
 .nv-p9 .vi2{fill:#FBE0BD}.nv-p9 .vi3{fill:#8A5524}.nv-p9 .vi4{fill:#CFE9C3}.nv-p9 .vi5{fill:#C3DBF5}.nv-p9 .vi2,.nv-p9 .vi3,.nv-p9 .vi4,.nv-p9 .vi5{stroke:#1B1D22;stroke-width:.8}.nv-p9 .vi6{fill:none;stroke:#C62828;stroke-width:2.4;stroke-dasharray:6 4}.nv-p9 .vi7{fill:none;stroke:var(--fg-2);stroke-width:1.5;stroke-dasharray:3 5}.nv-p9 .vi8{fill:#fff;stroke:#1B1D22;stroke-width:1.5}.nv-p9 text.rm8{font:600 14px var(--f-body);fill:#1B1D22}.nv-p9 text.rm9{font:600 14px var(--f-mono);fill:#1B1D22}.nv-p9 text.rm9.w{fill:#fff}
 .nv-p9 .nw0{white-space:nowrap}
+/* чи торкнулися */
+.nv-p9 .vq0{fill:#8A6240;stroke:#1B1D22;stroke-width:1.4;stroke-linejoin:round}.nv-p9 .vq1{fill:#F1D9B8;stroke:#1B1D22;stroke-width:1.2}.nv-p9 .vq2{fill:#1B1D22}.nv-p9 .vq3{fill:#E5553F;stroke:#1B1D22;stroke-width:1.4}.nv-p9 .vq4{fill:none;stroke:#1B1D22;stroke-width:2.2;stroke-linecap:round}
+.nv-p9 .sg0{fill:none;stroke-width:6}.nv-p9 .sg0.a{stroke:var(--nv-red)}.nv-p9 .sg0.b{stroke:var(--fg-2)}.nv-p9 .bk0{fill:#E9CE9F;stroke:#1B1D22;stroke-width:1.6}.nv-p9 .bk1{fill:none;stroke:#9A7440;stroke-width:1.5}.nv-p9 .bk2{fill:#fff;fill-opacity:.55;stroke:var(--nv-red);stroke-width:2.2;cursor:grab}.nv-p9 [data-h]:focus{outline:none}.nv-p9 [data-h]:focus-visible .bk2{stroke-width:4.5}.nv-p9 .bk3{fill:#fff;stroke:#1B1D22;stroke-width:1.3}.nv-p9 .bk4{fill:#B9BEC9;stroke:var(--fg);stroke-width:1.4}.nv-p9 .bk5{fill:#F7BE75;stroke:#1B1D22;stroke-width:1.5}.nv-p9 .bk5.g{fill-opacity:.35}html[data-theme=dark] .nv-p9 .bk5.g{stroke:#C9CDD8}.nv-p9 .bk6{fill:#8DB8F5;fill-opacity:.65;stroke:#1B1D22;stroke-width:1.4}.nv-p9 .bk7{fill:#F7BE75;fill-opacity:.65;stroke:#1B1D22;stroke-width:1.4}
+@media (max-width:380px){.nv-p9 .nv-prg.tn .pl{font-size:13.5px;grid-template-columns:24px minmax(0,1fr)}}
+/* нічник */
+.nv-p9 .nl0{fill:none;stroke:var(--fg-2);stroke-width:2.2;stroke-linejoin:round}.nv-p9 .nl1{fill:none;stroke:#D98E04;stroke-width:3;stroke-linecap:round}.nv-p9 .nl2{fill:#C9A06A;stroke:#1B1D22;stroke-width:1.6;stroke-linejoin:round}.nv-p9 .nl3{fill:#8D93A3;stroke:#1B1D22;stroke-width:1.8}.nv-p9 .nl3.on{fill:#FFD84A}.nv-p9 .nl4{fill:#5B6070;stroke:var(--fg);stroke-width:1.2}.nv-p9 .nl4.on{fill:#FFD84A}.nv-p9 .nl4.q{fill:var(--surface);stroke:var(--fg-2)}.nv-p9 .nl5{fill:var(--fg);fill-opacity:.09}.nv-p9 .nl6{fill:var(--surface);stroke:var(--fg);stroke-width:2}.nv-p9 .nl6.r{fill:var(--nv-red)}.nv-p9 .nl7{fill:#F7BE75;stroke:#1B1D22;stroke-width:1.4}
+.nv-p9 text.rm9.nl9{font-size:22px}
 
 /* ---------- Інтерактив ----------
    Той самий зошит: синє — те, що є, червоне — щойно змінилося, жовте — на що дивимося. */
@@ -99857,6 +99864,83 @@ function bars(c, t, o) {
 }
 })(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
 
+/* ---------- Наочно, 9 клас: нічник, що блимає ---------- */
+(function (U, R, M, K) {
+'use strict';
+const T = K.T, num = K.num;
+/* програма: світить, коли вимір менший за lo, гасне, коли більший за hi; L — скільки світла додає датчику сам нічник */
+const sim = (N, lo, hi, L) => { let on = false; return N.map(v => { const r = v + (on ? L : 0), was = on; if (r < lo) on = true; else if (r > hi) on = false; return { r: r, on: on, sw: on !== was }; }); }, sw = S => S.filter(x => x.sw).length;
+const lamp = (x, y, on, k) => '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' + (on ? '<path class="nl1" d="M-31 -22h-9M31 -22h9M-23 -41l-6 -6M23 -41l6 -6M0 -49v-9"/>' : '') + '<path class="nl2" d="M-17 0h34v-7h-34zM-4 -7h8v-9h-8z"/><path class="nl3' + (on ? ' on' : '') + '" d="M-23 -16a23 27 0 0 1 46 0z"/></g>';
+const SEC = ms => K.uk(ms / 1000) + ' с', PS = [200, 500, 1000, 2000, 5000, 10000, 20000], code = (a, b) => ['if light &lt; ' + a + ':', '    lamp = True'].concat(b === undefined ? ['else:'] : ['elif light &gt; ' + b + ':'], ['    lamp = False']).map((s, i) => K.pc(s.replace('&lt;', '<').replace('&gt;', '>')));
+/* що не так за двох порогів: '' — усе гаразд */
+const judge = (S, B, dk, br) => { const n = sw(S); if (n > 2) return 'many'; if (!n) return 'never'; for (let i = 0; i < B.length; i++) { const ev = i < 30; if (B[i] > br && S[i].on) return ev ? 'early' : 'late'; if (B[i] < dk && !S[i].on) return ev ? 'slow' : 'soon'; } return n === 2 ? '' : 'many'; };
+M.nichnyk = K.nine('nichnyk', {
+  t: 'Нічник, що блимає', lead: 'Одне число в програмі вирішує, чи буде ніч спокійною.', label: 'Виміри датчика світла та стан нічника', h: 262,
+  tabs: [['one', 'Один поріг'], ['two', 'Два пороги'], ['freq', 'Як часто питати'], ['log', 'Журнал нічника']],
+  bar: [['go', 'Перевірити', 'go']],
+  vary: c => {
+    const Z = R.till(() => {
+      const dk = R.of([25, 30, 35]), br = 62, L = R.of([20, 25, 30]), B = [], N = []; for (let i = 0; i < 60; i++) { const b = i < 20 ? 92 - i * 4.2 : i < 40 ? 8 : 8 + (i - 40) * 4.4; B.push(b); N.push(Math.round(b + R.int(-3, 3))); }
+      const ok = []; for (let l = 10; l <= 90; l += 5) for (let h = 10; h <= 120; h += 5) if (!judge(sim(N, l, h, L), B, dk, br)) ok.push([l, h]); return { dk: dk, br: br, L: L, B: B, N: N, ok: ok };
+    }, z => z.ok.length > 2 && sw(sim(z.N, 45, 45, z.L)) > 4);
+    const J = R.till(() => { const lo = R.int(6, 9) * 5, hi = lo + R.int(4, 6) * 5, a = [R.int(hi + 6, 99)]; for (let i = 1; i < 8; i++) a.push(R.int(0, 99) < 45 ? R.int(lo + 3, hi - 3) : R.int(0, 1) ? R.int(5, lo - 3) : R.int(hi + 3, 99)); const S = sim(a, lo, hi, 0), md = S.map((x, i) => [a[i] > lo && a[i] < hi, x.on]); return { lo: lo, hi: hi, a: a, on: S.map(x => x.on), md: md, h: R.int(17, 19) }; }, z => { const on = z.md.filter(x => x[0] && x[1]).length, no = z.md.filter(x => x[0] && !x[1]).length, k = z.on.filter(Boolean).length; return on > 1 && no > 0 && k > 2 && k < 7; });
+    c.v = { z: Z, j: J }; c.st = { lo: 45, hi: 45, on: J.a.map(() => false), chk: false };
+    c.quiz('one', old => {
+      const kd = old ? 1 - old.kd : R.int(0, 1), y = (a, t) => sw(sim(a, t, t, 0));
+      if (!kd) { const q = R.till(() => { const t = R.int(3, 6) * 10, a = []; for (let i = 0; i < 12; i++) a.push(Math.max(4, Math.min(96, Math.round(t + 32 - i * 5.4 + R.int(-20, 20))))); return { t: t, a: a, n: y(a, t) }; }, z => z.a[0] > z.t + 8 && z.a.every(v => Math.abs(v - z.t) >= 4) && z.n > 1 && z.n < 8), X = K.mixr(q.n, R.some([q.n - 1, q.n + 1, q.n + 2, q.n > 2 ? q.n - 2 : q.n + 3], 3)); return { kd: 0, th: q.t, D: q.a, t: 'Скільки разів нічник перемкнеться?', a: X[0], r: X[1], cls: 'two', h: 'Спершу нічник вимкнено. Рахуйте, скільки разів лінія перетинає поріг.', w: 'Лінія перетнула поріг ' + num(q.n, 'раз', 'рази', 'разів') + ', і щоразу нічник перемикався.' }; }
+      const q = R.till(() => { const a = [R.int(84, 95), R.int(78, 92)]; for (let i = 0; i < 7; i++) a.push(R.int(0, 1) ? R.int(34, 47) : R.int(53, 66)); for (let i = 0; i < 3; i++) a.push(R.int(5, 18)); const C = []; for (let t = 15; t <= 80; t += 5) if (a.every(v => Math.abs(v - t) >= 3)) C.push([t, y(a, t)]); return { a: a, ok: C.filter(x => x[1] === 1), no: C.filter(x => x[1] > 2) }; }, z => z.ok.length && z.no.length > 1), g = R.of(q.ok), X = K.mixr(g[0], R.some(q.no, Math.min(3, q.no.length)).map(x => x[0]));
+      return { kd: 1, th: g[0], D: q.a, t: 'За якого порога нічник перемкнеться лише раз?', a: X[0], r: X[1], cls: 'two', h: 'Потрібна горизонтальна лінія, яку графік перетне один раз.', w: 'Лінію ' + g[0] + ' графік перетинає лише раз, а решту — по кілька.' };
+    });
+    c.quiz('freq', old => {
+      const kd = R.till(() => R.int(0, 2), x => !old || x !== old.kd), sl = p => '<span class="vq9">sleep(' + p + ')</span>';
+      if (kd === 0) { const p = R.of([200, 500, 1000, 2000, 5000, 10000]), n = 60000 / p, X = K.mixr(n, R.some([n * 10, n * 2, n / 2 % 1 ? n * 5 : n / 2, n / 5 % 1 ? n * 4 : n / 5, p === 1000 ? 1000 : p / 100], 4).filter(x => x !== n)); return { kd: 0, p: p, t: 'Плата чекає ' + p + ' мс між вимірами. Скільки вимірів вийде за хвилину?', a: X[0].map(String), r: X[1], cls: 'two', h: '1000 мс — це 1 с, а в хвилині 60 с.', w: p + ' мс — це ' + SEC(p) + '. За 60 с вийде ' + num(n, 'вимір', 'виміри', 'вимірів') + '.' }; }
+      if (kd === 1) { const S = R.of([3, 4, 6, 8, 15]), i = PS.filter(x => x < S * 1000).length - 1, p = PS[i], nx = PS[i + 1], X = K.mixr(sl(p), [sl(nx), sl(PS[i - 1]), sl(i + 2 < PS.length ? PS[i + 2] : PS[i - 2])]); return { kd: 1, S: S, p: p, nx: nx, ps: X[0].map(x => +x.replace(/\D/g, '').slice(1)), t: 'Людина проходить повз датчик за ' + S + ' с. За якої найдовшої паузи її точно помітять?', a: X[0], r: X[1], cls: 'two', h: 'Хоч один вимір має припасти на час, поки людина поруч.', w: 'Пауза ' + SEC(p) + ' коротша за ' + S + ' с, тож хоч один вимір припаде на цей час. За ' + SEC(nx) + ' людина може пройти між вимірами.' }; }
+      const p = R.of([200, 500, 2000, 5000, 10000, 20000]), X = K.mixr(SEC(p), R.some([SEC(p * 10), SEC(p / 10), p >= 1000 ? p / 1000 + ' хв' : p + ' с', SEC(p * 2)], 3)); return { kd: 2, p: p, t: 'Плата чекає ' + p + ' мс між вимірами. Скільки щонайбільше мине, поки нічник помітить темряву?', a: X[0], r: X[1], cls: 'two', h: 'Найгірший випадок: стемніло одразу після виміру.', w: 'Якщо стемніє відразу після виміру, доведеться чекати наступного — ' + SEC(p) + '.' };
+    });
+    return [['one', 'Тричі поспіль скажіть, як поводитиметься нічник з одним порогом'], ['two', 'Задайте два пороги так, щоб нічник увімкнувся раз увечері та вимкнувся раз уранці', Z.ok[Z.ok.length >> 1]], ['freq', 'Тричі поспіль правильно оцініть паузу між вимірами'], ['log', 'Позначте в журналі всі записи, за яких нічник світив', J.on]];
+  },
+  ask: (c, q) => (c.tab === 'one' ? K.prg(code(q.kd && c.z().pick === null ? '?' : q.th), -1, 'tn') : ''),
+  scene: c => {
+    const n = c.nar, s = c.st, v = c.v, z = c.z(), w = c.w, cx = w / 2, on = z && z.pick !== null;
+    if (c.tab === 'one') {
+      const q = z.q, x0 = n ? 30 : 40, X = i => x0 + (n ? 14 : 20) + i * (w - x0 - (n ? 32 : 44)) / 11, Y = p => 170 - p * 1.55, S = sim(q.D, q.th, q.th, 0), m = on ? Math.min(12, Math.floor(c.k * 12.99)) : 0; let h = [0, 20, 40, 60, 80, 100].map(p => '<path class="l8 t" d="M' + x0 + ' ' + Y(p) + 'H' + (w - 8) + '"/>' + T(x0 - 5, Y(p) + 5, p, 'c8', 'end')).join('');
+      if (!q.kd || on) h += '<path class="l8 b d" d="M' + x0 + ' ' + Y(q.th) + 'H' + (w - 8) + '"/>'; h += '<path class="nl0" d="M' + q.D.map((p, i) => X(i).toFixed(1) + ' ' + Y(p).toFixed(1)).join('L') + '"/>' + q.D.map((p, i) => '<circle class="nl6' + (i < m && S[i].sw ? ' r' : '') + '" cx="' + X(i).toFixed(1) + '" cy="' + Y(p).toFixed(1) + '" r="4.500"/>').join(''); if (!q.kd || on) h += T(w - 8, Y(q.th) - 7, 'поріг ' + q.th, 'c8 o k9', 'end');
+      const cw = n ? 26 : 36; h += q.D.map((p, i) => T(X(i), 196, p, 'c8 k9') + '<rect class="nl4' + (i < m ? (S[i].on ? ' on' : '') : ' q') + '" x="' + (X(i) - cw / 2).toFixed(1) + '" y="204" width="' + cw + '" height="20" rx="4"/>').join(''); return h + T(cx, 250, on && c.k === 1 ? num(sw(S), 'перемикання', 'перемикання', 'перемикань') : 'виміри та стан нічника', on && c.k === 1 ? 'h8' : 'c8');
+    }
+    if (c.tab === 'two') {
+      const Z = v.z, S = sim(Z.N, s.lo, s.hi, Z.L), x0 = n ? 32 : 42, xe = w - 10, X = i => x0 + i * (xe - x0) / 60, Y = p => 190 - p * 1.33, f = x => x.toFixed(1), d = Z.B.map((b, i) => (b < Z.dk ? i : -1)).filter(i => i >= 0), g = a => a.map((p, i) => f(X(i + 0.5)) + ' ' + f(Y(p))).join('L'); let h = '<rect class="nl5" x="' + f(X(d[0])) + '" y="22" width="' + f(X(d[d.length - 1] + 1) - X(d[0])) + '" height="168"/>' + [0, 50, 100].map(p => '<path class="l8 t" d="M' + x0 + ' ' + Y(p) + 'H' + xe + '"/>' + T(x0 - 5, Y(p) + 5, p, 'c8', 'end')).join('') + T(X(30), 40, 'темно', 'c8') + '<path class="nl0" d="M' + g(S.map(q => q.r)) + '"/>';
+      h += '<path class="l8 r d" d="M' + x0 + ' ' + Y(s.hi) + 'H' + xe + '"/><path class="l8 b d" d="M' + x0 + ' ' + Y(s.lo) + 'H' + xe + '"/>' + T(X(30), Y(s.hi) - 7 + (s.hi < s.lo ? 26 : 0), 'вимкнути, якщо > ' + s.hi, 'c8 o k9') + T(X(30), Y(s.lo) + 18 - (s.hi < s.lo ? 24 : 0), 'увімкнути, якщо < ' + s.lo, 'c8 o k9'); let a = 0; for (let i = 1; i <= 60; i++) if (i === 60 || S[i].on !== S[a].on) { h += '<rect class="nl4' + (S[a].on ? ' on' : '') + '" x="' + f(X(a)) + '" y="200" width="' + f(X(i) - X(a)) + '" height="18"/>'; a = i; }
+      return h + T(x0, 246, 'вечір', 'c8', 'start') + T(xe, 246, 'ранок', 'c8', 'end') + T(cx, 248, num(sw(S), 'перемикання', 'перемикання', 'перемикань'), 'h8');
+    }
+    if (c.tab === 'freq') {
+      const q = z.q, x0 = 26, xe = w - 26, ax = (y, mx, st) => { let h = '<path class="l8 k" d="M' + x0 + ' ' + y + 'H' + xe + '"/>'; for (let t = 0; t <= mx + 1e-9; t += st) h += '<path class="l8 k" d="M' + X(t, mx) + ' ' + (y - 5) + 'v10"/>' + T(X(t, mx), y + 24, K.uk(+t.toFixed(2)), 'c8'); return h; }, X = (t, mx) => (x0 + t / mx * (xe - x0)).toFixed(1), row = (y, p, mx, hit) => { let h = ''; for (let t = 0; t <= mx + 1e-9; t += p) h += '<circle class="nl6' + (hit && hit(t) ? ' r' : '') + '" cx="' + X(t, mx) + '" cy="' + y + '" r="6"/>'; return h; };
+      if (q.kd === 0) { const mx = q.p / 100; return lamp(cx, 92, false, 1.1) + row(130, q.p / 1000, mx) + ax(168, mx, mx / 5) + T(cx, 214, 'секунди', 'c8') + (on ? T(cx, 248, '60 : ' + K.uk(q.p / 1000) + ' = ' + 60000 / q.p, 'h8') : T(cx, 32, 'кожен кружечок — вимір', 'c8')); }
+      if (q.kd === 1) { const P = q.nx / 1000, mx = 2.4 * P, a = (P - q.S) / 2, b = a + q.S, hit = t => t > a && t < b, pk = on ? q.ps[z.pick] : 0, L = on ? [q.p].concat(pk && pk !== q.p ? [pk] : [q.nx]) : []; return '<rect class="rm1" x="' + X(a, mx) + '" y="58" width="' + (X(b, mx) - X(a, mx)).toFixed(1) + '" height="130"/>' + '<rect class="nl7" x="' + X(a, mx) + '" y="34" width="' + (X(b, mx) - X(a, mx)).toFixed(1) + '" height="24" rx="6"/>' + T((+X(a, mx) + +X(b, mx)) / 2, 51, q.S + ' с', 'rm9') + T(+X(b, mx) + 10, 51, 'людина поруч', 'c8 k9', 'start') + L.map((p, i) => { let k = 0; for (let t = 0; t <= mx; t += p / 1000) if (hit(t)) k++; const y = 104 + i * 58; return T(xe, y - 16, 'пауза ' + SEC(p) + (k ? ' — помітить' : ' — може не помітити'), 'c8 o k9', 'end') + row(y, p / 1000, mx, hit); }).join('') + ax(204, mx, P / 5 * (P > 8 ? 2 : 1)) + (on ? '' : T(cx, 132, 'коли плата гляне на датчик?', 'c8')) + T(cx, 250, 'секунди', 'c8'); }
+      const P = q.p / 1000, mx = 3 * P; return row(130, P, mx) + ax(168, mx, P) + '<path class="l8 r" d="M' + X(P * 1.06, mx) + ' 62V120"/>' + lamp(+X(P * 1.06, mx) - (n ? 34 : 44), 100, false, 0.8) + T(+X(P * 1.06, mx) + 8, 58, 'стемніло', 'c8 k9', 'start') + (on ? lamp(+X(2 * P, mx) + (n ? 36 : 46), 100, true, 0.8) + K.arr(+X(P * 1.06, mx) + 4, 88, +X(2 * P, mx) - 4, 88, 'r') + '<path class="l8 r" d="M' + X(2 * P, mx) + ' 74V120"/>' + T(cx, 248, 'чекати майже ' + SEC(q.p), 'h8') : T(cx, 246, 'кружечок — вимір', 'c8')) + T(cx, 214, 'секунди', 'c8');
+    }
+    const J = v.j, W = n ? 92 : 128, g = n ? 6 : 8, H = 118, x0 = (w - 4 * W - 3 * g) / 2, bad = s.chk ? s.on.findIndex((x, i) => x !== J.on[i]) : -1; return J.a.map((a, i) => { const x = x0 + (i % 4) * (W + g), y = i < 4 ? 6 : 132, tm = J.h + (i >> 1) + ':' + (i % 2 ? '30' : '00'); return K.tap9(i, tm + ', світло ' + a, '<rect class="bk3 hv9' + (bad === i ? ' vi6' : '') + '" x="' + x + '" y="' + y + '" width="' + W + '" height="' + H + '" rx="8"/><g class="lk4">' + T(x + 9, y + 20, tm, 'rm8', 'start') + T(x + W / 2, y + 48, a, 'rm9 nl9') + lamp(x + W / 2, y + H - 9, s.on[i], n ? 0.78 : 0.88) + (bad === i ? T(x + W - 9, y + 24, '✕', 'mk9 r', 'end') : '') + '</g>', { ch: s.on[i] }); }).join('');
+  },
+  pan: c => {
+    const s = c.st, v = c.v;
+    if (c.tab === 'two') return '<p class="nv-qst">Знайдіть два пороги</p><p class="nv-ppr">Коли нічник світить, датчик отримує від нього ще <em>+' + v.z.L + '</em>.</p>' + K.slide('lo', s.lo, 10, 90, 5, 'Увімкнути, якщо світла менше ніж', s.lo) + K.slide('hi', s.hi, 10, 120, 5, 'Вимкнути, якщо світла більше ніж', s.hi) + '<ul class="ev9" data-ev>' + cond(c).map(x => '<li class="' + (x[1] ? 'y' : 'n') + '">' + x[0] + '</li>').join('') + '</ul>';
+    return '<p class="nv-qst">Коли нічник світив?</p>' + K.prg(code(v.j.lo, v.j.hi), -1, 'tn') + '<p class="nv-ppr tm9">Спершу нічник вимкнено. Торкніться записів, за яких він світив.</p>' + '<div class="gr8"><span>Позначено</span><b class="hd9">' + s.on.filter(Boolean).length + '</b></div>';
+  },
+  slid: c => { const s = c.st, e = c.pan.querySelectorAll('.nv-rng b'), u = c.pan.querySelector('[data-ev]'); if (e.length > 1) { e[0].textContent = s.lo; e[1].textContent = s.hi; } if (u) cond(c).forEach((x, i) => { u.children[i].className = x[1] ? 'y' : 'n'; }); },
+  tell: c => {
+    const s = c.st, v = c.v;
+    if (c.tab === 'two') { const Z = v.z, S = sim(Z.N, s.lo, s.hi, Z.L), j = judge(S, Z.B, Z.dk, Z.br); return [{ '': '<b>Спокійна ніч.</b> Проміжок між порогами більший за світло самого нічника, тож він себе не вимикає.', many: s.hi - s.lo > Z.L ? 'Пороги далекі один від одного, але світло ще двічі перетинає котрийсь із них.' : 'Нічник освітлює власний датчик: вимір підскакує на ' + Z.L + ' і знову перетинає поріг.', never: 'Нічник жодного разу не ввімкнувся: поріг увімкнення занизький.', early: 'Не блимає, але вмикається, коли ще видно.', late: 'Не блимає, але вранці світить, коли вже видно.', slow: 'Не блимає, але вмикається запізно: уже темно.', soon: 'Не блимає, але вимикається, коли ще темно.' }[j], !j]; }
+    if (!s.chk) return ['Ідіть від першого запису до останнього: важить не лише вимір, а й те, що було перед ним.', false]; const J = v.j, b = s.on.findIndex((x, i) => x !== J.on[i]); if (b < 0) return ['<b>Усе точно.</b> Між ' + J.lo + ' і ' + J.hi + ' програма нічого не змінює, тож важить попередній стан.', true]; const a = J.a[b]; return ['Перша помилка — о ' + (J.h + (b >> 1)) + ':' + (b % 2 ? '30' : '00') + '. ' + (a < J.lo ? 'Світла менше ніж ' + J.lo + '.' : a > J.hi ? 'Світла більше ніж ' + J.hi + '.' : a + ' — між порогами: не виконується жодна умова.'), false];
+  },
+  btn: (c, id) => (id === 'go' && c.tab === 'log' ? (c.st.chk || !c.st.on.some(Boolean) ? 'off' : true) : false),
+  act: { go: c => { c.st.chk = true; } },
+  set: (c, id, x) => { c.st[id] = +x; },
+  tap: (c, p) => { c.st.on[+p] = !c.st.on[+p]; c.st.chk = false; },
+  picked: c => { if (c.tab !== 'one' || U.calm()) return; c.k = 0; c.paint(); c.run(2600); }
+});
+/* три умови спокійної ночі для вибраних порогів */
+function cond(c) { const Z = c.v.z, s = c.st, S = sim(Z.N, s.lo, s.hi, Z.L); return [['Світить, поки темно', Z.B.every((b, i) => b >= Z.dk || S[i].on)], ['Не світить, коли видно', Z.B.every((b, i) => b <= Z.br || !S[i].on)], ['Рівно два перемикання', sw(S) === 2]]; }
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
+
 /* ---------- Наочно, 9 клас: куди зник нуль ---------- */
 (function (U, R, M, K) {
 'use strict';
@@ -100850,6 +100934,74 @@ M.zapyt = K.nine('zapyt', {
 const qa = c => { const s = c.st; return [[s.a[0], s.a[2] === '' ? null : { f: c.v.A.f, o: s.a[1], v: s.a[2] }]]; }, qb = c => c.st.b.map(b => [b[0], c.v.B.O[b[1]]]);
 })(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
 
+/* ---------- Наочно, 9 клас: чи торкнулися ---------- */
+(function (U, R, M, K) {
+'use strict';
+const T = K.T, num = K.num, ov = (a, b, c, d) => a < d && b > c, hit = (a, b) => ov(a[0], a[2], b[0], b[2]) && ov(a[1], a[3], b[1], b[3]);
+const RC = (r, c, k) => '<rect class="' + c + '" x="' + (r[0] * k).toFixed(1) + '" y="' + (r[1] * k).toFixed(1) + '" width="' + ((r[2] - r[0]) * k).toFixed(1) + '" height="' + ((r[3] - r[1]) * k).toFixed(1) + '" rx="3"/>';
+/* їжак у колі та яблуко: видима частина — коло радіуса r */
+const hog = (x, y, r) => '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + (r / 20).toFixed(3) + ')"><path class="vq0" d="M-19 6L-20 -3 -14 -6 -14 -14 -7 -13 -3 -20 3 -14 10 -17 11 -9 19 -6 16 1 20 6 12 9 8 17 0 14 -8 18 -11 11z"/><ellipse class="vq1" cx="3" cy="5" rx="12" ry="8.500"/><circle class="vq2" cx="6" cy="3" r="1.700"/><circle class="vq2" cx="14.500" cy="6" r="2.200"/></g>', app = (x, y, r) => '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + (r / 20).toFixed(3) + ')"><path class="vq3" d="M0 -11c5 -6 19 -5 19 8 0 12 -9 22 -14 22 -3 0 -3 -2 -5 -2s-2 2 -5 2c-5 0 -14 -10 -14 -22 0 -13 14 -14 19 -8z"/><path class="vq4" d="M0 -11q0 -6 3 -9"/></g>';
+/* умова: чотири порівняння; T — знак, B — з чим порівнюють */
+const LV = ['ax1', 'ax2', 'ay1', 'ay2'], RI = ['bx2', 'bx1', 'by2', 'by1'], WR = ['bx1', 'bx2', 'by1', 'by2'], SG = ['<', '>', '<', '>'], ix = { ax1: 0, ay1: 1, ax2: 2, ay2: 3, bx1: 0, by1: 1, bx2: 2, by2: 3 }, test = (q, a, b) => q.every((r, i) => { const x = a[ix[LV[i]]], y = b[ix[r[1]]]; return r[0] === '<' ? x < y : x > y; });
+const ALL = []; for (let k = 0; k < 256; k++) ALL.push([0, 1, 2, 3].map(i => { const z = k >> (2 * i) & 3; return [z & 1 ? '>' : '<', z & 2 ? RI[i] : WR[i]]; })); const RT = RI.map((x, i) => [SG[i], x]);
+M.zitknennia = K.nine('zitknennia', {
+  t: 'Чи торкнулися', lead: 'Гра бачить не малюнки, а прямокутники з координатами.', label: 'Ігрове поле з предметами', h: 262,
+  tabs: [['ax', 'За x і за y'], ['box', 'Невидима рамка'], ['fast', 'Крізь стіну'], ['cond', 'Складіть умову']],
+  bar: [['go', 'Перевірити', 'go']],
+  vary: c => {
+    const bw = R.int(8, 11) * 10, bh = R.int(4, 6) * 10, bx = R.int(12, 17) * 10, by = R.int(7, 11) * 10, r0 = 20, e = R.int(115, 145) / 100, d = R.int(174, 192) / 100, near = R.int(206, 216) / 100, cs = R.mix([[e, 0, 1], [0, e - R.int(2, 12) / 100, 1], [d, d - R.int(0, 6) / 100, 0], [near, R.int(-10, 10) / 100, 0]]).map(q => [q[0] * R.of([1, -1]), q[1] * R.of([1, -1]), q[2]]);
+    const TS = R.till(() => { const S = () => [R.int(11, 17) * 2, R.int(8, 12) * 2], one = k => { const A = S(), B = S(), a = [60 - A[0] / 2, 45 - A[1] / 2, 60 + A[0] / 2, 45 + A[1] / 2], g = R.int(4, 7), m = R.int(-8, 8), x = k === 0 ? a[0] - B[0] - g : k === 1 ? a[2] + g : k === 4 ? a[2] - 10 : k === 5 ? a[0] - B[0] + 10 : 60 - B[0] / 2 + m, y = k === 2 ? a[1] - B[1] - g : k === 3 ? a[3] + g : k === 4 ? a[3] - 7 : k === 5 ? a[1] - B[1] + 7 : 45 - B[1] / 2 + m / 2; return [a, [x, y, x + B[0], y + B[1]]]; }; return R.mix([0, 1, 2, 3, 4, 5].map(one)); }, q => q.every(t => t[1][0] >= 1 && t[1][2] <= 119 && t[1][1] >= 1 && t[1][3] <= 89) && ALL.filter(z => q.every(t => test(z, t[0], t[1]) === hit(t[0], t[1]))).length === 1);
+    c.v = { b: [bx, by, bx + bw, by + bh], cs: cs, lo: Math.max(e, e) * 50, hi: (d - 0.06) * 50, r0: r0, ts: TS }; c.st = { a: [20, 20], dn: {}, k: 130, q: R.till(() => [0, 1, 2, 3].map(i => [R.of(['<', '>']), R.of([RI[i], WR[i]])]), z => z.every((r, i) => r[0] !== SG[i] || r[1] !== RI[i])), ran: false };
+    c.quiz('fast', old => {
+      const kd = R.till(() => R.int(0, 2), x => !old || x !== old.kd), q = R.till(() => { const s = R.of([10, 20, 30]), w = R.of([5, 10, 15, 20]), v = R.int(3, 13) * 5, wl = R.int(16, 36) * 5; let n = 0, e = false; while (n * v < wl + w && !(n * v + s > wl && n * v < wl + w)) { e = e || n * v + s === wl; n++; } return { s: s, w: w, v: v, wl: wl, n: n, e: e || n * v === wl + w, miss: !(n * v + s > wl && n * v < wl + w) }; }, z => (kd === 0 ? z.miss : kd === 1 ? !z.miss : true) && !z.e && Math.ceil((z.wl + z.w + z.s) / z.v) <= 8 && z.n > 1), s = q.s, w = q.w;
+      if (kd === 2) { const y = s + w, X = K.mixr(y - 5, [Math.max(5, y - 5 - 5 * R.int(1, 2))].concat(R.some([y + 5, y + 15, y + 25, 2 * y + 5], 2))); return { kd: 2, s: s, W: w, vv: y - 5, wl: q.wl, n: 0, miss: false, t: 'М’яч ' + s + 'px, стіна ' + w + 'px. Яка найбільша швидкість гарантує, що він не проскочить?', a: X[0].map(x => x + 'px за кадр'), r: X[1], cls: 'two', h: 'Щоб проскочити, за один кадр треба перестрибнути і м’яч, і стіну.', w: 'М’яч і стіна разом ' + y + 'px. Будь-який менший крок їх не перестрибне, а ' + (y - 5) + 'px тут найбільший із таких.' }; }
+      const y = q.miss ? 'не помітить' : 'у кадрі ' + q.n, X = K.mixr(y, (q.miss ? [q.n - 1, q.n, q.n + 1] : ['x', q.n - 1, q.n + 1]).map(x => (x === 'x' ? 'не помітить' : 'у кадрі ' + x))); return { kd: kd, s: s, W: w, vv: q.v, wl: q.wl, n: q.n, miss: q.miss, t: 'Коли гра помітить зіткнення зі стіною?', a: X[0], r: X[1], cls: 'two', h: 'Порахуйте, де правий край м’яча в кожному кадрі: ' + s + ', ' + (s + q.v) + ', ' + (s + 2 * q.v) + '…', w: q.miss ? 'За кадр м’яч стрибає на ' + q.v + 'px, а він сам і стіна разом ' + (s + w) + 'px. Стіну перестрибнуто.' : 'У кадрі ' + q.n + ' м’яч займає від ' + q.n * q.v + ' до ' + (q.n * q.v + s) + ', а стіна — від ' + q.wl + ' до ' + (q.wl + w) + '.' };
+    });
+    return [['ax', 'Покажіть три випадки: перетин лише за x, лише за y і за обома осями', 0], ['box', 'Підберіть рамку, з якою гра правильно оцінить усі чотири випадки', [c.v.lo, c.v.hi]], ['fast', 'Тричі поспіль скажіть, чи втримає стіна м’яч'], ['cond', 'Складіть умову, яка правильно оцінить усі шість випадків', RT]];
+  },
+  ask: (c, q) => (q.kd === 2 ? '' : '<div class="cs1">x = 0<br>щокадру: x += <i>' + q.vv + '</i><br>м’яч: від x до x + <i>' + q.s + '</i><br>стіна: від <i>' + q.wl + '</i> до <i>' + (q.wl + q.W) + '</i></div>'),
+  scene: c => {
+    const n = c.nar, s = c.st, v = c.v, z = c.z(), w = c.w, cx = w / 2;
+    if (c.tab === 'ax') {
+      const G = geo(c), a = arc(c), b = v.b, k = G.k, ix2 = ov(a[0], a[2], b[0], b[2]), iy = ov(a[1], a[3], b[1], b[3]), seg = (p, q, y, cl) => '<path class="sg0 ' + cl + '" d="M' + p + ' ' + y + 'H' + q + '"/>', sv = (p, q, x, cl) => '<path class="sg0 ' + cl + '" d="M' + x + ' ' + p + 'V' + q + '"/>', f = x => (x * k).toFixed(1); let h = '<g transform="translate(' + G.x + ' ' + G.y + ')"><rect class="sv9" x="0" y="0" width="' + f(G.W) + '" height="' + f(G.H) + '"/>';
+      if (ix2) h += '<rect class="rm1" x="' + f(Math.max(a[0], b[0])) + '" y="0" width="' + f(Math.min(a[2], b[2]) - Math.max(a[0], b[0])) + '" height="' + f(G.H) + '"/>'; if (iy) h += '<rect class="rm1" x="0" y="' + f(Math.max(a[1], b[1])) + '" width="' + f(G.W) + '" height="' + f(Math.min(a[3], b[3]) - Math.max(a[1], b[1])) + '"/>';
+      h += seg(f(b[0]), f(b[2]), G.H * k + 11, 'b') + seg(f(a[0]), f(a[2]), G.H * k + 21, 'a') + sv(f(b[1]), f(b[3]), -11, 'b') + sv(f(a[1]), f(a[3]), -21, 'a') + RC(b, 'bk0', k) + '<path class="bk1" d="M' + f(b[0]) + ' ' + f(b[1] + 14) + 'H' + f(b[2]) + 'M' + f(b[0]) + ' ' + f(b[1] + 28) + 'H' + f(b[2]) + '"/>' + T((b[0] + b[2]) / 2 * k, b[3] * k - 6, 'b', 'rm9') + '<g data-h="a" data-q="a" tabindex="0" role="group" aria-label="Яблуко: x ' + a[0] + ', y ' + a[1] + '. Рухайте стрілками">' + RC(a, 'bk2', k) + app((a[0] + a[2]) / 2 * k, (a[1] + a[3]) / 2 * k, 20 * k) + '</g></g>'; return h + T(G.x + G.W * k, G.y + G.H * k + 24, 'x', 'm8', 'end') + T(G.x - 16, G.y + 12, 'y', 'm8', 'middle');
+    }
+    if (c.tab === 'box') { const W = n ? 194 : 268, H = 126, r = n ? 22 : 24, h = s.k / 100 * r, hf = 1.25 * r; return v.cs.map((q, i) => { const x = cx + (i % 2 ? 4 : -W - 4), y = i < 2 ? 2 : 134, ax = x + W * 0.42 - q[0] * r / 2, ay = y + 60 - q[1] * r / 2, bx = ax + q[0] * r, by = ay + q[1] * r, g = Math.abs(ax - bx) < 2 * h && Math.abs(ay - by) < 2 * h, ok = g === !!q[2], F = (X, Y) => '<rect class="vi6" x="' + (X - h).toFixed(1) + '" y="' + (Y - h).toFixed(1) + '" width="' + (2 * h).toFixed(1) + '" height="' + (2 * h).toFixed(1) + '"/>'; return '<rect class="bk3" x="' + x + '" y="' + y + '" width="' + W + '" height="' + H + '" rx="7"/>' + hog(ax, ay, r) + app(bx, by, r) + F(ax, ay) + F(bx, by) + '<g class="lk4">' + T(x + W - 12, y + 26, ok ? '✓' : '✕', 'mk9 ' + (ok ? 'g' : 'r'), 'end') + T(x + W - 12, y + 98, 'гра:', 'nm6', 'end') + T(x + W - 12, y + 116, g ? 'торкнулися' : 'ні', 'rm8', 'end') + '</g>'; }).join(''); }
+    if (c.tab === 'fast') {
+      const q = z.q, on = z.pick !== null, L = q.wl + q.W + q.vv + q.s + 10, k = (w - 40) / L, last = q.kd === 2 ? 2 : q.miss ? q.n : q.n, y0 = 60; let h = '<path class="l8 k" d="M20 ' + 206 + 'H' + (w - 20) + '"/>' + '<rect class="bk4" x="' + (20 + q.wl * k).toFixed(1) + '" y="34" width="' + (q.W * k).toFixed(1) + '" height="172"/>';
+      const st = Math.max(10, Math.ceil(L / (n ? 5 : 9) / 10) * 10); for (let x = 0; x <= L; x += st) h += '<path class="l8 k" d="M' + (20 + x * k).toFixed(1) + ' 202v8"/>' + T(20 + x * k, 226, x, 'c8'); h += T(20 + (q.wl + q.W / 2) * k, 24, 'стіна', 'c8 k9'); const bl = (i, g) => { const x = 20 + i * q.vv * k, S = q.s * k, y = 116; return '<rect class="bk5' + (g ? ' g' : '') + '" x="' + x.toFixed(1) + '" y="' + y + '" width="' + S.toFixed(1) + '" height="' + Math.max(16, S).toFixed(1) + '" rx="' + Math.min(9, S / 2).toFixed(1) + '"/>' + T(x + S / 2, y - 8, i, 'c8 k9' + (g ? '' : ' r')); };
+      if (q.kd === 2) { if (!on) return h + bl(0) + T(cx, 252, 'щокадру м’яч переставляють праворуч', 'c8'); const x1 = 20 + (q.wl - q.s) * k, x2 = 20 + (q.wl + q.W) * k; return h + '<rect class="bk5 g" x="' + x1.toFixed(1) + '" y="116" width="' + (q.s * k).toFixed(1) + '" height="' + Math.max(16, q.s * k).toFixed(1) + '" rx="' + Math.min(9, q.s * k / 2).toFixed(1) + '"/><rect class="bk5" x="' + x2.toFixed(1) + '" y="116" width="' + (q.s * k).toFixed(1) + '" height="' + Math.max(16, q.s * k).toFixed(1) + '" rx="' + Math.min(9, q.s * k / 2).toFixed(1) + '"/>' + K.arr(x1, 100, x2, 100, 'r') + T((x1 + x2) / 2, 88, (q.s + q.W) + 'px', 'h8') + T(cx, 252, 'щоб проскочити, треба не менше', 'c8'); }
+      const m = on ? Math.min(last, Math.floor(c.k * (last + 1))) : 0; for (let i = 0; i <= m; i++) h += bl(i, i < m); return h + T(cx, 252, on && c.k === 1 ? (q.miss ? 'між кадрами стіни не видно' : 'є перетин') : 'цифра над м’ячем — номер кадру', on && c.k === 1 ? 'h8' : 'c8');
+    }
+    const W = n ? 128 : 172, k = n ? 1.02 : 1.05, H = 124; return v.ts.map((t, i) => { const x = cx - 1.5 * W + (i % 3) * W, y = i < 3 ? 3 : 133, a = hit(t[0], t[1]), g = test(s.q, t[0], t[1]), ok = a === g, dx = x + (W - 120 * k) / 2; return '<rect class="bk3" x="' + (x + 3) + '" y="' + y + '" width="' + (W - 6) + '" height="' + H + '" rx="7"/><g transform="translate(' + dx.toFixed(1) + ' ' + (y + 2) + ')">' + RC(t[0], 'bk6', k) + RC(t[1], 'bk7', k) + T((t[0][0] + 7) * k, (t[0][1] + 14) * k, 'a', 'rm9') + T((t[1][2] - 7) * k, (t[1][3] - 5) * k, 'b', 'rm9') + '</g><g class="lk4">' + T(x + 12, y + H - 9, 'треба: ' + (a ? 'так' : 'ні'), 'nm6', 'start') + (s.ran ? T(x + W - 12, y + H - 7, ok ? '✓' : '✕', 'mk9 ' + (ok ? 'g' : 'r'), 'end') : '') + '</g>'; }).join('');
+  },
+  pan: c => {
+    const s = c.st, v = c.v;
+    if (c.tab === 'ax') { const a = arc(c), b = v.b, p = (t, on) => '<li class="' + (on ? 'y' : 'n') + '">' + t + '</li>'; return '<p class="nv-qst">Пересуньте яблуко</p><p class="nv-ppr">Відрізки під полем показують, що предмети займають за x, а ліворуч — за y.</p><ul class="ev9" data-ev>' + p('Перетин за x', ov(a[0], a[2], b[0], b[2])) + p('Перетин за y', ov(a[1], a[3], b[1], b[3])) + '</ul>' + K.done9(cnt(s), 3, 'Показано випадків'); }
+    if (c.tab === 'box') return '<p class="nv-qst">Якою має бути рамка?</p><p class="nv-ppr">Гра порівнює лише пунктирні рамки. Потрібно, щоб її думка збіглася з тим, що видно.</p>' + K.slide('k', s.k, 50, 130, 2, 'Рамка', s.k + ' % від малюнка');
+    return '<p class="nv-qst">Коли прямокутники перетинаються?</p>' + K.prg(['def hit(a, b):', '    ax1, ay1, ax2, ay2 = a', '    bx1, by1, bx2, by2 = b'].map(K.pc).concat(c.nar ? ['    ' + K.pc('return') + ' ('] : [], LV.map((l, i) => (i ? (c.nar ? '    ' : '        ') + K.pc('and') + ' ' : c.nar ? '        ' : '    ' + K.pc('return') + ' (') + l + ' ' + K.sel('g' + i, ['<', '>'].map(x => [x, x]), s.q[i][0], 'Знак для ' + l) + ' ' + K.sel('r' + i, [WR[i], RI[i]].sort().map(x => [x, x]), s.q[i][1], 'З чим порівняти ' + l) + (i > 2 ? ')' : ''))), -1, 'tn');
+  },
+  slid: c => { const e = c.pan.querySelector('.nv-rng b'), s = c.st, u = c.pan.querySelector('[data-ev]'); if (e) e.textContent = s.k + ' % від малюнка'; if (u) { const a = arc(c), b = c.v.b; [ov(a[0], a[2], b[0], b[2]), ov(a[1], a[3], b[1], b[3])].forEach((x, i) => { u.children[i].className = x ? 'y' : 'n'; }); } },
+  tell: c => {
+    const s = c.st, v = c.v;
+    if (c.tab === 'ax') { const a = arc(c), b = v.b, X = ov(a[0], a[2], b[0], b[2]), Y = ov(a[1], a[3], b[1], b[3]); return [(X && Y ? '<b>Торкнулися.</b> Перетин є і за x, і за y.' : X ? 'За x вони перетинаються, а за y — ні. Торкання немає.' : Y ? 'За y вони перетинаються, а за x — ні. Торкання немає.' : 'Жодного перетину.') + (cnt(s) > 2 ? ' Усі три випадки показано: торкання — це перетин за обома осями разом.' : ''), cnt(s) > 2]; }
+    if (c.tab === 'box') { const h = s.k / 100, b = v.cs.map(q => (Math.abs(q[0]) < 2 * h && Math.abs(q[1]) < 2 * h) === !!q[2]), wr = b.filter(x => !x).length, f = v.cs.some((q, i) => !b[i] && !q[2]); return [wr ? (f ? 'Рамка завелика: гра бачить торкання там, де його немає.' : 'Рамка замала: справжнє торкання гра пропускає.') : '<b>Усі чотири правильні.</b> Рамка трохи менша за малюнок, тому кути вже не заважають.', !wr]; }
+    if (!s.ran) return ['Умова має справджуватися лише тоді, коли прямокутники перетинаються.', false]; const w = v.ts.filter(t => test(s.q, t[0], t[1]) !== hit(t[0], t[1])).length; return [w ? 'Неправильно оцінено випадків: ' + w + '. Подивіться на той, де стоїть ✕.' : '<b>Умова працює.</b> Лівий край a лівіше за правий край b, а правий — правіше за лівий. Так само за y.', !w];
+  },
+  btn: (c, id) => (id === 'go' && c.tab === 'cond' ? (c.st.ran ? 'off' : true) : false),
+  act: { go: c => { c.st.ran = true; } },
+  set: (c, id, x) => { const s = c.st; if (id === 'k') s.k = +x; else { s.q[+id[1]][id[0] === 'g' ? 0 : 1] = x; s.ran = false; } },
+  grab: (c, h, p) => { const g = geo(c); c.off = [(p.x - g.x) / g.k - c.st.a[0], (p.y - g.y) / g.k - c.st.a[1]]; },
+  move: (c, h, p) => { const g = geo(c), o = c.off || [20, 20]; put(c, (p.x - g.x) / g.k - o[0], (p.y - g.y) / g.k - o[1]); },
+  nudge: (c, h, dx, dy) => put(c, c.st.a[0] + dx * 10, c.st.a[1] + dy * 10),
+  picked: c => { if (c.tab !== 'fast' || U.calm()) return; c.k = 0; c.paint(); c.run(c.z().q.kd === 2 ? 300 : 700 * (c.z().q.n + 1)); }
+});
+/* поле 400 × 190 у своїх одиницях; яблуко 40 × 40 */
+const geo = c => ({ W: 400, H: 190, k: c.nar ? 0.88 : 1.12, x: c.nar ? 36 : 62, y: c.nar ? 26 : 10 }), arc = c => { const a = c.st.a; return [a[0], a[1], a[0] + 40, a[1] + 40]; }, cnt = s => ['x', 'y', 'xy'].filter(k => s.dn[k]).length;
+function put(c, x, y) { const s = c.st, b = c.v.b; s.a = [Math.max(0, Math.min(360, Math.round(x / 5) * 5)), Math.max(0, Math.min(150, Math.round(y / 5) * 5))]; const a = arc(c), X = ov(a[0], a[2], b[0], b[2]), Y = ov(a[1], a[3], b[1], b[3]); if (X || Y) s.dn[(X ? 'x' : '') + (Y ? 'y' : '')] = 1; }
+})(window.NVUI, window.NVRND, window.NVMODELS, window.NVKIT);
+
 /* ---------- Наочно, 9 клас: сорок рядків у маленькій табличці ---------- */
 (function (U, R, M, K) {
 'use strict';
@@ -101127,6 +101279,8 @@ const LIST = [
   { id: 'tochnist', t: '95 % правильних і жодної користі', d: 'Модель, яка майже не помиляється, бо завжди каже «ні».', g: [9] },
   { id: 'kaskad', t: 'Чий колір переміг', d: 'Правила CSS сперечаються за один напис.', g: [9] },
   { id: 'boks', t: 'Коробка з відступами', d: 'Внутрішній відступ, рамка й зовнішній: скільки місця займе блок.', g: [9] },
+  { id: 'zitknennia', t: 'Чи торкнулися', d: 'Як гра дізнається, що герой зачепив перешкоду.', g: [9] },
+  { id: 'nichnyk', t: 'Нічник, що блимає', d: 'Чому датчику світла мало одного порога.', g: [9] },
   { id: 'rastr', t: 'Малюнок під лупою', d: 'Пікселі та вузли: дві різні будови малюнка.', g: [6] },
   { id: 'python', t: 'Програма крок за кроком', d: 'Python: що змінює кожен рядок. Тут же можна написати свою програму.', g: [6, 7, 8, 9, 10, 11] },
   { id: 'formuly', t: 'Формула, яку копіюють', d: 'Одну формулу протягують на всю таблицю. Що стається з адресами?', g: [6, 7, 8] },
