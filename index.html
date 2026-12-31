@@ -89108,14 +89108,14 @@ function kolir(host) {
     const t = R.till(() => [0, 0, 0].map(() => 17 * R.int(0, 15)), x => Math.max.apply(null, x) - Math.min.apply(null, x) > 80 && Math.max.apply(null, x) > 130 && x.every((v, i) => Math.abs(v - c[i]) > 24)), h = '#' + t.map(hx).join('');
     return { goals: [{ k: 'two', p: two, t: 'Отримайте ' + two[0] + ': два кольори світла ввімкнено на повну, третій вимкнено', ok: s => s.hand && s.c.every((v, i) => (i === two[1] ? v < 40 : v > 225)) },
       { k: 'name', p: name, t: 'Отримайте ' + name, ok: s => s.hand && colorName(s.c[0], s.c[1], s.c[2]) === name },
-      { k: 'gray', p: gray, t: 'Отримайте ' + gray + '. Що спільного в його чисел?', ok: s => s.hand && colorName(s.c[0], s.c[1], s.c[2]) === gray },
+      { k: 'gray', p: gray, t: 'Отримайте ' + gray + '. Що спільного мають його числа?', ok: s => s.hand && colorName(s.c[0], s.c[1], s.c[2]) === gray },
       { k: 'code', p: t, t: 'Повторіть колір <i class="nv-sw" style="background:' + h + '"></i><code>' + h + '</code> якомога точніше', ok: s => s.hand && s.c.every((v, i) => Math.abs(v - t[i]) <= 12) }] };
   }
   const F = U.frame(host, { title: 'Колір із трьох чисел', cls: 'nv-rgb', lead: 'Екран змішує світло трьох кольорів. Посувайте повзунки й дивіться, що вийде.' });
   F.body.innerHTML = '<div class="nv-mix">' + N.map((t, i) => '<label class="ch' + i + '"><span>' + t + '</span><input type="range" min="0" max="255" data-i="' + i + '"><b class="nv-box"></b></label>').join('') + '<div class="nv-code2"></div><div class="nv-pre">' + [['Червоний', 255, 0, 0], ['Оранжевий', 255, 140, 0], ['Бірюзовий', 0, 200, 200], ['Білий', 255, 255, 255]].map(x => '<button type="button" data-c="' + x.slice(1) + '"><i style="background:rgb(' + x.slice(1) + ')"></i>' + x[0] + '</button>').join('') + '</div></div>' +
     '<div class="nv-seen"><figure class="far"><div></div><figcaption></figcaption></figure><figure class="near"><div>' + Array.from({ length: 12 }, () => '<span><i></i><i></i><i></i></span>').join('') + '</div><figcaption>Під мікроскопом: у кожному пікселі світять три смужки</figcaption></figure></div>';
   const q = s => F.body.querySelector(s), qa = s => F.body.querySelectorAll(s);
-  function make() { const k = v => (v === 0 ? 'вимкнено' : v === 255 ? 'на повну яскравість' : 'на ' + v + ' з 255'), n = a => '<b>' + colorName(a[0], a[1], a[2]) + '</b>', st = [[0, 0, 0], [c[0], 0, 0], [c[0], c[1], 0], c.slice()]; return [{ c: st[0], w: -1, say: 'Усе вимкнено: 0, 0, 0. Екран не світить, і ми бачимо чорний.' }, { c: st[1], w: 0, say: 'Червоне світло: ' + k(c[0]) + '. Зараз колір ' + n(st[1]) + '.' }, { c: st[2], w: 1, say: 'Зелене світло: ' + k(c[1]) + '. Разом виходить ' + n(st[2]) + '.' }, { c: st[3], w: 2, say: 'Синє світло: ' + k(c[2]) + '. Разом: ' + n(st[3]) + '.' }]; }
+  function make() { const k = v => (v === 0 ? 'вимкнено' : v === 255 ? 'на повну яскравість' : v + ' з 255'), n = a => '<b>' + colorName(a[0], a[1], a[2]) + '</b>', st = [[0, 0, 0], [c[0], 0, 0], [c[0], c[1], 0], c.slice()]; return [{ c: st[0], w: -1, say: 'Усе вимкнено: 0, 0, 0. Екран не світить, і ми бачимо чорний.' }, { c: st[1], w: 0, say: 'Червоне світло: ' + k(c[0]) + '. Зараз колір ' + n(st[1]) + '.' }, { c: st[2], w: 1, say: 'Зелене світло: ' + k(c[1]) + '. Разом виходить ' + n(st[2]) + '.' }, { c: st[3], w: 2, say: 'Синє світло: ' + k(c[2]) + '. Разом: ' + n(st[3]) + '.' }]; }
   function show(i) {
     const f = FR[i]; if (!f) return; const a = f.c, css = 'rgb(' + a.join(',') + ')';
     qa('.nv-mix label').forEach((l, k) => { const r = l.querySelector('input'), b = l.querySelector('b'); r.value = a[k]; r.style.setProperty('--p', a[k] / 2.55 + '%'); b.textContent = a[k]; b.classList.toggle('ch', k === f.w); });
@@ -89624,7 +89624,7 @@ function koordynaty(host) {
     line = tab === 'hit' ? [[0, 0], to] : [from, to]; place(); const via = [to[0], from[1]];
     const fin = () => {
       bee = to; let s;
-      const w = tab === 'hit' ? 'x = ' + minus(a) + ', y = ' + minus(b) + '. ' : 'Бджола полетіла ' + (dirs(a, b) || 'нікуди: обидва числа — нулі') + '. ';
+      const w = tab === 'hit' ? 'x = ' + minus(a) + ', y = ' + minus(b) + '. ' : (dirs(a, b) ? 'Бджола полетіла ' + dirs(a, b) : 'Бджола нікуди не полетіла: обидва числа — нулі') + '. ';
       if (hit) { got++; if (tab === 'hit') row++; s = w + '<b>Бджола на квітці!</b> ' + (tab === 'hit' ? 'Розцвітає наступна.' : 'Спробуйте з іншою квіткою.'); d.done = t; d.dk = d.kind; if (tab === 'hit') { d.to = far(t); d.kind = R.int(0, 3); d.at = to; } line[2] = nm(to); }
       else {
         if (tab === 'hit') { row = 0; d.at = to; } const dx = t[0] - to[0], dy = t[1] - to[1];
@@ -89967,7 +89967,7 @@ function faily(host) {
   desk.addEventListener('click', e => { // клавіатура натискає картку без події pointer
     if (e.target.closest('[data-b]') || e.target.tagName === 'INPUT') return; const c = e.target.closest('.nv-file'); if (c) { if (e.detail === 0 && c.dataset.f) pick(+c.dataset.f); return; }
     const d = e.target.closest('.nv-fold'); if (!d) return; if (ren !== null) { named(true); if (ren !== null) return; } place = d.dataset.d; sel = null; draw(); const b = desk.querySelector('[data-dt="' + place + '"]'); if (e.target.closest('.nv-ft') && b) b.focus({ preventScroll: true });
-    F.say(place === 'bin' ? 'Кошик: тут лежать видалені файли.' : 'Папка ' + code(path(place)) + '. ' + (clip ? 'Натисніть «Вставити», і файл з буфера з’явиться тут.' : 'Усередині ' + K.num(inn(place).length, 'файл', 'файли', 'файлів') + (place === 'big' ? ' і папка ' + q('sub') : '') + '.'));
+    F.say(place === 'bin' ? 'Кошик: тут лежать видалені файли.' : 'Папка ' + code(path(place)) + '. ' + (clip ? 'Натисніть «Вставити», і файл з буфера з’явиться тут.' : 'Усередині ' + (inn(place).length ? K.num(inn(place).length, 'файл', 'файли', 'файлів') + (place === 'big' ? ' і папка ' + q('sub') : '') : place === 'big' ? 'лише папка ' + q('sub') : 'порожньо') + '.'));
   });
   F.root.addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT') { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); named(true); } else if (e.key === 'Escape') { e.preventDefault(); named(false); } return; }
@@ -90038,7 +90038,7 @@ function prystroi(host) {
   }
   function open() { moves.end(); on = { i: [], o: [] }; sel = null; ran = null; if (tab === 'sort') { miss = 0; left = v.set.slice(); } draw(); F.say(tab === 'job' ? 'Виберіть пристрій на полиці, а потім натисніть на «Введення» або «Виведення». Можна й перетягнути.' : 'Пристрій передає дані в комп’ютер чи отримує від нього? Виберіть пристрій, а потім бік.'); F.goal.check(st()); }
   const st = x => Object.assign({ done: solved, tab: tab }, x);
-  const why = (k, s) => { const n = K.cap(DEV[k][0]), many = /[иі]$/.test(DEV[k][0]) && k !== 'kbd'; return s === 'i' ? n + (many ? ' нічого не передають' : ' нічого не передає') + ' в комп’ютер, а навпаки — ' + (many ? 'отримують' : 'отримує') + ' від нього ' + DEV[k][3] + '. Це <b>виведення</b>.' : n + (many ? ' нічого не показують' : ' нічого не показує') + ': ' + (many ? 'вони передають' : 'цей пристрій передає') + ' у комп’ютер ' + DEV[k][3] + '. Це <b>введення</b>.'; };
+  const why = (k, s) => { const n = K.cap(DEV[k][0]), many = /[иі]$/.test(DEV[k][0]) && k !== 'kbd'; return s === 'i' ? n + (many ? ' нічого не передають' : ' нічого не передає') + (many ? ' у' : ' в') + ' комп’ютер, а навпаки — ' + (many ? 'отримують' : 'отримує') + ' від нього ' + DEV[k][3] + '. Це <b>виведення</b>.' : n + (many ? ' нічого не показують' : ' нічого не показує') + ': ' + (many ? 'вони передають' : 'цей пристрій передає') + (many ? ' у' : ' в') + ' комп’ютер ' + DEV[k][3] + '. Це <b>введення</b>.'; };
   function place(k, s) {
     moves.end(); ran = null; if (!k) return;
     if (DEV[k][2].indexOf(s) < 0) { sel = null; if (tab === 'sort') miss++; draw(); F.say('Ні. ' + why(k, s)); return; }
@@ -90385,7 +90385,7 @@ function poshuk(host) {
       return Object.assign(v, { ask: ask, A: A, one: one, few: ok.length ? R.of(ok) : null, pure: pure, ph: ph[2], B: B, good: ok.length > 0 && one.length > 0 && px.length === 1 && px[0] === B && pr > 1 });
     }, z => z.good);
     v.chips = R.mix(v.X.chip); q = v.X.w; prev = null; const need = v.few, two = () => parse(q);
-    return { goals: [{ k: 'few', p: need, t: 'Додайте до запиту слово так, щоб лишилося щонайменше 3 сторінки, і всі <b>' + v.X.m[need] + '</b>', ok: s => s.r.length > 2 && s.r.every(p => p.m === need) }, { k: 'one', p: v.A.i, t: 'Знайдіть відповідь на запитання <b>«' + v.ask[2] + '»</b>. Залиште в списку лише цю сторінку', ok: s => s.r.length === 1 && s.r[0] === v.A },
+    return { goals: [{ k: 'few', p: need, t: 'Додайте до запиту слово так, щоб лишилося щонайменше 3 сторінки, і всі з групи <b>«' + v.X.m[need] + '»</b>', ok: s => s.r.length > 2 && s.r.every(p => p.m === need) }, { k: 'one', p: v.A.i, t: 'Знайдіть відповідь на запитання <b>«' + v.ask[2] + '»</b>. Залиште в списку лише цю сторінку', ok: s => s.r.length === 1 && s.r[0] === v.A },
       { k: 'quote', t: 'Знайдіть точну фразу <b>' + esc(v.ph) + '</b>. Без лапок сторінок кілька, а потрібна одна', ok: s => s.r.length === 1 && s.r[0] === v.B && s.L.some(t => t.ph && t.ph.length > 1) }, { k: 'zero', t: 'Складіть запит, за яким не знайдеться нічого, хоча кожне його слово окремо десь є', ok: s => !s.r.length && two().length > 1 && s.L.every(t => find([t]).length) }] };
   }
   function draw() {
@@ -90401,8 +90401,8 @@ function poshuk(host) {
   function tell(s) {
     const n = s.L.length, all = v.P.length; if (!n) return 'Запит порожній. Напишіть ключове слово.'; const last = s.L[n - 1], was = n > 1 ? s.st[n - 2] : all, now = s.st[n - 1];
     if (!now) { const alone = find([last]).length; return alone ? 'Сторінок, де є <b>всі</b> ці слова разом, немає. Приберіть одне з них.' : 'Слова ' + (last.ph ? esc(last.t) : '«' + esc(last.t) + '»') + ' немає на жодній сторінці. Залишайте тільки ключові слова.'; }
-    if (now === was) return n > 1 ? 'Слово «' + esc(last.t.replace(/[«»]/g, '')) + '» нічого не відсіяло: воно є на всіх цих сторінках.' : 'Це слово є на всіх сторінках: ' + v.X.m.join(', ') + '. Уточніть, що саме вам потрібно.';
-    return (last.ph ? 'Точна фраза ' + esc(last.t) + ' відсіяла ' : 'Слово «' + esc(last.t) + '» відсіяло ') + num(was - now, 'сторінку', 'сторінки', 'сторінок') + '. Лишилося ' + now + '.' + (now > 6 ? ' Це ще забагато, уточнюйте далі.' : '');
+    if (now === was) return n > 1 ? 'Слово «' + esc(last.t.replace(/[«»]/g, '')) + '» нічого не відсіяло: воно є на всіх цих сторінках.' : 'Це слово є в усіх трьох групах: «' + v.X.m.join('», «') + '». Уточніть, що саме вам потрібно.';
+    return (last.ph ? 'Точна фраза ' + esc(last.t) + ' відсіяла ' : 'Слово «' + esc(last.t) + '» відсіяло ') + num(was - now, 'сторінку', 'сторінки', 'сторінок') + (now === 1 ? '. Лишилася ' : '. Лишилося ') + now + '.' + (now > 6 ? ' Це ще забагато, уточнюйте далі.' : '');
   }
   function go(x) { q = x; const s = draw(); F.say(tell(s)); F.goal.check(s); }
   inp.addEventListener('input', () => go(inp.value)); inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') inp.blur(); });
@@ -90518,7 +90518,7 @@ function chat(host) {
     const b = e.target.closest('[data-i]'); if (tab !== 'look') return; if (!b) { if (e.target.closest('.nv-msg')) F.say('Це запитання незнайомця. Шукайте, що видає відповідь на нього.'); return; }
     const i = +b.dataset.i, x = v.L[i]; if (got.indexOf(i) >= 0) return; if (!x.k) { if (!x.ok) miss++; x.ok = true; draw(); F.say('Тут лише про гру та вподобання. За цим людину не знайти.'); return; }
     got.push(i); const all = got.length === v.k.length; draw(); const n = v.k.length - got.length;
-    F.say(all ? '<b>Портрет готовий.</b> Кожна відповідь здавалася дрібницею, а разом незнайомець знає: ' + K.list(got.map(j => LEAK[v.L[j].k].n.toLowerCase())) + '.' : '<b>' + LEAK[x.k].n + ':</b> ' + esc(x.w) + '. Лишилося знайти ' + n + '.'); F.goal.check({ all: all, miss: miss });
+    F.say(all ? '<b>Портрет готовий.</b> Кожна відповідь здавалася дрібницею, а разом незнайомець знає: ' + K.list(got.map(j => LEAK[v.L[j].k].n.toLowerCase()), got.slice(-2).some(j => / [ій] /.test(LEAK[v.L[j].k].n)) ? 'та' : 'і') + '.' : '<b>' + LEAK[x.k].n + ':</b> ' + esc(x.w) + '. Лишилося знайти ' + n + '.'); F.goal.check({ all: all, miss: miss });
   });
   ans.addEventListener('click', e => {
     const b = e.target.closest('[data-o]'); if (!b || over) return; const s = v.s[step], o = s.o[+b.dataset.o]; log.push([s.q, false], [o[1], true]); let m = '';
@@ -91797,7 +91797,7 @@ function formaty(host) {
   K.press(pan, '[data-pc]', b => { id = b.dataset.pc; lens = id === 'logo' ? [204, 40] : id === 'photo' ? [v.photo.sun[0] > 150 ? 100 : 190, 74] : id === 'screen' ? [130, 78] : [W / 2, 90]; open(); });
   K.press(pan, '[data-fm]', b => { fmt = b.dataset.fm; panel(); save(); });
   pan.addEventListener('input', e => { if (e.target.type !== 'range') return; q = +e.target.value; e.target.style.setProperty('--p', (q - 5) / 0.9 + '%'); pan.querySelector('output').textContent = q; save(); });
-  K.press(pan, '[data-gs]', b => { if (quiz.a) return; quiz.a = b.dataset.gs; const ok = quiz.a === quiz.c; quiz.run = ok ? quiz.run + 1 : 0; panel(); F.say((ok ? '<b class="t">Правильно.</b> ' : '<b class="f">Ні, це ' + quiz.c + '.</b> ') + WHY[quiz.last]); state(false); const n = pan.querySelector('[data-b=next]'); if (n) n.focus({ preventScroll: true }); });
+  K.press(pan, '[data-gs]', b => { if (quiz.a) return; quiz.a = b.dataset.gs; const ok = quiz.a === quiz.c; quiz.run = ok ? quiz.run + 1 : 0; panel(); F.say((ok ? '<b class="t">Правильно.</b> ' : '<b class="f">Ні.</b> ') + WHY[quiz.last]); state(false); const n = pan.querySelector('[data-b=next]'); if (n) n.focus({ preventScroll: true }); });
   K.on(F, { again: again, next: ask });
   F.body.querySelectorAll('.cw').forEach(w => { const at = e => { const r = w.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }; w.tabIndex = 0; w.setAttribute('role', 'img'); w.setAttribute('aria-label', 'Малюнок із лупою: стрілки рухають лупу'); U.still(w, 'canvas'); K.drag(w, { grab: true, dead: 0, pt: at, down: p => look(p[0], p[1]), move: p => look(p[0], p[1]), up: () => {} }); w.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !e.buttons) { const p = at(e); look(p[0], p[1]); } }); w.addEventListener('keydown', e => { const m = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key]; if (m) { e.preventDefault(); look(lens[0] + m[0], lens[1] + m[1]); } }); });
   F.stop.push(() => { job++; cancelAnimationFrame(raf); });
@@ -92172,7 +92172,7 @@ function shary(host) {
     act = R.of(v.act.filter(l => l.id !== v.mv && l.id !== 'blot')).id; tool = 'move';
     return { goals: [{ k: 'same', p: want.map(l => l.id), t: 'Складіть малюнок, як на зразку: переставте шари, зайвий сховайте', ok: s => s.tab === 'order' && same(s.L, want) },
       { k: 'who', t: 'Напис зник. Знайдіть шар, що його ховає, і сховайте <b>лише його</b>', ok: s => s.tab === 'hide' && s.L.filter(l => l.off).length === 1 && seen(s.L, 'word') > 0.95 },
-      { k: 'move', p: { id: v.mv, to: v.to }, t: 'Пересуньте лише <b>' + mv.a + '</b> в пунктирну рамку', ok: s => s.tab === 'act' && s.L.every(l => (l.id === v.mv ? Math.hypot(l.dx - v.to[0], l.dy - v.to[1]) < 9 : !l.dx && !l.dy)) },
+      { k: 'move', p: { id: v.mv, to: v.to }, t: 'Пересуньте лише <b>' + mv.a + '</b>' + (/[аеиіоуюяєї]$/.test(mv.a) ? ' в' : ' у') + ' пунктирну рамку', ok: s => s.tab === 'act' && s.L.every(l => (l.id === v.mv ? Math.hypot(l.dx - v.to[0], l.dy - v.to[1]) < 9 : !l.dx && !l.dy)) },
       { k: 'wipe', t: 'Зітріть пляму так, щоб решта малюнка не постраждала', ok: s => s.tab === 'act' && s.wiped > 0.9 && s.L.every(l => l.id === 'blot' || !l.rub.length) }] };
   }
   F.body.innerHTML = '<div class="nv-pan"></div>'; const pan = F.body.querySelector('.nv-pan'), first = vary(); L = v.order;
@@ -92283,7 +92283,7 @@ function zhabka(host) {
   function text(i) {
     const f = FR[i]; if (!f) return '';
     if (tab === 'long') {
-      if (!i) return 'Числа під лататтям — скільки клітинок лишилося до берега. На березі відстань 0 і менше.';
+      if (!i) return 'Числа під лататтям — скільки клітинок лишилося до берега. На березі відстань 0 або менше.';
       const L = f.h[f.h.length - 1], c = neg(L[0]) + ' ' + B.op + ' ' + B.v, a = 'Перевірка ' + f.h.length + ': ' + c + ' — ' + (L[1] ? '<b class="t">істинне</b>. ' : '<b class="f">хибне</b>. ');
       if (f.never) { const k = f.h.findIndex(x => x[0] < B.v); return 'Відстань перескочила з ' + neg(f.h[k - 1][0]) + ' на ' + neg(f.h[k][0]) + ', тож рівно ' + B.v + ' не буде. <b>Цикл не закінчиться ніколи.</b>'; }
       if (!f.stop) return a + 'Стрибок на ' + num(B.k, 'клітинку', 'клітинки', 'клітинок') + '.';
@@ -92721,7 +92721,7 @@ function feik(host) {
   }
   function end() {
     draw(); const s = sum(), safe = D.lv[v.t] === undefined;
-    if (tab === 'see') { const two = s[2], ok = guess === two; F.say((ok ? '<b class="t">Точно.</b> ' : 'За дві хвилі повірило <b>' + two + '</b>, а у вас ' + guess + '. ') + 'Спершу один учень, потім ' + s.slice(1).join(', ') + ': що далі, то більше людей пересилають.'); panel(); F.goal.check({ see: ok, st: [], run: z.run }); return; }
+    if (tab === 'see') { const two = s[2], ok = guess === two; F.say((ok ? '<b class="t">Точно.</b> ' : 'За дві хвилі повірило <b>' + two + '</b>, а у вас ' + guess + '. ') + 'Спершу один учень, потім ' + s.slice(1).join(', ') + ': кожен, хто повірив, переслав новину друзям.'); panel(); F.goal.check({ see: ok, st: [], run: z.run }); return; }
     if (stop.length === 2) best = best ? Math.min(best, D.n) : D.n; panel();
     F.say(!stop.length ? 'Ніхто не перевіряв, тож повірив увесь клас. Виберіть, хто зупиниться й перевірить.' : 'Повірило ' + D.n + ' з 15. ' + (safe ? 'До <b>' + v.kid[1] + '</b> фейк не дійшов.' : D.met.length ? 'Ті, хто перевірив, далі не пересилали. Чи є в новини обхідний шлях?' : 'До перевірних новина й не дійшла.')); F.goal.check({ full: true, st: stop, n: D.n, safe: safe, run: z.run });
   }
@@ -93146,7 +93146,7 @@ function punkty(host) {
     else if (o === 'up') { if (!x.l) { F.say(NAME() + ' уже на найвищому рівні.'); return; } x.l--; t = NAME() + ' на рівень вище. '; }
     else { const j = sel + (o === 'mu' ? -1 : 1); if (j < 0 || j >= L.length) return; L[sel] = L[j]; L[j] = x; sel = j; t = 'Пункт пересунуто. '; }
     tidy(L); const N = numb(L); chg = L.filter((x, i) => was[x.id] !== N[i]).map(x => x.id); acts++; draw(); panel(); const w = wrong(), z = { tab: tab, acts: acts, bad: w, N: N, same: tab === 'mod' && same() };
-    F.say(tab === 'mod' ? (z.same ? '<b>Точно за зразком.</b> Жодного номера набирати не довелося.' : t + 'Номери програма перерахувала сама.') : t + (chg.length ? 'Програма перерахувала сама. ' : 'Інші номери не змінилися. ') + (w ? 'У ручному <b>' + w + ' ' + pl(w, 'хибний номер', 'хибні номери', 'хибних номерів') + '</b>: кожен довелося б виправляти.' : 'У ручному поки все правильно.')); F.goal.check(z);
+    F.say(tab === 'mod' ? (z.same ? '<b>Точно за зразком.</b> Жодного номера набирати не довелося.' : t + 'Номери програма перерахувала сама.') : t + (chg.length ? 'Програма перерахувала сама. ' : 'Інші номери не змінилися. ') + (w ? 'У ручному <b>' + w + ' ' + pl(w, 'хибний номер', 'хибні номери', 'хибних номерів') + '</b>: ' + (w === 1 ? 'його' : 'кожен') + ' довелося б виправляти.' : 'У ручному поки все правильно.')); F.goal.check(z);
   }
   /* передбачення */
   const DO = { del: (L, i) => { L.splice(i, 1); }, ins: (L, i) => { L.splice(i + 1, 0, it('Новий пункт', L[i].l)); }, tab: (L, i) => { L[i].l++; }, up: (L, i) => { L[i].l--; } };
